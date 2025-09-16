@@ -1,0 +1,72 @@
+import {Text} from '#/components/Typography'
+import * as Layout from '#/components/Layout'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+import {Button, ButtonText} from '#/components/Button'
+import {View} from 'react-native'
+import {Image} from 'expo-image'
+import {atoms as a, useTheme} from '#/alf'
+import {useNavigation} from '@react-navigation/native'
+import {NavigationProp} from '#/lib/routes/types'
+
+export default function HomeScreen() {
+  const navigation = useNavigation<NavigationProp>()
+  const t = useTheme()
+  const {_} = useLingui()
+
+  return (
+    <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
+      <View style={[a.flex_1, a.justify_center, a.align_center]}>
+        <Image
+          // source={Icons.sendAfrika}
+          // style={styles.logo}
+          accessibilityLabel="SendAfrika Logo"
+        />
+        <Text style={[a.text_5xl, a.font_bold]}>SendAfrika</Text>
+        <Text
+          style={[
+            a.text_lg,
+            a.font_normal,
+            a.text_center,
+            t.atoms.text_contrast_low,
+          ]}>
+          <Trans>Seamlessly P2P trading across {'\n'} Africa.</Trans>
+        </Text>
+      </View>
+
+      {/* Bottom section */}
+      <View style={[a.px_md, a.pb_2xl, a.w_full]}>
+        <Button
+          style={[{backgroundColor: t.palette.primary_600}]}
+          color="primary"
+          size="large"
+          // onPress={showCreateAccount}
+          label={_(msg`Create an account`)}>
+          <ButtonText>
+            <Trans>Create an account</Trans>
+          </ButtonText>
+        </Button>
+
+        <View style={[a.flex_row, a.justify_center, a.align_center, a.mt_lg]}>
+          <Text
+            style={[
+              a.text_md,
+              a.font_normal,
+              a.text_center,
+              t.atoms.text_contrast_low,
+            ]}>
+            <Trans>Already have an account?</Trans>
+          </Text>
+          <Button
+            size="small"
+            label={_(msg`Log In`)}
+            onPress={() => navigation.navigate('LoginScreen')}>
+            <ButtonText style={[{color: t.palette.primary_600}]}>
+              <Trans>Log In</Trans>
+            </ButtonText>
+          </Button>
+        </View>
+      </View>
+    </Layout.Screen>
+  )
+}
