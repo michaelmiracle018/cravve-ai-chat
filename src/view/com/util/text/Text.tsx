@@ -4,7 +4,6 @@ import {UITextView} from 'react-native-uitextview'
 
 import {lh, s} from '#/lib/styles'
 import {type TypographyVariant, useTheme} from '#/lib/ThemeContext'
-import {logger} from '#/logger'
 import {isIOS, isWeb} from '#/platform/detection'
 import {applyFonts, useAlf} from '#/alf'
 import {
@@ -50,9 +49,6 @@ function Text_DEPRECATED({
 
   if (__DEV__) {
     if (!emoji && childHasEmoji(children)) {
-      logger.warn(
-        `Text: emoji detected but emoji not enabled: "${children}"\n\nPlease add <Text emoji />'`,
-      )
     }
   }
 

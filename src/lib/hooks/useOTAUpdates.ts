@@ -10,7 +10,6 @@ import {
   useUpdates,
 } from 'expo-updates'
 
-import {logger} from '#/logger'
 import {isIOS} from '#/platform/detection'
 import {IS_TESTFLIGHT} from '#/env'
 
@@ -107,9 +106,7 @@ export function useApplyPullRequestOTAUpdate() {
   const revertToEmbedded = async () => {
     try {
       await updateTestflight()
-    } catch (e: any) {
-      logger.error('Internal OTA Update Error', {error: `${e}`})
-    }
+    } catch (e: any) {}
   }
 
   return {
@@ -136,17 +133,13 @@ export function useOTAUpdates() {
       try {
         await setExtraParams()
 
-        logger.debug('Checking for update...')
         const res = await checkForUpdateAsync()
 
         if (res.isAvailable) {
-          logger.debug('Attempting to fetch update...')
           await fetchUpdateAsync()
-        } else {
-          logger.debug('No update available.')
         }
       } catch (e) {
-        logger.error('OTA Update Error', {error: `${e}`})
+        throw e
       }
     }, 10e3)
   }, [])
@@ -155,7 +148,7 @@ export function useOTAUpdates() {
     try {
       await updateTestflight()
     } catch (e: any) {
-      logger.error('Internal OTA Update Error', {error: `${e}`})
+      throw e
     }
   }, [])
 

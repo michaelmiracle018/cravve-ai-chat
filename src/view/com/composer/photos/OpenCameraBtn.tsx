@@ -6,7 +6,6 @@ import {useLingui} from '@lingui/react'
 import {POST_IMG_MAX} from '#/lib/constants'
 import {useCameraPermission} from '#/lib/hooks/usePermissions'
 import {openCamera} from '#/lib/media/picker'
-import {logger} from '#/logger'
 import {isMobileWeb, isNative} from '#/platform/detection'
 import {type ComposerImage, createComposerImage} from '#/state/gallery'
 import {atoms as a, useTheme} from '#/alf'
@@ -47,10 +46,7 @@ export function OpenCameraBtn({disabled, onAdd}: Props) {
       const res = await createComposerImage(img)
 
       onAdd([res])
-    } catch (err: any) {
-      // ignore
-      logger.warn('Error using camera', {error: err})
-    }
+    } catch (err: any) {}
   }, [
     onAdd,
     requestCameraAccessIfNeeded,

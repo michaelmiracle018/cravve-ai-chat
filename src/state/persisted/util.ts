@@ -1,8 +1,7 @@
 import {parse} from 'bcp-47'
 
 import {dedupArray} from '#/lib/functions'
-import {logger} from '#/logger'
-import {Schema} from '#/state/persisted/schema'
+import {type Schema} from '#/state/persisted/schema'
 
 export function normalizeData(data: Schema) {
   const next = {...data}
@@ -36,11 +35,7 @@ export function normalizeData(data: Schema) {
       }),
     )
     next.languagePrefs = langPrefs
-  } catch (e: any) {
-    logger.error(`persisted state: failed to normalize language prefs`, {
-      safeMessage: e.message,
-    })
-  }
+  } catch (e: any) {}
 
   return next
 }

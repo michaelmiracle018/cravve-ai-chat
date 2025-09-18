@@ -17,7 +17,6 @@ import * as Sharing from 'expo-sharing'
 import {Buffer} from 'buffer'
 
 import {POST_IMG_MAX} from '#/lib/constants'
-import {logger} from '#/logger'
 import {isAndroid, isIOS} from '#/platform/detection'
 import {type PickerImage} from './picker.shared'
 import {type Dimensions} from './types'
@@ -129,9 +128,6 @@ export async function saveImageToMediaLibrary({uri}: {uri: string}) {
       await MediaLibrary.createAssetAsync(imagePath)
     }
   } catch (err) {
-    logger.error(err instanceof Error ? err : String(err), {
-      message: 'Failed to save image to media library',
-    })
   } finally {
     safeDeleteAsync(imagePath)
   }
@@ -321,7 +317,6 @@ export async function saveToDevice(
       return true
     }
   } catch (e) {
-    logger.error('Error occurred while saving file', {message: e})
     return false
   }
 }

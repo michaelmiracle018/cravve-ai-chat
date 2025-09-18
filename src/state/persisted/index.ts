@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-import {logger} from '#/logger'
 import {
   defaults,
   type Schema,
@@ -55,9 +54,7 @@ export async function clearStorage() {
   try {
     await AsyncStorage.removeItem(BSKY_STORAGE)
     device.removeAll()
-  } catch (e: any) {
-    logger.error(`persisted store: failed to clear`, {message: e.toString()})
-  }
+  } catch (e: any) {}
 }
 clearStorage satisfies PersistedApi['clearStorage']
 
@@ -66,11 +63,7 @@ async function writeToStorage(value: Schema) {
   if (rawData) {
     try {
       await AsyncStorage.setItem(BSKY_STORAGE, rawData)
-    } catch (e) {
-      logger.error(`persisted state: failed writing root state to storage`, {
-        message: e,
-      })
-    }
+    } catch (e) {}
   }
 }
 
@@ -78,11 +71,7 @@ async function readFromStorage(): Promise<Schema | undefined> {
   let rawData: string | null = null
   try {
     rawData = await AsyncStorage.getItem(BSKY_STORAGE)
-  } catch (e) {
-    logger.error(`persisted state: failed reading root state from storage`, {
-      message: e,
-    })
-  }
+  } catch (e) {}
   if (rawData) {
     const parsed = tryParse(rawData)
     if (parsed) {

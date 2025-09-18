@@ -1,21 +1,22 @@
-import {KeyboardAvoidingView, View} from 'react-native'
-import * as Layout from '#/components/Layout'
-import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {useNavigation} from '@react-navigation/native'
-import {NavigationProp} from '#/lib/routes/types'
-import * as TextField from '#/components/forms/TextField'
 import {useState} from 'react'
+import {KeyboardAvoidingView, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
-import {Text} from '#/components/Typography'
+import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {Controller} from 'react-hook-form'
 import {useForm} from 'react-hook-form'
-import {useLingui} from '@lingui/react'
-import {Loader} from '#/components/Loader'
-import InputErrorMessage from '#/components/forms/InputErrorMessage'
-import * as ToggleButton from '#/components/forms/ToggleButton'
-import {ScreenTransition} from '#/components/ScreenTransition'
+
+import {type NavigationProp} from '#/lib/routes/types'
 import {LoggedOutLayout} from '#/view/com/util/layouts/LoggedOutLayout'
+import {atoms as a, useTheme} from '#/alf'
+import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import InputErrorMessage from '#/components/forms/InputErrorMessage'
+import * as TextField from '#/components/forms/TextField'
+import * as ToggleButton from '#/components/forms/ToggleButton'
+import * as Layout from '#/components/Layout'
+import {Loader} from '#/components/Loader'
+import {ScreenTransition} from '#/components/ScreenTransition'
+import {Text} from '#/components/Typography'
 
 type FormValues = {
   email: string
@@ -28,8 +29,6 @@ export default function LoginScreen() {
   const t = useTheme()
   const {_} = useLingui()
   const [mode, setMode] = useState('email')
-
-  // const passwordValueRef = useState('')
 
   const {
     control,
@@ -97,10 +96,7 @@ export default function LoginScreen() {
                         rules={{
                           required: 'Email is required',
                         }}
-                        render={({
-                          field: {onChange, onBlur, value},
-                          fieldState: {error},
-                        }) => (
+                        render={({field: {onChange, onBlur, value}}) => (
                           <>
                             <TextField.Input
                               testID="emailInput"
@@ -136,10 +132,7 @@ export default function LoginScreen() {
                         rules={{
                           required: 'Phone number is required',
                         }}
-                        render={({
-                          field: {onChange, onBlur, value},
-                          fieldState: {error},
-                        }) => (
+                        render={({field: {onChange, onBlur, value}}) => (
                           <>
                             <TextField.Input
                               testID="phoneInput"
@@ -174,10 +167,7 @@ export default function LoginScreen() {
                     rules={{
                       required: 'Password is required',
                     }}
-                    render={({
-                      field: {onChange, onBlur, value},
-                      fieldState: {error},
-                    }) => (
+                    render={({field: {onChange, onBlur, value}}) => (
                       <>
                         <TextField.Input
                           testID="loginPasswordInput"

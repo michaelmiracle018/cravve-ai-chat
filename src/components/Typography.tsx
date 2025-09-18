@@ -1,6 +1,5 @@
 import {UITextView} from 'react-native-uitextview'
 
-import {logger} from '#/logger'
 import {atoms, flatten, useAlf, useTheme, web} from '#/alf'
 import {
   childHasEmoji,
@@ -34,9 +33,6 @@ export function Text({
 
   if (__DEV__) {
     if (!emoji && childHasEmoji(children)) {
-      logger.warn(
-        `Text: emoji detected but emoji not enabled: "${children}"\n\nPlease add <Text emoji />'`,
-      )
     }
   }
 

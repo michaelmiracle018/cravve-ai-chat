@@ -1,13 +1,16 @@
-import {Text} from '#/components/Typography'
-import * as Layout from '#/components/Layout'
-import {msg, Trans} from '@lingui/macro'
-import {useLingui} from '@lingui/react'
-import {Button, ButtonText} from '#/components/Button'
+// react-native-a11y/has-valid-accessibility-ignores-invert-colors
+// react-native-a11y/has-accessibility-hint
 import {View} from 'react-native'
 import {Image} from 'expo-image'
-import {atoms as a, useTheme} from '#/alf'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {NavigationProp} from '#/lib/routes/types'
+
+import {type NavigationProp} from '#/lib/routes/types'
+import {atoms as a, useTheme} from '#/alf'
+import {Button, ButtonText} from '#/components/Button'
+import * as Layout from '#/components/Layout'
+import {Text} from '#/components/Typography'
 import {Assets_Images} from '#/constants/images'
 
 export default function HomeScreen() {
@@ -22,6 +25,8 @@ export default function HomeScreen() {
           source={Assets_Images.sendAfrika_img}
           style={{width: 250, height: 100, zIndex: 99}}
           accessibilityLabel="SendAfrika Logo"
+          accessibilityHint="Tap to learn more about our company"
+          accessibilityIgnoresInvertColors={true}
         />
         {/* <Text style={[a.text_5xl, a.font_bold]}>SendAfrika</Text> */}
         <Text
@@ -41,7 +46,7 @@ export default function HomeScreen() {
           style={[{backgroundColor: t.palette.primary_600}]}
           color="primary"
           size="large"
-          // onPress={showCreateAccount}
+          onPress={() => navigation.navigate('SignUpScreen')}
           label={_(msg`Create an account`)}>
           <ButtonText>
             <Trans>Create an account</Trans>

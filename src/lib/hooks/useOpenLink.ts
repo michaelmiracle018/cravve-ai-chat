@@ -2,7 +2,6 @@ import {useCallback} from 'react'
 import {Linking} from 'react-native'
 import * as WebBrowser from 'expo-web-browser'
 
-import {logger} from '#/logger'
 import {isNative} from '#/platform/detection'
 import {useInAppBrowser} from '#/state/preferences/in-app-browser'
 import {useTheme} from '#/alf'
@@ -18,7 +17,7 @@ export function useOpenLink() {
   const {inAppBrowserConsentControl} = useGlobalDialogsControlContext()
 
   const openLink = useCallback(
-    async (url: string, override?: boolean, shouldProxy?: boolean) => {
+    async (url: string, override?: boolean) => {
       if (isNative && !url.startsWith('mailto:')) {
         if (override === undefined && enabled === undefined) {
           // consent dialog is a global dialog, and while it's possible to nest dialogs,
@@ -42,9 +41,8 @@ export function useOpenLink() {
               controlsColor: t.palette.primary_500,
               createTask: false,
             }).catch(err => {
-              if (__DEV__)
-                logger.error('Could not open web browser', {message: err})
-              Linking.openURL(url)
+              throw err
+              // if (__DEV__) Linking.openURL(url)
             }),
           )
           return

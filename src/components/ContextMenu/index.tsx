@@ -39,7 +39,7 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context'
 import {captureRef} from 'react-native-view-shot'
-import {Image, type ImageErrorEventData} from 'expo-image'
+import {Image} from 'expo-image'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useIsFocused} from '@react-navigation/native'
@@ -48,7 +48,6 @@ import flattenReactChildren from 'react-keyed-flatten-children'
 import {HITSLOP_10} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {logger} from '#/logger'
 import {isAndroid, isIOS} from '#/platform/detection'
 import {atoms as a, platform, tokens, useTheme} from '#/alf'
 import {
@@ -125,7 +124,6 @@ export function Root({children}: {children: React.ReactNode}) {
   const onHoverableTouchUp = useCallback((id: string) => {
     const hoverable = hoverables.current.get(id)
     if (!hoverable) {
-      logger.warn(`No such hoverable with id ${id}`)
       return
     }
     hoverable.onTouchUp()
@@ -254,11 +252,9 @@ export function Trigger({children, label, contentLabel, style}: TriggerProps) {
           )
         }),
         captureRef(ref, {result: 'data-uri'}).catch(err => {
-          logger.error(err instanceof Error ? err : String(err), {
-            message: 'Failed to capture image of context menu trigger',
-          })
+          throw err
           // will cause the image to fail to load, but it will get handled gracefully
-          return '<failed capture>'
+          // return '<failed capture>'
         }),
       ])
       setImage(capture)
@@ -399,13 +395,9 @@ function TriggerClone({
     transform: [{translateY: translation.get() * animation.get()}],
   }))
 
-  const handleError = useCallback(
-    (evt: ImageErrorEventData) => {
-      logger.error('Context menu image load error', {message: evt.error})
-      onDisplay()
-    },
-    [onDisplay],
-  )
+  const handleError = useCallback(() => {
+    onDisplay()
+  }, [onDisplay])
 
   return (
     <Animated.View
@@ -656,7 +648,6 @@ export function Outer({
                           />
                         ) : null}
                         {React.cloneElement(child, {
-                          // @ts-expect-error not typed
                           style: {
                             borderRadius: 0,
                             borderWidth: 0,

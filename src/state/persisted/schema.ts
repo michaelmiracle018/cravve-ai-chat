@@ -2,7 +2,6 @@ import {z} from 'zod'
 
 import {deviceLanguageCodes, deviceLocales} from '#/locale/deviceLocales'
 import {findSupportedAppLanguage} from '#/locale/helpers'
-import {logger} from '#/logger'
 import {PlatformInfo} from '../../../modules/expo-bluesky-swiss-army'
 
 const externalEmbedOptions = ['show', 'hide'] as const
@@ -180,11 +179,7 @@ export function tryParse(rawData: string): Schema | undefined {
   let objData
   try {
     objData = JSON.parse(rawData)
-  } catch (e) {
-    logger.error('persisted state: failed to parse root state from storage', {
-      message: e,
-    })
-  }
+  } catch (e) {}
   if (!objData) {
     return undefined
   }
@@ -192,14 +187,6 @@ export function tryParse(rawData: string): Schema | undefined {
   if (parsed.success) {
     return objData
   } else {
-    const errors =
-      parsed.error?.errors?.map(e => ({
-        code: e.code,
-        // @ts-ignore exists on some types
-        expected: e?.expected,
-        path: e.path?.join('.'),
-      })) || []
-    logger.error(`persisted store: data failed validation on read`, {errors})
     return undefined
   }
 }
@@ -209,9 +196,6 @@ export function tryStringify(value: Schema): string | undefined {
     schema.parse(value)
     return JSON.stringify(value)
   } catch (e) {
-    logger.error(`persisted state: failed stringifying root state`, {
-      message: e,
-    })
     return undefined
   }
 }

@@ -7,6 +7,7 @@ export type CommonNavigatorParams = {
   LoginScreen: undefined
   Examples: undefined
   ForgotPasswordScreen: undefined
+  SignUpScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

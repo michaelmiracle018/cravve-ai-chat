@@ -21,7 +21,6 @@ import {useLingui} from '@lingui/react'
 
 import {useEnableKeyboardController} from '#/lib/hooks/useEnableKeyboardController'
 import {ScrollProvider} from '#/lib/ScrollContext'
-import {logger} from '#/logger'
 import {isAndroid, isIOS} from '#/platform/detection'
 import {useA11y} from '#/state/a11y'
 import {useDialogStateControlContext} from '#/state/dialogs'
@@ -76,9 +75,7 @@ export function Outer({
     for (const cb of closeCallbacks.current) {
       try {
         cb()
-      } catch (e: any) {
-        logger.error(e || 'Error running close callback')
-      }
+      } catch (e: any) {}
     }
 
     closeCallbacks.current = []

@@ -1,9 +1,11 @@
 import {createNavigatorFactory} from '@react-navigation/native'
+
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
-import HomeScreen from './screens/Home/HomeScreen'
-import LoginScreen from './screens/Auth/Login/LoginScreen'
-import Examples from './screens/Examples'
 import ForgotPasswordScreen from './screens/Auth/ForgotPassword'
+import LoginScreen from './screens/Auth/Login/LoginScreen'
+import SignUpScreen from './screens/Auth/SignUp'
+import Examples from './screens/Examples'
+import HomeScreen from './screens/Home/HomeScreen'
 
 const AuthorizedNavigation = () => {
   const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)
@@ -31,6 +33,13 @@ const AuthorizedNavigation = () => {
         <Stack.Screen
           name="ForgotPasswordScreen"
           getComponent={() => ForgotPasswordScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="SignUpScreen"
+          getComponent={() => SignUpScreen}
           options={{
             headerShown: false,
           }}

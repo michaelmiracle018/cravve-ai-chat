@@ -1,9 +1,8 @@
-import {Component, ErrorInfo, ReactNode} from 'react'
-import {StyleProp, ViewStyle} from 'react-native'
+import {Component, type ReactNode} from 'react'
+import {type StyleProp, type ViewStyle} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
-import {logger} from '#/logger'
 import {ErrorScreen} from './error/ErrorScreen'
 import {CenteredView} from './Views'
 
@@ -28,9 +27,7 @@ export class ErrorBoundary extends Component<Props, State> {
     return {hasError: true, error}
   }
 
-  public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    logger.error(error, {errorInfo})
-  }
+  // public componentDidCatch(error: Error, errorInfo: ErrorInfo) {}
 
   public render() {
     if (this.state.hasError) {

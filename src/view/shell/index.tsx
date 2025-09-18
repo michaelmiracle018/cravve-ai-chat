@@ -3,10 +3,10 @@ import {BackHandler, View} from 'react-native'
 import {SystemBars} from 'react-native-edge-to-edge'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {useNavigation} from '@react-navigation/native'
+
 import {useDedupe} from '#/lib/hooks/useDedupe'
 import {isAndroid, isIOS} from '#/platform/detection'
 import {useDialogFullyExpandedCountContext} from '#/state/dialogs'
-import {useGeolocation} from '#/state/geolocation'
 import {useCloseAnyActiveElement} from '#/state/util'
 import {ModalsContainer} from '#/view/com/modals/Modal'
 import {ErrorBoundary} from '#/view/com/util/ErrorBoundary'
@@ -14,10 +14,10 @@ import {atoms as a, useTheme} from '#/alf'
 import {setSystemUITheme} from '#/alf/util/systemUI'
 import {Outlet as PolicyUpdateOverlayPortalOutlet} from '#/components/PolicyUpdateOverlay'
 import {Outlet as PortalOutlet} from '#/components/Portal'
+import Navigation from '#/Navigation'
 // import {RoutesContainer, TabsNavigator} from '#/Navigation'
 import {BottomSheetOutlet} from '../../../modules/bottom-sheet'
 import {updateActiveViewAsync} from '../../../modules/expo-bluesky-swiss-army/src/VisibilityView'
-import Navigation from '#/Navigation'
 import AllNavigation from './AllNavigation'
 
 function ShellInner() {
@@ -69,7 +69,8 @@ function ShellInner() {
           style={{
             paddingTop: insets.top,
             paddingBottom: insets.bottom,
-          }}></ErrorBoundary>
+          }}
+        />
         <Navigation />
       </View>
 
@@ -97,7 +98,6 @@ function ShellInner() {
 
 export function Shell() {
   const t = useTheme()
-  const {geolocation} = useGeolocation()
   const fullyExpandedCount = useDialogFullyExpandedCountContext()
 
   useEffect(() => {

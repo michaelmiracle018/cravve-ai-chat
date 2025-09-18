@@ -1,5 +1,3 @@
-import {logger} from '#/logger'
-
 export const BLUE_HUE = 218
 export const RED_HUE = 346
 export const GREEN_HUE = 152
@@ -43,7 +41,6 @@ export function transparentifyColor(color: string, alpha: number) {
       )}`
     }
   } else {
-    logger.warn(`Could not make '${color}' transparent`)
   }
   return color
 }

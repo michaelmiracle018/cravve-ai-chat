@@ -1,21 +1,17 @@
-import {KeyboardAvoidingView, LayoutAnimation, View} from 'react-native'
-import * as Layout from '#/components/Layout'
-import {atoms as a, useTheme} from '#/alf'
-import {useNavigation} from '@react-navigation/native'
-import {NavigationProp} from '#/lib/routes/types'
 import {useState} from 'react'
-import {Trans} from '@lingui/macro'
-import {Text} from '#/components/Typography'
-import {useForm} from 'react-hook-form'
-import {useLingui} from '@lingui/react'
+import {KeyboardAvoidingView, LayoutAnimation, View} from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
+import {Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+import {useForm} from 'react-hook-form'
+
+import {atoms as a, useTheme} from '#/alf'
+import * as Layout from '#/components/Layout'
+import {Text} from '#/components/Typography'
 import {forgetFormSteps} from './data'
 import ForgotPasswordEmail from './features/ForgotPasswordEmail'
 import ForgotPasswordOtpCode from './features/ForgotPasswordOtpCode'
 import ForgotSetPassword from './features/ForgotSetPassword'
-import {Button, ButtonText} from '#/components/Button'
-import {Loader} from '#/components/Loader'
-import * as toast from '#/components/Toast'
 
 export type userForgotPasswordProps = {
   email: string
@@ -25,7 +21,6 @@ export type userForgotPasswordProps = {
 }
 
 export default function ForgotPasswordScreen() {
-  const navigation = useNavigation<NavigationProp>()
   const [activeStep, setActiveStep] = useState(0)
 
   const t = useTheme()
@@ -36,7 +31,7 @@ export default function ForgotPasswordScreen() {
     handleSubmit,
     trigger,
     setError,
-    reset,
+    // reset,
     formState: {errors},
   } = useForm<userForgotPasswordProps>({
     defaultValues: {
@@ -123,17 +118,6 @@ export default function ForgotPasswordScreen() {
           </View>
           {/* </LoggedOutLayout> */}
         </KeyboardAvoidingView>
-
-        <View style={[a.mt_5xl]}>
-          <Button
-            style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
-            label="Login"
-            color="primary"
-            size="large"
-            onPress={() => navigation.navigate('Examples')}>
-            <ButtonText>Examples</ButtonText>
-          </Button>
-        </View>
       </Layout.Content>
     </Layout.Screen>
   )
