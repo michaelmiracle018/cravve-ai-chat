@@ -1,6 +1,4 @@
 import {useMemo} from 'react'
-
-import {useNux, useSaveNux} from '#/state/queries/nuxs'
 import {ACTIVE_UPDATE_ID} from '#/components/PolicyUpdateOverlay/config'
 import {logger} from '#/components/PolicyUpdateOverlay/logger'
 import {IS_DEV} from '#/env'
@@ -20,8 +18,6 @@ export function usePolicyUpdateState({
    */
   enabled: boolean
 }) {
-  const nux = useNux(ACTIVE_UPDATE_ID)
-  const {mutate: save, variables} = useSaveNux()
   const deviceStorage = useStorage(device, [ACTIVE_UPDATE_ID])
   const debugOverride =
     !!useStorage(device, ['policyUpdateDebugOverride'])[0] && IS_DEV
@@ -38,31 +34,16 @@ export function usePolicyUpdateState({
       }
     }
 
-    const nuxIsReady = nux.status === 'ready'
-    const nuxIsCompleted = nux.nux?.completed === true
-    const nuxIsOptimisticallyCompleted = !!variables?.completed
+    const nuxIsReady = 'ready'
     const [completedForDevice, setCompletedForDevice] = deviceStorage
 
     const completed = computeCompletedState({
-      nuxIsReady,
-      nuxIsCompleted,
-      nuxIsOptimisticallyCompleted,
-      completedForDevice,
-    })
-
-    logger.debug(`state`, {
-      completed,
-      nux,
       completedForDevice,
     })
 
     if (!debugOverride) {
       syncCompletedState({
-        nuxIsReady,
-        nuxIsCompleted,
-        nuxIsOptimisticallyCompleted,
         completedForDevice,
-        save,
         setCompletedForDevice,
       })
     }
@@ -71,26 +52,20 @@ export function usePolicyUpdateState({
       completed,
       complete() {
         logger.debug(`user completed`)
-        save({
-          id: ACTIVE_UPDATE_ID,
-          completed: true,
-          data: undefined,
-        })
+        // save({
+        //   id: ACTIVE_UPDATE_ID,
+        //   completed: true,
+        //   data: undefined,
+        // })
         setCompletedForDevice(true)
       },
     }
-  }, [enabled, nux, save, variables, deviceStorage, debugOverride])
+  }, [enabled, deviceStorage, debugOverride])
 }
 
 export function computeCompletedState({
-  nuxIsReady,
-  nuxIsCompleted,
-  nuxIsOptimisticallyCompleted,
   completedForDevice,
 }: {
-  nuxIsReady: boolean
-  nuxIsCompleted: boolean
-  nuxIsOptimisticallyCompleted: boolean
   completedForDevice: boolean | undefined
 }): boolean {
   /**
@@ -99,16 +74,9 @@ export function computeCompletedState({
   let completed = true
 
   /**
-   * Prefer server state, if available
-   */
-  if (nuxIsReady) {
-    completed = nuxIsCompleted
-  }
-
-  /**
    * Override with optimistic state or device state
    */
-  if (nuxIsOptimisticallyCompleted || !!completedForDevice) {
+  if (!!completedForDevice) {
     completed = true
   }
 
@@ -116,36 +84,18 @@ export function computeCompletedState({
 }
 
 export function syncCompletedState({
-  nuxIsReady,
-  nuxIsCompleted,
-  nuxIsOptimisticallyCompleted,
   completedForDevice,
-  save,
   setCompletedForDevice,
 }: {
-  nuxIsReady: boolean
-  nuxIsCompleted: boolean
-  nuxIsOptimisticallyCompleted: boolean
   completedForDevice: boolean | undefined
-  save: ReturnType<typeof useSaveNux>['mutate']
   setCompletedForDevice: (value: boolean) => void
 }) {
   /*
    * Sync device state to server state for this account
    */
-  if (
-    nuxIsReady &&
-    !nuxIsCompleted &&
-    !nuxIsOptimisticallyCompleted &&
-    !!completedForDevice
-  ) {
+  if (!!completedForDevice) {
     logger.debug(`syncing device state to server state`)
-    save({
-      id: ACTIVE_UPDATE_ID,
-      completed: true,
-      data: undefined,
-    })
-  } else if (nuxIsReady && nuxIsCompleted && !completedForDevice) {
+  } else if (!completedForDevice) {
     logger.debug(`syncing server state to device state`)
     /*
      * Sync server state to device state

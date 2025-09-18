@@ -12,7 +12,7 @@ import {
 import {type NavigationProp} from '#/lib/routes/types'
 import {useModalControls} from '#/state/modals'
 import {useSetMinimalShellMode} from '#/state/shell'
-import {MyLists} from '#/view/com/lists/MyLists'
+// import {MyLists} from '#/view/com/lists/MyLists'
 import {atoms as a} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/Plus'
@@ -78,7 +78,7 @@ export function ListsScreen({}: Props) {
           </ButtonText>
         </Button>
       </Layout.Header.Outer>
-      <MyLists filter="curate" style={a.flex_grow} />
+      {/* <MyLists filter="curate" style={a.flex_grow} /> */}
     </Layout.Screen>
   )
 }

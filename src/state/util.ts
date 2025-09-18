@@ -3,7 +3,7 @@ import {useCallback} from 'react'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {useLightboxControls} from './lightbox'
 import {useModalControls} from './modals'
-import {useComposerControls} from './shell/composer'
+
 import {useSetDrawerOpen} from './shell/drawer-open'
 
 /**
@@ -13,7 +13,7 @@ import {useSetDrawerOpen} from './shell/drawer-open'
 export function useCloseAnyActiveElement() {
   const {closeLightbox} = useLightboxControls()
   const {closeModal} = useModalControls()
-  const {closeComposer} = useComposerControls()
+
   const {closeAllDialogs} = useDialogStateControlContext()
   const setDrawerOpen = useSetDrawerOpen()
   return useCallback(() => {
@@ -26,12 +26,10 @@ export function useCloseAnyActiveElement() {
     if (closeAllDialogs()) {
       return true
     }
-    if (closeComposer()) {
-      return true
-    }
+
     setDrawerOpen(false)
     return false
-  }, [closeLightbox, closeModal, closeComposer, setDrawerOpen, closeAllDialogs])
+  }, [closeLightbox, closeModal, setDrawerOpen, closeAllDialogs])
 }
 
 /**
@@ -40,20 +38,13 @@ export function useCloseAnyActiveElement() {
 export function useCloseAllActiveElements() {
   const {closeLightbox} = useLightboxControls()
   const {closeAllModals} = useModalControls()
-  const {closeComposer} = useComposerControls()
+
   const {closeAllDialogs: closeAlfDialogs} = useDialogStateControlContext()
   const setDrawerOpen = useSetDrawerOpen()
   return useCallback(() => {
     closeLightbox()
     closeAllModals()
-    closeComposer()
     closeAlfDialogs()
     setDrawerOpen(false)
-  }, [
-    closeLightbox,
-    closeAllModals,
-    closeComposer,
-    closeAlfDialogs,
-    setDrawerOpen,
-  ])
+  }, [closeLightbox, closeAllModals, closeAlfDialogs, setDrawerOpen])
 }

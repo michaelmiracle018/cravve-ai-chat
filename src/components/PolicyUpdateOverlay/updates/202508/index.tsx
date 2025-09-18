@@ -7,7 +7,6 @@ import {isAndroid} from '#/platform/detection'
 import {useA11y} from '#/state/a11y'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
-import {InlineLinkText, Link} from '#/components/Link'
 import {Badge} from '#/components/PolicyUpdateOverlay/Badge'
 import {Overlay} from '#/components/PolicyUpdateOverlay/Overlay'
 import {type PolicyUpdateState} from '#/components/PolicyUpdateOverlay/usePolicyUpdateState'
@@ -91,67 +90,18 @@ export function Content({state}: {state: PolicyUpdateState}) {
                 with us by reading our blog post.
               </Trans>
             </Text>
-
-            <Link {...links.terms} {...linkButtonStyles}>
-              <ButtonText>
-                <Trans>Terms of Service</Trans>
-              </ButtonText>
-            </Link>
-            <Link {...links.privacy} {...linkButtonStyles}>
-              <ButtonText>
-                <Trans>Privacy Policy</Trans>
-              </ButtonText>
-            </Link>
-            <Link {...links.copyright} {...linkButtonStyles}>
-              <ButtonText>
-                <Trans>Copyright Policy</Trans>
-              </ButtonText>
-            </Link>
-            <Link {...links.blog} {...linkButtonStyles}>
-              <ButtonText>
-                <Trans>Read our blog post</Trans>
-              </ButtonText>
-            </Link>
           </View>
         ) : (
           <View style={[a.gap_sm]}>
             <Text emoji style={[a.text_2xl, a.font_bold, a.leading_snug]}>
               <Trans>Hey there 👋</Trans>
             </Text>
-            <Text style={[a.leading_snug, a.text_md]}>
-              <Trans>
-                We’re updating our{' '}
-                <InlineLinkText {...links.terms} style={linkStyle}>
-                  Terms of Service
-                </InlineLinkText>
-                ,{' '}
-                <InlineLinkText {...links.privacy} style={linkStyle}>
-                  Privacy Policy
-                </InlineLinkText>
-                , and{' '}
-                <InlineLinkText {...links.copyright} style={linkStyle}>
-                  Copyright Policy
-                </InlineLinkText>
-                , effective September 15th, 2025.
-              </Trans>
-            </Text>
-            <Text style={[a.leading_snug, a.text_md]}>
-              <Trans>
-                We're also updating our{' '}
-                <InlineLinkText {...links.guidelines} style={linkStyle}>
-                  Community Guidelines
-                </InlineLinkText>
-                , and we want your input! These new guidelines will take effect
-                on October 15th, 2025.
-              </Trans>
-            </Text>
+            <Text style={[a.leading_snug, a.text_md]}></Text>
+            <Text style={[a.leading_snug, a.text_md]}>hello</Text>
             <Text style={[a.leading_snug, a.text_md]}>
               <Trans>
                 Learn more about these changes and how to share your thoughts
                 with us by{' '}
-                <InlineLinkText {...links.blog} style={linkStyle}>
-                  reading our blog post.
-                </InlineLinkText>
               </Trans>
             </Text>
           </View>
