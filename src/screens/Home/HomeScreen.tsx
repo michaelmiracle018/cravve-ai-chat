@@ -8,6 +8,7 @@ import {Image} from 'expo-image'
 import {atoms as a, useTheme} from '#/alf'
 import {useNavigation} from '@react-navigation/native'
 import {NavigationProp} from '#/lib/routes/types'
+import {Assets_Images} from '#/constants/images'
 
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>()
@@ -18,11 +19,11 @@ export default function HomeScreen() {
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <View style={[a.flex_1, a.justify_center, a.align_center]}>
         <Image
-          // source={Icons.sendAfrika}
-          // style={styles.logo}
+          source={Assets_Images.sendAfrika_img}
+          style={{width: 250, height: 100, zIndex: 99}}
           accessibilityLabel="SendAfrika Logo"
         />
-        <Text style={[a.text_5xl, a.font_bold]}>SendAfrika</Text>
+        {/* <Text style={[a.text_5xl, a.font_bold]}>SendAfrika</Text> */}
         <Text
           style={[
             a.text_lg,

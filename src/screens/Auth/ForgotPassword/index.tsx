@@ -1,21 +1,21 @@
-import {KeyboardAvoidingView, View} from 'react-native'
+import {KeyboardAvoidingView, LayoutAnimation, View} from 'react-native'
 import * as Layout from '#/components/Layout'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useNavigation} from '@react-navigation/native'
 import {NavigationProp} from '#/lib/routes/types'
-import * as TextField from '#/components/forms/TextField'
 import {useState} from 'react'
-import {msg, Trans} from '@lingui/macro'
+import {Trans} from '@lingui/macro'
 import {Text} from '#/components/Typography'
-import {Controller} from 'react-hook-form'
 import {useForm} from 'react-hook-form'
 import {useLingui} from '@lingui/react'
-import {Loader} from '#/components/Loader'
-import InputErrorMessage from '#/components/forms/InputErrorMessage'
-import {ScreenTransition} from '#/components/ScreenTransition'
-import {LoggedOutLayout} from '#/view/com/util/layouts/LoggedOutLayout'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
+import {forgetFormSteps} from './data'
+import ForgotPasswordEmail from './features/ForgotPasswordEmail'
+import ForgotPasswordOtpCode from './features/ForgotPasswordOtpCode'
+import ForgotSetPassword from './features/ForgotSetPassword'
+import {Button, ButtonText} from '#/components/Button'
+import {Loader} from '#/components/Loader'
+import * as toast from '#/components/Toast'
 
 export type userForgotPasswordProps = {
   email: string
@@ -26,17 +26,15 @@ export type userForgotPasswordProps = {
 
 export default function ForgotPasswordScreen() {
   const navigation = useNavigation<NavigationProp>()
+  const [activeStep, setActiveStep] = useState(0)
+
   const t = useTheme()
   const {_} = useLingui()
-  const [mode, setMode] = useState('email')
-
-  // const passwordValueRef = useState('')
 
   const {
     control,
     handleSubmit,
     trigger,
-    watch,
     setError,
     reset,
     formState: {errors},
@@ -47,253 +45,86 @@ export default function ForgotPasswordScreen() {
       confirmPassword: '',
       token: '',
     },
+    shouldUnregister: false,
   })
 
   const onSubmit = (data: userForgotPasswordProps) => {
     console.log('Form submitted:', data)
   }
 
-  
+  const nextFormStep = async () => {
+    const fields = forgetFormSteps[activeStep].fields
+    const formFilled = await trigger(fields as any, {shouldFocus: true})
+    if (!formFilled) return
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
+    setActiveStep(cur => cur + 1)
+  }
+
+  const prevFormStep = () => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
+    setActiveStep(cur => cur - 1)
+  }
+
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <KeyboardAvoidingView testID="signIn" behavior="padding" style={a.flex_1}>
-        <LoggedOutLayout
-          leadin=""
-          title={'Hello'}
-          description={'Sign in with your email or phone number to continue.'}
-          scrollable>
-          <LayoutAnimationConfig skipEntering skipExiting>
-            <View style={[a.px_md, a.pb_2xl, a.w_full]}>
-              <View>
-                <ScreenTransition>
-                  <View>
-                    <TextField.LabelText>
-                      <Trans>Email</Trans>
-                    </TextField.LabelText>
-                    <TextField.Root>
-                      <Controller
-                        control={control}
-                        name="email"
-                        rules={{
-                          required: 'Email is required',
-                        }}
-                        render={({
-                          field: {onChange, onBlur, value},
-                          fieldState: {error},
-                        }) => (
-                          <>
-                            <TextField.Input
-                              testID="emailInput"
-                              style={[]}
-                              label="Enter your email address"
-                              autoCapitalize="none"
-                              autoComplete="email"
-                              keyboardType="email-address"
-                              returnKeyType="next"
-                              onBlur={onBlur}
-                              onChangeText={onChange}
-                              defaultValue={value}
-                            />
-                          </>
-                        )}
-                      />
-                    </TextField.Root>
-                    <InputErrorMessage errors={errors} name="email" />
-                  </View>
-                </ScreenTransition>
-
-                <ScreenTransition>
-                  <View style={[a.mt_2xl]}>
-                    <TextField.LabelText>
-                      <Trans>OTP Code</Trans>
-                    </TextField.LabelText>
-                    <TextField.Root>
-                      <Controller
-                        control={control}
-                        name="token"
-                        rules={{
-                          required: 'otp code is required',
-                        }}
-                        render={({
-                          field: {onChange, onBlur, value},
-                          fieldState: {error},
-                        }) => (
-                          <>
-                            <TextField.Input
-                              testID="phoneInput"
-                              style={[]}
-                              label="Enter your Otp Code"
-                              autoCapitalize="none"
-                              autoComplete="sms-otp"
-                              keyboardType="email-address"
-                              returnKeyType="next"
-                              onBlur={onBlur}
-                              onChangeText={onChange}
-                              defaultValue={value}
-                            />
-                          </>
-                        )}
-                      />
-                    </TextField.Root>
-                    <InputErrorMessage errors={errors} name="token" />
-                  </View>
-                </ScreenTransition>
-
-                <View style={[a.mt_2xl]}>
-                  <TextField.LabelText>
-                    <Trans>Password</Trans>
-                  </TextField.LabelText>
-
-                  <TextField.Root>
-                    <Controller
-                      control={control}
-                      name="password"
-                      rules={{
-                        required: 'Password is required',
-                      }}
-                      render={({
-                        field: {onChange, onBlur, value},
-                        fieldState: {error},
-                      }) => (
-                        <>
-                          <TextField.Input
-                            testID="loginPasswordInput"
-                            label={_(msg`Password`)}
-                            placeholder="Enter your password"
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                            autoComplete="password"
-                            returnKeyType="done"
-                            enablesReturnKeyAutomatically={true}
-                            secureTextEntry={true}
-                            textContentType="password"
-                            clearButtonMode="while-editing"
-                            //   onSubmitEditing={onPressNext}
-                            editable={true}
-                            onBlur={onBlur}
-                            onChangeText={onChange}
-                            defaultValue={value}
-                            accessibilityHint={_(msg`Enter your password`)}
-                          />
-                        </>
-                      )}
-                    />
-                  </TextField.Root>
-                  <InputErrorMessage errors={errors} name="password" />
-                </View>
-
-                <View style={[a.mt_2xl]}>
-                  <TextField.LabelText>
-                    <Trans>Cornfirm Password</Trans>
-                  </TextField.LabelText>
-
-                  <TextField.Root>
-                    <Controller
-                      control={control}
-                      name="confirmPassword"
-                      rules={{
-                        required: 'Confirm Password is required',
-                      }}
-                      render={({
-                        field: {onChange, onBlur, value},
-                        fieldState: {error},
-                      }) => (
-                        <>
-                          <TextField.Input
-                            testID="loginPasswordInput"
-                            label={_(msg`Password`)}
-                            placeholder="Enter your password"
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                            autoComplete="password"
-                            returnKeyType="done"
-                            enablesReturnKeyAutomatically={true}
-                            secureTextEntry={true}
-                            textContentType="password"
-                            clearButtonMode="while-editing"
-                            //   onSubmitEditing={onPressNext}
-                            editable={true}
-                            onBlur={onBlur}
-                            onChangeText={onChange}
-                            defaultValue={value}
-                            accessibilityHint={_(msg`Enter your password`)}
-                          />
-                        </>
-                      )}
-                    />
-                  </TextField.Root>
-                  <InputErrorMessage errors={errors} name="confirmPassword" />
-                </View>
-              </View>
-              <View style={[a.mt_5xl]}>
-                <Button
-                  style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
-                  label="Login"
-                  color="primary"
-                  size="large"
-                  disabled={false}
-                  onPress={handleSubmit(onSubmit)}>
-                  <ButtonText>
-                    <Trans>Sign In</Trans>
-                  </ButtonText>
-                  {false && <ButtonIcon icon={Loader} />}
-                </Button>
-              </View>
-              <View>
-                <View
-                  style={[
-                    a.flex_row,
-                    a.justify_start,
-                    a.align_center,
-                    a.mt_lg,
-                  ]}>
-                  <Text
-                    style={[
-                      a.text_md,
-                      a.font_normal,
-                      a.text_center,
-                      t.atoms.text_contrast_low,
-                    ]}>
-                    <Trans>Don't have an account?</Trans>
-                  </Text>
-                  <Button
-                    size="small"
-                    label={_(msg`Sign Up`)}
-                    onPress={() => navigation.navigate('LoginScreen')}>
-                    <ButtonText style={[{color: t.palette.primary_600}]}>
-                      <Trans>Sign Up</Trans>
-                    </ButtonText>
-                  </Button>
-                </View>
-              </View>
-              <View style={[a.flex, a.justify_start, a.align_start]}>
-                <Button
-                  size="small"
-                  label={_(msg`Forgot Password`)}
-                  onPress={() => navigation.navigate('LoginScreen')}>
-                  <ButtonText style={[{color: t.palette.primary_600}]}>
-                    <Trans>Forgot Password?</Trans>
-                  </ButtonText>
-                </Button>
-                <Button
-                  size="small"
-                  label={_(msg`Customer Service`)}
-                  onPress={() => navigation.navigate('LoginScreen')}>
-                  <ButtonText style={[{color: t.palette.primary_600}]}>
-                    <Trans>Customer Service</Trans>
-                  </ButtonText>
-                </Button>
-              </View>
+      <Layout.Header.Outer>
+        <Layout.Header.BackButton />
+        <Layout.Header.Content>
+          <Layout.Header.TitleText>
+            <Trans>Forgot Password</Trans>
+          </Layout.Header.TitleText>
+        </Layout.Header.Content>
+        <Layout.Header.Slot />
+      </Layout.Header.Outer>
+      <Layout.Content keyboardShouldPersistTaps="handled">
+        <KeyboardAvoidingView
+          testID="signIn"
+          behavior="padding"
+          style={a.flex_1}>
+          {/* <LoggedOutLayout
+            leadin=""
+            title={'Hello'}
+            description={'Sign in with your email or phone number to continue.'}
+            scrollable> */}
+          <View style={[a.px_md, a.pb_2xl, a.w_full, a.mt_2xl]}>
+            <View style={[a.mb_lg]}>
+              <Text
+                style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
+                Step {activeStep + 1} of 3
+              </Text>
             </View>
-          </LayoutAnimationConfig>
-        </LoggedOutLayout>
-      </KeyboardAvoidingView>
-    </Layout.Screen>
-  )
-}
+            <LayoutAnimationConfig skipEntering skipExiting>
+              <View>
+                {activeStep === 0 ? (
+                  <ForgotPasswordEmail
+                    control={control}
+                    errors={errors}
+                    nextFormStep={nextFormStep}
+                  />
+                ) : activeStep === 1 ? (
+                  <ForgotPasswordOtpCode
+                    control={control}
+                    errors={errors}
+                    nextFormStep={nextFormStep}
+                    prevFormStep={prevFormStep}
+                  />
+                ) : (
+                  <ForgotSetPassword
+                    control={control}
+                    errors={errors}
+                    onSubmit={onSubmit}
+                    handleSubmit={handleSubmit}
+                    prevFormStep={prevFormStep}
+                    setError={setError}
+                  />
+                )}
+              </View>
+            </LayoutAnimationConfig>
+          </View>
+          {/* </LoggedOutLayout> */}
+        </KeyboardAvoidingView>
 
-{
-  /* <View style={[a.mt_5xl]}>
+        <View style={[a.mt_5xl]}>
           <Button
             style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
             label="Login"
@@ -302,5 +133,8 @@ export default function ForgotPasswordScreen() {
             onPress={() => navigation.navigate('Examples')}>
             <ButtonText>Examples</ButtonText>
           </Button>
-        </View> */
+        </View>
+      </Layout.Content>
+    </Layout.Screen>
+  )
 }

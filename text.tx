@@ -577,3 +577,98 @@ export default AdminSignUp
 
 
 
+
+
+
+
+import {ScreenTransition} from '#/components/ScreenTransition'
+import {View} from 'react-native'
+import * as TextField from '#/components/forms/TextField'
+import {Trans} from '@lingui/macro'
+import {Control, Controller, FieldErrors} from 'react-hook-form'
+import InputErrorMessage from '#/components/forms/InputErrorMessage'
+import {useLingui} from '@lingui/react'
+import {userForgotPasswordProps} from '..'
+import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Loader} from '#/components/Loader'
+import {atoms as a, useTheme} from '#/alf'
+
+interface ForgotPasswordEmailProps {
+  control: Control<userForgotPasswordProps, any>
+  errors: FieldErrors<userForgotPasswordProps>
+  nextFormStep: () => void
+  prevFormStep: () => void
+}
+
+export default function ForgotPasswordOtpCode({
+  control,
+  errors,
+  nextFormStep,
+  prevFormStep,
+}: ForgotPasswordEmailProps) {
+  console.log(errors, 'jjjj')
+  const t = useTheme()
+
+  const {_} = useLingui()
+
+  return (
+    <ScreenTransition>
+      <View>
+        <TextField.LabelText>
+          <Trans>OTP Code</Trans>
+        </TextField.LabelText>
+        <TextField.Root>
+          <Controller
+            control={control}
+            name="token"
+            rules={{
+              required: 'otp code is required',
+            }}
+            render={({field: {onChange, onBlur, value}}) => (
+              <>
+                <TextField.Input
+                  testID="token"
+                  style={[]}
+                  label="Enter your Otp Code"
+                  autoCapitalize="none"
+                  autoComplete="sms-otp"
+                  keyboardType="email-address"
+                  returnKeyType="next"
+                  onBlur={onBlur}
+                  onChangeText={onChange}
+                  defaultValue={value}
+                />
+              </>
+            )}
+          />
+        </TextField.Root>
+        <InputErrorMessage errors={errors} name="token" />
+      </View>
+      <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+        <Button
+          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
+          label="Login"
+          color="primary"
+          size="large"
+          disabled={false}
+          onPress={prevFormStep}>
+          <ButtonText>
+            <Trans>Prev</Trans>
+          </ButtonText>
+        </Button>
+        <Button
+          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
+          label="Login"
+          color="primary"
+          size="large"
+          disabled={false}
+          onPress={nextFormStep}>
+          <ButtonText>
+            <Trans>Next</Trans>
+          </ButtonText>
+          {false && <ButtonIcon icon={Loader} />}
+        </Button>
+      </View>
+    </ScreenTransition>
+  )
+}
