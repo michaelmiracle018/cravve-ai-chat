@@ -6,7 +6,6 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {useNavigation, useNavigationState} from '@react-navigation/native'
 
 import {useDedupe} from '#/lib/hooks/useDedupe'
-import {useIntentHandler} from '#/lib/hooks/useIntentHandler'
 import {useNotificationsHandler} from '#/lib/hooks/useNotificationHandler'
 import {useNotificationsRegistration} from '#/lib/notifications/notifications'
 import {isStateAtTabRoot} from '#/lib/routes/helpers'
@@ -105,8 +104,6 @@ export function Shell() {
   const t = useTheme()
   const {geolocation} = useGeolocation()
   const fullyExpandedCount = useDialogFullyExpandedCountContext()
-
-  useIntentHandler()
 
   useEffect(() => {
     setSystemUITheme('theme', t)

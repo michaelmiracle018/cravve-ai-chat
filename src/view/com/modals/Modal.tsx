@@ -8,12 +8,7 @@ import {useModalControls, useModals} from '#/state/modals'
 import {FullWindowOverlay} from '#/components/FullWindowOverlay'
 import {createCustomBackdrop} from '../util/BottomSheetCustomBackdrop'
 import * as ChangePasswordModal from './ChangePassword'
-import * as CreateOrEditListModal from './CreateOrEditList'
-import * as DeleteAccountModal from './DeleteAccount'
-import * as InviteCodesModal from './InviteCodes'
-import * as ContentLanguagesSettingsModal from './lang-settings/ContentLanguagesSettings'
-import * as PostLanguagesSettingsModal from './lang-settings/PostLanguagesSettings'
-import * as UserAddRemoveListsModal from './UserAddRemoveLists'
+
 
 const DEFAULT_SNAPPOINTS = ['90%']
 const HANDLE_HEIGHT = 24
@@ -46,27 +41,9 @@ export function ModalsContainer() {
 
   let snapPoints: (string | number)[] = DEFAULT_SNAPPOINTS
   let element
-  if (activeModal?.name === 'create-or-edit-list') {
-    snapPoints = CreateOrEditListModal.snapPoints
-    element = <CreateOrEditListModal.Component {...activeModal} />
-  } else if (activeModal?.name === 'user-add-remove-lists') {
-    snapPoints = UserAddRemoveListsModal.snapPoints
-    element = <UserAddRemoveListsModal.Component {...activeModal} />
-  } else if (activeModal?.name === 'delete-account') {
-    snapPoints = DeleteAccountModal.snapPoints
-    element = <DeleteAccountModal.Component />
-  } else if (activeModal?.name === 'invite-codes') {
-    snapPoints = InviteCodesModal.snapPoints
-    element = <InviteCodesModal.Component />
-  } else if (activeModal?.name === 'content-languages-settings') {
-    snapPoints = ContentLanguagesSettingsModal.snapPoints
-    element = <ContentLanguagesSettingsModal.Component />
-  } else if (activeModal?.name === 'post-languages-settings') {
-    snapPoints = PostLanguagesSettingsModal.snapPoints
-    element = <PostLanguagesSettingsModal.Component />
-  } else if (activeModal?.name === 'change-password') {
+if (activeModal?.name === 'change-password') {
     snapPoints = ChangePasswordModal.snapPoints
-    element = <ChangePasswordModal.Component />
+    element = ""
   } else {
     return null
   }
