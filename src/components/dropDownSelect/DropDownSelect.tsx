@@ -232,7 +232,7 @@ export const DropdownSelect = forwardRef<DropdownSelectHandle, DropdownProps>(
           onRequestClose={() => closeModal()}
           modalControls={modalControls}
           modalOptionsContainerStyle={modalOptionsContainerStyle}>
-          <View className="mt-4">{listHeaderComponent}</View>
+          <View>{listHeaderComponent}</View>
 
           <ListTypeComponent
             ListHeaderComponent={

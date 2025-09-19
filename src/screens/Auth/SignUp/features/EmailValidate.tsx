@@ -8,6 +8,7 @@ import {
   type FieldErrors,
   type UseFormSetValue,
   useFormState,
+  type UseFormTrigger,
   useWatch,
 } from 'react-hook-form'
 
@@ -26,6 +27,7 @@ interface signUp {
   nextFormStep: () => void
   prevFormStep: () => void
   setValue: UseFormSetValue<userSignUpProps>
+  trigger: UseFormTrigger<userSignUpProps>
 }
 
 export default function EmailValidate({
@@ -33,6 +35,7 @@ export default function EmailValidate({
   nextFormStep,
   prevFormStep,
   setValue,
+  trigger,
 }: signUp) {
   const {_} = useLingui()
   const t = useTheme()
@@ -41,9 +44,18 @@ export default function EmailValidate({
     name: 'email',
   })
   const {errors} = useFormState({control})
+
   const [showTimerEmail, setShowTimerEmail] = useState(false)
   const [showOtpEmail, setShowOtpEmail] = useState(false)
   const [pinId, setPinId] = useState('')
+
+  const goToEmailOtp = async () => {
+    const formFilled = await trigger('email')
+    if (!formFilled) return
+    setPinId('')
+    setShowOtpEmail(true)
+    setShowTimerEmail(false)
+  }
 
   return (
     <ScreenTransition>
@@ -116,9 +128,7 @@ export default function EmailValidate({
               size="large"
               disabled={false}
               onPress={() => {
-                setPinId('')
-                setShowOtpEmail(true)
-                setShowTimerEmail(false)
+                goToEmailOtp()
               }}>
               <ButtonText>
                 <Trans>Next</Trans>

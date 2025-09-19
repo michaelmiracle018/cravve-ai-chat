@@ -1,20 +1,25 @@
-import {useMemo, useState} from 'react'
+import {useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {phone as validatePhone} from 'phone'
 import {
   type Control,
   Controller,
   type FieldErrors,
+  type UseFormSetError,
   type UseFormSetValue,
   useFormState,
+  type UseFormTrigger,
   useWatch,
 } from 'react-hook-form'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import DropDownHeader from '#/components/DropDownHeader'
+import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
+import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import {Loader} from '#/components/Loader'
 import MarketSelect from '#/components/MarketSelect/DropDownSelector/MarketSelect'
 import {ScreenTransition} from '#/components/ScreenTransition'
@@ -29,6 +34,8 @@ interface signUp {
   nextFormStep: () => void
   prevFormStep: () => void
   setValue: UseFormSetValue<userSignUpProps>
+  trigger: UseFormTrigger<userSignUpProps>
+  setError: UseFormSetError<userSignUpProps>
 }
 
 export default function PhoneValidate({
@@ -36,6 +43,8 @@ export default function PhoneValidate({
   nextFormStep,
   prevFormStep,
   setValue,
+  trigger,
+  setError,
 }: signUp) {
   const {_} = useLingui()
   const t = useTheme()
@@ -43,11 +52,22 @@ export default function PhoneValidate({
     control,
     name: 'phoneNumber',
   })
+  const watchCountry = useWatch({
+    control,
+    name: 'country',
+  })
   const {errors} = useFormState({control})
   const [showTimerPhone, setShowTimerPhone] = useState(false)
   const [showOtpPhone, setShowOtpPhone] = useState(false)
-  const [otpPinId] = useState('')
+  const [otpPinId, setPinId] = useState('')
+  const currencyRefModal = useRef<DropdownSelectHandle | null>(null)
+
+  const dialCode = `+${watchCountry?.dialCode}`
+
   // const [pinId, setPinId] = useState('')
+  console.log(watchCountry, dialCode, 'kk')
+
+  const {isValid} = validatePhone(`${dialCode}${watchPhoneNumber}`)
 
   const listCountries = useMemo(() => {
     const getFilterItems = countriesJson.filter(item => item.isActive === true)
@@ -61,11 +81,27 @@ export default function PhoneValidate({
     }))
   }, [])
 
+  const goToPhoneOtp = async () => {
+    const formFilled = await trigger(['phoneNumber', 'country'])
+    if (!formFilled) return
+    if (!isValid) {
+      setError('phoneNumber', {
+        type: 'manual',
+        message: _(msg`Enter a valid number`),
+      })
+      return
+    }
+    setPinId('')
+    setShowOtpPhone(true)
+    setShowTimerPhone(false)
+    // mutate({dialCode, phoneNumber: watchPhoneNumber})
+  }
+
   return (
     <ScreenTransition>
       {!showOtpPhone && (
         <>
-          <View>
+          <View style={[a.mb_lg]}>
             <Controller
               control={control}
               rules={{
@@ -99,13 +135,21 @@ export default function PhoneValidate({
                     },
                     a.text_lg,
                   ]}
+                  ref={currencyRefModal}
                   modalOptionsContainerStyle={{maxHeight: '88%'}}
                   listHeaderComponent={
                     <DropDownHeader>
-                      {/* <Text
-                      style={[a.mt_xs, a.text_md, a.font_normal, t.atoms.bg]}>
-                      Select a country
-                    </Text> */}
+                      <View style={[a.justify_end, a.align_end]}>
+                        <Button
+                          label={_(msg`Close`)}
+                          onPress={() => currencyRefModal.current?.close()}
+                          size="small"
+                          variant="ghost"
+                          color="secondary"
+                          shape="round">
+                          <ButtonIcon icon={CloseIcon} />
+                        </Button>
+                      </View>
                     </DropDownHeader>
                   }
                 />
@@ -113,8 +157,7 @@ export default function PhoneValidate({
               name="country"
             />
             {errors?.country?.ref?.name === 'country' && (
-              <Text
-                style={[a.text_sm, a.mt_xs, {color: t.palette.negative_500}]}>
+              <Text style={[a.text_sm, {color: t.palette.negative_500}]}>
                 {errors?.country?.message}
               </Text>
             )}
@@ -183,9 +226,7 @@ export default function PhoneValidate({
               size="large"
               disabled={false}
               onPress={() => {
-                // setPinId('')
-                setShowOtpPhone(true)
-                setShowTimerPhone(false)
+                goToPhoneOtp()
               }}>
               <ButtonText>
                 <Trans>Next</Trans>

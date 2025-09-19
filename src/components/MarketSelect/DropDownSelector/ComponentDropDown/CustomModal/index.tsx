@@ -9,7 +9,6 @@ import {
 } from 'react-native'
 import Modal from 'react-native-modal'
 
-import {isIOS} from '#/platform/detection'
 import {useTheme} from '#/alf'
 import type BaseModalProps from '#/types/modalTypes'
 import {colors} from '../../styles/colors'
@@ -143,9 +142,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
   },
-  modalBackgroundStyle: {
-    backgroundColor: isIOS ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.4)',
-  },
+  modalBackgroundStyle: {backgroundColor: 'rgba(0, 0, 0, 0.6)'},
   modalOptionsContainer: {
     maxHeight: '90%',
     backgroundColor: colors.white,

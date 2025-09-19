@@ -15794,6 +15794,11 @@ pgpass@1.x:
   dependencies:
     split2 "^4.1.0"
 
+phone@^3.1.67:
+  version "3.1.67"
+  resolved "https://registry.yarnpkg.com/phone/-/phone-3.1.67.tgz#ead28333463f97c35d56d53b8099f61f0c1d9db8"
+  integrity sha512-7XdKmQYhKcoDXQWM8lnnPMhcLrPEIo2uQByJu4Seo2ZfvOgonr2tP9ueBjZRdxIhfm8X1VeZU0+JRrEyJSs1SQ==
+
 picocolors@^1.0.0:
   version "1.0.0"
   resolved "https://registry.yarnpkg.com/picocolors/-/picocolors-1.0.0.tgz#cb5bdc74ff3f51892236eaf79d68bc44564ab81c"

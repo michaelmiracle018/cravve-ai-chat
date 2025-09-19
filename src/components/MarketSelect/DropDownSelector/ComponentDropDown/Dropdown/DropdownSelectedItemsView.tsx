@@ -32,15 +32,6 @@ const DropdownSelectedItemsView = ({
   setIndexOfSelectedItem,
 }: any) => {
   const t = useTheme()
-  // paddingVertical: 18,
-  // paddingHorizontal: 10,
-  // backgroundColor: colors.lightGray,
-  // borderRadius: 8,
-  // borderColor: colors.dark,
-  // borderWidth: 1,
-  // color: colors.dark,
-  // width: '100%',
-  // minHeight: 50,
   return (
     <Pressable
       accessibilityRole="button"

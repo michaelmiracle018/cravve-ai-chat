@@ -1,24 +1,24 @@
-import {ScreenTransition} from '#/components/ScreenTransition'
 import {View} from 'react-native'
-import * as TextField from '#/components/forms/TextField'
 import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
 import {
-  Control,
+  type Control,
   Controller,
-  FieldErrors,
-  UseFormHandleSubmit,
-  UseFormSetError,
+  type FieldErrors,
+  type UseFormHandleSubmit,
+  type UseFormSetError,
   useFormState,
   useWatch,
 } from 'react-hook-form'
-import InputErrorMessage from '#/components/forms/InputErrorMessage'
-import {useLingui} from '@lingui/react'
-import {userForgotPasswordProps} from '..'
+
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import * as TextField from '#/components/forms/TextField'
 import {Loader} from '#/components/Loader'
-import {Text} from '#/components/Typography'
 import PasswordValidateCheck from '#/components/PasswordValidateCheck/PasswordValidateCheck'
+import {ScreenTransition} from '#/components/ScreenTransition'
+import {Text} from '#/components/Typography'
+import {type userForgotPasswordProps} from '..'
 
 interface ForgotPasswordEmailProps {
   control: Control<userForgotPasswordProps, any>
@@ -63,10 +63,7 @@ export default function ForgotSetPassword({
             rules={{
               required: _(msg`password is required`),
             }}
-            render={({
-              field: {onChange, onBlur, value},
-              fieldState: {error},
-            }) => (
+            render={({field: {onChange, onBlur, value}}) => (
               <>
                 <TextField.Input
                   testID="loginPasswordInput"
@@ -153,10 +150,7 @@ export default function ForgotSetPassword({
                 value === watchPassword ||
                 _(msg`confirm password does not match`),
             }}
-            render={({
-              field: {onChange, onBlur, value},
-              fieldState: {error},
-            }) => (
+            render={({field: {onChange, onBlur, value}}) => (
               <>
                 <TextField.Input
                   testID="loginPasswordInput"

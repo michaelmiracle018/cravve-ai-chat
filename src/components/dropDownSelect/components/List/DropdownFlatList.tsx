@@ -49,6 +49,7 @@ const DropdownFlatList = ({
       testID="react-native-input-select-flat-list"
       data={options}
       extraData={isMultiple ? selectedItems : selectedItem}
+      keyboardShouldPersistTaps="handled"
       initialNumToRender={5}
       ListEmptyComponent={
         listEmptyComponent || (

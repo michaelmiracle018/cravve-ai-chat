@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
   },
-  modalBackgroundStyle: {backgroundColor: 'rgba(0, 0, 0, 0.5)'},
+  modalBackgroundStyle: {backgroundColor: 'rgba(0, 0, 0, 0.6)'},
   modalOptionsContainer: {
     maxHeight: '90%',
     backgroundColor: colors.white,

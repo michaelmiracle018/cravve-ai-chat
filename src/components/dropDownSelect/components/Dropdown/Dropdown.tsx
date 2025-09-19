@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   label: {marginBottom: 5, color: colors.gray, ...typography.caption},
   error: {color: colors.red, marginTop: 8, ...typography.caption},
   helper: {marginTop: 8, color: colors.primary, ...typography.caption},
-  dropdownInputContainer: {marginBottom: 23, width: '100%'},
+  dropdownInputContainer: {marginBottom: 0, width: '100%'},
   blackText: {color: colors.black},
 })
 

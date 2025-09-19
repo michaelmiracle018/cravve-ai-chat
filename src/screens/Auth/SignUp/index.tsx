@@ -4,7 +4,7 @@ import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {useForm} from 'react-hook-form'
+import {useForm, useWatch} from 'react-hook-form'
 
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
@@ -48,7 +48,7 @@ export type userSignUpProps = {
 }
 
 export default function SignUpScreen() {
-  const [activeStep, setActiveStep] = useState(4)
+  const [activeStep, setActiveStep] = useState(0)
   //   const [validated, setValidated] = useState(false)
   //   const [showTimerEmail, setShowTimerEmail] = useState(false)
   //   const [showTimerPhone, setShowTimerPhone] = useState(false)
@@ -58,10 +58,9 @@ export default function SignUpScreen() {
 
   const {
     control,
-    // handleSubmit,
+    handleSubmit,
     trigger,
-    // watch,
-    // setError,
+    setError,
     setValue,
     reset,
     // resetField,
@@ -88,6 +87,11 @@ export default function SignUpScreen() {
     },
   })
 
+  const watchAccountName = useWatch({
+    control,
+    name: 'accountName',
+  })
+
   const nextFormStep = async () => {
     const fields = signUpFormSteps[activeStep].fields
     const formFilled = await trigger(fields as any, {shouldFocus: true})
@@ -100,9 +104,9 @@ export default function SignUpScreen() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
     setActiveStep(cur => cur - 1)
   }
-  //   const onSubmit = async (value: userSignUpProps) => {
-  //     console.log('Form submitted:', value)
-  //   }
+  const onSubmit = async (value: userSignUpProps) => {
+    console.log('Form submitted:', value)
+  }
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
@@ -124,7 +128,8 @@ export default function SignUpScreen() {
             <View style={[a.mb_lg, a.mt_2xl]}>
               <Text
                 style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
-                Step {activeStep + 1} of 5
+                Step {activeStep + 1} of{' '}
+                {watchAccountName === 'BUSINESS' ? 6 : 5}
               </Text>
             </View>
             <LayoutAnimationConfig skipEntering skipExiting>
@@ -138,6 +143,7 @@ export default function SignUpScreen() {
                   />
                 ) : activeStep === 1 ? (
                   <EmailValidate
+                    trigger={trigger}
                     control={control}
                     errors={errors}
                     nextFormStep={nextFormStep}
@@ -146,11 +152,13 @@ export default function SignUpScreen() {
                   />
                 ) : activeStep === 2 ? (
                   <PhoneValidate
+                    trigger={trigger}
                     control={control}
                     errors={errors}
                     nextFormStep={nextFormStep}
                     prevFormStep={prevFormStep}
                     setValue={setValue}
+                    setError={setError}
                   />
                 ) : activeStep === 3 ? (
                   <PersonalInformation
@@ -160,7 +168,7 @@ export default function SignUpScreen() {
                     prevFormStep={prevFormStep}
                     setValue={setValue}
                   />
-                ) : activeStep === 4 && 'BUSINESS' ? (
+                ) : activeStep === 4 && watchAccountName === 'BUSINESS' ? (
                   <BusinessInformation
                     control={control}
                     errors={errors}
@@ -169,7 +177,14 @@ export default function SignUpScreen() {
                     setValue={setValue}
                   />
                 ) : (
-                  <PasswordInformation />
+                  <PasswordInformation
+                    control={control}
+                    errors={errors}
+                    onSubmit={onSubmit}
+                    handleSubmit={handleSubmit}
+                    prevFormStep={prevFormStep}
+                    setError={setError}
+                  />
                 )}
               </View>
               <View style={[a.mt_5xl]}>

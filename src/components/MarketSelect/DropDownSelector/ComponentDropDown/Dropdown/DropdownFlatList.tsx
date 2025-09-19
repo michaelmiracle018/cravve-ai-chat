@@ -58,6 +58,7 @@ const DropdownFlatList = ({
           />
         )
       }
+      keyboardShouldPersistTaps="handled"
       contentContainerStyle={[
         isSearchable ? {paddingTop: 0} : styles.contentContainerStyle,
       ]}
