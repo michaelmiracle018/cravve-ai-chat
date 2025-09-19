@@ -1,0 +1,36 @@
+[
+    {
+        "flagEmoji": "🇬🇭",
+        "altSpellings": "",
+        "subRegion": "",
+        "currencyShortHand": "GHS",
+        "area": "",
+        "isActive": true,
+        "isBalance": true
+    },
+    {
+        "flagEmoji": "🇳🇬",
+        "altSpellings": "",
+        "subRegion": "",
+        "area": "",
+        "currencyShortHand": "NGN",
+        "isActive": true,
+        "isBalance": true
+    },
+    {
+        "flagEmoji": "XOF",
+        "altSpellings": "",
+        "subRegion": "",
+        "area": "",
+        "currencyShortHand": "XOF",
+        "isActive": true
+    },
+    {
+        "flagEmoji": "XAF",
+        "altSpellings": "",
+        "subRegion": "",
+        "area": "",
+        "currencyShortHand": "XAF",
+        "isActive": true
+    }
+]

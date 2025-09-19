@@ -1,16 +1,20 @@
-import {ScreenTransition} from '#/components/ScreenTransition'
 import {View} from 'react-native'
-import * as TextField from '#/components/forms/TextField'
 import {msg, Trans} from '@lingui/macro'
-import {Control, Controller, FieldErrors, useFormState} from 'react-hook-form'
-import InputErrorMessage from '#/components/forms/InputErrorMessage'
 import {useLingui} from '@lingui/react'
-import {userForgotPasswordProps} from '..'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {Loader} from '#/components/Loader'
+import {
+  type Control,
+  Controller,
+  type FieldErrors,
+  useFormState,
+} from 'react-hook-form'
+
 import {atoms as a, useTheme} from '#/alf'
-import {ErrorMessage} from '@hookform/error-message'
+import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import * as TextField from '#/components/forms/TextField'
+import {Loader} from '#/components/Loader'
+import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
+import {type userForgotPasswordProps} from '..'
 
 interface ForgotPasswordEmailProps {
   control: Control<userForgotPasswordProps, any>

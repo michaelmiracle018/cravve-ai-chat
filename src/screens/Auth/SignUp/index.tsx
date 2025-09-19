@@ -12,7 +12,11 @@ import {Button, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
 import {Text} from '#/components/Typography'
 import {signUpFormSteps} from './data'
+import BusinessInformation from './features/BusinessInformation'
 import EmailValidate from './features/EmailValidate'
+import PasswordInformation from './features/PasswordInformation'
+import PersonalInformation from './features/PersonalInformation'
+import PhoneValidate from './features/PhoneValidate'
 import SelectAccount from './features/SelectAccount'
 
 export interface CountryProps {
@@ -44,7 +48,7 @@ export type userSignUpProps = {
 }
 
 export default function SignUpScreen() {
-  const [activeStep, setActiveStep] = useState(0)
+  const [activeStep, setActiveStep] = useState(4)
   //   const [validated, setValidated] = useState(false)
   //   const [showTimerEmail, setShowTimerEmail] = useState(false)
   //   const [showTimerPhone, setShowTimerPhone] = useState(false)
@@ -116,180 +120,70 @@ export default function SignUpScreen() {
           testID="signIn"
           behavior="padding"
           style={a.flex_1}>
-          <KeyboardAvoidingView
-            testID="signIn"
-            behavior="padding"
-            style={a.flex_1}>
-            <View style={[a.px_md, a.pb_2xl, a.w_full]}>
-              <View style={[a.mb_lg, a.mt_2xl]}>
-                <Text
-                  style={[
-                    a.text_sm,
-                    a.font_bold,
-                    t.atoms.text_contrast_medium,
-                  ]}>
-                  Step {activeStep + 1} of 5
-                </Text>
-              </View>
-              <LayoutAnimationConfig skipEntering skipExiting>
-                <View style={[a.mt_xl]}>
-                  {activeStep === 0 ? (
-                    <SelectAccount
-                      nextFormStep={nextFormStep}
-                      setValue={setValue}
-                      reset={reset}
-                      control={control}
-                    />
-                  ) : activeStep === 1 ? (
-                    <EmailValidate
-                      control={control}
-                      errors={errors}
-                      nextFormStep={nextFormStep}
-                      prevFormStep={prevFormStep}
-                      setValue={setValue}
-                    />
-                  ) : activeStep === 2 ? (
-                    'phone'
-                  ) : activeStep === 3 ? (
-                    'PersonalInformation'
-                  ) : activeStep === 4 && 'BUSINESS' ? (
-                    'BusinessInformation'
-                  ) : (
-                    'PasswordInformation'
-                  )}
-                </View>
-
-                {/* <View>
-                <ScreenTransition>
-                  <View>
-                    <TextField.LabelText>
-                      <Trans>Email</Trans>
-                    </TextField.LabelText>
-                    <TextField.Root>
-                      <Controller
-                        control={control}
-                        name="email"
-                        rules={{
-                          required: 'Email is required',
-                        }}
-                        render={({
-                          field: {onChange, onBlur, value},
-                          fieldState: {error},
-                        }) => (
-                          <>
-                            <TextField.Input
-                              testID="emailInput"
-                              style={[]}
-                              label="Enter your email address"
-                              autoCapitalize="none"
-                              autoComplete="email"
-                              keyboardType="email-address"
-                              returnKeyType="next"
-                              onBlur={onBlur}
-                              onChangeText={onChange}
-                              defaultValue={value}
-                            />
-                          </>
-                        )}
-                      />
-                    </TextField.Root>
-                    <InputErrorMessage errors={errors} name="email" />
-                  </View>
-                </ScreenTransition>
-
-                <ScreenTransition>
-                  <View>
-                    <TextField.LabelText>
-                      <Trans>Phone Number</Trans>
-                    </TextField.LabelText>
-                    <TextField.Root>
-                      <Controller
-                        control={control}
-                        name="phoneNumber"
-                        rules={{
-                          required: 'Phone number is required',
-                        }}
-                        render={({
-                          field: {onChange, onBlur, value},
-                          fieldState: {error},
-                        }) => (
-                          <>
-                            <TextField.Input
-                              testID="phoneInput"
-                              style={[]}
-                              label="Enter your phone number"
-                              autoCapitalize="none"
-                              autoComplete="tel"
-                              keyboardType="phone-pad"
-                              returnKeyType="next"
-                              onBlur={onBlur}
-                              onChangeText={onChange}
-                              defaultValue={value}
-                            />
-                          </>
-                        )}
-                      />
-                    </TextField.Root>
-                    <InputErrorMessage errors={errors} name="phone" />
-                  </View>
-                </ScreenTransition>
-
-                <View style={[a.mt_2xl]}>
-                  <TextField.LabelText>
-                    <Trans>Password</Trans>
-                  </TextField.LabelText>
-
-                  <TextField.Root>
-                    <Controller
-                      control={control}
-                      name="password"
-                      rules={{
-                        required: 'Password is required',
-                      }}
-                      render={({
-                        field: {onChange, onBlur, value},
-                        fieldState: {error},
-                      }) => (
-                        <>
-                          <TextField.Input
-                            testID="loginPasswordInput"
-                            label={_(msg`Password`)}
-                            placeholder="Enter your password"
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                            autoComplete="password"
-                            returnKeyType="done"
-                            enablesReturnKeyAutomatically={true}
-                            secureTextEntry={true}
-                            textContentType="password"
-                            clearButtonMode="while-editing"
-                            //   onSubmitEditing={onPressNext}
-                            editable={true}
-                            onBlur={onBlur}
-                            onChangeText={onChange}
-                            defaultValue={value}
-                            accessibilityHint={_(msg`Enter your password`)}
-                          />
-                        </>
-                      )}
-                    />
-                  </TextField.Root>
-                  <InputErrorMessage errors={errors} name="password" />
-                </View>
-              </View> */}
-                <View style={[a.mt_5xl]}>
-                  <Button
-                    style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
-                    label="Login"
-                    color="primary"
-                    size="large"
-                    onPress={() => navigation.navigate('Examples')}>
-                    <ButtonText>Examples</ButtonText>
-                  </Button>
-                </View>
-              </LayoutAnimationConfig>
+          <View style={[a.px_md, a.pb_2xl, a.w_full]}>
+            <View style={[a.mb_lg, a.mt_2xl]}>
+              <Text
+                style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
+                Step {activeStep + 1} of 5
+              </Text>
             </View>
-          </KeyboardAvoidingView>
+            <LayoutAnimationConfig skipEntering skipExiting>
+              <View style={[a.mt_xl]}>
+                {activeStep === 0 ? (
+                  <SelectAccount
+                    nextFormStep={nextFormStep}
+                    setValue={setValue}
+                    reset={reset}
+                    control={control}
+                  />
+                ) : activeStep === 1 ? (
+                  <EmailValidate
+                    control={control}
+                    errors={errors}
+                    nextFormStep={nextFormStep}
+                    prevFormStep={prevFormStep}
+                    setValue={setValue}
+                  />
+                ) : activeStep === 2 ? (
+                  <PhoneValidate
+                    control={control}
+                    errors={errors}
+                    nextFormStep={nextFormStep}
+                    prevFormStep={prevFormStep}
+                    setValue={setValue}
+                  />
+                ) : activeStep === 3 ? (
+                  <PersonalInformation
+                    control={control}
+                    errors={errors}
+                    nextFormStep={nextFormStep}
+                    prevFormStep={prevFormStep}
+                    setValue={setValue}
+                  />
+                ) : activeStep === 4 && 'BUSINESS' ? (
+                  <BusinessInformation
+                    control={control}
+                    errors={errors}
+                    nextFormStep={nextFormStep}
+                    prevFormStep={prevFormStep}
+                    setValue={setValue}
+                  />
+                ) : (
+                  <PasswordInformation />
+                )}
+              </View>
+              <View style={[a.mt_5xl]}>
+                <Button
+                  style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
+                  label="Login"
+                  color="primary"
+                  size="large"
+                  onPress={() => navigation.navigate('Examples')}>
+                  <ButtonText>Examples</ButtonText>
+                </Button>
+              </View>
+            </LayoutAnimationConfig>
+          </View>
         </KeyboardAvoidingView>
       </Layout.Content>
     </Layout.Screen>

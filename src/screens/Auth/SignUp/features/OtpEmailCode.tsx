@@ -44,7 +44,15 @@ export default function OtpEmailCode({
       <Text style={[a.text_lg]}>
         <Trans>Please enter the 6-digits sent to</Trans>
       </Text>
-      <Text>{email}</Text>
+      <Text
+        style={[
+          a.font_bold,
+          a.text_md,
+          a.mb_xl,
+          {color: t.palette.primary_600},
+        ]}>
+        {email}
+      </Text>
       <View>
         <OtpInput
           numberOfDigits={6}

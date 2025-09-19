@@ -224,7 +224,7 @@ export default function LoginScreen() {
                 <Button
                   size="small"
                   label={_(msg`Sign Up`)}
-                  onPress={() => navigation.navigate('LoginScreen')}>
+                  onPress={() => navigation.navigate('SignUpScreen')}>
                   <ButtonText style={[{color: t.palette.primary_600}]}>
                     <Trans>Sign Up</Trans>
                   </ButtonText>

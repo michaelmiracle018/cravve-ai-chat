@@ -57,10 +57,10 @@ export default function SelectAccount({
                 a.my_lg,
                 a.rounded_lg,
                 {
-                  borderWidth: 2,
+                  borderWidth: 1,
                   borderColor:
                     account.accountName === watchAccountName
-                      ? t.palette.primary_600
+                      ? t.palette.primary_400
                       : '',
                 },
               ]}

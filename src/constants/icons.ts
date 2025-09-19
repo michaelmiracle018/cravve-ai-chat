@@ -9,5 +9,6 @@
 import AntDesign from '@expo/vector-icons/AntDesign'
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6'
 import Ionicons from '@expo/vector-icons/Ionicons'
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 
-export {AntDesign, FontAwesome6, Ionicons}
+export {AntDesign, FontAwesome6, Ionicons, MaterialCommunityIcons}
