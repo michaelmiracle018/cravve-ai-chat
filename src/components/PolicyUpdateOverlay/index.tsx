@@ -1,4 +1,3 @@
-import {useEffect} from 'react'
 import {View} from 'react-native'
 
 import {isIOS} from '#/platform/detection'
@@ -13,14 +12,15 @@ export {usePolicyUpdateContext} from '#/components/PolicyUpdateOverlay/context'
 export {Outlet} from '#/components/PolicyUpdateOverlay/Portal'
 
 export function PolicyUpdateOverlay() {
-  const {state, setIsReadyToShowOverlay} = usePolicyUpdateContext()
+  const {state} = usePolicyUpdateContext()
+  // console.log(state, 'JJJ')
 
-  useEffect(() => {
-    /**
-     * Tell the context that we are ready to show the overlay.
-     */
-    setIsReadyToShowOverlay()
-  }, [setIsReadyToShowOverlay])
+  // useEffect(() => {
+  //   /**
+  //    * Tell the context that we are ready to show the overlay.
+  //    */
+  //   setIsReadyToShowOverlay(true)
+  // }, [setIsReadyToShowOverlay])
 
   /*
    * See `window.clearNux` example in `/state/queries/nuxs` for a way to clear

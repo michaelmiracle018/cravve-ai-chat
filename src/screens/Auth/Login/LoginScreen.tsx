@@ -43,6 +43,7 @@ export default function LoginScreen() {
   })
 
   const onSubmit = (data: FormValues) => {
+    navigation.navigate('VerifyNewDeviceLogin')
     console.log('Form submitted:', data)
   }
 

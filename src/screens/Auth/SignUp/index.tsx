@@ -3,12 +3,11 @@ import {KeyboardAvoidingView, LayoutAnimation, View} from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
+// import {useNavigation} from '@react-navigation/native'
 import {useForm, useWatch} from 'react-hook-form'
 
-import {type NavigationProp} from '#/lib/routes/types'
+// import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
 import {Text} from '#/components/Typography'
 import {signUpFormSteps} from './data'
@@ -52,7 +51,7 @@ export default function SignUpScreen() {
   //   const [validated, setValidated] = useState(false)
   //   const [showTimerEmail, setShowTimerEmail] = useState(false)
   //   const [showTimerPhone, setShowTimerPhone] = useState(false)
-  const navigation = useNavigation<NavigationProp>()
+  // const navigation = useNavigation<NavigationProp>()
   const t = useTheme()
   const {_} = useLingui()
 
@@ -186,16 +185,6 @@ export default function SignUpScreen() {
                     setError={setError}
                   />
                 )}
-              </View>
-              <View style={[a.mt_5xl]}>
-                <Button
-                  style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
-                  label="Login"
-                  color="primary"
-                  size="large"
-                  onPress={() => navigation.navigate('Examples')}>
-                  <ButtonText>Examples</ButtonText>
-                </Button>
               </View>
             </LayoutAnimationConfig>
           </View>

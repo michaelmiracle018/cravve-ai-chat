@@ -12,22 +12,21 @@ import {ModalsContainer} from '#/view/com/modals/Modal'
 import {ErrorBoundary} from '#/view/com/util/ErrorBoundary'
 import {atoms as a, useTheme} from '#/alf'
 import {setSystemUITheme} from '#/alf/util/systemUI'
-import {Outlet as PolicyUpdateOverlayPortalOutlet} from '#/components/PolicyUpdateOverlay'
+import {
+  Outlet as PolicyUpdateOverlayPortalOutlet,
+  usePolicyUpdateContext,
+} from '#/components/PolicyUpdateOverlay'
 import {Outlet as PortalOutlet} from '#/components/Portal'
 import Navigation from '#/Navigation'
-// import {RoutesContainer, TabsNavigator} from '#/Navigation'
 import {BottomSheetOutlet} from '../../../modules/bottom-sheet'
 import {updateActiveViewAsync} from '../../../modules/expo-bluesky-swiss-army/src/VisibilityView'
 import AllNavigation from './AllNavigation'
 
 function ShellInner() {
   const insets = useSafeAreaInsets()
-  // const {state: policyUpdateState} = usePolicyUpdateContext()
+  const {state: policyUpdateState} = usePolicyUpdateContext()
   // const canGoBack = useNavigationState(state => !isStateAtTabRoot(state))
   const closeAnyActiveElement = useCloseAnyActiveElement()
-
-  // useNotificationsRegistration()
-  // useNotificationsHandler()
 
   useEffect(() => {
     if (isAndroid) {
@@ -85,11 +84,12 @@ function ShellInner() {
       {/* <Lightbox /> */}
 
       {/* Until policy update has been completed by the user, don't render anything that is portaled */}
-
-      <>
-        <PortalOutlet />
-        <BottomSheetOutlet />
-      </>
+      {policyUpdateState.completed && (
+        <>
+          <PortalOutlet />
+          <BottomSheetOutlet />
+        </>
+      )}
 
       <PolicyUpdateOverlayPortalOutlet />
     </>

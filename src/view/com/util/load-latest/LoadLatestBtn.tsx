@@ -5,11 +5,9 @@ import {useMediaQuery} from 'react-responsive'
 
 import {HITSLOP_20} from '#/lib/constants'
 import {PressableScale} from '#/lib/custom-animations/PressableScale'
-import {useMinimalShellFabTransform} from '#/lib/hooks/useMinimalShellTransform'
+// import {useMinimalShellFabTransform} from '#/lib/hooks/useMinimalShellTransform'
 import {useWebMediaQueries} from '#/lib/hooks/useWebMediaQueries'
 import {clamp} from '#/lib/numbers'
-import {useGate} from '#/lib/statsig/statsig'
-import {useSession} from '#/state/session'
 import {atoms as a, useLayoutBreakpoints, useTheme, web} from '#/alf'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {ArrowTop_Stroke2_Corner0_Rounded as ArrowIcon} from '#/components/icons/Arrow'
@@ -25,10 +23,10 @@ export function LoadLatestBtn({
   label: string
   showIndicator: boolean
 }) {
-  const {hasSession} = useSession()
-  const {isDesktop, isTablet, isMobile, isTabletOrMobile} = useWebMediaQueries()
+  // const {hasSession} = useSession()
+  const {isDesktop, isTablet} = useWebMediaQueries()
   const {centerColumnOffset} = useLayoutBreakpoints()
-  const fabMinimalShellTransform = useMinimalShellFabTransform()
+  // const fabMinimalShellTransform = useMinimalShellFabTransform()
   const insets = useSafeAreaInsets()
   const t = useTheme()
   const {
@@ -40,18 +38,13 @@ export function LoadLatestBtn({
   // move button inline if it starts overlapping the left nav
   const isTallViewport = useMediaQuery({minHeight: 700})
 
-  const gate = useGate()
-  if (gate('remove_show_latest_button')) {
-    return null
-  }
-
   // Adjust height of the fab if we have a session only on mobile web. If we don't have a session, we want to adjust
   // it on both tablet and mobile since we are showing the bottom bar (see createNativeStackNavigatorWithAuth)
-  const showBottomBar = hasSession ? isMobile : isTabletOrMobile
+  // const showBottomBar = hasSession ? isMobile : isTabletOrMobile
 
   const bottomPosition = isTablet
-    ? {bottom: 50}
-    : {bottom: clamp(insets.bottom, 15, 60) + 15}
+    ? {bottom: 100}
+    : {bottom: clamp(insets.bottom, 15, 60) + 95}
 
   return (
     <Animated.View
@@ -69,7 +62,7 @@ export function LoadLatestBtn({
             ? styles.loadLatestInlineOffset
             : styles.loadLatestInline),
         bottomPosition,
-        showBottomBar && fabMinimalShellTransform,
+        // showBottomBar && fabMinimalShellTransform,
       ]}>
       <PressableScale
         style={[

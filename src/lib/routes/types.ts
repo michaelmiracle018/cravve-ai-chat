@@ -8,6 +8,7 @@ export type CommonNavigatorParams = {
   Examples: undefined
   ForgotPasswordScreen: undefined
   SignUpScreen: undefined
+  VerifyNewDeviceLogin: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {
@@ -58,7 +59,15 @@ export type AllNavigatorParams = CommonNavigatorParams & {
   MessagesTab: undefined
   Messages: {animation?: 'push' | 'pop'}
 }
-
+export type TabsParamList = {
+  Beneficiary: undefined
+  Quotes: undefined
+  Orders: undefined
+  Wallet: undefined
+  'Quick Trade': undefined
+  Home: undefined
+  Market: undefined
+}
 // NOTE
 // this isn't strictly correct but it should be close enough
 // a TS wizard might be able to get this 100%

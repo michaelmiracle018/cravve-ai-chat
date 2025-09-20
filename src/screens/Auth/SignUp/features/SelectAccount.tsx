@@ -53,7 +53,7 @@ export default function SelectAccount({
             <Button
               style={[
                 a.border,
-                t.atoms.border_contrast_low,
+                // t.atoms.border_contrast_low,
                 a.my_lg,
                 a.rounded_lg,
                 {
@@ -61,7 +61,7 @@ export default function SelectAccount({
                   borderColor:
                     account.accountName === watchAccountName
                       ? t.palette.primary_400
-                      : '',
+                      : t.palette.contrast_500,
                 },
               ]}
               key={account.title}
