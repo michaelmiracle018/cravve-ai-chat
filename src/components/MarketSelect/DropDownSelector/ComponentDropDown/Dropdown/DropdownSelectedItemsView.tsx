@@ -31,6 +31,8 @@ const DropdownSelectedItemsView = ({
   disabled,
   setIndexOfSelectedItem,
 }: any) => {
+  // console.log(selectedItem, "HH");
+
   const t = useTheme()
   return (
     <Pressable

@@ -7,8 +7,9 @@
 // import sendAfrika from '../../assets/images/sendafrika-splash.png'
 // const sendAfrika = require('../../assets/images/sendafrika-splash.png')
 import AntDesign from '@expo/vector-icons/AntDesign'
+import FontAwesome5 from '@expo/vector-icons/FontAwesome5'
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 
-export {AntDesign, FontAwesome6, Ionicons, MaterialCommunityIcons}
+export {AntDesign, FontAwesome5, FontAwesome6, Ionicons, MaterialCommunityIcons}

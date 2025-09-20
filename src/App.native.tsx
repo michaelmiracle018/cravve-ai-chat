@@ -31,6 +31,7 @@ import {Provider as PrefsStateProvider} from '#/state/preferences'
 import {Provider as ShellStateProvider} from '#/state/shell'
 import {Provider as StarterPackProvider} from '#/state/shell/starter-pack'
 import {Shell} from '#/view/shell'
+import {Provider as MarketStateProvider} from '#/screens/Market/context/marketContext/index'
 import {ThemeProvider as Alf} from '#/alf'
 import {useColorModeTheme} from '#/alf/util/useColorModeTheme'
 import {Provider as ContextMenuProvider} from '#/components/ContextMenu'
@@ -114,12 +115,14 @@ function App() {
                     <LightboxStateProvider>
                       <PortalProvider>
                         <BottomSheetProvider>
-                          <StarterPackProvider>
-                            <SafeAreaProvider
-                              initialMetrics={initialWindowMetrics}>
-                              <InnerApp />
-                            </SafeAreaProvider>
-                          </StarterPackProvider>
+                          <MarketStateProvider>
+                            <StarterPackProvider>
+                              <SafeAreaProvider
+                                initialMetrics={initialWindowMetrics}>
+                                <InnerApp />
+                              </SafeAreaProvider>
+                            </StarterPackProvider>
+                          </MarketStateProvider>
                         </BottomSheetProvider>
                       </PortalProvider>
                     </LightboxStateProvider>
