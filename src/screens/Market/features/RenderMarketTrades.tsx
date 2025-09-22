@@ -1,6 +1,8 @@
 import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
@@ -9,8 +11,15 @@ import {Text} from '#/components/Typography'
 import {addCommas} from '#/utils/addCommas'
 
 export default function RenderMarketTrades() {
+  const navigation = useNavigation<NavigationProp>()
+
   const t = useTheme()
   const dialogControl = Dialog.useDialogControl()
+
+  function handleNavigateToOrder() {
+    // dialogControl.open()
+    navigation.navigate('MarketOrderScreen')
+  }
 
   return (
     <>
@@ -72,7 +81,7 @@ export default function RenderMarketTrades() {
               color="primary"
               size="small"
               disabled={false}
-              onPress={() => dialogControl.open()}>
+              onPress={handleNavigateToOrder}>
               <ButtonText>
                 <Trans>Trade</Trans>
               </ButtonText>

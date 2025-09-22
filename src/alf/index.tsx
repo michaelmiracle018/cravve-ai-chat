@@ -9,7 +9,12 @@ import {
 } from '#/alf/fonts'
 import {createThemes, defaultTheme} from '#/alf/themes'
 import {type Theme, type ThemeName} from '#/alf/types'
-import {BLUE_HUE, GREEN_HUE, RED_HUE} from '#/alf/util/colorGeneration'
+import {
+  BLUE_HUE,
+  GREEN_HUE,
+  RED_HUE,
+  YELLOW_HUE,
+} from '#/alf/util/colorGeneration'
 import {type Device} from '#/storage'
 
 export {atoms} from '#/alf/atoms'
@@ -50,6 +55,7 @@ export const Context = React.createContext<Alf>({
       primary: BLUE_HUE,
       negative: RED_HUE,
       positive: GREEN_HUE,
+      warning: YELLOW_HUE,
     },
   }),
   fonts: {
@@ -101,6 +107,7 @@ export function ThemeProvider({
         primary: BLUE_HUE,
         negative: RED_HUE,
         positive: GREEN_HUE,
+        warning: YELLOW_HUE,
       },
     })
   }, [])

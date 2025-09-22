@@ -1,4 +1,4 @@
-import {StyleProp, TextStyle, ViewStyle} from 'react-native'
+import {type StyleProp, type TextStyle, type ViewStyle} from 'react-native'
 
 export type TextStyleProp = {
   style?: StyleProp<TextStyle>
@@ -69,6 +69,20 @@ export type Palette = {
   negative_900: string
   negative_950: string
   negative_975: string
+
+  warning_25: string
+  warning_50: string
+  warning_100: string
+  warning_200: string
+  warning_300: string
+  warning_400: string
+  warning_500: string
+  warning_600: string
+  warning_700: string
+  warning_800: string
+  warning_900: string
+  warning_950: string
+  warning_975: string
 }
 export type ThemedAtoms = {
   text: {

@@ -82,16 +82,6 @@ export default function MarketScreen() {
         <View testID={'kk'}>
           <View>
             <MarketHeader />
-            {/* <View style={[a.mt_sm, a.px_md]}>
-              <Button
-                style={[{backgroundColor: t.palette.primary_600}]}
-                label="Login"
-                color="primary"
-                size="large"
-                onPress={() => navigation.navigate('Examples')}>
-                <ButtonText>Examples</ButtonText>
-              </Button>
-            </View> */}
           </View>
           <List
             keyboardShouldPersistTaps="handled"

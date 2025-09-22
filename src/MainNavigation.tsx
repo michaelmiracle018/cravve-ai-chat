@@ -2,6 +2,7 @@ import {createNavigatorFactory} from '@react-navigation/native'
 
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
 import Examples from './screens/Examples'
+import MarketOrder from './screens/MarkerOrder.tsx'
 import ProfileScreen from './screens/Profile'
 import TabsNavigator from './TabsNavigator'
 const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)
@@ -38,6 +39,13 @@ export default function MainNavigation() {
         <Stack.Screen
           name="profileScreen"
           getComponent={() => ProfileScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="MarketOrderScreen"
+          getComponent={() => MarketOrder}
           options={{
             headerShown: false,
           }}

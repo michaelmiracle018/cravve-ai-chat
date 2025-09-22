@@ -1,11 +1,12 @@
 import {atoms} from '#/alf/atoms'
-import {Palette, Theme} from '#/alf/types'
+import {type Palette, type Theme} from '#/alf/types'
 import {
   BLUE_HUE,
   defaultScale,
   dimScale,
   GREEN_HUE,
   RED_HUE,
+  YELLOW_HUE,
 } from '#/alf/util/colorGeneration'
 
 const themes = createThemes({
@@ -13,6 +14,7 @@ const themes = createThemes({
     primary: BLUE_HUE,
     negative: RED_HUE,
     positive: GREEN_HUE,
+    warning: YELLOW_HUE,
   },
 })
 
@@ -50,6 +52,7 @@ export function createThemes({
     primary: number
     negative: number
     positive: number
+    warning: number
   }
 }): {
   lightPalette: Palette
@@ -120,6 +123,20 @@ export function createThemes({
     red_900: `hsl(${hues.negative}, 91%, 18%)`,
     red_950: `hsl(${hues.negative}, 91%, 10%)`,
     red_975: `hsl(${hues.negative}, 91%, 7%)`,
+
+    warning_25: `hsl(${hues.warning}, 91%, 97%)`,
+    warning_50: `hsl(${hues.warning}, 91%, 95%)`,
+    warning_100: `hsl(${hues.warning}, 91%, 90%)`,
+    warning_200: `hsl(${hues.warning}, 91%, 80%)`,
+    warning_300: `hsl(${hues.warning}, 91%, 70%)`,
+    warning_400: `hsl(${hues.warning}, 91%, 60%)`,
+    warning_500: `hsl(${hues.warning}, 91%, 50%)`,
+    warning_600: `hsl(${hues.warning}, 91%, 42%)`,
+    warning_700: `hsl(${hues.warning}, 91%, 34%)`,
+    warning_800: `hsl(${hues.warning}, 91%, 26%)`,
+    warning_900: `hsl(${hues.warning}, 91%, 18%)`,
+    warning_950: `hsl(${hues.warning}, 91%, 10%)`,
+    warning_975: `hsl(${hues.warning}, 91%, 7%)`,
   } as const
 
   const lightPalette = {
@@ -182,6 +199,20 @@ export function createThemes({
     negative_900: color.red_900,
     negative_950: color.red_950,
     negative_975: color.red_975,
+
+    warning_25: color.warning_25,
+    warning_50: color.warning_50,
+    warning_100: color.warning_100,
+    warning_200: color.warning_200,
+    warning_300: color.warning_300,
+    warning_400: color.warning_400,
+    warning_500: color.warning_500,
+    warning_600: color.warning_600,
+    warning_700: color.warning_700,
+    warning_800: color.warning_800,
+    warning_900: color.warning_900,
+    warning_950: color.warning_950,
+    warning_975: color.warning_975,
   } as const
 
   const darkPalette: Palette = {
@@ -244,6 +275,20 @@ export function createThemes({
     negative_900: color.red_100,
     negative_950: color.red_50,
     negative_975: color.red_25,
+
+    warning_25: color.warning_975,
+    warning_50: color.warning_950,
+    warning_100: color.warning_900,
+    warning_200: color.warning_800,
+    warning_300: color.warning_700,
+    warning_400: color.warning_600,
+    warning_500: color.warning_500,
+    warning_600: color.warning_400,
+    warning_700: color.warning_300,
+    warning_800: color.warning_200,
+    warning_900: color.warning_100,
+    warning_950: color.warning_50,
+    warning_975: color.warning_25,
   } as const
 
   const dimPalette: Palette = {
@@ -306,6 +351,20 @@ export function createThemes({
     negative_900: `hsl(${hues.negative}, 91%, ${dimScale[11]}%)`,
     negative_950: `hsl(${hues.negative}, 91%, ${dimScale[12]}%)`,
     negative_975: `hsl(${hues.negative}, 91%, ${dimScale[13]}%)`,
+
+    warning_25: `hsl(${hues.warning}, 70%, ${dimScale[1]}%)`,
+    warning_50: `hsl(${hues.warning}, 80%, ${dimScale[2]}%)`,
+    warning_100: `hsl(${hues.warning}, 84%, ${dimScale[3]}%)`,
+    warning_200: `hsl(${hues.warning}, 88%, ${dimScale[4]}%)`,
+    warning_300: `hsl(${hues.warning}, 91%, ${dimScale[5]}%)`,
+    warning_400: `hsl(${hues.warning}, 91%, ${dimScale[6]}%)`,
+    warning_500: `hsl(${hues.warning}, 91%, ${dimScale[7]}%)`,
+    warning_600: `hsl(${hues.warning}, 91%, ${dimScale[8]}%)`,
+    warning_700: `hsl(${hues.warning}, 91%, ${dimScale[9]}%)`,
+    warning_800: `hsl(${hues.warning}, 91%, ${dimScale[10]}%)`,
+    warning_900: `hsl(${hues.warning}, 91%, ${dimScale[11]}%)`,
+    warning_950: `hsl(${hues.warning}, 91%, ${dimScale[12]}%)`,
+    warning_975: `hsl(${hues.warning}, 91%, ${dimScale[13]}%)`,
   } as const
 
   const light: Theme = {

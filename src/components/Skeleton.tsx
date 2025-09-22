@@ -1,107 +1,49 @@
-import {type ReactNode} from 'react'
-import {View} from 'react-native'
+import * as React from 'react'
+import {type ViewStyle} from 'react-native'
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated'
 
-import {
-  atoms as a,
-  flatten,
-  type TextStyleProp,
-  useAlf,
-  useTheme,
-  type ViewStyleProp,
-} from '#/alf'
-import {normalizeTextStyles} from '#/alf/typography'
+import {useTheme} from '#/alf'
 
-type SkeletonProps = {
-  blend?: boolean
+const duration = 1000
+
+type SkeletonProps = Omit<
+  React.ComponentPropsWithoutRef<typeof Animated.View>,
+  'style'
+> & {
+  style?: ViewStyle | ViewStyle[]
 }
 
-export function Text({blend, style}: TextStyleProp & SkeletonProps) {
-  const {fonts, flags, theme: t} = useAlf()
-  const {width, ...flattened} = flatten(style)
-  const {lineHeight = 14, ...rest} = normalizeTextStyles(
-    [a.text_sm, a.leading_snug, flattened],
-    {
-      fontScale: fonts.scaleMultiplier,
-      fontFamily: fonts.family,
-      flags,
-    },
-  )
-  return (
-    <View
-      style={[a.flex_1, {maxWidth: width, paddingVertical: lineHeight * 0.15}]}>
-      <View
-        style={[
-          a.rounded_md,
-          t.atoms.bg_contrast_25,
-          {
-            height: lineHeight * 0.7,
-            opacity: blend ? 0.6 : 1,
-          },
-          rest,
-        ]}
-      />
-    </View>
-  )
-}
-
-export function Circle({
-  children,
-  size,
-  blend,
-  style,
-}: ViewStyleProp & {children?: ReactNode; size: number} & SkeletonProps) {
+function Skeleton({style: customStyle, ...props}: SkeletonProps) {
   const t = useTheme()
-  return (
-    <View
-      style={[
-        a.justify_center,
-        a.align_center,
-        a.rounded_full,
-        t.atoms.bg_contrast_25,
-        {
-          width: size,
-          height: size,
-          opacity: blend ? 0.6 : 1,
-        },
-        style,
-      ]}>
-      {children}
-    </View>
-  )
-}
+  const sv = useSharedValue(1)
+  React.useEffect(() => {
+    sv.value = withRepeat(
+      withSequence(withTiming(0.5, {duration}), withTiming(1, {duration})),
+      -1,
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
-export function Pill({
-  size,
-  blend,
-  style,
-}: ViewStyleProp & {size: number} & SkeletonProps) {
-  const t = useTheme()
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: sv.value,
+  }))
+
   return (
-    <View
+    <Animated.View
       style={[
-        a.rounded_full,
-        t.atoms.bg_contrast_25,
-        {
-          width: size * 1.618,
-          height: size,
-          opacity: blend ? 0.6 : 1,
-        },
-        style,
+        {borderRadius: 4, backgroundColor: t.palette.contrast_100}, // default skeleton look
+        animatedStyle,
+        customStyle,
       ]}
+      {...props}
     />
   )
 }
 
-export function Col({
-  children,
-  style,
-}: ViewStyleProp & {children?: React.ReactNode}) {
-  return <View style={[a.flex_1, style]}>{children}</View>
-}
-
-export function Row({
-  children,
-  style,
-}: ViewStyleProp & {children?: React.ReactNode}) {
-  return <View style={[a.flex_row, style]}>{children}</View>
-}
+export {Skeleton}
