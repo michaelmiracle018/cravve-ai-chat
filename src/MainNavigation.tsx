@@ -2,6 +2,7 @@ import {createNavigatorFactory} from '@react-navigation/native'
 
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
 import Examples from './screens/Examples'
+import ProfileScreen from './screens/Profile'
 import TabsNavigator from './TabsNavigator'
 const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)
 const Stack = createMyNavigator()
@@ -30,6 +31,13 @@ export default function MainNavigation() {
         <Stack.Screen
           name="Examples"
           getComponent={() => Examples}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="profileScreen"
+          getComponent={() => ProfileScreen}
           options={{
             headerShown: false,
           }}

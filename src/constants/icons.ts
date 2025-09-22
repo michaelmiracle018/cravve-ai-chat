@@ -11,5 +11,15 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5'
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
+import MaterialIcons from '@expo/vector-icons/MaterialIcons'
+import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons'
 
-export {AntDesign, FontAwesome5, FontAwesome6, Ionicons, MaterialCommunityIcons}
+export {
+  AntDesign,
+  FontAwesome5,
+  FontAwesome6,
+  Ionicons,
+  MaterialCommunityIcons,
+  MaterialIcons,
+  SimpleLineIcons,
+}

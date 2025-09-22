@@ -9,6 +9,7 @@ export type CommonNavigatorParams = {
   ForgotPasswordScreen: undefined
   SignUpScreen: undefined
   VerifyNewDeviceLogin: undefined
+  profileScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {
@@ -17,34 +18,6 @@ export type BottomTabNavigatorParams = CommonNavigatorParams & {
   NotificationsTab: undefined
   MyProfileTab: undefined
   MessagesTab: undefined
-}
-
-export type HomeTabNavigatorParams = CommonNavigatorParams & {
-  Home: undefined
-}
-
-export type SearchTabNavigatorParams = CommonNavigatorParams & {
-  Search: {q?: string}
-}
-
-export type NotificationsTabNavigatorParams = CommonNavigatorParams & {
-  Notifications: undefined
-}
-
-export type MyProfileTabNavigatorParams = CommonNavigatorParams & {
-  MyProfile: {name: 'me'; hideBackButton: true}
-}
-
-export type MessagesTabNavigatorParams = CommonNavigatorParams & {
-  Messages: {pushToConversation?: string; animation?: 'push' | 'pop'}
-}
-
-export type FlatNavigatorParams = CommonNavigatorParams & {
-  Home: undefined
-  Search: {q?: string}
-  Feeds: undefined
-  Notifications: undefined
-  Messages: {pushToConversation?: string; animation?: 'push' | 'pop'}
 }
 
 export type AllNavigatorParams = CommonNavigatorParams & {
