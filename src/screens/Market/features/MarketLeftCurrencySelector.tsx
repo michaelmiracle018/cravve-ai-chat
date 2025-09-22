@@ -81,7 +81,7 @@ export default function MarketLeftCurrencySelector() {
         ]}
         dropdownIconStyle={{top: 15, right: 8}}
         primaryColor={t.palette.positive_300}
-        isSearchable
+        // isSearchable
         placeholderStyle={[
           {
             color: t.palette.contrast_500,

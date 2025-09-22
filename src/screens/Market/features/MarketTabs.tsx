@@ -24,22 +24,31 @@ export default function MarketTabs() {
     setMarketTargetCurrency(marketTradingCurrency)
   }
   return (
-    <View style={[a.flex_row, a.justify_between, a.align_center]}>
-      <MarketLeftCurrencySelector />
-      <Button
-        style={[{backgroundColor: t.palette.primary_600}, a.rounded_full]}
-        size="large"
-        color="secondary"
-        label={_(msg`Sign Up`)}
-        shape="square"
-        onPress={handleMarketSwapCurrency}>
-        <FontAwesome5
-          name="exchange-alt"
-          size={23}
-          style={[{color: t.palette.white}]}
-        />
-      </Button>
-      <MarketRIghtCurrencySelector />
-    </View>
+    <>
+      <View style={[a.flex_row, a.justify_between, a.align_center]}>
+        <MarketLeftCurrencySelector />
+        <Button
+          style={[{backgroundColor: t.palette.primary_600}, a.rounded_full]}
+          size="large"
+          color="secondary"
+          label={_(msg`Sign Up`)}
+          shape="square"
+          onPress={handleMarketSwapCurrency}>
+          <FontAwesome5
+            name="exchange-alt"
+            size={23}
+            style={[{color: t.palette.white}]}
+          />
+        </Button>
+        <MarketRIghtCurrencySelector />
+      </View>
+      <View
+        style={[
+          {height: 1, backgroundColor: t.palette.contrast_100},
+          a.w_full,
+          a.mt_lg,
+        ]}
+      />
+    </>
   )
 }

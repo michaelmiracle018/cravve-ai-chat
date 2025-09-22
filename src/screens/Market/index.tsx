@@ -12,7 +12,7 @@ import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
-import {Admonition} from '#/components/Admonition'
+// import {Admonition} from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {DotGrid_Stroke2_Corner0_Rounded as Ellipsis} from '#/components/icons/DotGrid'
@@ -20,6 +20,7 @@ import * as Layout from '#/components/Layout'
 import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import {Text} from '#/components/Typography'
 import {AntDesign} from '#/constants/icons'
+import {addCommas} from '#/utils/addCommas'
 import MarketTabs from './features/MarketTabs'
 
 export default function MarketScreen() {
@@ -41,7 +42,7 @@ export default function MarketScreen() {
   const navigation = useNavigation<NavigationProp>()
 
   const scrollElRef = useRef<ListMethods>(null)
-  const data = Array.from({length: 10}, (_, i) => ({
+  const data = Array.from({length: 100}, (_, i) => ({
     id: i.toString(),
     title: `Item ${i + 1}`,
   }))
@@ -64,15 +65,15 @@ export default function MarketScreen() {
       <Layout.Screen testID="Markets" style={[t.atoms.bg]}>
         <View testID={'kk'}>
           <View>
-            <View
-              style={[a.px_md, a.flex_row, a.justify_between, a.align_center]}>
-              <Text style={[a.font_bold, a.text_xl]}>Fx Markets</Text>
+            <View style={[a.px_md, a.flex_row, a.justify_end, a.align_center]}>
+              {/* <Text style={[a.font_bold, a.text_xl]}>Fx Markets</Text> */}
               <View
                 style={[
                   a.flex_row,
                   a.justify_between,
                   a.align_center,
                   a.gap_md,
+                  a.pb_sm,
                 ]}>
                 <Button
                   style={[{backgroundColor: t.palette.contrast_50}]}
@@ -80,7 +81,7 @@ export default function MarketScreen() {
                   color="secondary"
                   label={_(msg`Sign Up`)}
                   shape="square"
-                  onPress={() => {}}>
+                  onPress={() => navigation.navigate('Examples')}>
                   <AntDesign
                     name="customerservice"
                     size={24}
@@ -100,7 +101,7 @@ export default function MarketScreen() {
                 </Button>
               </View>
             </View>
-            <View style={[a.mt_sm, a.px_md]}>
+            {/* <View style={[a.mt_sm, a.px_md]}>
               <Button
                 style={[{backgroundColor: t.palette.primary_600}]}
                 label="Login"
@@ -109,7 +110,7 @@ export default function MarketScreen() {
                 onPress={() => navigation.navigate('Examples')}>
                 <ButtonText>Examples</ButtonText>
               </Button>
-            </View>
+            </View> */}
           </View>
           <List
             keyboardShouldPersistTaps="handled"
@@ -117,23 +118,90 @@ export default function MarketScreen() {
             ref={scrollElRef}
             data={data}
             keyExtractor={item => item.id}
-            renderItem={({item}) => (
+            renderItem={() => (
               <View style={styles.item}>
-                <Text style={styles.text}>{item.title}</Text>
+                <View style={[a.flex_row, a.justify_between, a.align_end]}>
+                  <View>
+                    <Text style={[a.text_md, a.font_bold]}>Fx Chain</Text>
+                    <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                      <View
+                        style={[
+                          a.border,
+                          a.rounded_full,
+                          a.flex_row,
+                          a.flex,
+                          a.justify_center,
+                          a.align_center,
+                          {width: 22, height: 22},
+                        ]}>
+                        <Text style={[a.text_center]}>M</Text>
+                      </View>
+                      <Text>SendAfrika</Text>
+                    </View>
+                    <View
+                      style={[a.flex_row, a.align_center, a.gap_sm, a.mt_xs]}>
+                      <Text style={[a.font_bold]}>NGN</Text>
+                      <Text style={[a.font_bold]}>1000</Text>
+                      <Text style={[a.font_bold]}>=</Text>
+                      <Text style={[a.font_bold]}>GHS</Text>
+                      <Text style={[a.font_bold]}>8.5</Text>
+                    </View>
+                    <View style={[a.mt_xs, a.flex_row]}>
+                      <Text style={[a.text_md]}>
+                        <Trans>Limit:</Trans>
+                      </Text>
+                      <View style={[a.flex_row, a.gap_xs]}>
+                        <Text>
+                          {' '}
+                          ({addCommas(1000)} {''} - {addCommas(4000)}){' '}
+                        </Text>
+                      </View>
+                      <Text>NGN</Text>
+                    </View>
+                    <View style={[a.mt_xs, a.flex_row]}>
+                      <Text style={[a.text_md]}>
+                        <Trans>Limit:</Trans>
+                      </Text>
+                      <View style={[a.flex_row, a.gap_xs]}>
+                        <Text>
+                          {' '}
+                          ({addCommas(100)} {''} - {addCommas(4000)}){' '}
+                        </Text>
+                      </View>
+                      <Text>GHS</Text>
+                    </View>
+                  </View>
+                  <View>
+                    <Button
+                      style={[
+                        a.mt_2xl,
+                        {backgroundColor: t.palette.primary_600},
+                      ]}
+                      label="Login"
+                      color="primary"
+                      size="small"
+                      disabled={false}
+                      onPress={() => {}}>
+                      <ButtonText>
+                        <Trans>Trade</Trans>
+                      </ButtonText>
+                    </Button>
+                  </View>
+                </View>
               </View>
             )}
             ListFooterComponent={
-              <View style={[{height: initialHeaderHeight + 150}]} />
+              <View style={[{height: initialHeaderHeight + 200}]} />
             }
             // ListFooterComponent={FeedFooter}
             ListHeaderComponent={
               <>
-                <View style={[a.px_md, a.mt_lg]}>
-                  <Admonition type="warning">
+                <View style={[a.px_md]}>
+                  {/* <Admonition type="warning">
                     <Trans>
                       Complete identity verification to access all services.
                     </Trans>
-                  </Admonition>
+                  </Admonition> */}
                   <View style={[a.mt_lg]}>
                     <MarketTabs />
                   </View>

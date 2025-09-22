@@ -15,7 +15,7 @@ export default function DropDownHeader({
           <View
             style={[
               {height: 5, width: 32},
-              a.my_md,
+              a.my_sm,
               a.rounded_xs,
               t.atoms.bg_contrast_600,
             ]}
