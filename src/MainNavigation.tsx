@@ -2,7 +2,7 @@ import {createNavigatorFactory} from '@react-navigation/native'
 
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
 import Examples from './screens/Examples'
-import MarketOrder from './screens/MarkerOrder.tsx'
+import MarketOrder from './screens/MarkerOrder'
 import ProfileScreen from './screens/Profile'
 import TabsNavigator from './TabsNavigator'
 const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)

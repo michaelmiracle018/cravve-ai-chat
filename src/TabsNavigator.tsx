@@ -1,10 +1,13 @@
 import {Platform, StyleSheet, View} from 'react-native'
+import {Image} from 'expo-image'
 import {Entypo} from '@expo/vector-icons'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
 import {useTheme} from '#/alf'
+import {Assets_Images} from './constants/images'
 import {type TabsParamList} from './lib/routes/types'
 import MarketScreen from './screens/Market'
+import QuickTrade from './screens/QuickTrade'
 
 // import Colors from '~/constants/Colors'
 // import {Icons} from '~/constants/icons'
@@ -20,7 +23,7 @@ import MarketScreen from './screens/Market'
 const Tab = createBottomTabNavigator<TabsParamList>()
 
 export default function TabsNavigator() {
-  const getUserAccountType = {accountType: 'BUSINESS'}
+  const getUserAccountType = {accountType: 'INDIVIDUAL'}
   const t = useTheme()
 
   return (
@@ -43,14 +46,40 @@ export default function TabsNavigator() {
                 <Entypo
                   name="home"
                   size={focused ? 20 : 22}
-                  color={focused ? t.palette.primary_500 : t.palette.primary_25}
+                  color={
+                    focused ? t.palette.primary_500 : t.palette.contrast_300
+                  }
                 />
               </View>
             ),
           }}
         />
       )}
-      {/* {getUserAccountType?.accountType === 'INDIVIDUAL' && (
+
+      {getUserAccountType?.accountType === 'INDIVIDUAL' && (
+        <Tab.Screen
+          name="Market"
+          getComponent={() => MarketScreen}
+          options={{
+            tabBarIcon: ({focused}) => (
+              <View>
+                <Image
+                  accessibilityIgnoresInvertColors
+                  source={Assets_Images.quick_trade}
+                  style={{
+                    width: focused ? 21 : 22,
+                    height: focused ? 21 : 22,
+                    tintColor: focused
+                      ? t.palette.primary_500
+                      : t.palette.contrast_300,
+                  }}
+                />
+              </View>
+            ),
+          }}
+        />
+      )}
+      {getUserAccountType?.accountType === 'INDIVIDUAL' && (
         <Tab.Screen
           name="Home"
           getComponent={() => QuickTrade}
@@ -60,13 +89,16 @@ export default function TabsNavigator() {
                 <Entypo
                   name="home"
                   size={focused ? 20 : 22}
-                  color={focused ? '#3C50E0' : Colors.gray}
+                  color={
+                    focused ? t.palette.primary_500 : t.palette.contrast_300
+                  }
                 />
               </View>
             ),
           }}
         />
       )}
+      {/* 
 
       <Tab.Screen
         name="Beneficiary"
@@ -100,26 +132,7 @@ export default function TabsNavigator() {
           }}
         />
       )}
-      {getUserAccountType?.accountType === 'INDIVIDUAL' && (
-        <Tab.Screen
-          name="Market"
-          getComponent={() => MarketScreen}
-          options={{
-            tabBarIcon: ({focused}) => (
-              <View>
-                <Image
-                  source={Icons.quickTrade}
-                  style={{
-                    width: focused ? 21 : 22,
-                    height: focused ? 21 : 22,
-                    tintColor: focused ? '#3C50E0' : Colors.gray,
-                  }}
-                />
-              </View>
-            ),
-          }}
-        />
-      )}
+   
 
       <Tab.Screen
         name="Orders"
