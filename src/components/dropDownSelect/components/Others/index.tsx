@@ -2,13 +2,13 @@ import {type ReactNode} from 'react'
 import {
   Image,
   StyleSheet,
-  Text,
   type TextStyle,
   TouchableOpacity,
   View,
   type ViewStyle,
 } from 'react-native'
 
+import {Text} from '#/components/Typography'
 import {colors} from '../../styles/colors'
 
 export const ListEmptyComponent = ({

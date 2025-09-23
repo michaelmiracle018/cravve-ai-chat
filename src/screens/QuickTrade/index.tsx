@@ -195,71 +195,67 @@ export default function QuickTrade() {
                     </TextField.LabelText>
                     <View style={[a.flex_row, a.align_center]}>
                       <View>
-                        <TextField.Root>
-                          <Controller
-                            control={control}
-                            name="firstCurrency"
-                            rules={{
-                              required: 'Amount is required',
-                            }}
-                            render={({field: {onChange, value}}) => (
-                              <MarketSelect
-                                selectedValue={value}
-                                onValueChange={(value: any) => {
-                                  onChange(value)
-                                }}
-                                placeholder={_(msg`-----`)}
-                                canUnSelect={false}
-                                // label={}
-                                options={listCountries}
-                                dropdownStyle={{
-                                  minWidth: 75,
-                                  paddingLeft: 4,
-                                  marginLeft: -12,
-                                  borderColor: t.palette.contrast_200,
-                                  borderWidth: 1.5,
-                                }}
-                                labelStyle={[
-                                  a.text_sm,
-                                  a.font_bold,
-                                  t.atoms.text_contrast_medium,
-                                  {
-                                    paddingBottom: 7,
-                                  },
-                                ]}
-                                selectedItemStyle={[a.text_lg, a.font_bold]}
-                                dropdownIconStyle={{top: 15, right: 8}}
-                                primaryColor={t.palette.positive_300}
-                                //   isSearchable
-                                placeholderStyle={[
-                                  {
-                                    color: t.palette.contrast_500,
-                                  },
-                                  a.text_lg,
-                                ]}
-                                ref={refModal}
-                                modalOptionsContainerStyle={{maxHeight: '88%'}}
-                                listHeaderComponent={
-                                  <DropDownHeader>
-                                    <View style={[a.justify_end, a.align_end]}>
-                                      <Button
-                                        label={_(msg`Close`)}
-                                        onPress={() =>
-                                          refModal.current?.close()
-                                        }
-                                        size="small"
-                                        variant="ghost"
-                                        color="secondary"
-                                        shape="round">
-                                        <ButtonIcon icon={CloseIcon} />
-                                      </Button>
-                                    </View>
-                                  </DropDownHeader>
-                                }
-                              />
-                            )}
-                          />
-                        </TextField.Root>
+                        <Controller
+                          control={control}
+                          name="firstCurrency"
+                          rules={{
+                            required: 'Amount is required',
+                          }}
+                          render={({field: {onChange, value}}) => (
+                            <MarketSelect
+                              selectedValue={value}
+                              onValueChange={(value: any) => {
+                                onChange(value)
+                              }}
+                              placeholder={_(msg`-----`)}
+                              canUnSelect={false}
+                              // label={}
+                              options={listCountries}
+                              dropdownStyle={{
+                                minWidth: 75,
+                                paddingLeft: 4,
+                                marginLeft: -12,
+                                borderColor: t.palette.contrast_200,
+                                borderWidth: 1.5,
+                              }}
+                              labelStyle={[
+                                a.text_sm,
+                                a.font_bold,
+                                t.atoms.text_contrast_medium,
+                                {
+                                  paddingBottom: 7,
+                                },
+                              ]}
+                              selectedItemStyle={[a.text_lg, a.font_bold]}
+                              dropdownIconStyle={{top: 15, right: 8}}
+                              primaryColor={t.palette.positive_300}
+                              //   isSearchable
+                              placeholderStyle={[
+                                {
+                                  color: t.palette.contrast_500,
+                                },
+                                a.text_lg,
+                              ]}
+                              ref={refModal}
+                              modalOptionsContainerStyle={{maxHeight: '88%'}}
+                              listHeaderComponent={
+                                <DropDownHeader>
+                                  <View style={[a.justify_end, a.align_end]}>
+                                    <Button
+                                      label={_(msg`Close`)}
+                                      onPress={() => refModal.current?.close()}
+                                      size="small"
+                                      variant="ghost"
+                                      color="secondary"
+                                      shape="round">
+                                      <ButtonIcon icon={CloseIcon} />
+                                    </Button>
+                                  </View>
+                                </DropDownHeader>
+                              }
+                            />
+                          )}
+                        />
                       </View>
                       <View style={[a.flex_1]}>
                         <View style={[a.flex_1]}>
@@ -368,69 +364,67 @@ export default function QuickTrade() {
 
                 <View style={[a.flex_row, a.justify_between, a.align_center]}>
                   <View>
-                    <TextField.Root>
-                      <Controller
-                        control={control}
-                        name="secondCurrency"
-                        rules={{
-                          required: 'Amount is required',
-                        }}
-                        render={({field: {onChange, value}}) => (
-                          <MarketSelect
-                            selectedValue={value}
-                            onValueChange={(value: any) => {
-                              onChange(value)
-                            }}
-                            placeholder={_(msg`-----`)}
-                            canUnSelect={false}
-                            // label={}
-                            options={listCountries}
-                            dropdownStyle={{
-                              minWidth: 75,
-                              paddingLeft: 4,
-                              marginLeft: -12,
-                              borderColor: t.palette.contrast_200,
-                              borderWidth: 1.5,
-                            }}
-                            labelStyle={[
-                              a.text_sm,
-                              a.font_bold,
-                              t.atoms.text_contrast_medium,
-                              {
-                                paddingBottom: 7,
-                              },
-                            ]}
-                            selectedItemStyle={[a.text_lg, a.font_bold]}
-                            dropdownIconStyle={{top: 15, right: 8}}
-                            primaryColor={t.palette.positive_300}
-                            //   isSearchable
-                            placeholderStyle={[
-                              {
-                                color: t.palette.contrast_500,
-                              },
-                              a.text_lg,
-                            ]}
-                            ref={refModal}
-                            modalOptionsContainerStyle={{maxHeight: '88%'}}
-                            listHeaderComponent={
-                              <DropDownHeader>
-                                <View style={[a.justify_end, a.align_end]}>
-                                  <Button
-                                    label={_(msg`Close`)}
-                                    onPress={() => refModal.current?.close()}
-                                    size="small"
-                                    variant="ghost"
-                                    color="secondary"
-                                    shape="round">
-                                    <ButtonIcon icon={CloseIcon} />
-                                  </Button>
-                                </View>
-                              </DropDownHeader>
-                            }
-                          />
-                        )}
-                      />
-                    </TextField.Root>
+                    <Controller
+                      control={control}
+                      name="secondCurrency"
+                      rules={{
+                        required: 'Amount is required',
+                      }}
+                      render={({field: {onChange, value}}) => (
+                        <MarketSelect
+                          selectedValue={value}
+                          onValueChange={(value: any) => {
+                            onChange(value)
+                          }}
+                          placeholder={_(msg`-----`)}
+                          canUnSelect={false}
+                          // label={}
+                          options={listCountries}
+                          dropdownStyle={{
+                            minWidth: 75,
+                            paddingLeft: 4,
+                            marginLeft: -12,
+                            borderColor: t.palette.contrast_200,
+                            borderWidth: 1.5,
+                          }}
+                          labelStyle={[
+                            a.text_sm,
+                            a.font_bold,
+                            t.atoms.text_contrast_medium,
+                            {
+                              paddingBottom: 7,
+                            },
+                          ]}
+                          selectedItemStyle={[a.text_lg, a.font_bold]}
+                          dropdownIconStyle={{top: 15, right: 8}}
+                          primaryColor={t.palette.positive_300}
+                          //   isSearchable
+                          placeholderStyle={[
+                            {
+                              color: t.palette.contrast_500,
+                            },
+                            a.text_lg,
+                          ]}
+                          ref={refModal}
+                          modalOptionsContainerStyle={{maxHeight: '88%'}}
+                          listHeaderComponent={
+                            <DropDownHeader>
+                              <View style={[a.justify_end, a.align_end]}>
+                                <Button
+                                  label={_(msg`Close`)}
+                                  onPress={() => refModal.current?.close()}
+                                  size="small"
+                                  variant="ghost"
+                                  color="secondary"
+                                  shape="round">
+                                  <ButtonIcon icon={CloseIcon} />
+                                </Button>
+                              </View>
+                            </DropDownHeader>
+                          }
+                        />
+                      )}
+                    />
                   </View>
                   <View>
                     <Text

@@ -26,13 +26,13 @@ export default function RenderQuotesList() {
         <View>
           <View style={[a.flex_row, a.align_center, a.justify_between]}>
             <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-              <Text style={[a.font_bold, a.text_xl]}>NGN</Text>
+              <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
               <FontAwesome5
                 name="exchange-alt"
                 size={17}
                 style={[{color: t.palette.contrast_900}]}
               />
-              <Text style={[a.font_bold, a.text_xl]}>GHS</Text>
+              <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
             </View>
             <View
               style={[

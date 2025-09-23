@@ -31,7 +31,7 @@ export default function QuoteTabs() {
           style={[{backgroundColor: t.palette.primary_600}, a.rounded_full]}
           size="large"
           color="secondary"
-          label={_(msg`Sign Up`)}
+          label={_(msg`quote tabs`)}
           shape="square"
           onPress={handleMarketSwapCurrency}>
           <FontAwesome5
