@@ -9,8 +9,14 @@ export type CommonNavigatorParams = {
   ForgotPasswordScreen: undefined
   SignUpScreen: undefined
   VerifyNewDeviceLogin: undefined
-  profileScreen: undefined
   MarketOrderScreen: undefined
+  profileScreen: undefined
+  ChangePasswordScreen: undefined
+  UpdatePinScreen: undefined
+  AppearanceScreen: undefined
+  PrivacyAndPolicyScreen: undefined
+  TermsAndConditionScreen: undefined
+  LanguaguesScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

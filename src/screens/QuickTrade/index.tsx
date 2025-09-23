@@ -127,12 +127,11 @@ export default function QuickTrade() {
   )
   return (
     <Layout.Screen testID="Markets" style={[t.atoms.bg]}>
+      <View>
+        <MarketHeader />
+      </View>
       <Layout.Content keyboardShouldPersistTaps="handled">
         <View testID={'kk'}>
-          <View>
-            <MarketHeader />
-          </View>
-
           <View>
             <View style={[a.px_md]}>
               <Admonition type="warning">

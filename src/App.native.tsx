@@ -40,6 +40,7 @@ import {Provider as PortalProvider} from '#/components/Portal'
 import {ToastOutlet} from '#/components/Toast'
 import {Splash} from '#/Splash'
 import {BottomSheetProvider} from '../modules/bottom-sheet'
+import {MagicModalPortal} from './components/magicModal'
 
 SplashScreen.preventAutoHideAsync()
 if (isIOS) {
@@ -74,6 +75,7 @@ function InnerApp() {
                         <GlobalGestureEventsProvider>
                           <Shell />
                           <ToastOutlet />
+                          <MagicModalPortal />
                         </GlobalGestureEventsProvider>
                       </GestureHandlerRootView>
                     </HideBottomBarBorderProvider>
