@@ -3,6 +3,7 @@ import {Trans} from '@lingui/macro'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '../Button'
+import SuccessSign from '../CustomSign/SuccessSign'
 import {Loader} from '../Loader'
 import {Text} from '../Typography'
 import {useMagicModal} from './components/MagicModalProvider'
@@ -14,6 +15,9 @@ export default function ChangePasswordMagicModal() {
 
   return (
     <MagicModalInner>
+      <View style={[a.justify_center, a.align_center]}>
+        <SuccessSign />
+      </View>
       <Text style={[a.text_md, a.font_bold, a.text_center, a.mt_xl]}>
         <Trans>Password changed successfully</Trans>
       </Text>

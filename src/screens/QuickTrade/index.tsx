@@ -24,8 +24,8 @@ import {FontAwesome5} from '#/constants/icons'
 import {addCommas} from '#/utils/addCommas'
 import {formatAmount} from '#/utils/formatAmount'
 import countriesJson from '../../../assets/countries/countries.json'
-import MarketOrderPaymentInfo from '../MarkerOrder/features/MarketOrderPaymentInfo'
 import MarketHeader from '../Market/features/MarketHeader'
+import MarketOrderPaymentInfo from '../MarketOrder/features/MarketOrderPaymentInfo'
 // import useDebounce from '#/lib/hooks/useDebounce'
 
 export type MarketOrderInputProps = {

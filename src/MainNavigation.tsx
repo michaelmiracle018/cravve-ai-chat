@@ -2,7 +2,7 @@ import {createNavigatorFactory} from '@react-navigation/native'
 
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
 import Examples from './screens/Examples'
-import MarketOrder from './screens/MarkerOrder'
+import MarketOrder from './screens/MarketOrder'
 import ProfileScreen from './screens/Profile'
 import Appearance from './screens/Profile/Appearance'
 import ChangePassword from './screens/Profile/ChangePassword'
@@ -10,6 +10,7 @@ import Languagues from './screens/Profile/Languagues'
 import PrivacyAndPolicy from './screens/Profile/PrivacyAndPolicy'
 import TermsAndCondition from './screens/Profile/TermsAndCondition'
 import UpdatePin from './screens/Profile/UpdatePin'
+import CreateQuote from './screens/Quotes/CreateQuote'
 import TabsNavigator from './TabsNavigator'
 const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)
 const Stack = createMyNavigator()
@@ -94,6 +95,14 @@ export default function MainNavigation() {
         <Stack.Screen
           name="LanguaguesScreen"
           getComponent={() => Languagues}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="CreateQuoteScreen"
+          getComponent={() => CreateQuote}
           options={{
             headerShown: false,
           }}

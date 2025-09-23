@@ -1,674 +1,235 @@
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate } from '@tanstack/react-router'
-import { images } from '@/constants'
-import { auth, db } from '@/firebase'
-import { uploadWriterImage } from '@/services/writer.services'
-import { AdminSignUpForm } from '@/types'
-import { ErrorMessage } from '@hookform/error-message'
-import { createUserWithEmailAndPassword } from 'firebase/auth'
-import { doc, setDoc } from 'firebase/firestore'
-import { toast } from 'sonner'
-import { STORAGE_WRITER_INFORMATION } from '@/api/common/secret-keys'
-import { specialization } from '@/utils/shared-data'
-import { saveToStorage } from '@/utils/storage-data'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import {useCallback} from 'react'
+import Animated, {
+  FadeInUp,
+  FadeOutUp,
+  LayoutAnimationConfig,
+  LinearTransition,
+} from 'react-native-reanimated'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { Textarea } from '@/components/ui/textarea'
-import FileUploader from '@/components/file-up-loader'
-import { LoadingModal } from '@/components/loading-modal'
+  type CommonNavigatorParams,
+  type NativeStackScreenProps,
+} from '#/lib/routes/types'
+import {isNative} from '#/platform/detection'
+import {useSetThemePrefs, useThemePrefs} from '#/state/shell'
+// import {SettingsListItem as AppIconSettingsListItem} from '#/screens/Settings/AppIconSettings/SettingsListItem'
+import {atoms as a, native, useAlf, useTheme} from '#/alf'
+import * as ToggleButton from '#/components/forms/ToggleButton'
+import {type Props as SVGIconProps} from '#/components/icons/common'
+import {Moon_Stroke2_Corner0_Rounded as MoonIcon} from '#/components/icons/Moon'
+import {Phone_Stroke2_Corner0_Rounded as PhoneIcon} from '#/components/icons/Phone'
+import {TextSize_Stroke2_Corner0_Rounded as TextSize} from '#/components/icons/TextSize'
+import {TitleCase_Stroke2_Corner0_Rounded as Aa} from '#/components/icons/TitleCase'
+import * as Layout from '#/components/Layout'
+import {Text} from '#/components/Typography'
+import {IS_INTERNAL} from '#/env'
+// import * as SettingsList from './components/SettingsList'
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
-const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-const MAX_WORD_COUNT = 50
+// type Props = NativeStackScreenProps<CommonNavigatorParams, 'AppearanceSettings'>
+export function AppearanceSettingsScreen() {
+  const t =useTheme()
+  const {_} = useLingui()
+  const {fonts} = useAlf()
 
-const AdminSignUp = () => {
-  const navigate = useNavigate()
-  const queryClient = useQueryClient()
-  const [isLoadingImg, setIsLoadingImg] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const {colorMode, darkTheme} = useThemePrefs()
+  const {setColorMode, setDarkTheme} = useSetThemePrefs()
 
-  const {
-    register,
-    setValue,
-    handleSubmit,
-    watch,
-    reset,
-    formState: { errors },
-  } = useForm<AdminSignUpForm>({
-    defaultValues: {
-      email: '',
-      file: '',
-      firstName: '',
-      lastName: '',
-      specialization: '',
-      phoneNumber: '',
-      location: '',
-      bio: '',
-      password: '',
-      confirmPassword: '',
-      otherSpecialization: '',
+  const onChangeAppearance = useCallback(
+    (keys: string[]) => {
+      const appearance = keys.find(key => key !== colorMode) as
+        | 'system'
+        | 'light'
+        | 'dark'
+        | undefined
+      if (!appearance) return
+      setColorMode(appearance)
     },
-  })
+    [setColorMode, colorMode],
+  )
 
-  const watchPassword = watch('password')
-  const watchSpecialization = watch('specialization')
-  const watchBio = watch('bio', '')
-  const wordCount =
-    watchBio.trim() === '' ? 0 : watchBio.trim().split(/\s+/).length
+  const onChangeDarkTheme = useCallback(
+    (keys: string[]) => {
+      const theme = keys.find(key => key !== darkTheme) as
+        | 'dim'
+        | 'dark'
+        | undefined
+      if (!theme) return
+      setDarkTheme(theme)
+    },
+    [setDarkTheme, darkTheme],
+  )
 
-  const uploadProfileImage = async (file: any) => {
-    setIsLoadingImg(true)
-    if (!file) return null
+  const onChangeFontFamily = useCallback(
+    (values: string[]) => {
+      const next = values[0] === 'system' ? 'system' : 'theme'
+      fonts.setFontFamily(next)
+    },
+    [fonts],
+  )
 
-    try {
-      // Validate file type
-      if (!file.type.startsWith('image/')) {
-        toast.error('Please select a valid image file')
-        return null
-      }
-
-      // Validate file size
-      if (file.size > MAX_FILE_SIZE) {
-        toast.error('Image file size must be less than 5MB')
-        return null
-      }
-
-      toast('Uploading image...')
-      const result = (await uploadWriterImage(file)) as any
-      setIsLoadingImg(false)
-      if (result?.success) {
-        toast.success('Image uploaded successfully')
-        return result?.imageUrl
-      } else {
-        toast.error(result?.message || 'Failed to upload image')
-        return null
-      }
-    } catch (error: any) {
-      toast.error('Error uploading image. Please try again.')
-      return null
-    }
-  }
-
-  const onSubmit = async (data: AdminSignUpForm) => {
-    const { email, password, firstName, lastName, bio, phoneNumber, location } =
-      data
-    if (data.specialization === '') {
-      toast.error('Please fill the specialization input')
-      return
-    }
-    if (data.bio === '') {
-      toast.error('Please fill the bio input')
-      return
-    }
-     if (data.file === '' || data.file === null) {
-      toast.error('Please upload your picture')
-      return
-    }
-  // Profile image is now optional
-    try {
-      setIsLoading(true)
-      const finalSpecialization =
-        data.specialization === 'other'
-          ? data.otherSpecialization
-          : data.specialization
-
-      // Upload profile image if provided
-      let profileImageUrl = null
-      if (data.file && data.file[0]) {
-        profileImageUrl = await uploadProfileImage(data.file[0])
-      }
-      console.log(profileImageUrl);
-      
-
-      
-       if (!profileImageUrl) {
-        setIsLoading(false)
-          toast.error('Profile image upload failed')
-          return
-        }
-
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      )
-      const user = userCredential.user
-      saveToStorage(STORAGE_WRITER_INFORMATION, JSON.stringify(user))
-
-     await setDoc(doc(db, 'writers', userCredential.user.uid), {
-        username: `${firstName}${lastName}`.toLowerCase(),
-        fullName: `${firstName} ${lastName}`,
-        email,
-        bio,
-        specialization: finalSpecialization,
-        phoneNumber,
-        location,
-        profileImageUrl,
-        createdAt: new Date().toISOString(),
-        status: 'active',
-        role: 'writer',
-      })
-      
-      queryClient.invalidateQueries()
-      toast.success("Writer's account created successfully")
-      reset()
-      navigate({ to: '/writer-dashboard' })
-    } catch (error: any) {
-      toast.error(error.message)
-      setIsLoading(false)
-    }
-  }
+  const onChangeFontScale = useCallback(
+    (values: string[]) => {
+      const next = values[0] || ('0' as any)
+      fonts.setFontScale(next)
+    },
+    [fonts],
+  )
 
   return (
-    <div>
-      <div className='w-dvw md:h-dvh p-2 flex flex-col gap-2 items-center border overflow-auto pt-6'>
-        {/* Logo at the top, links to home */}
-        <div className='flex justify-center items-center w-full mt-4 mb-2 z-50'>
-          <Link to='/'>
-            <img
-              src={images.taw_logo_2}
-              alt='The African Wave logo'
-              className='h-10 w-auto sm:h-12 md:h-14 lg:h-20 cursor-pointer drop-shadow-lg transition-all duration-200'
-            />
-          </Link>
-        </div>
-        <div className='w-full md-[60%] md:text-center '>
-          <h1 className='font-bold text-2xl text-primary-1'>Become a Writer</h1>
-          <p className='text-xs tracking-wider'>
-            Fill the form below to create a writer's account
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} className='w-full md:w-[60%]'>
-          {/* Profile Image Upload */}
-          <div>
-            <FileUploader
-              label='Upload Profile Picture'
-              name='file'
-              setValue={setValue}
-              accept='image/*'
-              watch={watch}
-              props={register('file', {
-                validate: {
-                  fileSize: (files) => {
-                    if (!files || !files[0]) return true
-                    return (
-                      files[0].size < MAX_FILE_SIZE || 'Max file size is 5MB'
-                    )
-                  },
-                  fileType: (files) => {
-                    if (!files || !files[0]) return true
-                    return (
-                      ACCEPTED_IMAGE_TYPES.includes(files[0].type) ||
-                      'Only JPEG, PNG, or WebP allowed'
-                    )
-                  },
+    <Layout.Screen testID="preferencesThreadsScreen" style={[t.atoms.bg]}>
+        <Layout.Header.Outer>
+          <Layout.Header.BackButton />
+          <Layout.Header.Content>
+            <Layout.Header.TitleText>
+              <Trans>Appearance</Trans>
+            </Layout.Header.TitleText>
+          </Layout.Header.Content>
+          <Layout.Header.Slot />
+        </Layout.Header.Outer>
+        <Layout.Content>
+        {/* <LayoutAnimationConfig skipExiting skipEntering>
+            <AppearanceToggleButtonGroup
+              title={_(msg`Color mode`)}
+              icon={PhoneIcon}
+              items={[
+                {
+                  label: _(msg`System`),
+                  name: 'system',
                 },
-              })}
+                {
+                  label: _(msg`Light`),
+                  name: 'light',
+                },
+                {
+                  label: _(msg`Dark`),
+                  name: 'dark',
+                },
+              ]}
+              values={[colorMode]}
+              onChange={onChangeAppearance}
             />
-            <ErrorMessage
-              errors={errors}
-              name='file'
-              render={({ message }) => (
-                <div className='text-red-600'>{message}</div>
-              )}
-            />
-          </div>
-          {/* FIRST NAME AND LASTNAME */}
-          <div className='flex gap-5 justify-between items-center my-7'>
-            <div className='w-full'>
-              <div>
-                <Label
-                  htmlFor='firstName'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  First Name
-                </Label>
-                <Input
-                  type='text'
-                  id='firstName'
-                  placeholder='Enter your first name'
-                  className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                  {...register('firstName', {
-                    required: 'This field is required.',
-                  })}
-                />
-              </div>
-              <ErrorMessage
-                errors={errors}
-                name='firstName'
-                render={({ message }) => (
-                  <div className='text-red-600'>{message}</div>
-                )}
-              />
-            </div>
-            <div className='w-full'>
-              <div>
-                <Label
-                  htmlFor='lastName'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  Last Name
-                </Label>
-                <Input
-                  type='text'
-                  id='lastName'
-                  placeholder='Enter your last name'
-                  className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                  {...register('lastName', {
-                    required: 'This field is required.',
-                  })}
-                />
-              </div>
-              <ErrorMessage
-                errors={errors}
-                name='lastName'
-                render={({ message }) => (
-                  <div className='text-red-600'>{message}</div>
-                )}
-              />
-            </div>
-          </div>
 
-          {/* EMAIL AND PHONE NUMBER */}
-
-          <div className='flex gap-5 justify-between items-center mb-7'>
-            <div className='w-full'>
-              <div>
-                <Label
-                  htmlFor='email'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  Email
-                </Label>
-                <Input
-                  type='text'
-                  id='email'
-                  placeholder='Enter your email'
-                  className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                  {...register('email', {
-                    required: 'This field is required.',
-                    pattern: {
-                      value: /^[\w\.-]+@[a-zA-Z\d\.-]+\.[a-zA-Z]{2,}$/,
-                      message: 'Please enter a valid email',
+            {colorMode !== 'light' && (
+              <Animated.View
+                entering={native(FadeInUp)}
+                exiting={native(FadeOutUp)}>
+                <AppearanceToggleButtonGroup
+                  title={_(msg`Dark theme`)}
+                  icon={MoonIcon}
+                  items={[
+                    {
+                      label: _(msg`Dim`),
+                      name: 'dim',
                     },
-                  })}
-                />
-              </div>
-              <ErrorMessage
-                errors={errors}
-                name='email'
-                render={({ message }) => (
-                  <div className='text-red-600'>{message}</div>
-                )}
-              />
-            </div>
-            <div className='w-full'>
-              <div>
-                <Label
-                  htmlFor='phoneNumber'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  Phone Number
-                </Label>
-                <Input
-                  type='number'
-                  id='phoneNumber'
-                  placeholder='Enter your phone number'
-                  className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                  {...register('phoneNumber', {
-                    required: 'This field is required.',
-                  })}
-                />
-              </div>
-              <ErrorMessage
-                errors={errors}
-                name='phoneNumber'
-                render={({ message }) => (
-                  <div className='text-red-600'>{message}</div>
-                )}
-              />
-            </div>
-          </div>
-
-          {/* PASSWORD */}
-
-          <div className='flex gap-5 justify-between items-center'>
-            <div className='w-full'>
-              <div>
-                <Label
-                  htmlFor='password'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  Password
-                </Label>
-                <Input
-                  type='password'
-                  id='password'
-                  placeholder='Enter your password'
-                  className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                  {...register('password', {
-                    required: 'This field is required.',
-                    pattern: {
-                      value:
-                        /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[\W_]).{8,}$/,
-                      message:
-                        'Password must be at least 8 characters long, contain uppercase and lowercase letters, a number, and a special character.',
+                    {
+                      label: _(msg`Dark`),
+                      name: 'dark',
                     },
-                  })}
+                  ]}
+                  values={[darkTheme ?? 'dim']}
+                  onChange={onChangeDarkTheme}
                 />
-              </div>
-              <ErrorMessage
-                errors={errors}
-                name='password'
-                render={({ message }) => (
-                  <div className='text-red-600'>{message}</div>
-                )}
-              />
-            </div>
-            <div className='w-full'>
-              <div>
-                <Label
-                  htmlFor='confirmPassword'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  Confirm Password
-                </Label>
-                <Input
-                  type='password'
-                  id='confirmPassword'
-                  placeholder='Enter your confirm password'
-                  className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                  {...register('confirmPassword', {
-                    required: 'This field is required.',
-                    validate: (value) =>
-                      value === watchPassword || 'Password do not match',
-                  })}
-                />
-              </div>
-              <ErrorMessage
-                errors={errors}
-                name='confirmPassword'
-                render={({ message }) => (
-                  <div className='text-red-600'>{message}</div>
-                )}
-              />
-            </div>
-          </div>
+              </Animated.View>
+            )}
 
-          {/* SPECIALIZATION */}
-          <div className='mt-4 w-full'>
-            <Label className='text-sm text-primary-1 font-semibold'>
-              SPECIALIZATION
-            </Label>
-            <div className='w-full'>
-              <div>
-                <Select
-                  {...register('specialization')}
-                  onValueChange={(e) =>
-                    setValue('specialization', e, { shouldValidate: true })
-                  }
-                >
-                  <SelectTrigger className='w-full py-6 border-primary-1'>
-                    <SelectValue
-                      defaultValue={'technology'}
-                      placeholder='------Specialization------'
-                      className='mt-2 text-lg placeholder:text-muted-foreground'
-                    />
-                  </SelectTrigger>
+            <Animated.View layout={native(LinearTransition)}>
+              
 
-                  <SelectContent className='w-full'>
-                    {specialization.map((data) => (
-                      <SelectItem
-                        key={data.label}
-                        value={data.value}
-                        className='text-lg'
-                      >
-                        {data.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <ErrorMessage
-              errors={errors}
-              name={'specialization'}
-              render={({ message }) => (
-                <div className='text-red-600'>{message}</div>
-              )}
-            />
-          </div>
-          {/*OTHER SPECIALIZATION */}
-          {watchSpecialization === 'other' && (
-            <div className='w-full mt-7 mb-7'>
-              <div>
-                <Label
-                  htmlFor='otherSpecialization'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  Specify Your Specialization
-                </Label>
-                <Input
-                  type='text'
-                  id='otherSpecialization'
-                  placeholder='Enter your specialization'
-                  className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                  {...register('otherSpecialization', {
-                    required: 'This field is required.',
-                  })}
-                />
-              </div>
-              <ErrorMessage
-                errors={errors}
-                name={'otherSpecialization'}
-                render={({ message }) => (
-                  <div className='text-red-600'>{message}</div>
+              <AppearanceToggleButtonGroup
+                title={_(msg`Font`)}
+                description={_(
+                  msg`For the best experience, we recommend using the theme font.`,
                 )}
-              />
-            </div>
-          )}
-          {/*LOCCATION */}
-          <div className='w-full mt-7 mb-7'>
-            <div>
-              <Label
-                htmlFor='location'
-                className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-              >
-                Location (Country, City, etc.)
-              </Label>
-              <Input
-                type='text'
-                id='location'
-                placeholder='Enter your location (Country, City, etc.)'
-                className='w-full border h-12 border-primary-1 rounded px-3 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-1'
-                {...register('location', {
-                  required: 'This field is required.',
-                })}
-              />
-            </div>
-            <ErrorMessage
-              errors={errors}
-              name={'location'}
-              render={({ message }) => (
-                <div className='text-red-600'>{message}</div>
-              )}
-            />
-          </div>
-          {/*BIO */}
-          <div className='w-full'>
-            <div>
-              <div className='flex justify-between items-center '>
-                <Label
-                  htmlFor='bio'
-                  className='block text-sm font-semibold text-teal-800 mb-1 uppercase'
-                >
-                  Bio
-                </Label>
-                <div>
-                  <h3 className='text-primary-1 mb-1'>
-                    {wordCount}/{MAX_WORD_COUNT} words
-                  </h3>
-                </div>
-              </div>
-              <Textarea
-                rows={4}
-                placeholder='Type your bio here.'
-                className='border-primary-1 h-60'
-                {...register('bio', {
-                  validate: (value) => {
-                    if (!value) return true
-                    const words = value.trim().split(/\s+/)
-                    return (
-                      words.length <= 50 || 'Word limit exceeded (max 50 words)'
-                    )
+                icon={Aa}
+                items={[
+                  {
+                    label: _(msg`System`),
+                    name: 'system',
                   },
-                })}
+                  {
+                    label: _(msg`Theme`),
+                    name: 'theme',
+                  },
+                ]}
+                values={[fonts.family]}
+                onChange={onChangeFontFamily}
               />
-            </div>
-            <ErrorMessage
-              errors={errors}
-              name={'bio'}
-              render={({ message }) => (
-                <div className='text-red-600'>{message}</div>
-              )}
-            />
-          </div>
-          <Button
-            type='submit'
-            disabled={isLoading}
-            className='px-5 py-2 sm:px-3 sm:py-2 bg-primary-1 cursor-pointer rounded-sm hover:bg-primary-1 transition-colors duration-200 text-sm md:text-base uppercase font-semibold text-green-100 tracking-wider mt-4'
-          >
-            {isLoading ? 'Creating Account' : 'Create Account'}
-          </Button>
-          <div className='text-center mt-4'>
-            <p className='text-gray-600'>
-              Already have an account?{' '}
-              <Link
-                to='/writers-sign-in'
-                className='text-[#1b5e3c] hover:text-[#154a2f] font-semibold'
-              >
-                Sign in
-              </Link>
-            </p>
-          </div>
-        </form>
-      </div>
-      <LoadingModal
-        isOpen={isLoadingImg}
-        onClose={() => setIsLoadingImg(false)}
-      />
-    </div>
+
+              <AppearanceToggleButtonGroup
+                title={_(msg`Font size`)}
+                icon={TextSize}
+                items={[
+                  {
+                    label: _(msg`Smaller`),
+                    name: '-1',
+                  },
+                  {
+                    label: _(msg`Default`),
+                    name: '0',
+                  },
+                  {
+                    label: _(msg`Larger`),
+                    name: '1',
+                  },
+                ]}
+                values={[fonts.scale]}
+                onChange={onChangeFontScale}
+              />
+            </Animated.View>
+     </LayoutAnimationConfig> */}
+        </Layout.Content>
+      </Layout.Screen>
   )
 }
 
-export default AdminSignUp
-
-
-
-
-
-
-
-
-import {ScreenTransition} from '#/components/ScreenTransition'
-import {View} from 'react-native'
-import * as TextField from '#/components/forms/TextField'
-import {Trans} from '@lingui/macro'
-import {Control, Controller, FieldErrors} from 'react-hook-form'
-import InputErrorMessage from '#/components/forms/InputErrorMessage'
-import {useLingui} from '@lingui/react'
-import {userForgotPasswordProps} from '..'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {Loader} from '#/components/Loader'
-import {atoms as a, useTheme} from '#/alf'
-
-interface ForgotPasswordEmailProps {
-  control: Control<userForgotPasswordProps, any>
-  errors: FieldErrors<userForgotPasswordProps>
-  nextFormStep: () => void
-  prevFormStep: () => void
-}
-
-export default function ForgotPasswordOtpCode({
-  control,
-  errors,
-  nextFormStep,
-  prevFormStep,
-}: ForgotPasswordEmailProps) {
-  console.log(errors, 'jjjj')
+export function AppearanceToggleButtonGroup({
+  title,
+  description,
+  icon: Icon,
+  items,
+  values,
+  onChange,
+}: {
+  title: string
+  description?: string
+  icon: React.ComponentType<SVGIconProps>
+  items: {
+    label: string
+    name: string
+  }[]
+  values: string[]
+  onChange: (values: string[]) => void
+}) {
   const t = useTheme()
-
-  const {_} = useLingui()
-
   return (
-    <ScreenTransition>
-      <View>
-        <TextField.LabelText>
-          <Trans>OTP Code</Trans>
-        </TextField.LabelText>
-        <TextField.Root>
-          <Controller
-            control={control}
-            name="token"
-            rules={{
-              required: 'otp code is required',
-            }}
-            render={({field: {onChange, onBlur, value}}) => (
-              <>
-                <TextField.Input
-                  testID="token"
-                  style={[]}
-                  label="Enter your Otp Code"
-                  autoCapitalize="none"
-                  autoComplete="sms-otp"
-                  keyboardType="email-address"
-                  returnKeyType="next"
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  defaultValue={value}
-                />
-              </>
-            )}
-          />
-        </TextField.Root>
-        <InputErrorMessage errors={errors} name="token" />
-      </View>
-      <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
-        <Button
-          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
-          label="Login"
-          color="primary"
-          size="large"
-          disabled={false}
-          onPress={prevFormStep}>
-          <ButtonText>
-            <Trans>Prev</Trans>
-          </ButtonText>
-        </Button>
-        <Button
-          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
-          label="Login"
-          color="primary"
-          size="large"
-          disabled={false}
-          onPress={nextFormStep}>
-          <ButtonText>
-            <Trans>Next</Trans>
-          </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
-        </Button>
-      </View>
-    </ScreenTransition>
+    <>
+      {/* <SettingsList.Group contentContainerStyle={[a.gap_sm]} iconInset={false}>
+        <SettingsList.ItemIcon icon={Icon} />
+        <SettingsList.ItemText>{title}</SettingsList.ItemText> */}
+        {description && (
+          <Text
+            style={[
+              a.text_sm,
+              a.leading_snug,
+              t.atoms.text_contrast_medium,
+              a.w_full,
+            ]}>
+            {description}
+          </Text>
+        )}
+        <ToggleButton.Group label={title} values={values} onChange={onChange}>
+          {items.map(item => (
+            <ToggleButton.Button
+              key={item.name}
+              label={item.label}
+              name={item.name}>
+              <ToggleButton.ButtonText>{item.label}</ToggleButton.ButtonText>
+            </ToggleButton.Button>
+          ))}
+        </ToggleButton.Group>
+      {/* </SettingsList.Group> */}
+    </>
   )
 }

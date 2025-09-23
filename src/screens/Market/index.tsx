@@ -102,6 +102,7 @@ export default function MarketScreen() {
             // onRefresh={onRefresh}
             // headerOffset={headerOffset}
             // progressViewOffset={progressViewOffset}
+            showsVerticalScrollIndicator={false}
             contentContainerStyle={{
               minHeight: Dimensions.get('window').height * 1.5,
             }}
@@ -134,17 +135,9 @@ export default function MarketScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingTop: 40,
-    backgroundColor: '#fff',
-  },
   item: {
     padding: 15,
     borderBottomWidth: 1,
     borderBottomColor: '#ddd',
-  },
-  text: {
-    fontSize: 16,
   },
 })

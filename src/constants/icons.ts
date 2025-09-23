@@ -10,6 +10,7 @@ import AntDesign from '@expo/vector-icons/AntDesign'
 import Feather from '@expo/vector-icons/Feather'
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5'
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6'
+import Foundation from '@expo/vector-icons/Foundation'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
@@ -20,6 +21,7 @@ export {
   Feather,
   FontAwesome5,
   FontAwesome6,
+  Foundation,
   Ionicons,
   MaterialCommunityIcons,
   MaterialIcons,

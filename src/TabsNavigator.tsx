@@ -1,6 +1,6 @@
 import {Platform, StyleSheet, View} from 'react-native'
 import {Image} from 'expo-image'
-import {Entypo} from '@expo/vector-icons'
+import {Entypo, MaterialIcons} from '@expo/vector-icons'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
 import {useTheme} from '#/alf'
@@ -8,6 +8,7 @@ import {Assets_Images} from './constants/images'
 import {type TabsParamList} from './lib/routes/types'
 import MarketScreen from './screens/Market'
 import QuickTrade from './screens/QuickTrade'
+import Quotes from './screens/Quotes'
 
 // import Colors from '~/constants/Colors'
 // import {Icons} from '~/constants/icons'
@@ -23,7 +24,7 @@ import QuickTrade from './screens/QuickTrade'
 const Tab = createBottomTabNavigator<TabsParamList>()
 
 export default function TabsNavigator() {
-  const getUserAccountType = {accountType: 'INDIVIDUAL'}
+  const getUserAccountType = {accountType: 'BUSINESS'}
   const t = useTheme()
 
   return (
@@ -98,6 +99,26 @@ export default function TabsNavigator() {
           }}
         />
       )}
+
+      {getUserAccountType?.accountType === 'BUSINESS' && (
+        <Tab.Screen
+          name="Quotes"
+          getComponent={() => Quotes}
+          options={{
+            tabBarIcon: ({focused}) => (
+              <View>
+                <MaterialIcons
+                  name="currency-exchange"
+                  size={focused ? 20 : 22}
+                  color={
+                    focused ? t.palette.primary_500 : t.palette.contrast_300
+                  }
+                />
+              </View>
+            ),
+          }}
+        />
+      )}
       {/* 
 
       <Tab.Screen
@@ -115,23 +136,7 @@ export default function TabsNavigator() {
           ),
         }}
       />
-      {getUserAccountType?.accountType === 'BUSINESS' && (
-        <Tab.Screen
-          name="Quotes"
-          getComponent={() => Quotes}
-          options={{
-            tabBarIcon: ({focused}) => (
-              <View>
-                <MaterialIcons
-                  name="currency-exchange"
-                  size={focused ? 20 : 22}
-                  color={focused ? '#3C50E0' : Colors.gray}
-                />
-              </View>
-            ),
-          }}
-        />
-      )}
+     
    
 
       <Tab.Screen

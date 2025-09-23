@@ -17,6 +17,9 @@ export type CommonNavigatorParams = {
   PrivacyAndPolicyScreen: undefined
   TermsAndConditionScreen: undefined
   LanguaguesScreen: undefined
+  CreateQuoteScreen: undefined
+  EditQuoteScreen: undefined
+  SpecificQuoteScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {
