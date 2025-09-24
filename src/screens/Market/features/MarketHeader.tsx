@@ -35,8 +35,8 @@ export default function MarketHeader() {
             shape="square"
             onPress={() => navigation.navigate('Examples')}>
             <AntDesign
-              name="customerservice"
-              size={24}
+              name="customer-service"
+              size={21}
               style={[t.atoms.text_contrast_high]}
             />
           </Button>

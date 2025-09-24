@@ -97,7 +97,6 @@ export default function QuoteLeftCurrencySelector() {
                 label={_(msg`Close`)}
                 onPress={() => refModal.current?.close()}
                 size="small"
-                variant="ghost"
                 color="secondary"
                 shape="round">
                 <ButtonIcon icon={CloseIcon} />

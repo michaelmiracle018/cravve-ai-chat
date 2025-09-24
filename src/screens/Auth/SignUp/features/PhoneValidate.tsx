@@ -144,7 +144,6 @@ export default function PhoneValidate({
                           label={_(msg`Close`)}
                           onPress={() => currencyRefModal.current?.close()}
                           size="small"
-                          variant="ghost"
                           color="secondary"
                           shape="round">
                           <ButtonIcon icon={CloseIcon} />

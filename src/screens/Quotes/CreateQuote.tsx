@@ -477,7 +477,6 @@ export default function CreateQuote() {
                             label={_(msg`Close`)}
                             onPress={() => paymentRefModal.current?.close()}
                             size="small"
-                            variant="ghost"
                             color="secondary"
                             shape="round">
                             <ButtonIcon icon={CloseIcon} />

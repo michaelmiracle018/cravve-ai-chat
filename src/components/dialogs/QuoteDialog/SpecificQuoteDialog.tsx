@@ -1,0 +1,209 @@
+import {useCallback, useState} from 'react'
+import {View} from 'react-native'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+
+import {atoms as a, useTheme} from '#/alf'
+import {Button, ButtonIcon} from '#/components/Button'
+import * as Dialog from '#/components/Dialog'
+import * as Toggle from '#/components/forms/Toggle'
+import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
+import {Text} from '#/components/Typography'
+import Colors from '#/constants/Colors'
+import {Feather, FontAwesome5, Ionicons} from '#/constants/icons'
+
+interface Props {
+  dialogControl: Dialog.DialogControlProps
+}
+
+export default function SpecificQuoteDialog({dialogControl}: Props) {
+  const t = useTheme()
+  const {_} = useLingui()
+  const [isChecked, setIsChecked] = useState(false)
+
+  const onToggleOptOut = useCallback(() => {
+    setIsChecked(!isChecked)
+  }, [isChecked])
+
+  // console.log(isChecked);
+
+  return (
+    <Dialog.Outer control={dialogControl}>
+      <Dialog.Handle />
+      <Dialog.ScrollableInner label={_(msg` user infor`)}>
+        <View>
+          <View style={[a.justify_end, a.align_end]}>
+            <Button
+              label={_(msg`Close`)}
+              onPress={() => dialogControl.close()}
+              size="small"
+              //   variant="ghost"
+              color="secondary"
+              shape="round">
+              <ButtonIcon icon={CloseIcon} />
+            </Button>
+          </View>
+          <View
+            style={[a.flex_row, a.justify_between, a.align_center, a.mt_2xl]}>
+            <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+              <Text style={[a.text_lg, a.font_bold]}>
+                <Trans>This quote is</Trans>
+              </Text>
+              <View
+                style={[
+                  a.pl_sm,
+                  a.pr_sm,
+                  a.py_xs,
+                  a.rounded_sm,
+                  // {
+                  //   backgroundColor: t.palette.positive_400,
+                  // },
+                  {backgroundColor: Colors.light_green},
+                ]}>
+                <Text
+                  style={[
+                    a.font_medium,
+                    a.text_xs,
+                    {
+                      color: t.palette.white,
+                    },
+                  ]}>
+                  <Trans>Enabled</Trans>
+                </Text>
+              </View>
+            </View>
+            <Toggle.Item
+              disabled={false}
+              value={isChecked}
+              onChange={onToggleOptOut}
+              label={_(msg`set biometrics`)}
+              name="biometrics">
+              <Toggle.Switch />
+            </Toggle.Item>
+          </View>
+          <View>
+            <Button
+              style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
+              testID="Check Update"
+              label={_(msg`Check Update`)}
+              onPress={() => {}}>
+              <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                <View
+                  style={[
+                    a.justify_center,
+                    a.align_center,
+                    a.rounded_full,
+                    {
+                      backgroundColor: t.palette.contrast_25,
+                      width: 40,
+                      height: 40,
+                    },
+                  ]}>
+                  <FontAwesome5
+                    name="edit"
+                    size={18}
+                    style={[{color: t.palette.contrast_900}]}
+                  />
+                </View>
+                <Text style={[a.font_medium, a.text_lg]}>
+                  <Trans>Edit fx quote</Trans>
+                </Text>
+              </View>
+            </Button>
+          </View>
+          <View>
+            <Button
+              style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
+              testID="Check Update"
+              label={_(msg`Check Update`)}
+              onPress={() => {}}>
+              <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                <View
+                  style={[
+                    a.justify_center,
+                    a.align_center,
+                    a.rounded_full,
+                    {
+                      backgroundColor: t.palette.contrast_25,
+                      width: 40,
+                      height: 40,
+                    },
+                  ]}>
+                  <Feather
+                    name="settings"
+                    size={18}
+                    style={[{color: t.palette.contrast_900}]}
+                  />
+                </View>
+                <Text style={[a.font_medium, a.text_lg]}>
+                  <Trans>Set automatic quote</Trans>
+                </Text>
+              </View>
+            </Button>
+          </View>
+          <View>
+            <Button
+              style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
+              testID="Check Update"
+              label={_(msg`Check Update`)}
+              onPress={() => {}}>
+              <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                <View
+                  style={[
+                    a.justify_center,
+                    a.align_center,
+                    a.rounded_full,
+                    {
+                      backgroundColor: t.palette.negative_25,
+                      width: 40,
+                      height: 40,
+                    },
+                  ]}>
+                  <Ionicons
+                    name="close-circle-outline"
+                    size={20}
+                    style={[{color: t.palette.negative_500}]}
+                  />
+                </View>
+                <Text style={[a.font_medium, a.text_lg]}>
+                  <Trans>Cancel automatic quote</Trans>
+                </Text>
+              </View>
+            </Button>
+          </View>
+          <View>
+            <Button
+              style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
+              testID="Check Update"
+              label={_(msg`Check Update`)}
+              onPress={() => {}}>
+              <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                <View
+                  style={[
+                    a.justify_center,
+                    a.align_center,
+                    a.rounded_full,
+                    {
+                      backgroundColor: t.palette.negative_25,
+                      width: 40,
+                      height: 40,
+                    },
+                  ]}>
+                  <Feather
+                    name="trash-2"
+                    size={18}
+                    style={[{color: t.palette.negative_500}]}
+                  />
+                </View>
+                <Text style={[a.font_medium, a.text_lg]}>
+                  <Trans>Delete fx quote</Trans>
+                </Text>
+              </View>
+            </Button>
+          </View>
+        </View>
+        <Dialog.Close />
+      </Dialog.ScrollableInner>
+    </Dialog.Outer>
+  )
+}

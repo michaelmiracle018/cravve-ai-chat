@@ -1,25 +1,19 @@
-import {SafeAreaView, StyleSheet} from 'react-native'
+import {StyleSheet} from 'react-native'
+import {SafeAreaView} from 'react-native-safe-area-context'
 
 import {usePalette} from '#/lib/hooks/usePalette'
 import {useWebMediaQueries} from '#/lib/hooks/useWebMediaQueries'
 import {colors, s} from '#/lib/styles'
 import {isAndroid, isWeb} from '#/platform/detection'
-import {useModalControls} from '#/state/modals'
-import {ScrollView} from './util'
 import {Text} from '#/components/Typography'
-
-enum Stages {
-  RequestCode,
-  ChangePassword,
-  Done,
-}
+// import {useModalControls} from '#/state/modals'
+import {ScrollView} from './util'
 
 export const snapPoints = isAndroid ? ['90%'] : ['45%']
 
 export function Component() {
   const pal = usePalette('default')
   const {isMobile} = useWebMediaQueries()
-  const {closeModal} = useModalControls()
 
   return (
     <SafeAreaView style={[pal.view, s.flex1]}>

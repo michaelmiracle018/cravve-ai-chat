@@ -1,7 +1,9 @@
 import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import FormattedDate from '#/components/FormattedDate'
@@ -13,6 +15,8 @@ import {addCommas} from '#/utils/addCommas'
 export default function RenderQuotesList() {
   const t = useTheme()
   const {_} = useLingui()
+  const navigation = useNavigation<NavigationProp>()
+
   return (
     <View style={[a.my_lg]}>
       <View
@@ -110,7 +114,7 @@ export default function RenderQuotesList() {
               color="primary"
               size="small"
               disabled={false}
-              onPress={() => {}}>
+              onPress={() => navigation.navigate('SpecificQuoteScreen')}>
               <ButtonText>
                 <Trans>View</Trans>
               </ButtonText>

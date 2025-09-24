@@ -10,7 +10,7 @@ export default function FormattedDate({createdAt}: any) {
   const formattedTime = `${dateObject.toLocaleTimeString()}`
 
   return (
-    <Text style={[a.text_md]}>
+    <Text style={[a.text_md, a.font_bold]}>
       {formattedDate} {''} {formattedTime}
     </Text>
   )

@@ -12,6 +12,7 @@ import TermsAndCondition from './screens/Profile/TermsAndCondition'
 import UpdatePin from './screens/Profile/UpdatePin'
 import CreateQuote from './screens/Quotes/CreateQuote'
 import EditQuote from './screens/Quotes/EditQuote'
+import SpecificQuote from './screens/Quotes/SpecificQuote'
 import TabsNavigator from './TabsNavigator'
 const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)
 const Stack = createMyNavigator()
@@ -112,6 +113,14 @@ export default function MainNavigation() {
         <Stack.Screen
           name="EditQuoteScreen"
           getComponent={() => EditQuote}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="SpecificQuoteScreen"
+          getComponent={() => SpecificQuote}
           options={{
             headerShown: false,
           }}
