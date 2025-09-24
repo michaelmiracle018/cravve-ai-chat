@@ -10,6 +10,7 @@ import Languagues from './screens/Profile/Languagues'
 import PrivacyAndPolicy from './screens/Profile/PrivacyAndPolicy'
 import TermsAndCondition from './screens/Profile/TermsAndCondition'
 import UpdatePin from './screens/Profile/UpdatePin'
+import AutomaticQuote from './screens/Quotes/AutomaticQuote'
 import CreateQuote from './screens/Quotes/CreateQuote'
 import EditQuote from './screens/Quotes/EditQuote'
 import SpecificQuote from './screens/Quotes/SpecificQuote'
@@ -121,6 +122,14 @@ export default function MainNavigation() {
         <Stack.Screen
           name="SpecificQuoteScreen"
           getComponent={() => SpecificQuote}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="AutomaticQuoteScreen"
+          getComponent={() => AutomaticQuote}
           options={{
             headerShown: false,
           }}

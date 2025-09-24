@@ -20,6 +20,7 @@ export type CommonNavigatorParams = {
   CreateQuoteScreen: undefined
   EditQuoteScreen: undefined
   SpecificQuoteScreen: undefined
+  AutomaticQuoteScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

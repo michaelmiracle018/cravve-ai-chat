@@ -28,7 +28,7 @@ export default function MarketHeader() {
             a.pb_sm,
           ]}>
           <Button
-            style={[{backgroundColor: t.palette.contrast_50}]}
+            style={[{backgroundColor: t.palette.contrast_25}]}
             size="small"
             color="secondary"
             label={_(msg`customer care`)}
@@ -41,7 +41,7 @@ export default function MarketHeader() {
             />
           </Button>
           <Button
-            style={[{backgroundColor: t.palette.contrast_50}]}
+            style={[{backgroundColor: t.palette.contrast_25}]}
             testID="profileHeaderDropdownBtn"
             label={_(msg`More options`)}
             hitSlop={HITSLOP_20}

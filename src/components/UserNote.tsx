@@ -16,7 +16,7 @@ export default function UserNote({children, containerStyle}: Props) {
     <View style={[containerStyle]}>
       <Text>
         <AntDesign
-          name="checkcircleo"
+          name="check-circle"
           size={14}
           style={[{color: t.palette.primary_600}]}
         />{' '}

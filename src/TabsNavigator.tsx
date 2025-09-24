@@ -9,6 +9,7 @@ import {type TabsParamList} from './lib/routes/types'
 import MarketScreen from './screens/Market'
 import QuickTrade from './screens/QuickTrade'
 import Quotes from './screens/Quotes'
+import Wallet from './screens/Wallet'
 
 // import Colors from '~/constants/Colors'
 // import {Icons} from '~/constants/icons'
@@ -119,6 +120,22 @@ export default function TabsNavigator() {
           }}
         />
       )}
+
+      <Tab.Screen
+        name="Wallet"
+        getComponent={() => Wallet}
+        options={{
+          tabBarIcon: ({focused}) => (
+            <View>
+              <Entypo
+                name="wallet"
+                size={focused ? 19 : 22}
+                color={focused ? t.palette.primary_500 : t.palette.contrast_300}
+              />
+            </View>
+          ),
+        }}
+      />
       {/* 
 
       <Tab.Screen
@@ -154,21 +171,7 @@ export default function TabsNavigator() {
           ),
         }}
       />
-      <Tab.Screen
-        name="Wallet"
-        getComponent={() => AccountBalanceScreen}
-        options={{
-          tabBarIcon: ({focused}) => (
-            <View>
-              <Entypo
-                name="wallet"
-                size={focused ? 19 : 22}
-                color={focused ? '#3C50E0' : Colors.gray}
-              />
-            </View>
-          ),
-        }}
-      /> */}
+      */}
     </Tab.Navigator>
   )
 }

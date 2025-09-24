@@ -137,12 +137,12 @@ export function useSharedInputStyles() {
 
 export type InputProps = Omit<TextInputProps, 'value' | 'onChangeText'> & {
   label: string
-  /**
-   * @deprecated Controlled inputs are *strongly* discouraged. Use `defaultValue` instead where possible.
-   *
-   * See https://github.com/facebook/react-native-website/pull/4247
-   */
-  value?: string
+  // /**
+  //  * @deprecated Controlled inputs are *strongly* discouraged. Use `defaultValue` instead where possible.
+  //  *
+  //  * See https://github.com/facebook/react-native-website/pull/4247
+  //  */
+  value?: string | undefined
   onChangeText?: (value: string) => void
   isInvalid?: boolean
   inputRef?: React.RefObject<TextInput> | React.ForwardedRef<TextInput>

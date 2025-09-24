@@ -52,7 +52,7 @@ export default function Quotes() {
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <View style={[a.px_md, a.justify_end, a.align_end, a.mb_md]}>
         <Button
-          style={[{backgroundColor: t.palette.contrast_50}, a.gap_sm]}
+          style={[{backgroundColor: t.palette.contrast_25}, a.gap_sm]}
           testID="profileHeaderDropdownBtn"
           label={_(msg`More options`)}
           hitSlop={HITSLOP_20}

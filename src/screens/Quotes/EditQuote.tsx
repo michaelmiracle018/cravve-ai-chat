@@ -203,7 +203,7 @@ export default function EditQuote() {
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}

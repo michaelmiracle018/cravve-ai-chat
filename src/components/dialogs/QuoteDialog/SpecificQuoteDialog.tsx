@@ -2,7 +2,9 @@ import {useCallback, useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
@@ -20,6 +22,7 @@ export default function SpecificQuoteDialog({dialogControl}: Props) {
   const t = useTheme()
   const {_} = useLingui()
   const [isChecked, setIsChecked] = useState(false)
+  const navigation = useNavigation<NavigationProp>()
 
   const onToggleOptOut = useCallback(() => {
     setIsChecked(!isChecked)
@@ -84,9 +87,12 @@ export default function SpecificQuoteDialog({dialogControl}: Props) {
           <View>
             <Button
               style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
-              testID="Check Update"
-              label={_(msg`Check Update`)}
-              onPress={() => {}}>
+              testID="Edit fx quote"
+              label={_(msg`Edit fx quote`)}
+              onPress={() => {
+                dialogControl.close()
+                navigation.navigate('EditQuoteScreen')
+              }}>
               <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                 <View
                   style={[
@@ -114,9 +120,12 @@ export default function SpecificQuoteDialog({dialogControl}: Props) {
           <View>
             <Button
               style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
-              testID="Check Update"
-              label={_(msg`Check Update`)}
-              onPress={() => {}}>
+              testID="Set automatic quote"
+              label={_(msg`Set automatic quote`)}
+              onPress={() => {
+                dialogControl.close()
+                navigation.navigate('AutomaticQuoteScreen')
+              }}>
               <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                 <View
                   style={[
@@ -144,8 +153,8 @@ export default function SpecificQuoteDialog({dialogControl}: Props) {
           <View>
             <Button
               style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
-              testID="Check Update"
-              label={_(msg`Check Update`)}
+              testID="Cancel automatic quote"
+              label={_(msg`Cancel automatic quote`)}
               onPress={() => {}}>
               <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                 <View
@@ -174,8 +183,8 @@ export default function SpecificQuoteDialog({dialogControl}: Props) {
           <View>
             <Button
               style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
-              testID="Check Update"
-              label={_(msg`Check Update`)}
+              testID="Delete fx quote"
+              label={_(msg`Delete fx quote`)}
               onPress={() => {}}>
               <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                 <View

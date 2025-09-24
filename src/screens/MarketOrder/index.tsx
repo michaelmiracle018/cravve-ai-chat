@@ -64,7 +64,7 @@ export default function MarketOrder() {
         <Layout.Header.Slot />
       </Layout.Header.Outer>
       <Layout.Content keyboardShouldPersistTaps="handled">
-        <View style={[a.px_md, a.mt_5xl]}>
+        <View style={[a.px_lg, a.mt_5xl]}>
           <View
             style={[
               a.border,
