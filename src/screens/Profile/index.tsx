@@ -19,8 +19,8 @@ import {Feather, MaterialIcons} from '#/constants/icons'
 
 export default function ProfileScreen() {
   const t = useTheme()
-  const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
+  const navigation = useNavigation<NavigationProp>()
   const [isChecked, setIsChecked] = useState(false)
   const signOutPromptControl = Prompt.usePromptControl()
   const clearCachePromptControl = Prompt.usePromptControl()

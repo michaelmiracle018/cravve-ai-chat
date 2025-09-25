@@ -15,8 +15,8 @@ export default function RenderFooter() {
         style={[
           a.w_full,
           a.py_5xl,
-          a.border_t,
-          t.atoms.border_contrast_medium,
+          // a.border_t,
+          // t.atoms.border_contrast_medium,
         ]}>
         <Text
           style={[

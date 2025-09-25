@@ -18,10 +18,12 @@ export function LoadLatestBtn({
   onPress,
   label,
   showIndicator,
+  additionalBottomInset = 95,
 }: {
   onPress: () => void
   label: string
   showIndicator: boolean
+  additionalBottomInset?: number
 }) {
   // const {hasSession} = useSession()
   const {isDesktop, isTablet} = useWebMediaQueries()
@@ -44,7 +46,7 @@ export function LoadLatestBtn({
 
   const bottomPosition = isTablet
     ? {bottom: 100}
-    : {bottom: clamp(insets.bottom, 15, 60) + 95}
+    : {bottom: clamp(insets.bottom, 15, 60) + additionalBottomInset}
 
   return (
     <Animated.View

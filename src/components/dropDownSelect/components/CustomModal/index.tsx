@@ -2,12 +2,12 @@ import {type PropsWithChildren, type ReactElement} from 'react'
 import {
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   StyleSheet,
   TouchableOpacity,
   TouchableWithoutFeedback,
 } from 'react-native'
 import Modal from 'react-native-modal'
+import {SafeAreaView} from 'react-native-safe-area-context'
 
 import {useTheme} from '#/alf'
 import type BaseModalProps from '#/types/modalTypes'

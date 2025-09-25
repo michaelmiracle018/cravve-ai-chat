@@ -53,7 +53,7 @@ export default function Wallet() {
     scrollToTop()
   }, [scrollToTop])
 
-  const data = Array.from({length: 7}, (_, i) => ({
+  const data = Array.from({length: 5}, (_, i) => ({
     id: i.toString(),
     title: `Item ${i + 1}`,
   }))
@@ -69,7 +69,9 @@ export default function Wallet() {
               size="small"
               label={_(msg`View More`)}
               style={[{backgroundColor: t.palette.primary_25}, a.rounded_full]}
-              onPress={() => {}}>
+              onPress={() => {
+                navigation.navigate('TransactionHistoryScreen')
+              }}>
               <ButtonText style={[{color: t.palette.primary_600}, a.text_md]}>
                 <Trans>View more</Trans>
               </ButtonText>
@@ -146,8 +148,8 @@ export default function Wallet() {
               a.rounded_full,
               {
                 backgroundColor: t.palette.contrast_25,
-                width: 45,
-                height: 45,
+                width: 40,
+                height: 40,
               },
             ]}
             testID=""
@@ -158,7 +160,7 @@ export default function Wallet() {
             onPress={() => navigation.navigate('Examples')}>
             <MaterialIcons
               name="payments"
-              size={24}
+              size={20}
               style={[{color: t.palette.contrast_900}]}
             />
           </Button>
@@ -311,7 +313,7 @@ export default function Wallet() {
             // progressViewOffset={progressViewOffset}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
-              minHeight: Dimensions.get('window').height * 2,
+              minHeight: Dimensions.get('window').height * 1.7,
             }}
             onScrolledDownChange={setIsScrolledDown}
             // onEndReached={onEndReached}

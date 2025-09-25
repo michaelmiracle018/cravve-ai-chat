@@ -33,6 +33,7 @@ import {Provider as StarterPackProvider} from '#/state/shell/starter-pack'
 import {Shell} from '#/view/shell'
 import {Provider as MarketStateProvider} from '#/screens/Market/context/marketContext/index'
 import {Provider as QuoteStateProvider} from '#/screens/Quotes/context/quoteTabContext/index'
+import {Provider as TransactionsHistory} from '#/screens/Wallet/context/transactionHistoryContext/index'
 import {ThemeProvider as Alf} from '#/alf'
 import {useColorModeTheme} from '#/alf/util/useColorModeTheme'
 import {Provider as ContextMenuProvider} from '#/components/ContextMenu'
@@ -120,12 +121,14 @@ function App() {
                         <BottomSheetProvider>
                           <MarketStateProvider>
                             <QuoteStateProvider>
-                              <StarterPackProvider>
-                                <SafeAreaProvider
-                                  initialMetrics={initialWindowMetrics}>
-                                  <InnerApp />
-                                </SafeAreaProvider>
-                              </StarterPackProvider>
+                              <TransactionsHistory>
+                                <StarterPackProvider>
+                                  <SafeAreaProvider
+                                    initialMetrics={initialWindowMetrics}>
+                                    <InnerApp />
+                                  </SafeAreaProvider>
+                                </StarterPackProvider>
+                              </TransactionsHistory>
                             </QuoteStateProvider>
                           </MarketStateProvider>
                         </BottomSheetProvider>

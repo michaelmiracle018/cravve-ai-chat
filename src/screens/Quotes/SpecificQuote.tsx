@@ -65,11 +65,11 @@ export default function SpecificQuote() {
               <View style={[a.px_xs, a.py_md]}>
                 <View style={[a.flex_row, a.justify_between, a.align_center]}>
                   <View style={[a.flex_row, a.align_center, a.gap_sm, a.mt_sm]}>
-                    <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
-                    <Text style={[a.font_bold, a.text_lg]}>1000</Text>
-                    <Text style={[a.font_bold, a.text_lg]}>=</Text>
-                    <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
-                    <Text style={[a.font_bold, a.text_lg]}>8.5</Text>
+                    <Text style={[a.font_bold, a.text_md]}>NGN</Text>
+                    <Text style={[a.font_bold, a.text_md]}>1000</Text>
+                    <Text style={[a.font_bold, a.text_md]}>=</Text>
+                    <Text style={[a.font_bold, a.text_md]}>GHS</Text>
+                    <Text style={[a.font_bold, a.text_md]}>8.5</Text>
                   </View>
                   <View>
                     <View
@@ -85,6 +85,7 @@ export default function SpecificQuote() {
                       ]}>
                       <Text
                         style={[
+                          a.text_sm,
                           a.font_bold,
                           {
                             color: t.palette.white,

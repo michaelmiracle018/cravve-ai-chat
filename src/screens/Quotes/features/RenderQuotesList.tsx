@@ -30,13 +30,13 @@ export default function RenderQuotesList() {
         <View>
           <View style={[a.flex_row, a.align_center, a.justify_between]}>
             <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-              <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
+              <Text style={[a.font_bold, a.text_md]}>NGN</Text>
               <FontAwesome5
                 name="exchange-alt"
-                size={17}
+                size={15}
                 style={[{color: t.palette.contrast_900}]}
               />
-              <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
+              <Text style={[a.font_bold, a.text_md]}>GHS</Text>
             </View>
             <View
               style={[
@@ -51,6 +51,7 @@ export default function RenderQuotesList() {
               ]}>
               <Text
                 style={[
+                  a.text_sm,
                   a.font_bold,
                   {
                     color: t.palette.white,
@@ -61,11 +62,11 @@ export default function RenderQuotesList() {
             </View>
           </View>
           <View style={[a.flex_row, a.align_center, a.gap_sm, a.mt_sm]}>
-            <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
-            <Text style={[a.font_bold, a.text_lg]}>1000</Text>
-            <Text style={[a.font_bold, a.text_lg]}>=</Text>
-            <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
-            <Text style={[a.font_bold, a.text_lg]}>8.5</Text>
+            <Text style={[a.font_bold, a.text_md]}>NGN</Text>
+            <Text style={[a.font_bold, a.text_md]}>1000</Text>
+            <Text style={[a.font_bold, a.text_md]}>=</Text>
+            <Text style={[a.font_bold, a.text_md]}>GHS</Text>
+            <Text style={[a.font_bold, a.text_md]}>8.5</Text>
           </View>
           <View
             style={[a.flex_row, a.justify_between, a.align_center, a.mt_sm]}>

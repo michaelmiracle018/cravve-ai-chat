@@ -180,7 +180,7 @@ export function TitleText({
   return (
     <Text
       style={[
-        a.text_lg,
+        a.text_md,
         a.font_heavy,
         a.leading_tight,
         isIOS && align === 'platform' && a.text_center,

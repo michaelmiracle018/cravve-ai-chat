@@ -16,6 +16,7 @@ import * as TextField from '#/components/forms/TextField'
 import {PlusLarge_Stroke2_Corner0_Rounded} from '#/components/icons/Plus'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
+import {Loader} from '#/components/Loader'
 import {Skeleton} from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
 import {FontAwesome5} from '#/constants/icons'
@@ -499,6 +500,20 @@ export default function CreateQuote() {
                   {errors?.paymentMethod?.message}
                 </Text>
               )}
+            </View>
+            <View style={[a.mt_5xl]}>
+              <Button
+                style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
+                label="Login"
+                color="primary"
+                size="large"
+                disabled={false}
+                onPress={() => {}}>
+                <ButtonText>
+                  <Trans>Sign In</Trans>
+                </ButtonText>
+                {false && <ButtonIcon icon={Loader} />}
+              </Button>
             </View>
           </View>
         </KeyboardAvoidingView>

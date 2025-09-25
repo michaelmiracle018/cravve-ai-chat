@@ -21,6 +21,14 @@ export type CommonNavigatorParams = {
   EditQuoteScreen: undefined
   SpecificQuoteScreen: undefined
   AutomaticQuoteScreen: undefined
+  TransactionHistoryScreen: undefined
+  SingleTransactionScreen: undefined
+  MoveFundScreen: undefined
+  WithdrawalScreen: undefined
+  AddFundGHSScreen: undefined
+  AddFundNGNScreen: undefined
+  AddFundXOFMobileMoneyPageScreen: undefined
+  AddFundBankXOFScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

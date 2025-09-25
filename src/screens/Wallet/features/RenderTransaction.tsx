@@ -1,7 +1,9 @@
 import {TouchableOpacity, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import FormattedDate from '#/components/FormattedDate'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
@@ -11,24 +13,27 @@ import {addCommas} from '#/utils/addCommas'
 import TransactionHistoryTextInfo from './TransactionHistoryTextInfo'
 
 export default function RenderTransaction() {
+  const navigation = useNavigation<NavigationProp>()
+
   const t = useTheme()
   const {_} = useLingui()
 
   const status = 'PROCESSING'
   return (
     <TouchableOpacity
+      onPress={() => navigation.navigate('SingleTransactionScreen')}
       accessibilityRole="button"
-      style={[a.px_lg]}
+      style={[a.px_lg, a.mt_sm]}
       activeOpacity={1}>
       <View>
         <View style={[a.flex_row, a.justify_between, a.align_center]}>
           <View>
-            <Text style={[a.font_bold, a.text_md]}>{'DEBIT'}</Text>
+            <Text style={[a.text_md]}>{'DEBIT'}</Text>
           </View>
           <View style={[a.flex_row, a.align_center]}>
             <Text
               style={[
-                a.font_bold,
+                a.font_medium,
                 a.text_md,
                 {
                   color:
@@ -91,7 +96,7 @@ export default function RenderTransaction() {
 
         <View
           style={[
-            a.my_md,
+            a.my_sm,
             a.border_b,
             a.rounded_xs,
             a.flex_1,

@@ -14,6 +14,14 @@ import AutomaticQuote from './screens/Quotes/AutomaticQuote'
 import CreateQuote from './screens/Quotes/CreateQuote'
 import EditQuote from './screens/Quotes/EditQuote'
 import SpecificQuote from './screens/Quotes/SpecificQuote'
+import AddFundBankXOF from './screens/Wallet/AddFundBankXOF'
+import AddFundGHS from './screens/Wallet/AddFundGHS'
+import AddFundNGN from './screens/Wallet/AddFundNGN'
+import AddFundXOFMobileMoneyPage from './screens/Wallet/AddFundXOFMobileMoneyPage'
+import MoveFunds from './screens/Wallet/MoveFunds'
+import SingleTransaction from './screens/Wallet/SingleTransaction'
+import TransactionHistory from './screens/Wallet/TransactionHistory'
+import WithdrawalScreen from './screens/Wallet/WithdrawalScreen'
 import TabsNavigator from './TabsNavigator'
 const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)
 const Stack = createMyNavigator()
@@ -130,6 +138,70 @@ export default function MainNavigation() {
         <Stack.Screen
           name="AutomaticQuoteScreen"
           getComponent={() => AutomaticQuote}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="TransactionHistoryScreen"
+          getComponent={() => TransactionHistory}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="SingleTransactionScreen"
+          getComponent={() => SingleTransaction}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="MoveFundScreen"
+          getComponent={() => MoveFunds}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="WithdrawalScreen"
+          getComponent={() => WithdrawalScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="AddFundGHSScreen"
+          getComponent={() => AddFundGHS}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="AddFundNGNScreen"
+          getComponent={() => AddFundNGN}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="AddFundXOFMobileMoneyPageScreen"
+          getComponent={() => AddFundXOFMobileMoneyPage}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="AddFundBankXOFScreen"
+          getComponent={() => AddFundBankXOF}
           options={{
             headerShown: false,
           }}

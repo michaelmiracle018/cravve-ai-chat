@@ -21,7 +21,7 @@ export default function TransactionHistoryTextInfo({
   text?: number | string | any
   title?: string
   withCurrency?: boolean
-  style?: ViewStyle
+  style?: ViewStyle | any
   canCopyText?: boolean
   isTruncate?: boolean
 }) {

@@ -93,8 +93,8 @@ const OrderMessagePendingSign = () => {
         }}>
         <MaterialIcons
           name="pending"
-          size={24}
-          style={[{color: t.palette.white}]}
+          size={20}
+          style={[{color: t.palette.warning_100}]}
         />
       </View>
     </View>
