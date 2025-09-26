@@ -261,7 +261,7 @@ export default function CreateQuote() {
                 a.border_b,
                 a.rounded_xs,
                 a.flex_1,
-                {borderColor: t.palette.contrast_100, borderWidth: 2},
+                {borderColor: t.palette.contrast_25, borderWidth: 2},
               ]}
             />
 
@@ -404,7 +404,7 @@ export default function CreateQuote() {
                 a.border_b,
                 a.rounded_xs,
                 a.flex_1,
-                {borderColor: t.palette.contrast_100, borderWidth: 2},
+                {borderColor: t.palette.contrast_25, borderWidth: 2},
               ]}
             />
 

@@ -1,1 +1,175 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
+
+
+  {/* {activeStep === paymentFormSteps.length - 2 && (
+                <ScreenTransition>
+                  <View style={[a.mt_4xl]}>
+                    <Controller
+                      control={control}
+                      rules={{
+                        required: _(msg`This field is required.`),
+                      }}
+                      render={({field: {onChange, value}}: any) => {
+                        return (
+                          <DropdownSelect
+                            label={_(msg`Payment Type`)}
+                            selectedValue={value}
+                            onValueChange={(value: any) => {
+                              onChange(value)
+                            }}
+                            placeholder={_(msg`Select an option`)}
+                            canUnSelect={true}
+                            options={
+                              currencyInfo === 'XOF'
+                                ? paymentTypeForXOFCountries
+                                : []
+                              // paymentTypeState
+                            }
+                            dropdownStyle={{
+                              minWidth: 100,
+                              paddingLeft: 7,
+                            }}
+                            labelStyle={[
+                              a.text_sm,
+                              a.font_bold,
+                              t.atoms.text_contrast_medium,
+                              {
+                                paddingBottom: 7,
+                              },
+                            ]}
+                            dropdownIconStyle={{top: 15, right: 8}}
+                            primaryColor={t.palette.positive_300}
+                            // isSearchable
+                            placeholderStyle={[
+                              {
+                                color: t.palette.contrast_500,
+                              },
+                              a.text_lg,
+                            ]}
+                            ref={closeRefModal}
+                            modalOptionsContainerStyle={{maxHeight: '88%'}}
+                            listHeaderComponent={
+                              <DropDownHeader>
+                                <View style={[a.justify_end, a.align_end]}>
+                                  <Button
+                                    label={_(msg`Close`)}
+                                    onPress={() =>
+                                      closeRefModal.current?.close()
+                                    }
+                                    size="small"
+                                    color="secondary"
+                                    shape="round">
+                                    <ButtonIcon icon={CloseIcon} />
+                                  </Button>
+                                </View>
+                              </DropDownHeader>
+                            }
+                          />
+                        )
+                      }}
+                      name="paymentType"
+                    />
+                    {errors?.paymentType?.ref?.name === 'paymentType' && (
+                      <Text
+                        style={[
+                          a.text_sm,
+                          a.mt_xs,
+                          {color: t.palette.negative_500},
+                        ]}>
+                        {errors?.paymentType?.message}
+                      </Text>
+                    )}
+                  </View>
+                  {currencyInfo === 'XOF' && (
+                    <View style={[a.mt_4xl]}>
+                      <Controller
+                        control={control}
+                        rules={{
+                          required: _(msg`This field is required.`),
+                        }}
+                        render={({field: {onChange, value}}: any) => {
+                          return (
+                            <DropdownSelect
+                              label={_(msg`Country`)}
+                              selectedValue={value}
+                              onValueChange={(value: any) => {
+                                if (currencyInfo === 'XOF') {
+                                  selectXOFBankCode(value)
+                                } else {
+                                  selectXAFBankCode(value)
+                                }
+
+                                resetField('accountName', {
+                                  keepError: true,
+                                })
+
+                                onChange(value)
+                              }}
+                              placeholder={_(msg`Select an option`)}
+                              canUnSelect={true}
+                              options={
+                                currencyInfo === 'XOF'
+                                  ? paymentTypeForXOFCountries
+                                  : []
+                                // paymentTypeState
+                              }
+                              dropdownStyle={{
+                                minWidth: 100,
+                                paddingLeft: 7,
+                              }}
+                              labelStyle={[
+                                a.text_sm,
+                                a.font_bold,
+                                t.atoms.text_contrast_medium,
+                                {
+                                  paddingBottom: 7,
+                                },
+                              ]}
+                              dropdownIconStyle={{top: 15, right: 8}}
+                              primaryColor={t.palette.positive_300}
+                              // isSearchable
+                              placeholderStyle={[
+                                {
+                                  color: t.palette.contrast_500,
+                                },
+                                a.text_lg,
+                              ]}
+                              ref={closeRefModal}
+                              modalOptionsContainerStyle={{maxHeight: '88%'}}
+                              listHeaderComponent={
+                                <DropDownHeader>
+                                  <View style={[a.justify_end, a.align_end]}>
+                                    <Button
+                                      label={_(msg`Close`)}
+                                      onPress={() =>
+                                        closeRefModal.current?.close()
+                                      }
+                                      size="small"
+                                      color="secondary"
+                                      shape="round">
+                                      <ButtonIcon icon={CloseIcon} />
+                                    </Button>
+                                  </View>
+                                </DropDownHeader>
+                              }
+                            />
+                          )
+                        }}
+                        name="countryCFACode"
+                      />
+                      {errors?.countryCFACode?.ref?.name ===
+                        'countryCFACode' && (
+                        <Text
+                          style={[
+                            a.text_sm,
+                            a.mt_xs,
+                            {color: t.palette.negative_500},
+                          ]}>
+                          {errors?.countryCFACode?.message}
+                        </Text>
+                      )}
+                    </View>
+                  )}
+                </ScreenTransition>
+              )} */}

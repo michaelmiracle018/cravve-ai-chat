@@ -61,6 +61,7 @@ export function Outer({
         platform({
           native: [a.pb_xs, {minHeight: 48}],
         }),
+        // {borderColor: t.palette.contrast_25},
         t.atoms.border_contrast_low,
         gtMobile && [a.mx_auto, {maxWidth: 600}],
         !isWithinOffsetView && {

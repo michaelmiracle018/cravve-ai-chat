@@ -33,7 +33,7 @@ export default function VerifyNewDeviceLogin() {
           testID="signIn"
           behavior="padding"
           style={a.flex_1}>
-          <View style={[a.px_md, a.pb_2xl, a.w_full, a.mt_2xl]}>
+          <View style={[a.px_lg, a.pb_2xl, a.w_full, a.mt_2xl]}>
             <Text style={[a.text_3xl, a.font_bold]}>
               <Trans>Verify your device</Trans>
             </Text>

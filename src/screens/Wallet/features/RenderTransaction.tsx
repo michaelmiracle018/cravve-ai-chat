@@ -100,7 +100,7 @@ export default function RenderTransaction() {
             a.border_b,
             a.rounded_xs,
             a.flex_1,
-            {borderColor: t.palette.contrast_100, borderWidth: 1},
+            {borderColor: t.palette.contrast_25, borderWidth: 1},
           ]}
         />
       </View>

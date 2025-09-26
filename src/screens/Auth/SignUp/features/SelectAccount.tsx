@@ -45,7 +45,7 @@ export default function SelectAccount({
   return (
     <>
       <View>
-        <Text style={[a.text_2xl, a.mt_md, a.font_bold]}>
+        <Text style={[a.text_2xl, a.font_bold]}>
           <Trans>Choose an account type</Trans>
         </Text>
         {accountData.map(account => {

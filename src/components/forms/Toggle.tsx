@@ -288,13 +288,13 @@ export function createSharedToggleStyles({
 
   if (selected) {
     base.push({
-      backgroundColor: t.palette.primary_25,
-      borderColor: t.palette.primary_500,
+      backgroundColor: t.palette.positive_25,
+      borderColor: t.palette.positive_500,
     })
 
     if (hovered) {
       baseHover.push({
-        backgroundColor: t.palette.primary_100,
+        backgroundColor: t.palette.positive_100,
         borderColor: t.palette.primary_600,
       })
     }
@@ -404,7 +404,7 @@ export function Switch() {
           },
           selected
             ? {
-                backgroundColor: t.palette.primary_500,
+                backgroundColor: t.palette.positive_500,
                 alignSelf: 'flex-end',
               }
             : {
@@ -454,7 +454,7 @@ export function Radio() {
             {height: 16, width: 16},
             selected
               ? {
-                  backgroundColor: t.palette.primary_500,
+                  backgroundColor: t.palette.positive_500,
                 }
               : {},
             indicatorStyles,

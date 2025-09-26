@@ -84,7 +84,7 @@ export default function Wallet() {
             a.border_b,
             a.rounded_xs,
             a.flex_1,
-            {borderColor: t.palette.contrast_100, borderWidth: 1},
+            {borderColor: t.palette.contrast_25, borderWidth: 1},
           ]}
         />
       </View>
@@ -122,7 +122,7 @@ export default function Wallet() {
                     height: 35,
                   },
                 ]}
-                testID=""
+                testID="wallet"
                 label={_(msg`wallet`)}
                 hitSlop={HITSLOP_20}
                 color="secondary"
@@ -148,8 +148,8 @@ export default function Wallet() {
               a.rounded_full,
               {
                 backgroundColor: t.palette.contrast_25,
-                width: 40,
-                height: 40,
+                width: 43,
+                height: 43,
               },
             ]}
             testID=""
@@ -157,10 +157,10 @@ export default function Wallet() {
             hitSlop={HITSLOP_20}
             color="secondary"
             size="small"
-            onPress={() => navigation.navigate('Examples')}>
+            onPress={() => navigation.navigate('BeneficiaryAccountScreen')}>
             <MaterialIcons
               name="payments"
-              size={20}
+              size={18}
               style={[{color: t.palette.contrast_900}]}
             />
           </Button>

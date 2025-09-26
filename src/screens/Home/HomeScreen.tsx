@@ -41,7 +41,7 @@ export default function HomeScreen() {
       </View>
 
       {/* Bottom section */}
-      <View style={[a.px_md, a.pb_2xl, a.w_full]}>
+      <View style={[a.px_lg, a.pb_2xl, a.w_full]}>
         <Button
           style={[{backgroundColor: t.palette.primary_600}]}
           color="primary"

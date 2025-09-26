@@ -37,55 +37,55 @@ export default function TransactionHistoryTab() {
     },
   ]
   return (
-    <View style={[a.px_lg]}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        {transactionStatus.map(({id, title, select, transSelect}) => (
-          <Button
-            key={id}
-            style={[
-              a.mx_md,
-              a.px_md,
-              {
-                backgroundColor:
-                  select === selectedFilter
-                    ? t.palette.primary_600
-                    : t.palette.contrast_25,
-              },
-            ]}
-            label="transactionHistoryTab"
-            disabled={select === selectedFilter}
-            size="large"
-            onPress={() => {
-              setFilterTransactionsHistory(title)
-              setSelectedFilter(select)
-            }}>
-            <ButtonText
+    <>
+      <View style={[a.px_lg]}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          {transactionStatus.map(({id, title, select, transSelect}) => (
+            <Button
+              key={id}
               style={[
-                a.font_bold,
-                a.text_md,
+                a.mx_md,
+                a.px_md,
                 {
-                  color:
+                  backgroundColor:
                     select === selectedFilter
-                      ? t.palette.white
-                      : t.palette.contrast_900,
+                      ? t.palette.primary_600
+                      : t.palette.contrast_25,
                 },
-              ]}>
-              <Trans>{transSelect}</Trans>
-            </ButtonText>
-          </Button>
-        ))}
-      </ScrollView>
-
+              ]}
+              label="transactionHistoryTab"
+              disabled={select === selectedFilter}
+              size="large"
+              onPress={() => {
+                setFilterTransactionsHistory(title)
+                setSelectedFilter(select)
+              }}>
+              <ButtonText
+                style={[
+                  a.font_bold,
+                  a.text_md,
+                  {
+                    color:
+                      select === selectedFilter
+                        ? t.palette.white
+                        : t.palette.contrast_900,
+                  },
+                ]}>
+                <Trans>{transSelect}</Trans>
+              </ButtonText>
+            </Button>
+          ))}
+        </ScrollView>
+      </View>
       <View
         style={[
           a.mt_lg,
-          a.mb_sm,
           a.border_b,
           a.rounded_xs,
           a.flex_1,
-          {borderColor: t.palette.contrast_100, borderWidth: 1},
+          {borderColor: t.palette.contrast_25, borderWidth: 1},
         ]}
       />
-    </View>
+    </>
   )
 }

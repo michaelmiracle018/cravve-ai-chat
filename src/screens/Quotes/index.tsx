@@ -22,9 +22,9 @@ import RenderQuotesList from './features/RenderQuotesList'
 export default function Quotes() {
   const t = useTheme()
   const {_} = useLingui()
+  const navigation = useNavigation<NavigationProp>()
   const setMinimalShellMode = useSetMinimalShellMode()
 
-  const navigation = useNavigation<NavigationProp>()
   const scrollElRef = useRef<ListMethods>(null)
   const data = Array.from({length: 20}, (_, i) => ({
     id: i.toString(),
@@ -50,7 +50,7 @@ export default function Quotes() {
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <View style={[a.px_md, a.justify_end, a.align_end, a.mb_md]}>
+      <View style={[a.px_lg, a.justify_end, a.align_end, a.mb_md]}>
         <Button
           style={[{backgroundColor: t.palette.contrast_25}, a.gap_sm]}
           testID="profileHeaderDropdownBtn"
@@ -65,7 +65,7 @@ export default function Quotes() {
           <ButtonIcon icon={Plus} size="lg" />
         </Button>
       </View>
-      <View style={[a.px_md]}>
+      <View style={[a.px_lg]}>
         <List
           keyboardShouldPersistTaps="handled"
           testID={true ? `${'kkk'}-flatlist` : undefined}

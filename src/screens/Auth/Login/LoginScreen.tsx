@@ -55,7 +55,7 @@ export default function LoginScreen() {
           title={'Hello'}
           description={'Sign in with your email or phone number to continue.'}
           scrollable>
-          <View style={[a.px_md, a.pb_2xl, a.w_full]}>
+          <View style={[a.px_lg, a.pb_2xl, a.w_full]}>
             <Text style={[a.text_3xl, a.font_heavy]}>
               <Trans>Welcome</Trans>
             </Text>

@@ -28,7 +28,7 @@ import countriesJson from '../../../assets/countries/countries.json'
 import {createNGMFormSteps} from './data'
 
 export interface CreateNGNAccountProps {
-  id_country: any
+  id_country: string | any
   dob: any
   id_type:
     | 'passport'
@@ -88,7 +88,7 @@ export default function AddFundNGN() {
     resetField,
   } = useForm<CreateNGNAccountProps>({
     defaultValues: {
-      id_country: null,
+      id_country: '',
       id_number: '',
       id_type: '',
       bank_id_number: '',

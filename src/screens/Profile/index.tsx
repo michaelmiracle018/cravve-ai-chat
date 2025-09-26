@@ -326,6 +326,7 @@ export default function ProfileScreen() {
               </Text>
               <ButtonIcon icon={ChevronRightIcon} size="md" />
             </Button>
+            <Text style={[a.text_lg, a.font_bold]}>Version 1.15</Text>
           </View>
         </Layout.Content>
       </Layout.Screen>

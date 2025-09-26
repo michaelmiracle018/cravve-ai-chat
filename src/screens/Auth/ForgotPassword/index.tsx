@@ -81,7 +81,7 @@ export default function ForgotPasswordScreen() {
             title={'Hello'}
             description={'Sign in with your email or phone number to continue.'}
             scrollable> */}
-          <View style={[a.px_md, a.pb_2xl, a.w_full, a.mt_2xl]}>
+          <View style={[a.px_lg, a.pb_2xl, a.w_full, a.mt_2xl]}>
             <View style={[a.mb_lg]}>
               <Text
                 style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>

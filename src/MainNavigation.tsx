@@ -1,6 +1,8 @@
 import {createNavigatorFactory} from '@react-navigation/native'
 
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
+import BeneficiaryAccount from './screens/BeneficiaryAccount'
+import CreatBeneficiaryAccount from './screens/BeneficiaryAccount/CreatBeneficiaryAccount'
 import Examples from './screens/Examples'
 import MarketOrder from './screens/MarketOrder'
 import ProfileScreen from './screens/Profile'
@@ -219,6 +221,22 @@ export default function MainNavigation() {
         <Stack.Screen
           name="AddFundNGNInformationScreen"
           getComponent={() => AddFundNGNInformation}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="BeneficiaryAccountScreen"
+          getComponent={() => BeneficiaryAccount}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="CreatBeneficiaryAccountScreen"
+          getComponent={() => CreatBeneficiaryAccount}
           options={{
             headerShown: false,
           }}
