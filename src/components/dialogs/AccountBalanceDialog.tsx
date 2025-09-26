@@ -155,7 +155,7 @@ export default function AccountBalanceDialog({dialogControl}: Props) {
                 palette={t.palette}
                 testID={_(msg`Add Funds`)}
                 onPress={() => {
-                  navigation.navigate('AddFundNGNScreen')
+                  navigation.navigate('AddFundNGNInformationScreen')
                   dialogControl.close()
                 }}
               />
