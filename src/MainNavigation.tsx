@@ -16,7 +16,9 @@ import EditQuote from './screens/Quotes/EditQuote'
 import SpecificQuote from './screens/Quotes/SpecificQuote'
 import AddFundBankXOF from './screens/Wallet/AddFundBankXOF'
 import AddFundGHS from './screens/Wallet/AddFundGHS'
+import AddFundGHSOtp from './screens/Wallet/AddFundGHSOtp'
 import AddFundNGN from './screens/Wallet/AddFundNGN'
+import AddFundNGNInformation from './screens/Wallet/AddFundNGNInformation'
 import AddFundXOFMobileMoneyPage from './screens/Wallet/AddFundXOFMobileMoneyPage'
 import MoveFunds from './screens/Wallet/MoveFunds'
 import SingleTransaction from './screens/Wallet/SingleTransaction'
@@ -206,6 +208,22 @@ export default function MainNavigation() {
             headerShown: false,
           }}
         />
+        <Stack.Screen
+          name="AddFundGHSOtpScreen"
+          getComponent={() => AddFundGHSOtp}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="AddFundNGNInformationScreen"
+          getComponent={() => AddFundNGNInformation}
+          options={{
+            headerShown: false,
+          }}
+        />
+        {/*  */}
       </Stack.Navigator>
     </>
   )

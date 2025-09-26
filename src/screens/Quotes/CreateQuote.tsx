@@ -1,6 +1,7 @@
 // import {Text} from '#/components/Typography'
 import {useRef} from 'react'
-import {KeyboardAvoidingView, View} from 'react-native'
+import {View} from 'react-native'
+import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {Controller, useForm} from 'react-hook-form'

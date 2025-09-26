@@ -6,7 +6,7 @@ import {atoms as a, useTheme} from '#/alf'
 import {Text} from './Typography'
 
 interface Props {
-  containerStyle?: ViewStyle
+  containerStyle?: ViewStyle | any
   children: React.ReactNode
 }
 

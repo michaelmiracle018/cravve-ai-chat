@@ -123,7 +123,7 @@ export default function SignUpScreen() {
           testID="signIn"
           behavior="padding"
           style={a.flex_1}>
-          <View style={[a.px_md, a.pb_2xl, a.w_full]}>
+          <View style={[a.px_lg, a.pb_2xl]}>
             <View style={[a.mb_lg, a.mt_2xl]}>
               <Text
                 style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>

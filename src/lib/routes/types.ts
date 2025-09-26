@@ -24,11 +24,13 @@ export type CommonNavigatorParams = {
   TransactionHistoryScreen: undefined
   SingleTransactionScreen: undefined
   MoveFundScreen: undefined
-  WithdrawalScreen: undefined
+  WithdrawalScreen: {name: string}
   AddFundGHSScreen: undefined
   AddFundNGNScreen: undefined
   AddFundXOFMobileMoneyPageScreen: undefined
   AddFundBankXOFScreen: undefined
+  AddFundGHSOtpScreen: undefined
+  AddFundNGNInformationScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

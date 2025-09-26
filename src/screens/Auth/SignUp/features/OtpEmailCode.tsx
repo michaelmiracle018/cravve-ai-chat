@@ -38,10 +38,10 @@ export default function OtpEmailCode({
 
   return (
     <View>
-      <Text style={[a.font_bold, a.text_2xl, a.mb_md]}>
+      <Text style={[a.font_bold, a.text_xl, a.mb_md]}>
         <Trans>Verify your email</Trans>
       </Text>
-      <Text style={[a.text_lg]}>
+      <Text style={[a.text_md]}>
         <Trans>Please enter the 6-digits sent to</Trans>
       </Text>
       <Text

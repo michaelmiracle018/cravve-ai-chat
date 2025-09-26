@@ -116,8 +116,9 @@ export default function AccountBalanceDialog({dialogControl}: Props) {
                   testID="Edit fx quote"
                   label={_(msg`Edit fx quote`)}
                   onPress={() => {
+                    setShowAddFunds(false)
                     dialogControl.close()
-                    navigation.navigate('EditQuoteScreen')
+                    navigation.navigate('AddFundBankXOFScreen')
                   }}>
                   <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                     <Text style={[a.font_medium, a.text_md]}>
@@ -135,8 +136,9 @@ export default function AccountBalanceDialog({dialogControl}: Props) {
                   testID="Edit fx quote"
                   label={_(msg`Edit fx quote`)}
                   onPress={() => {
+                    setShowAddFunds(false)
                     dialogControl.close()
-                    navigation.navigate('EditQuoteScreen')
+                    navigation.navigate('AddFundXOFMobileMoneyPageScreen')
                   }}>
                   <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                     <Text style={[a.font_medium, a.text_md]}>
@@ -153,6 +155,7 @@ export default function AccountBalanceDialog({dialogControl}: Props) {
                 palette={t.palette}
                 testID={_(msg`Add Funds`)}
                 onPress={() => {
+                  navigation.navigate('AddFundNGNScreen')
                   dialogControl.close()
                 }}
               />
@@ -170,6 +173,10 @@ export default function AccountBalanceDialog({dialogControl}: Props) {
                 palette={t.palette}
                 testID={_(msg`Cash Out`)}
                 onPress={() => {
+                  navigation.navigate('WithdrawalScreen', {
+                    name: _(msg`Cash Out`),
+                  })
+
                   dialogControl.close()
                 }}
               />
@@ -187,6 +194,9 @@ export default function AccountBalanceDialog({dialogControl}: Props) {
                 palette={t.palette}
                 testID={_(msg`Send Money`)}
                 onPress={() => {
+                  navigation.navigate('WithdrawalScreen', {
+                    name: _(msg`Send Money`),
+                  })
                   dialogControl.close()
                 }}
               />

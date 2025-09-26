@@ -12,6 +12,7 @@ import {ModalsContainer} from '#/view/com/modals/Modal'
 import {ErrorBoundary} from '#/view/com/util/ErrorBoundary'
 import {atoms as a, useTheme} from '#/alf'
 import {setSystemUITheme} from '#/alf/util/systemUI'
+import {MagicModalPortal} from '#/components/magicModal'
 import {
   Outlet as PolicyUpdateOverlayPortalOutlet,
   usePolicyUpdateContext,
@@ -117,6 +118,7 @@ export function Shell() {
       />
       <AllNavigation>
         <ShellInner />
+        <MagicModalPortal />
       </AllNavigation>
     </View>
   )

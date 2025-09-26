@@ -213,7 +213,7 @@ export default function Wallet() {
                       </ButtonText>
                     </View>
                     <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                      <Text style={[a.text_2xl, a.font_heavy]}>
+                      <Text style={[a.text_xl, a.font_heavy]}>
                         {showBalance ? '0.00' : '****'}
                       </Text>
                       <Feather
@@ -241,7 +241,7 @@ export default function Wallet() {
                       </ButtonText>
                     </View>
                     <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                      <Text style={[a.text_2xl, a.font_heavy]}>
+                      <Text style={[a.text_xl, a.font_heavy]}>
                         {showBalance ? '0.00' : '****'}
                       </Text>
                       <Feather
@@ -269,7 +269,7 @@ export default function Wallet() {
                       </ButtonText>
                     </View>
                     <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                      <Text style={[a.text_2xl, a.font_heavy]}>
+                      <Text style={[a.text_xl, a.font_heavy]}>
                         {showBalance ? '0.00' : '****'}
                       </Text>
                       <Feather
