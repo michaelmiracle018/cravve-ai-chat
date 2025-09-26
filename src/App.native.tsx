@@ -7,6 +7,7 @@ import {
   initialWindowMetrics,
   SafeAreaProvider,
 } from 'react-native-safe-area-context'
+import {enableFreeze} from 'react-native-screens'
 import * as ScreenOrientation from 'expo-screen-orientation'
 import * as SplashScreen from 'expo-splash-screen'
 import * as SystemUI from 'expo-system-ui'
@@ -24,7 +25,7 @@ import {Provider as A11yProvider} from '#/state/a11y'
 import {Provider as DialogStateProvider} from '#/state/dialogs'
 import {GlobalGestureEventsProvider} from '#/state/global-gesture-events'
 import {Provider as InvitesStateProvider} from '#/state/invites'
-import {Provider as LightboxStateProvider} from '#/state/lightbox'
+// import {Provider as LightboxStateProvider} from '#/state/lightbox'
 import {Provider as ModalStateProvider} from '#/state/modals'
 import {init as initPersistedState} from '#/state/persisted'
 import {Provider as PrefsStateProvider} from '#/state/preferences'
@@ -36,7 +37,6 @@ import {Provider as QuoteStateProvider} from '#/screens/Quotes/context/quoteTabC
 import {Provider as TransactionsHistory} from '#/screens/Wallet/context/transactionHistoryContext/index'
 import {ThemeProvider as Alf} from '#/alf'
 import {useColorModeTheme} from '#/alf/util/useColorModeTheme'
-import {Provider as ContextMenuProvider} from '#/components/ContextMenu'
 import {Provider as PolicyUpdateOverlayProvider} from '#/components/PolicyUpdateOverlay'
 import {Provider as PortalProvider} from '#/components/Portal'
 import {ToastOutlet} from '#/components/Toast'
@@ -53,6 +53,8 @@ if (isAndroid) {
 }
 
 function InnerApp() {
+  enableFreeze(true)
+
   // const [isReady, setIsReady] = React.useState(false)
 
   const theme = useColorModeTheme()
@@ -61,30 +63,28 @@ function InnerApp() {
   return (
     <Alf theme={theme}>
       <ThemeProvider theme={theme}>
-        <ContextMenuProvider>
-          <Splash isReady={true}>
-            <RootSiblingParent>
-              <React.Fragment
-                // Resets the entire tree below when it changes:
-                key={'LLLL'}>
-                <QueryProvider currentDid={''}>
-                  <PolicyUpdateOverlayProvider>
-                    {/* LabelDefsProvider MUST come before ModerationOptsProvider */}
+        <Splash isReady={true}>
+          <RootSiblingParent>
+            <React.Fragment
+              // Resets the entire tree below when it changes:
+              key={'LLLL'}>
+              <QueryProvider currentDid={''}>
+                <PolicyUpdateOverlayProvider>
+                  {/* LabelDefsProvider MUST come before ModerationOptsProvider */}
 
-                    <HideBottomBarBorderProvider>
-                      <GestureHandlerRootView style={s.h100pct}>
-                        <GlobalGestureEventsProvider>
-                          <Shell />
-                          <ToastOutlet />
-                        </GlobalGestureEventsProvider>
-                      </GestureHandlerRootView>
-                    </HideBottomBarBorderProvider>
-                  </PolicyUpdateOverlayProvider>
-                </QueryProvider>
-              </React.Fragment>
-            </RootSiblingParent>
-          </Splash>
-        </ContextMenuProvider>
+                  <HideBottomBarBorderProvider>
+                    <GestureHandlerRootView style={s.h100pct}>
+                      <GlobalGestureEventsProvider>
+                        <Shell />
+                        <ToastOutlet />
+                      </GlobalGestureEventsProvider>
+                    </GestureHandlerRootView>
+                  </HideBottomBarBorderProvider>
+                </PolicyUpdateOverlayProvider>
+              </QueryProvider>
+            </React.Fragment>
+          </RootSiblingParent>
+        </Splash>
       </ThemeProvider>
     </Alf>
   )
@@ -114,24 +114,22 @@ function App() {
               <InvitesStateProvider>
                 <ModalStateProvider>
                   <DialogStateProvider>
-                    <LightboxStateProvider>
-                      <PortalProvider>
-                        <BottomSheetProvider>
-                          <MarketStateProvider>
-                            <QuoteStateProvider>
-                              <TransactionsHistory>
-                                <StarterPackProvider>
-                                  <SafeAreaProvider
-                                    initialMetrics={initialWindowMetrics}>
-                                    <InnerApp />
-                                  </SafeAreaProvider>
-                                </StarterPackProvider>
-                              </TransactionsHistory>
-                            </QuoteStateProvider>
-                          </MarketStateProvider>
-                        </BottomSheetProvider>
-                      </PortalProvider>
-                    </LightboxStateProvider>
+                    <PortalProvider>
+                      <BottomSheetProvider>
+                        <MarketStateProvider>
+                          <QuoteStateProvider>
+                            <TransactionsHistory>
+                              <StarterPackProvider>
+                                <SafeAreaProvider
+                                  initialMetrics={initialWindowMetrics}>
+                                  <InnerApp />
+                                </SafeAreaProvider>
+                              </StarterPackProvider>
+                            </TransactionsHistory>
+                          </QuoteStateProvider>
+                        </MarketStateProvider>
+                      </BottomSheetProvider>
+                    </PortalProvider>
                   </DialogStateProvider>
                 </ModalStateProvider>
               </InvitesStateProvider>

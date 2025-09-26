@@ -18,10 +18,10 @@ import {
   usePolicyUpdateContext,
 } from '#/components/PolicyUpdateOverlay'
 import {Outlet as PortalOutlet} from '#/components/Portal'
-import Navigation from '#/Navigation'
 import {BottomSheetOutlet} from '../../../modules/bottom-sheet'
 import {updateActiveViewAsync} from '../../../modules/expo-bluesky-swiss-army/src/VisibilityView'
 import AllNavigation from './AllNavigation'
+import Navigation from './Navigation'
 
 function ShellInner() {
   const insets = useSafeAreaInsets()

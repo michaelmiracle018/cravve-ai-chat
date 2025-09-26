@@ -2,13 +2,12 @@ import {Linking} from 'react-native'
 import {useCameraPermissions as useExpoCameraPermissions} from 'expo-camera'
 import * as MediaLibrary from 'expo-media-library'
 
-import {isWeb} from '#/platform/detection'
 import {Alert} from '#/view/com/util/Alert'
 
 const openPermissionAlert = (perm: string) => {
   Alert.alert(
     'Permission needed',
-    `Bluesky does not have permission to access your ${perm}.`,
+    `SendAfrika does not have permission to access your ${perm}.`,
     [
       {
         text: 'Cancel',
@@ -26,9 +25,6 @@ export function usePhotoLibraryPermission() {
   const requestPhotoAccessIfNeeded = async () => {
     // On the, we use <input type="file"> to produce a filepicker
     // This does not need any permission granting.
-    if (isWeb) {
-      return true
-    }
 
     if (res?.granted) {
       return true
@@ -55,9 +51,6 @@ export function useVideoLibraryPermission() {
   const requestVideoAccessIfNeeded = async () => {
     // On the, we use <input type="file"> to produce a filepicker
     // This does not need any permission granting.
-    if (isWeb) {
-      return true
-    }
 
     if (res?.granted) {
       return true
