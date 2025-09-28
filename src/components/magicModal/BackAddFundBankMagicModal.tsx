@@ -1,5 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback} from 'react'
 import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
 import {useNavigation} from '@react-navigation/native'
@@ -16,10 +14,6 @@ export default function BackAddFundBankMagicModal() {
   const t = useTheme()
   const {hide} = useMagicModal()
   const navigation = useNavigation<NavigationProp>()
-  const onPressBack = useCallback(() => {
-    hide()
-    navigation.goBack()
-  }, [navigation])
 
   return (
     <MagicModalInner>
@@ -41,7 +35,10 @@ export default function BackAddFundBankMagicModal() {
           color="primary"
           size="large"
           disabled={false}
-          onPress={onPressBack}>
+          onPress={() => {
+            hide()
+            navigation.goBack()
+          }}>
           <ButtonText>
             <Trans>Close</Trans>
           </ButtonText>

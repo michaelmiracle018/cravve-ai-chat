@@ -33,6 +33,7 @@ export type CommonNavigatorParams = {
   AddFundNGNInformationScreen: undefined
   BeneficiaryAccountScreen: undefined
   CreatBeneficiaryAccountScreen: undefined
+  OrdersScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

@@ -42,7 +42,7 @@ export default function ProfileScreen() {
           <Layout.Header.Slot />
         </Layout.Header.Outer>
         <Layout.Content keyboardShouldPersistTaps="handled">
-          <View style={[a.px_md, a.mt_2xl]}>
+          <View style={[a.px_lg, a.mt_2xl]}>
             <View>
               <View style={[a.justify_center, a.align_center]}>
                 <View

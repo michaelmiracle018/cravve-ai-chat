@@ -1,5 +1,3 @@
-import {type Did} from '@atproto/api'
-
 import packageJson from '#/../package.json'
 
 /**
@@ -65,8 +63,6 @@ export const LOG_DEBUG: string = process.env.EXPO_PUBLIC_LOG_DEBUG || ''
 /**
  * The DID of the chat service to proxy to
  */
-export const CHAT_PROXY_DID: Did =
-  process.env.EXPO_PUBLIC_CHAT_PROXY_DID || 'did:web:api.bsky.chat'
 
 /**
  * Sentry DSN for telemetry

@@ -30,11 +30,7 @@ export default function TransactionHistory() {
   const transactionTypeDialogControl = Dialog.useDialogControl()
 
   const navigation = useNavigation<NavigationProp>()
-  const onPressBack = useCallback(() => {
-    if (navigation.canGoBack()) {
-      navigation.goBack()
-    }
-  }, [navigation])
+
   const t = useTheme()
   const {_} = useLingui()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
@@ -87,7 +83,9 @@ export default function TransactionHistory() {
                 variant="ghost"
                 color="secondary"
                 shape="square"
-                onPress={onPressBack}
+                onPress={() => {
+                  navigation.goBack()
+                }}
                 hitSlop={HITSLOP_30}
                 style={[
                   {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},

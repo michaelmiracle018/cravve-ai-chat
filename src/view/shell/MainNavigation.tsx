@@ -4,6 +4,7 @@ import BeneficiaryAccount from '#/screens/BeneficiaryAccount'
 import CreatBeneficiaryAccount from '#/screens/BeneficiaryAccount/CreatBeneficiaryAccount'
 import Examples from '#/screens/Examples'
 import MarketOrder from '#/screens/MarketOrder'
+import Orders from '#/screens/Orders'
 import ProfileScreen from '#/screens/Profile'
 import Appearance from '#/screens/Profile/Appearance'
 import ChangePassword from '#/screens/Profile/ChangePassword'
@@ -238,6 +239,13 @@ export default function MainNavigation() {
         <Stack.Screen
           name="CreatBeneficiaryAccountScreen"
           getComponent={() => CreatBeneficiaryAccount}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="OrdersScreen"
+          getComponent={() => Orders}
           options={{
             headerShown: false,
           }}

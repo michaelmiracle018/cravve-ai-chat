@@ -7,7 +7,7 @@ import {
   initialWindowMetrics,
   SafeAreaProvider,
 } from 'react-native-safe-area-context'
-import {enableFreeze} from 'react-native-screens'
+// import {enableFreeze} from 'react-native-screens'
 import * as ScreenOrientation from 'expo-screen-orientation'
 import * as SplashScreen from 'expo-splash-screen'
 import * as SystemUI from 'expo-system-ui'
@@ -33,6 +33,7 @@ import {Provider as ShellStateProvider} from '#/state/shell'
 import {Provider as StarterPackProvider} from '#/state/shell/starter-pack'
 import {Shell} from '#/view/shell'
 import {Provider as MarketStateProvider} from '#/screens/Market/context/marketContext/index'
+import {Provider as OrderHistoryContext} from '#/screens/Orders/context/orderHistoryContext/index'
 import {Provider as QuoteStateProvider} from '#/screens/Quotes/context/quoteTabContext/index'
 import {Provider as TransactionsHistory} from '#/screens/Wallet/context/transactionHistoryContext/index'
 import {ThemeProvider as Alf} from '#/alf'
@@ -53,8 +54,6 @@ if (isAndroid) {
 }
 
 function InnerApp() {
-  enableFreeze(true)
-
   // const [isReady, setIsReady] = React.useState(false)
 
   const theme = useColorModeTheme()
@@ -119,12 +118,14 @@ function App() {
                         <MarketStateProvider>
                           <QuoteStateProvider>
                             <TransactionsHistory>
-                              <StarterPackProvider>
-                                <SafeAreaProvider
-                                  initialMetrics={initialWindowMetrics}>
-                                  <InnerApp />
-                                </SafeAreaProvider>
-                              </StarterPackProvider>
+                              <OrderHistoryContext>
+                                <StarterPackProvider>
+                                  <SafeAreaProvider
+                                    initialMetrics={initialWindowMetrics}>
+                                    <InnerApp />
+                                  </SafeAreaProvider>
+                                </StarterPackProvider>
+                              </OrderHistoryContext>
                             </TransactionsHistory>
                           </QuoteStateProvider>
                         </MarketStateProvider>

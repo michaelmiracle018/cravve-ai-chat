@@ -13,7 +13,7 @@ import {normalizeData} from './util'
 export type {PersistedAccount, Schema} from '#/state/persisted/schema'
 export {defaults} from '#/state/persisted/schema'
 
-const BSKY_STORAGE = 'BSKY_STORAGE'
+const BSKY_STORAGE = 'SEND_AFRIKA_LIMITED'
 
 let _state: Schema = defaults
 
