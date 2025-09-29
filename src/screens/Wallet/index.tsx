@@ -10,8 +10,6 @@ import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {useTheme} from '#/alf'
 // import {Loader} from '#/components/Loader'
-import * as Dialog from '#/components/Dialog'
-import AccountBalanceDialog from '#/components/dialogs/AccountBalanceDialog'
 // import withdrawalCountriesJson from '../../../assets/countries/withdrawalCountries.json'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import * as Layout from '#/components/Layout'
@@ -20,7 +18,6 @@ import AccountBalance from './features/AccountBalance'
 import RenderTransactionNew from './features/RenderTransactionNew'
 
 export default function Wallet() {
-  const accountBalanceDialogControl = Dialog.useDialogControl()
   const t = useTheme()
   const {_} = useLingui()
 
@@ -103,7 +100,6 @@ export default function Wallet() {
           )}
         </View>
       </Layout.Screen>
-      <AccountBalanceDialog dialogControl={accountBalanceDialogControl} />
     </>
   )
 }

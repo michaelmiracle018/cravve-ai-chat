@@ -17,6 +17,14 @@ import * as Prompt from '#/components/Prompt'
 import {Text} from '#/components/Typography'
 import {Feather, MaterialIcons} from '#/constants/icons'
 
+interface SettingsButtonProps {
+  testID?: string
+  label: string | React.ReactNode
+  onPress: () => void
+  leadingIcon?: React.ReactNode
+  trailingIcon?: React.ReactNode
+}
+
 export default function ProfileScreen() {
   const t = useTheme()
   const {_} = useLingui()
@@ -119,120 +127,87 @@ export default function ProfileScreen() {
             />
             <View style={[a.px_lg, a.mt_xl]}>
               <View>
-                <Button
-                  style={[
-                    a.justify_between,
-                    a.flex_row,
-                    a.align_center,
-                    a.mb_3xl,
-                    a.mt_sm,
-                  ]}
-                  testID="change password"
-                  label={_(msg`Change Password`)}
-                  onPress={() => navigation.navigate('ChangePasswordScreen')}>
-                  <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                <ProfileButton
+                  testID="change-password"
+                  leadingIcon={
                     <Feather
                       name="shield"
                       size={20}
                       style={[{color: t.palette.contrast_900}]}
                     />
-                    <Text style={[a.font_medium, a.text_md]}>
-                      <Trans>Change Password</Trans>
-                    </Text>
-                  </View>
-                  <ButtonIcon icon={ChevronRightIcon} size="md" />
-                </Button>
-                <Button
-                  style={[
-                    a.justify_between,
-                    a.flex_row,
-                    a.align_center,
-                    a.mb_3xl,
-                  ]}
-                  testID="languages"
-                  label={_(msg`Labguages`)}
-                  onPress={() => navigation.navigate('LanguaguesScreen')}>
-                  <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Change Password`)}
+                  onPress={() => navigation.navigate('ChangePasswordScreen')}
+                />
+
+                <ProfileButton
+                  testID="change-password"
+                  leadingIcon={
                     <EarthIcon
                       size="md"
                       style={[{color: t.palette.contrast_900}]}
                     />
-                    <Text style={[a.font_medium, a.text_md]}>
-                      <Trans>Languages</Trans>
-                    </Text>
-                  </View>
-                  <ButtonIcon icon={ChevronRightIcon} size="md" />
-                </Button>
-                <Button
-                  style={[
-                    a.justify_between,
-                    a.flex_row,
-                    a.align_center,
-                    a.mb_3xl,
-                  ]}
-                  testID="Update Pin"
-                  label={_(msg`Update Pin`)}
-                  onPress={() => {}}>
-                  <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Languages`)}
+                  onPress={() => navigation.navigate('LanguaguesScreen')}
+                />
+
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
                     <MaterialIcons
                       name="password"
                       size={24}
                       style={[{color: t.palette.contrast_900}]}
                     />
-                    <Text style={[a.font_medium, a.text_md]}>
-                      <Trans>Update Pin</Trans>
-                    </Text>
-                  </View>
-                  <ButtonIcon icon={ChevronRightIcon} size="md" />
-                </Button>
-                <Button
-                  style={[
-                    a.justify_between,
-                    a.flex_row,
-                    a.align_center,
-                    a.mb_3xl,
-                  ]}
-                  testID="Appearance"
-                  label={_(msg`Appearance`)}
-                  onPress={() => navigation.navigate('AppearanceScreen')}>
-                  <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Update Pin`)}
+                  onPress={() => {}}
+                />
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
                     <PaintRollerIcon
                       size="md"
                       style={[{color: t.palette.contrast_900}]}
                     />
-                    <Text style={[a.font_medium, a.text_md]}>
-                      <Trans>Appearance</Trans>
-                    </Text>
-                  </View>
-                  <ButtonIcon icon={ChevronRightIcon} size="md" />
-                </Button>
-                <Button
-                  style={[
-                    a.justify_between,
-                    a.flex_row,
-                    a.align_center,
-                    a.mb_3xl,
-                  ]}
-                  testID="Check Update"
-                  label={_(msg`Check Update`)}
-                  onPress={() => {}}>
-                  <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Appearance`)}
+                  onPress={() => navigation.navigate('AppearanceScreen')}
+                />
+
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
                     <Feather
                       name="refresh-cw"
                       size={18}
                       style={[{color: t.palette.contrast_900}]}
                     />
-                    <Text style={[a.font_medium, a.text_md]}>
-                      <Trans>Check Update</Trans>
-                    </Text>
-                  </View>
-                  <ButtonIcon icon={ChevronRightIcon} size="md" />
-                </Button>
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Check Update`)}
+                  onPress={() => navigation.navigate('AppearanceScreen')}
+                />
                 <Toggle.Item
                   disabled={false}
                   value={isChecked}
                   onChange={onToggleOptOut}
-                  label={_(msg`set biometrics`)}
+                  label={_(msg`profile`)}
                   name="biometrics"
                   style={[
                     // a.py_xs,
@@ -269,8 +244,8 @@ export default function ProfileScreen() {
 
             <Button
               style={[a.justify_between, a.flex_row, a.align_center, a.mt_3xl]}
-              testID="Check Update"
-              label={_(msg`Check Update`)}
+              testID="profile"
+              label={_(msg`profile`)}
               onPress={() => signOutPromptControl.open()}>
               <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                 <MaterialIcons
@@ -349,5 +324,27 @@ export default function ProfileScreen() {
         confirmButtonColor="negative"
       />
     </>
+  )
+}
+
+export const ProfileButton: React.FC<SettingsButtonProps> = ({
+  testID,
+  label,
+  onPress,
+  leadingIcon,
+  trailingIcon,
+}) => {
+  return (
+    <Button
+      label="profile"
+      style={[a.justify_between, a.flex_row, a.align_center, a.mb_2xl, a.mt_sm]}
+      testID={testID}
+      onPress={onPress}>
+      <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+        {leadingIcon}
+        {<Text style={[a.font_medium, a.text_md]}>{label}</Text>}
+      </View>
+      <View>{trailingIcon}</View>
+    </Button>
   )
 }
