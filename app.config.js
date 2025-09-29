@@ -46,7 +46,7 @@ module.exports = function (_config) {
       ios: {
         supportsTablet: false,
         // bundleIdentifier: 'xyz.blueskyweb.app',
-      "bundleIdentifier": "com.miraclemichael",
+        bundleIdentifier: 'com.miraclemichael',
 
         config: {
           usesNonExemptEncryption: false,
@@ -62,10 +62,7 @@ module.exports = function (_config) {
           NSPhotoLibraryUsageDescription:
             'Used for profile pictures, posts, and other kinds of content',
           CFBundleSpokenName: 'SendAfrika',
-          CFBundleLocalizations: [
-            'en',
-            'fr',
-          ],
+          CFBundleLocalizations: ['en', 'fr'],
         },
         associatedDomains: ASSOCIATED_DOMAINS,
         entitlements: {
@@ -190,12 +187,6 @@ module.exports = function (_config) {
           },
         ],
         'react-native-compressor',
-        [
-          '@bitdrift/react-native',
-          {
-            networkInstrumentation: true,
-          },
-        ],
         './plugins/starterPackAppClipExtension/withStarterPackAppClip.js',
         './plugins/withGradleJVMHeapSizeIncrease.js',
         './plugins/withAndroidManifestLargeHeapPlugin.js',
