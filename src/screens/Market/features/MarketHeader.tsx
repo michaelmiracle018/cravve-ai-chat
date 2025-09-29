@@ -8,7 +8,7 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import {UserCircle_Stroke2_Corner0_Rounded} from '#/components/icons/UserCircle'
-import {AntDesign, FontAwesome} from '#/constants/icons'
+import {AntDesign, MaterialIcons} from '#/constants/icons'
 
 export default function MarketHeader() {
   const t = useTheme()
@@ -17,7 +17,7 @@ export default function MarketHeader() {
 
   return (
     <>
-      <View style={[a.px_md, a.flex_row, a.justify_between, a.align_center]}>
+      <View style={[a.flex_row, a.justify_between, a.align_center, a.px_lg]}>
         {/* <Text style={[a.font_bold, a.text_xl]}>Fx Markets</Text> */}
         <View
           style={[
@@ -52,22 +52,37 @@ export default function MarketHeader() {
             />
           </Button>
         </View>
-        <View>
-          <Button
-            style={[{backgroundColor: t.palette.contrast_25}]}
-            size="small"
-            color="secondary"
-            label={_(msg`customer care`)}
-            shape="square"
-            onPress={() => navigation.navigate('OrdersScreen')}>
-            <FontAwesome
-              name="file-text"
-              size={19}
-              style={[t.atoms.text_contrast_high]}
-            />
-          </Button>
-        </View>
+        <Button
+          style={[
+            a.justify_center,
+            a.align_center,
+            a.rounded_full,
+            {
+              backgroundColor: t.palette.contrast_25,
+              width: 43,
+              height: 43,
+            },
+          ]}
+          testID=""
+          label={_(msg`wallet`)}
+          hitSlop={HITSLOP_20}
+          color="secondary"
+          size="small"
+          onPress={() => navigation.navigate('BeneficiaryAccountScreen')}>
+          <MaterialIcons
+            name="payments"
+            size={18}
+            style={[{color: t.palette.contrast_900}]}
+          />
+        </Button>
       </View>
+      <View
+        style={[
+          {height: 1, backgroundColor: t.palette.contrast_25},
+          a.w_full,
+          a.mt_sm,
+        ]}
+      />
     </>
   )
 }

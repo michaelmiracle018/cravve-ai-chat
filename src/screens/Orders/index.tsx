@@ -48,7 +48,7 @@ export default function Orders() {
     title: `Item ${i + 1}`,
   }))
 
-  const RenderTransactionHistory = useCallback(() => {
+  const RenderOrders = useCallback(() => {
     return <RenderOrderLists />
   }, [])
 
@@ -102,7 +102,7 @@ export default function Orders() {
             ref={scrollElRef}
             data={data}
             keyExtractor={item => item.id}
-            renderItem={RenderTransactionHistory}
+            renderItem={RenderOrders}
             ListFooterComponent={MarketFooter}
             // ListHeaderComponent={{}}
             // refreshing={isPTRing}

@@ -24,7 +24,7 @@ export default function RenderOrderLists() {
 
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('SingleTransactionScreen')}
+      onPress={() => navigation.navigate('SingleOrdersScreen')}
       accessibilityRole="button"
       style={[a.px_lg, a.mt_md]}
       activeOpacity={1}>

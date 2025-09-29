@@ -1,24 +1,28 @@
 import {useCallback, useRef, useState} from 'react'
 import {Dimensions, StyleSheet, View} from 'react-native'
-import {msg, Trans} from '@lingui/macro'
+import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
+import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
-import {Admonition} from '#/components/Admonition'
+import {Button} from '#/components/Button'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import * as Layout from '#/components/Layout'
 import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import RenderFooter from '#/components/RenderFooter'
-import MarketHeader from './features/MarketHeader'
+import {FontAwesome} from '#/constants/icons'
 import MarketTabs from './features/MarketTabs'
 import RenderMarketTrades from './features/RenderMarketTrades'
 
 export default function MarketScreen() {
+  const navigation = useNavigation<NavigationProp>()
+
   // const {state: policyUpdateState} = usePolicyUpdateContext()
   // const pagerRef = useRef<PagerRef>(null)
   // const onPageScrollStateChanged = useCallback(
@@ -58,29 +62,46 @@ export default function MarketScreen() {
     return <RenderFooter />
   }, [])
 
-  const MarketTabHeader = useCallback(() => {
-    return (
-      <>
-        <View style={[a.px_md]}>
-          <Admonition type="warning">
-            <Trans>
-              Complete identity verification to access all services.
-            </Trans>
-          </Admonition>
-          <View style={[a.mt_lg]}>
-            <MarketTabs />
-          </View>
-        </View>
-      </>
-    )
-  }, [])
+  // const MarketTabHeader = useCallback(() => {
+  //   return (
+  //     <>
+  //       <View style={[a.px_md]}>
+  //         <Admonition type="warning">
+  //           <Trans>
+  //             Complete identity verification to access all services.
+  //           </Trans>
+  //         </Admonition>
+  //         <View style={[a.mt_lg]}>
+  //           <MarketTabs />
+  //         </View>
+  //       </View>
+  //     </>
+  //   )
+  // }, [])
 
   return (
     <>
       <Layout.Screen testID="Markets" style={[t.atoms.bg]}>
         <View testID={'kk'}>
           <View>
-            <MarketHeader />
+            <View style={[a.mb_md, a.px_lg, a.justify_end, a.align_end]}>
+              <Button
+                style={[{backgroundColor: t.palette.contrast_25}]}
+                size="small"
+                color="secondary"
+                label={_(msg`customer care`)}
+                shape="square"
+                onPress={() => navigation.navigate('OrdersScreen')}>
+                <FontAwesome
+                  name="file-text"
+                  size={19}
+                  style={[t.atoms.text_contrast_high]}
+                />
+              </Button>
+            </View>
+            <View>
+              <MarketTabs />
+            </View>
           </View>
           <List
             keyboardShouldPersistTaps="handled"
@@ -97,13 +118,14 @@ export default function MarketScreen() {
             //   <View style={[{height: initialHeaderHeight + 200}]} />
             // }
             ListFooterComponent={MarketFooter}
-            ListHeaderComponent={MarketTabHeader}
+            // ListHeaderComponent={}
             // refreshing={isPTRing}
             // onRefresh={onRefresh}
             // headerOffset={headerOffset}
             // progressViewOffset={progressViewOffset}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
+              paddingBottom: 100,
               minHeight: Dimensions.get('window').height * 1.5,
             }}
             onScrolledDownChange={setIsScrolledDown}
@@ -125,6 +147,7 @@ export default function MarketScreen() {
               onPress={onPressLoadLatest}
               label={_(msg`Load new posts`)}
               showIndicator={true}
+              additionalBottomInset={200}
             />
           )}
         </View>

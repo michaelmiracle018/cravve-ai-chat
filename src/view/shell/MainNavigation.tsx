@@ -5,6 +5,7 @@ import CreatBeneficiaryAccount from '#/screens/BeneficiaryAccount/CreatBeneficia
 import Examples from '#/screens/Examples'
 import MarketOrder from '#/screens/MarketOrder'
 import Orders from '#/screens/Orders'
+import SingleOrders from '#/screens/Orders/SingleOrders'
 import ProfileScreen from '#/screens/Profile'
 import Appearance from '#/screens/Profile/Appearance'
 import ChangePassword from '#/screens/Profile/ChangePassword'
@@ -16,6 +17,7 @@ import AutomaticQuote from '#/screens/Quotes/AutomaticQuote'
 import CreateQuote from '#/screens/Quotes/CreateQuote'
 import EditQuote from '#/screens/Quotes/EditQuote'
 import SpecificQuote from '#/screens/Quotes/SpecificQuote'
+import AccountBalanceCurrency from '#/screens/Wallet/AccountBalanceCurrency'
 import AddFundBankXOF from '#/screens/Wallet/AddFundBankXOF'
 import AddFundGHS from '#/screens/Wallet/AddFundGHS'
 import AddFundGHSOtp from '#/screens/Wallet/AddFundGHSOtp'
@@ -246,6 +248,21 @@ export default function MainNavigation() {
         <Stack.Screen
           name="OrdersScreen"
           getComponent={() => Orders}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="SingleOrdersScreen"
+          getComponent={() => SingleOrders}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="AccountBalanceCurrencyScreen"
+          getComponent={() => AccountBalanceCurrency}
           options={{
             headerShown: false,
           }}

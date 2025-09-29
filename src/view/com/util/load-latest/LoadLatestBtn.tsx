@@ -49,7 +49,7 @@ export function LoadLatestBtn({
       style={[
         a.fixed,
         a.z_20,
-        {left: 18},
+        {right: 18},
         isDesktop &&
           (isTallViewport
             ? styles.loadLatestOutOfLine
@@ -86,7 +86,7 @@ export function LoadLatestBtn({
           style={[
             a.z_10,
             showIndicator
-              ? {color: t.palette.primary_500}
+              ? {color: t.palette.primary_600}
               : t.atoms.text_contrast_medium,
           ]}
         />

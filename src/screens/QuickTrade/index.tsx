@@ -24,7 +24,6 @@ import {FontAwesome5} from '#/constants/icons'
 import {addCommas} from '#/utils/addCommas'
 import {formatAmount} from '#/utils/formatAmount'
 import countriesJson from '../../../assets/countries/countries.json'
-import MarketHeader from '../Market/features/MarketHeader'
 import MarketOrderPaymentInfo from '../MarketOrder/features/MarketOrderPaymentInfo'
 // import useDebounce from '#/lib/hooks/useDebounce'
 
@@ -127,9 +126,6 @@ export default function QuickTrade() {
   )
   return (
     <Layout.Screen testID="Markets" style={[t.atoms.bg]}>
-      <View>
-        <MarketHeader />
-      </View>
       <Layout.Content keyboardShouldPersistTaps="handled">
         <View testID={'kk'}>
           <View>
@@ -140,7 +136,7 @@ export default function QuickTrade() {
                 </Trans>
               </Admonition>
             </View>
-            <View style={[a.px_md, a.mt_5xl]}>
+            <View style={[a.px_lg, a.mt_5xl]}>
               <View
                 style={[
                   a.border,
@@ -214,7 +210,6 @@ export default function QuickTrade() {
                               dropdownStyle={{
                                 minWidth: 75,
                                 paddingLeft: 4,
-                                marginLeft: -12,
                                 borderColor: t.palette.contrast_200,
                                 borderWidth: 1.5,
                               }}
@@ -257,7 +252,7 @@ export default function QuickTrade() {
                         />
                       </View>
                       <View style={[a.flex_1]}>
-                        <View style={[a.flex_1]}>
+                        <View style={[a.w_full]}>
                           <TextField.Root>
                             <Controller
                               control={control}
@@ -286,7 +281,7 @@ export default function QuickTrade() {
                                       //   console.log(text, 'amt')
                                       onChange(text.trim())
                                     }}
-                                    defaultValue={formatAmount(value)}
+                                    value={formatAmount(value)}
                                   />
                                 </>
                               )}
@@ -295,6 +290,8 @@ export default function QuickTrade() {
                         </View>
                       </View>
                     </View>
+                    {/* <InputErrorMessage errors={errors} name="amount" /> */}
+
                     {errors?.amount?.ref?.name === 'amount' && (
                       <Text
                         style={[
@@ -361,6 +358,9 @@ export default function QuickTrade() {
                   />
                 </View>
 
+                <TextField.LabelText nativeID="amount">
+                  <Trans>Exchange To</Trans>
+                </TextField.LabelText>
                 <View style={[a.flex_row, a.justify_between, a.align_center]}>
                   <View>
                     <Controller
@@ -382,7 +382,6 @@ export default function QuickTrade() {
                           dropdownStyle={{
                             minWidth: 75,
                             paddingLeft: 4,
-                            marginLeft: -12,
                             borderColor: t.palette.contrast_200,
                             borderWidth: 1.5,
                           }}

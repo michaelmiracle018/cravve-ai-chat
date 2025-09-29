@@ -16,6 +16,7 @@ import Foundation from '@expo/vector-icons/Foundation'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
+import Octicons from '@expo/vector-icons/Octicons'
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons'
 
 export {
@@ -29,5 +30,6 @@ export {
   Ionicons,
   MaterialCommunityIcons,
   MaterialIcons,
+  Octicons,
   SimpleLineIcons,
 }

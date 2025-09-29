@@ -1,5 +1,10 @@
 import React from 'react'
-import {AccessibilityProps, TextStyle, View, ViewStyle} from 'react-native'
+import {
+  type AccessibilityProps,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import {atoms as a, native, useTheme} from '#/alf'
 import * as Toggle from '#/components/forms/Toggle'
@@ -26,7 +31,7 @@ export function Group({children, multiple, ...props}: GroupProps) {
           a.rounded_sm,
           a.overflow_hidden,
           t.atoms.border_contrast_low,
-          {borderWidth: 1},
+          {borderWidth: 0.5},
         ]}>
         {children}
       </View>

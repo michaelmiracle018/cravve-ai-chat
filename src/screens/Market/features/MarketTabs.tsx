@@ -25,7 +25,7 @@ export default function MarketTabs() {
   }
   return (
     <>
-      <View style={[a.flex_row, a.justify_between, a.align_center]}>
+      <View style={[a.flex_row, a.justify_between, a.align_center, a.px_lg]}>
         <MarketLeftCurrencySelector />
         <Button
           style={[{backgroundColor: t.palette.primary_600}, a.rounded_full]}
@@ -44,7 +44,7 @@ export default function MarketTabs() {
       </View>
       <View
         style={[
-          {height: 1, backgroundColor: t.palette.contrast_100},
+          {height: 1, backgroundColor: t.palette.contrast_25},
           a.w_full,
           a.mt_lg,
         ]}

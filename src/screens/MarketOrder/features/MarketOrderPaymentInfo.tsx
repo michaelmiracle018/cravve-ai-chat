@@ -11,7 +11,7 @@ type MarketPaymentInfoProps = {
   title: string
   amount: number
   currency: string
-  containerStyle?: ViewStyle
+  containerStyle?: ViewStyle | any
 }
 export default function MarketOrderPaymentInfo({
   title,

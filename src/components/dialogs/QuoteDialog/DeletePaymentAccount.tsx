@@ -34,10 +34,10 @@ export default function DeletePaymentAccount({dialogControl}: Props) {
             </Button>
           </View>
           <View>
-            <Text style={[a.text_xl, a.font_bold]}>
+            <Text style={[a.text_lg, a.font_bold]}>
               <Trans>Delete Account</Trans>
             </Text>
-            <Text style={[a.text_md, a.mt_sm]}>
+            <Text style={[a.text_sm, a.mt_sm]}>
               <Trans>
                 You will have to add it again as recipient to use it.
               </Trans>
