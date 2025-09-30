@@ -23,7 +23,7 @@ import * as Layout from '#/components/Layout'
 import RenderFooter from '#/components/RenderFooter'
 import {Text} from '#/components/Typography'
 import {Entypo} from '#/constants/icons'
-import RenderTransaction from './features/RenderTransaction'
+import RenderTransactionNew from './features/RenderTransactionNew'
 import TransactionHistoryTab from './features/TransactionHistoryTab'
 
 export default function TransactionHistory() {
@@ -57,7 +57,7 @@ export default function TransactionHistory() {
   }))
 
   const RenderTransactionHistory = useCallback(() => {
-    return <RenderTransaction />
+    return <RenderTransactionNew />
   }, [])
 
   const MarketFooter = useCallback(() => {

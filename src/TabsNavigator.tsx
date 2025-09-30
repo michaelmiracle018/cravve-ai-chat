@@ -70,7 +70,7 @@ export default function TabsNavigator() {
             <View>
               <Image
                 accessibilityIgnoresInvertColors
-                source={Assets_Images.market_exchange_img}
+                source={Assets_Images.quick_trade}
                 style={{
                   width: focused ? 21 : 22,
                   height: focused ? 21 : 22,

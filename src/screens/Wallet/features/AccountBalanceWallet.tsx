@@ -86,6 +86,7 @@ export default function AccountBalanceWallet() {
               </ToggleButton.Button>
             </ToggleButton.Group>
           </View>
+
           <View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <TouchableOpacity

@@ -1,14 +1,11 @@
 import {TouchableOpacity, View} from 'react-native'
-import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 
-import {HITSLOP_20} from '#/lib/constants'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
-import {Button} from '#/components/Button'
 import {Text} from '#/components/Typography'
-import {Feather} from '#/constants/icons'
+import {AntDesign, Feather, MaterialCommunityIcons} from '#/constants/icons'
 import {addCommas} from '#/utils/addCommas'
 
 export default function RenderTransactionNew() {
@@ -17,7 +14,8 @@ export default function RenderTransactionNew() {
   const t = useTheme()
   const {_} = useLingui()
 
-  // const status = 'PROCESSING'
+  const status = 'DEBIT'
+  // DEBIT SWAP-DEBIT SWAP-CREDIT REFUND MOVE-FROM-TRADING-WALLET MOVE-TO-TRADING-WALLET MOVE-TO-MAIN-WALLET, MOVE-FROM-MAIN-WALLET, CANCEL-REFUND
   return (
     <TouchableOpacity
       onPress={() => navigation.navigate('SingleTransactionScreen')}
@@ -27,29 +25,77 @@ export default function RenderTransactionNew() {
       <View>
         <View style={[a.flex_row, a.justify_between, a.align_center]}>
           <View style={[a.flex_row, a.gap_sm, a.align_center]}>
-            <Button
-              style={[
-                a.justify_center,
-                a.align_center,
-                a.rounded_full,
-                {
-                  backgroundColor: t.palette.contrast_25,
-                  width: 45,
-                  height: 45,
-                },
-              ]}
-              testID=""
-              label={_(msg`wallet`)}
-              hitSlop={HITSLOP_20}
-              color="secondary"
-              onPress={() => navigation.navigate('BeneficiaryAccountScreen')}>
-              <Feather
-                name="arrow-up"
-                size={24}
-                color="black"
-                style={[{color: t.palette.contrast_900}]}
+            {status === 'DEBIT' ? (
+              <ButtonDisplay
+                icon={
+                  <Feather
+                    name="arrow-up"
+                    size={24}
+                    style={[{color: t.palette.contrast_900}]}
+                  />
+                }
               />
-            </Button>
+            ) : status === 'CREDIT' ? (
+              <ButtonDisplay
+                icon={
+                  <Feather
+                    name="arrow-down"
+                    size={24}
+                    style={[{color: t.palette.contrast_900}]}
+                  />
+                }
+              />
+            ) : status === 'REFUND' ? (
+              <ButtonDisplay
+                icon={
+                  <MaterialCommunityIcons
+                    name="cash-refund"
+                    size={22}
+                    style={[{color: t.palette.contrast_900}]}
+                  />
+                }
+              />
+            ) : status === 'MOVE-FROM-TRADING-WALLET' ? (
+              <ButtonDisplay
+                icon={
+                  <AntDesign
+                    name="swap"
+                    size={20}
+                    color={t.palette.contrast_900}
+                  />
+                }
+              />
+            ) : status === 'MOVE-TO-TRADING-WALLET' ? (
+              <ButtonDisplay
+                icon={
+                  <AntDesign
+                    name="swap"
+                    size={20}
+                    color={t.palette.contrast_900}
+                  />
+                }
+              />
+            ) : status === 'MOVE-TO-MAIN-WALLET' ? (
+              <ButtonDisplay
+                icon={
+                  <AntDesign
+                    name="swap"
+                    size={20}
+                    color={t.palette.contrast_900}
+                  />
+                }
+              />
+            ) : status === 'MOVE-FROM-MAIN-WALLET' ? (
+              <ButtonDisplay
+                icon={
+                  <AntDesign
+                    name="swap"
+                    size={20}
+                    color={t.palette.contrast_900}
+                  />
+                }
+              />
+            ) : null}
             <View>
               <Text style={[a.text_sm, a.font_bold]}>{'Miracle Michael'}</Text>
               <Text style={[a.text_sm]}>{'Aug 29'}</Text>
@@ -61,16 +107,27 @@ export default function RenderTransactionNew() {
             </Text>
           </View>
         </View>
-        {/* <View
-          style={[
-            a.my_sm,
-            a.border_b,
-            a.rounded_xs,
-            a.flex_1,
-            {borderColor: t.palette.contrast_25, borderWidth: 1},
-          ]}
-        /> */}
       </View>
     </TouchableOpacity>
+  )
+}
+
+const ButtonDisplay = ({icon}: {icon: React.ReactNode}) => {
+  const t = useTheme()
+
+  return (
+    <View
+      style={[
+        a.justify_center,
+        a.align_center,
+        a.rounded_full,
+        {
+          backgroundColor: t.palette.contrast_25,
+          width: 45,
+          height: 45,
+        },
+      ]}>
+      {icon}
+    </View>
   )
 }

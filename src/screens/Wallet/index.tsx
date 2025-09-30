@@ -8,13 +8,14 @@ import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {useTheme} from '#/alf'
+import {atoms as a, useTheme} from '#/alf'
 // import {Loader} from '#/components/Loader'
 // import withdrawalCountriesJson from '../../../assets/countries/withdrawalCountries.json'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import * as Layout from '#/components/Layout'
 import MarketHeader from '../Market/features/MarketHeader'
 import AccountBalance from './features/AccountBalance'
+import MoreWrap from './features/MoreWrap'
 import RenderTransactionNew from './features/RenderTransactionNew'
 
 export default function Wallet() {
@@ -67,6 +68,11 @@ export default function Wallet() {
             keyExtractor={item => item.id}
             renderItem={RenderTransactionHistory}
             ListHeaderComponent={AccountBalanceHeader}
+            ListFooterComponent={
+              <View style={[a.px_lg]}>
+                <MoreWrap />
+              </View>
+            }
             // refreshing={isPTRing}
             // onRefresh={onRefresh}
             // headerOffset={headerOffset}

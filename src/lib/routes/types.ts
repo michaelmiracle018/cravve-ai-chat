@@ -36,6 +36,7 @@ export type CommonNavigatorParams = {
   OrdersScreen: undefined
   SingleOrdersScreen: undefined
   AccountBalanceCurrencyScreen: undefined
+  Market: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

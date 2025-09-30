@@ -32,6 +32,8 @@ export default function MarketOrder() {
   const {
     control,
     handleSubmit,
+    watch,
+    setValue,
     formState: {errors},
   } = useForm<MarketOrderInputPropss>({
     defaultValues: {
@@ -41,6 +43,14 @@ export default function MarketOrder() {
       paymentMethod: '',
     },
   })
+
+  const handleSwapCurrency = () => {
+    const firstCurrency = watch('firstCurrency')
+    const secondCurrency = watch('secondCurrency')
+
+    setValue('firstCurrency', secondCurrency, {shouldValidate: true})
+    setValue('secondCurrency', firstCurrency, {shouldValidate: true})
+  }
 
   const onSubmit = async (value: MarketOrderInputPropss) => {
     console.log(value, 'JJJ')
@@ -137,7 +147,7 @@ export default function MarketOrder() {
                 </TextField.LabelText>
                 <View style={[a.flex_row, a.align_center]}>
                   <View>
-                    <Text style={[a.font_bold, a.text_xl]}>NGN</Text>
+                    <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
                   </View>
                   <View style={[a.flex_1]}>
                     <TextField.Root>
@@ -152,11 +162,12 @@ export default function MarketOrder() {
                             <TextField.Input
                               testID="amount"
                               style={[
-                                a.text_3xl,
+                                a.text_2xl,
                                 a.text_right,
                                 a.px_0,
                                 a.mx_0,
                                 a.font_bold,
+                                {marginRight: -13},
                               ]}
                               label="0.00"
                               autoCapitalize="none"
@@ -205,6 +216,7 @@ export default function MarketOrder() {
 
               <Button
                 label={_(msg`market order`)}
+                onPress={handleSwapCurrency}
                 style={[
                   a.border,
                   a.rounded_full,
@@ -237,11 +249,11 @@ export default function MarketOrder() {
             </View>
 
             <View style={[a.flex_row, a.justify_between, a.align_center]}>
-              <Text style={[a.font_bold, a.text_xl]}>GHS</Text>
+              <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
               <View>
                 <Text
                   style={[
-                    a.text_3xl,
+                    a.text_2xl,
                     a.text_right,
                     a.px_0,
                     a.mr_0,
