@@ -6,6 +6,7 @@ import Examples from '#/screens/Examples'
 import MarketOrder from '#/screens/MarketOrder'
 import Orders from '#/screens/Orders'
 import SingleOrders from '#/screens/Orders/SingleOrders'
+import PinLockScreen from '#/screens/PinLockScreen'
 import ProfileScreen from '#/screens/Profile'
 import Appearance from '#/screens/Profile/Appearance'
 import ChangePassword from '#/screens/Profile/ChangePassword'
@@ -263,6 +264,13 @@ export default function MainNavigation() {
         <Stack.Screen
           name="AccountBalanceCurrencyScreen"
           getComponent={() => AccountBalanceCurrency}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="PinLockScreen"
+          getComponent={() => PinLockScreen}
           options={{
             headerShown: false,
           }}

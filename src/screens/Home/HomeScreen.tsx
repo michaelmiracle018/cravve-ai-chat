@@ -28,7 +28,6 @@ export default function HomeScreen() {
           accessibilityHint="Tap to learn more about our company"
           accessibilityIgnoresInvertColors={true}
         />
-        {/* <Text style={[a.text_5xl, a.font_bold]}>SendAfrika</Text> */}
         <Text
           style={[
             a.text_lg,
@@ -40,7 +39,6 @@ export default function HomeScreen() {
         </Text>
       </View>
 
-      {/* Bottom section */}
       <View style={[a.px_lg, a.pb_2xl, a.w_full]}>
         <Button
           style={[{backgroundColor: t.palette.primary_600}]}
@@ -66,7 +64,7 @@ export default function HomeScreen() {
           <Button
             size="small"
             label={_(msg`Log In`)}
-            onPress={() => navigation.navigate('LoginScreen')}>
+            onPress={() => navigation.navigate('PinLockScreen')}>
             <ButtonText style={[{color: t.palette.primary_600}]}>
               <Trans>Log In</Trans>
             </ButtonText>

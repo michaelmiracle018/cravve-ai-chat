@@ -4,7 +4,9 @@ import ForgotPasswordScreen from '#/screens/Auth/ForgotPassword'
 import LoginScreen from '#/screens/Auth/Login/LoginScreen'
 import SignUpScreen from '#/screens/Auth/SignUp'
 import VerifyNewDeviceLogin from '#/screens/Auth/VerifyNewDeviceLogin'
+import Examples from '#/screens/Examples'
 import HomeScreen from '#/screens/Home/HomeScreen'
+import PinLockScreen from '#/screens/PinLockScreen'
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
 
 export default function AuthNavigation() {
@@ -47,6 +49,20 @@ export default function AuthNavigation() {
         <Stack.Screen
           name="VerifyNewDeviceLogin"
           getComponent={() => VerifyNewDeviceLogin}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="PinLockScreen"
+          getComponent={() => PinLockScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Examples"
+          getComponent={() => Examples}
           options={{
             headerShown: false,
           }}
