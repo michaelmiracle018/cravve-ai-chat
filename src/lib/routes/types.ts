@@ -38,6 +38,7 @@ export type CommonNavigatorParams = {
   AccountBalanceCurrencyScreen: undefined
   Market: undefined
   PinLockScreen: undefined
+  SetAppPinScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

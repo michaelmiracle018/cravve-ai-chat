@@ -91,7 +91,7 @@ export function ToastText({children}: {children: React.ReactNode}) {
     <Text
       selectable={false}
       style={[
-        a.text_md,
+        a.text_sm,
         a.font_medium,
         a.leading_snug,
         a.pointer_events_none,
@@ -115,21 +115,21 @@ function useToastStyles({type}: {type: ToastType}) {
         textColor: t.atoms.text.color,
       },
       success: {
-        backgroundColor: t.palette.primary_25,
+        backgroundColor: t.palette.positive_25,
         borderColor: select(t.name, {
-          light: t.palette.primary_300,
-          dim: t.palette.primary_200,
-          dark: t.palette.primary_100,
+          light: t.palette.positive_300,
+          dim: t.palette.positive_200,
+          dark: t.palette.positive_100,
         }),
         iconColor: select(t.name, {
-          light: t.palette.primary_600,
-          dim: t.palette.primary_700,
-          dark: t.palette.primary_700,
+          light: t.palette.positive_600,
+          dim: t.palette.positive_700,
+          dark: t.palette.positive_700,
         }),
         textColor: select(t.name, {
-          light: t.palette.primary_600,
-          dim: t.palette.primary_700,
-          dark: t.palette.primary_700,
+          light: t.palette.positive_600,
+          dim: t.palette.positive_700,
+          dark: t.palette.positive_700,
         }),
       },
       error: {

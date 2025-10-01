@@ -64,7 +64,7 @@ export default function HomeScreen() {
           <Button
             size="small"
             label={_(msg`Log In`)}
-            onPress={() => navigation.navigate('PinLockScreen')}>
+            onPress={() => navigation.navigate('SetAppPinScreen')}>
             <ButtonText style={[{color: t.palette.primary_600}]}>
               <Trans>Log In</Trans>
             </ButtonText>

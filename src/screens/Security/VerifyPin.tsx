@@ -80,7 +80,7 @@ export default function VerifyPin() {
           <Text
             style={[
               a.font_bold,
-              a.text_xl,
+              a.text_lg,
               a.mb_3xl,
               a.text_center,
               {color: t.palette.primary_600},
@@ -180,6 +180,7 @@ export default function VerifyPin() {
                   {color: t.palette.primary_600},
                 ]}>
                 <Trans>Login with password!</Trans>
+                <ButtonIcon icon={Loader} size="lg" />
               </ButtonText>
             </Button>
           </View>
