@@ -33,16 +33,24 @@ export default function MoreWrap() {
       title: _(msg`Create a receipient account`),
       img: Assets_Images.processing,
       route: 'CreatBeneficiaryAccountScreen',
+      isWhite: true,
+    },
+    {
+      id: 788800,
+      title: _(msg`Generate a payment link`),
+      img: Assets_Images.card_link,
+      route: 'PaymentLinkScreen',
+      isWhite: true,
     },
   ]
 
   return (
     <View style={[a.mt_xl]}>
       <Text style={[a.text_md, a.font_bold, a.mb_lg]}>
-        <Trans>More With SendAfrika</Trans>
+        <Trans>More with sendAfrika</Trans>
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        {dataInfo.map(({id, title, img, route}) => (
+        {dataInfo.map(({id, title, img, route, isWhite}) => (
           <TouchableOpacity
             accessibilityRole="button"
             key={id}
@@ -61,11 +69,23 @@ export default function MoreWrap() {
                   {title}
                 </Text>
                 <View style={[a.mt_xl, a.justify_center, a.align_center]}>
-                  <Image
-                    accessibilityIgnoresInvertColors
-                    source={img}
-                    style={{width: 50, height: 50}}
-                  />
+                  {isWhite ? (
+                    <Image
+                      accessibilityIgnoresInvertColors
+                      source={img}
+                      style={{
+                        width: 50,
+                        height: 50,
+                        tintColor: t.palette.white,
+                      }}
+                    />
+                  ) : (
+                    <Image
+                      accessibilityIgnoresInvertColors
+                      source={img}
+                      style={{width: 50, height: 50}}
+                    />
+                  )}
                 </View>
               </View>
             </LinearGradient>

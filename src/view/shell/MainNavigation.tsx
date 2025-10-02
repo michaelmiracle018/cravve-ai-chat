@@ -5,7 +5,10 @@ import CreatBeneficiaryAccount from '#/screens/BeneficiaryAccount/CreatBeneficia
 import Examples from '#/screens/Examples'
 import MarketOrder from '#/screens/MarketOrder'
 import Orders from '#/screens/Orders'
+import OfflinePayment from '#/screens/Orders/OfflinePayment'
+import OfflineUpdateSenderNameOrder from '#/screens/Orders/OfflineUpdateSenderNameOrder'
 import SingleOrders from '#/screens/Orders/SingleOrders'
+import PaymentLink from '#/screens/PaymentLink'
 import PinLockScreen from '#/screens/PinLockScreen'
 import ProfileScreen from '#/screens/Profile'
 import Appearance from '#/screens/Profile/Appearance'
@@ -13,7 +16,7 @@ import ChangePassword from '#/screens/Profile/ChangePassword'
 import Languagues from '#/screens/Profile/Languagues'
 import PrivacyAndPolicy from '#/screens/Profile/PrivacyAndPolicy'
 import TermsAndCondition from '#/screens/Profile/TermsAndCondition'
-import UpdatePin from '#/screens/Profile/UpdatePin'
+import UpdatePinScreen from '#/screens/Profile/UpdatePinScreen'
 import AutomaticQuote from '#/screens/Quotes/AutomaticQuote'
 import CreateQuote from '#/screens/Quotes/CreateQuote'
 import EditQuote from '#/screens/Quotes/EditQuote'
@@ -80,13 +83,6 @@ export default function MainNavigation() {
         <Stack.Screen
           name="ChangePasswordScreen"
           getComponent={() => ChangePassword}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="UpdatePinScreen"
-          getComponent={() => UpdatePin}
           options={{
             headerShown: false,
           }}
@@ -275,7 +271,35 @@ export default function MainNavigation() {
             headerShown: false,
           }}
         />
-        {/*  */}
+        <Stack.Screen
+          name="UpdatePinScreen"
+          getComponent={() => UpdatePinScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="OfflinePaymentScreen"
+          getComponent={() => OfflinePayment}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="PaymentLinkScreen"
+          getComponent={() => PaymentLink}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="OfflineUpdateSenderNameOrderScreen"
+          getComponent={() => OfflineUpdateSenderNameOrder}
+          options={{
+            headerShown: false,
+          }}
+        />
       </Stack.Navigator>
     </>
   )

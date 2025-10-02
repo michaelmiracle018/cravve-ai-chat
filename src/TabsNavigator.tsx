@@ -1,12 +1,13 @@
 import {Platform, StyleSheet, View} from 'react-native'
 import {Image} from 'expo-image'
-import {Entypo, Octicons} from '@expo/vector-icons'
+import {Entypo, FontAwesome, Octicons} from '@expo/vector-icons'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
 import {useTheme} from '#/alf'
 import {Assets_Images} from './constants/images'
 import {type TabsParamList} from './lib/routes/types'
 import MarketScreen from './screens/Market'
+import Orders from './screens/Orders'
 import Quotes from './screens/Quotes'
 import Wallet from './screens/Wallet'
 
@@ -78,6 +79,22 @@ export default function TabsNavigator() {
                     ? t.palette.primary_500
                     : t.palette.contrast_300,
                 }}
+              />
+            </View>
+          ),
+        }}
+      />
+
+      <Tab.Screen
+        name="Orders"
+        getComponent={() => Orders}
+        options={{
+          tabBarIcon: ({focused}) => (
+            <View>
+              <FontAwesome
+                name="file-text"
+                size={focused ? 18 : 21}
+                color={focused ? t.palette.primary_500 : t.palette.contrast_300}
               />
             </View>
           ),

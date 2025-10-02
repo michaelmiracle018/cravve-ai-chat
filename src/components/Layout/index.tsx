@@ -45,7 +45,11 @@ export const Screen = memo(function Screen({
     <>
       {isWeb && <WebCenterBorders />}
       <View
-        style={[a.util_screen_outer, {paddingTop: noInsetTop ? 0 : top}, style]}
+        style={[
+          a.util_screen_outer,
+          {paddingTop: noInsetTop ? 0 : top + 5},
+          style,
+        ]}
         {...props}
       />
     </>

@@ -2,26 +2,24 @@ import {useCallback, useRef, useState} from 'react'
 import {Dimensions, StyleSheet, View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
 
+// import {useNavigation} from '@react-navigation/native'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {type NavigationProp} from '#/lib/routes/types'
+// import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {atoms as a, useTheme} from '#/alf'
-import {Button} from '#/components/Button'
+import {useTheme} from '#/alf'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import * as Layout from '#/components/Layout'
 import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import RenderFooter from '#/components/RenderFooter'
-import {FontAwesome} from '#/constants/icons'
 import MarketTabs from './features/MarketTabs'
 import RenderMarketTrades from './features/RenderMarketTrades'
 
 export default function MarketScreen() {
-  const navigation = useNavigation<NavigationProp>()
+  // const navigation = useNavigation<NavigationProp>()
 
   // const {state: policyUpdateState} = usePolicyUpdateContext()
   // const pagerRef = useRef<PagerRef>(null)
@@ -84,7 +82,7 @@ export default function MarketScreen() {
       <Layout.Screen testID="Markets" style={[t.atoms.bg]}>
         <View testID={'kk'}>
           <View>
-            <View style={[a.mb_md, a.px_lg, a.justify_end, a.align_end]}>
+            {/* <View style={[a.mb_md, a.px_lg, a.justify_end, a.align_end]}>
               <Button
                 style={[{backgroundColor: t.palette.contrast_25}]}
                 size="small"
@@ -98,7 +96,7 @@ export default function MarketScreen() {
                   style={[t.atoms.text_contrast_high]}
                 />
               </Button>
-            </View>
+            </View> */}
             <View>
               <MarketTabs />
             </View>

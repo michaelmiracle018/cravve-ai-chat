@@ -2,7 +2,7 @@ import AuthNavigation from './AuthNavigation'
 import MainNavigation from './MainNavigation'
 
 const AuthorizedNavigation = () => {
-  const isAuth = false
+  const isAuth = true
   if (isAuth) {
     return (
       <>

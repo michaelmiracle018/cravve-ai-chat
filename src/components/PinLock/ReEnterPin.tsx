@@ -21,16 +21,18 @@ export default function ReEnterPin({
   return (
     <>
       <View style={[a.justify_center, a.align_center, a.flex_1]}>
-        <Text
-          style={[
-            a.font_bold,
-            a.text_xl,
-            a.mb_xl,
-            a.text_center,
-            {color: t.palette.primary_600},
-          ]}>
-          {title}
-        </Text>
+        {title && (
+          <Text
+            style={[
+              a.font_bold,
+              a.text_xl,
+              a.mb_xl,
+              a.text_center,
+              {color: t.palette.primary_600},
+            ]}>
+            {title}
+          </Text>
+        )}
         <Text
           style={[
             a.font_bold,

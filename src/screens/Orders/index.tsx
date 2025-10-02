@@ -1,28 +1,24 @@
 import {useCallback, useRef, useState} from 'react'
 import {Dimensions, View} from 'react-native'
-import {msg, Trans} from '@lingui/macro'
+import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
 
-import {HITSLOP_30} from '#/lib/constants'
+// import {useNavigation} from '@react-navigation/native'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {type NavigationProp} from '#/lib/routes/types'
+// import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon} from '#/components/Button'
+import {useTheme} from '#/alf'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
-import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import * as Layout from '#/components/Layout'
 import RenderFooter from '#/components/RenderFooter'
-import {Text} from '#/components/Typography'
 import OrderTab from './features/OrderTabs'
 import RenderOrderLists from './features/RenderOrderLists'
 
 export default function Orders() {
-  const navigation = useNavigation<NavigationProp>()
+  // const navigation = useNavigation<NavigationProp>()
   const t = useTheme()
   const {_} = useLingui()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
@@ -58,7 +54,7 @@ export default function Orders() {
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <View
+      {/* <View
         style={[
           a.px_lg,
           a.flex_row,
@@ -90,7 +86,7 @@ export default function Orders() {
             </Text>
           </View>
         </View>
-      </View>
+      </View> */}
       <View>
         <OrderTab />
       </View>

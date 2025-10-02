@@ -12,7 +12,6 @@ export type CommonNavigatorParams = {
   MarketOrderScreen: undefined
   profileScreen: undefined
   ChangePasswordScreen: undefined
-  UpdatePinScreen: undefined
   AppearanceScreen: undefined
   PrivacyAndPolicyScreen: undefined
   TermsAndConditionScreen: undefined
@@ -39,6 +38,9 @@ export type CommonNavigatorParams = {
   Market: undefined
   PinLockScreen: undefined
   SetAppPinScreen: undefined
+  UpdatePinScreen: undefined
+  OfflinePaymentScreen: undefined
+  OfflineUpdateSenderNameOrderScreen: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

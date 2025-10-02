@@ -171,7 +171,7 @@ export default function ProfileScreen() {
                     <ButtonIcon icon={ChevronRightIcon} size="md" />
                   }
                   label={_(msg`Update Pin`)}
-                  onPress={() => {}}
+                  onPress={() => navigation.navigate('UpdatePinScreen')}
                 />
                 <ProfileButton
                   testID="profile"

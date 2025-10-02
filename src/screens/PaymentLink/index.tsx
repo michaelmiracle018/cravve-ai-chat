@@ -2,10 +2,10 @@ import {View} from 'react-native'
 
 import {Text} from '#/components/Typography'
 
-export default function UpdatePin() {
+export default function PaymentLink() {
   return (
     <View>
-      <Text>UpdatePin</Text>
+      <Text>index</Text>
     </View>
   )
 }

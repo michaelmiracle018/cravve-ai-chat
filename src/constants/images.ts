@@ -1,4 +1,6 @@
 import balance_market_trade from '../../assets/images/balance.png'
+import card_link from '../../assets/images/Cards_Link.png'
+import link from '../../assets/images/Link.png'
 import market_exchange_img from '../../assets/images/market-exchange.png'
 import naira_sign from '../../assets/images/naira-sign.png'
 import processing from '../../assets/images/processing.png'
@@ -12,4 +14,6 @@ export const Assets_Images = {
   market_exchange_img,
   naira_sign,
   balance_market_trade,
+  card_link,
+  link,
 }
