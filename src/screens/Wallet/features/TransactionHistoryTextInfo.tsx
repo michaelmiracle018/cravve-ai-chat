@@ -2,9 +2,9 @@ import {TouchableOpacity, View, type ViewStyle} from 'react-native'
 import * as Clipboard from 'expo-clipboard'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {toast} from 'sonner-native'
 
 import {atoms as a, useTheme} from '#/alf'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {truncateString} from '#/utils/truncateString'
 
@@ -32,7 +32,7 @@ export default function TransactionHistoryTextInfo({
     await Clipboard.setStringAsync(data)
     const copied = await Clipboard.getStringAsync()
     if (copied) {
-      toast.success(_(msg`Text copied to clipboard`))
+      toast.show(_(msg`Text copied to clipboard`), {type: 'success'})
     }
   }
 

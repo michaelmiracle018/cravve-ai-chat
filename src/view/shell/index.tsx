@@ -2,9 +2,9 @@ import {useEffect} from 'react'
 import {BackHandler, View} from 'react-native'
 import {SystemBars} from 'react-native-edge-to-edge'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
-import {useNavigation} from '@react-navigation/native'
 
-import {useDedupe} from '#/lib/hooks/useDedupe'
+// import {useNavigation} from '@react-navigation/native'
+// import {useDedupe} from '#/lib/hooks/useDedupe'
 import {isAndroid, isIOS} from '#/platform/detection'
 import {useDialogFullyExpandedCountContext} from '#/state/dialogs'
 import {useCloseAnyActiveElement} from '#/state/util'
@@ -19,7 +19,7 @@ import {
 } from '#/components/PolicyUpdateOverlay'
 import {Outlet as PortalOutlet} from '#/components/Portal'
 import {BottomSheetOutlet} from '../../../modules/bottom-sheet'
-import {updateActiveViewAsync} from '../../../modules/expo-bluesky-swiss-army/src/VisibilityView'
+// import {updateActiveViewAsync} from '../../../modules/expo-bluesky-swiss-army/src/VisibilityView'
 import AllNavigation from './AllNavigation'
 import Navigation from './Navigation'
 
@@ -47,20 +47,8 @@ function ShellInner() {
   // apply it there.
   // The `state` event should only fire whenever we push or pop to a screen, and should not fire consecutively quickly.
   // To be certain though, we will also dedupe these calls.
-  const navigation = useNavigation()
-  const dedupe = useDedupe(1000)
-  useEffect(() => {
-    if (!isAndroid) return
-    const onFocusOrBlur = () => {
-      setTimeout(() => {
-        dedupe(updateActiveViewAsync)
-      }, 500)
-    }
-    navigation.addListener('state', onFocusOrBlur)
-    return () => {
-      navigation.removeListener('state', onFocusOrBlur)
-    }
-  }, [dedupe, navigation])
+  // const navigation = useNavigation()
+  // const dedupe = useDedupe(1000)
 
   return (
     <>

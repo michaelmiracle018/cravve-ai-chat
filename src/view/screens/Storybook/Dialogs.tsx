@@ -8,7 +8,6 @@ import * as Dialog from '#/components/Dialog'
 import * as Menu from '#/components/Menu'
 import * as Prompt from '#/components/Prompt'
 import {H3, P, Text} from '#/components/Typography'
-import {PlatformInfo} from '../../../../modules/expo-bluesky-swiss-army'
 
 export function Dialogs() {
   const scrollable = Dialog.useDialogControl()
@@ -18,8 +17,8 @@ export function Dialogs() {
   const testDialog = Dialog.useDialogControl()
   const {closeAllDialogs} = useDialogStateControlContext()
   const unmountTestDialog = Dialog.useDialogControl()
-  const [reducedMotionEnabled, setReducedMotionEnabled] =
-    React.useState<boolean>()
+  // const [reducedMotionEnabled, setReducedMotionEnabled] =
+  //   React.useState<boolean>()
   const [shouldRenderUnmountTest, setShouldRenderUnmountTest] =
     React.useState(false)
   const unmountTestInterval = React.useRef<any>(undefined)
@@ -154,14 +153,12 @@ export function Dialogs() {
         color="primary"
         size="small"
         onPress={() => {
-          const isReducedMotionEnabled =
-            PlatformInfo.getIsReducedMotionEnabled()
-          setReducedMotionEnabled(isReducedMotionEnabled)
+          // const isReducedMotionEnabled = setReducedMotionEnabled(isReducedMotionEnabled)
         }}
         label="two">
         <ButtonText>
           Is reduced motion enabled?: (
-          {reducedMotionEnabled?.toString() || 'undefined'})
+          {/* {reducedMotionEnabled?.toString() || 'undefined'}) */}
         </ButtonText>
       </Button>
 

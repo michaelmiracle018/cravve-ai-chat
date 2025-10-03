@@ -13,6 +13,7 @@ import {useLingui} from '@lingui/react'
 // import {useCloseAllActiveElements} from '#/state/util'
 import {useNavigation} from '@react-navigation/native'
 
+import {useBiometrics} from '#/lib/hooks/useBiometricAuth'
 import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
@@ -72,6 +73,11 @@ export default function VerifyPin() {
     ],
     [],
   )
+  const {enableBiometricAuth} = useBiometrics()
+
+  async function handleBiometrics() {
+    await enableBiometricAuth()
+  }
 
   return (
     <Layout.Screen testID="verifyPin" style={[t.atoms.bg]}>
@@ -137,7 +143,7 @@ export default function VerifyPin() {
                     a.rounded_full,
                     {width: 70, height: 70},
                   ]}
-                  onPress={() => {}}
+                  onPress={handleBiometrics}
                   disabled={isDisabled()}>
                   {isIOS ? (
                     <AntDesign

@@ -40,6 +40,27 @@ export default function AddFundGHSOtp() {
               Please enter the 6-digits sent to your mobile money number.
             </Trans>
           </Text>
+
+          <View>
+            <Text
+              style={[
+                a.font_bold,
+                a.text_md,
+                a.text_center,
+                a.rounded_xs,
+                {backgroundColor: t.palette.warning_200, width: 50},
+              ]}>
+              <Trans>Note</Trans>
+            </Text>
+            <UserNote containerStyle={a.mt_xs}>
+              <Text style={[a.text_sm]}>
+                <Trans>
+                  If you did not get the propmt, please go to your approvals or
+                  visit the network app for your approvals.
+                </Trans>
+              </Text>
+            </UserNote>
+          </View>
           <View style={[a.mt_2xl]}>
             <OtpInput
               numberOfDigits={6}

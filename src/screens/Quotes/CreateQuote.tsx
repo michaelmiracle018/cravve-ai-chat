@@ -18,6 +18,8 @@ import {PlusLarge_Stroke2_Corner0_Rounded} from '#/components/icons/Plus'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
+import {magicModal} from '#/components/magicModal'
+import QuoteSuccessMagicModal from '#/components/magicModal/QuoteSuccessMagicModal'
 import {Skeleton} from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
 import {FontAwesome5} from '#/constants/icons'
@@ -62,6 +64,17 @@ export default function CreateQuote() {
       paymentMethod: '',
     },
   })
+
+  const showQuoteSuccessMagicModal = async () => {
+    magicModal.show(() => <QuoteSuccessMagicModal />, {
+      onBackButtonPress: () => {},
+      onBackdropPress: () => {},
+      swipeDirection: undefined,
+      style: {
+        padding: 8,
+      },
+    })
+  }
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
@@ -509,7 +522,7 @@ export default function CreateQuote() {
                 color="primary"
                 size="large"
                 disabled={false}
-                onPress={() => {}}>
+                onPress={() => showQuoteSuccessMagicModal()}>
                 <ButtonText>
                   <Trans>Sign In</Trans>
                 </ButtonText>

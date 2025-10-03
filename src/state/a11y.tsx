@@ -2,7 +2,6 @@ import React from 'react'
 import {AccessibilityInfo} from 'react-native'
 
 import {isWeb} from '#/platform/detection'
-import {PlatformInfo} from '../../modules/expo-bluesky-swiss-army'
 
 const Context = React.createContext({
   reduceMotionEnabled: false,
@@ -15,9 +14,7 @@ export function useA11y() {
 }
 
 export function Provider({children}: React.PropsWithChildren<{}>) {
-  const [reduceMotionEnabled, setReduceMotionEnabled] = React.useState(() =>
-    PlatformInfo.getIsReducedMotionEnabled(),
-  )
+  const [reduceMotionEnabled, setReduceMotionEnabled] = React.useState(false)
   const [screenReaderEnabled, setScreenReaderEnabled] = React.useState(false)
 
   React.useEffect(() => {

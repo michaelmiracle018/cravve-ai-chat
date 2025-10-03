@@ -1,6 +1,6 @@
 import '#/view/icons'
 
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {GestureHandlerRootView} from 'react-native-gesture-handler'
 import {RootSiblingParent} from 'react-native-root-siblings'
 import {
@@ -43,6 +43,7 @@ import {Provider as PortalProvider} from '#/components/Portal'
 import {ToastOutlet} from '#/components/Toast'
 import {Splash} from '#/Splash'
 import {BottomSheetProvider} from '../modules/bottom-sheet'
+import {createStorageWrapper, initSecureStorage} from './utils/secureStorage'
 
 SplashScreen.preventAutoHideAsync()
 if (isIOS) {
@@ -55,14 +56,28 @@ if (isAndroid) {
 
 function InnerApp() {
   // const [isReady, setIsReady] = React.useState(false)
+  const [ready, setReady] = useState(false)
 
   const theme = useColorModeTheme()
   const {_} = useLingui()
 
+  useEffect(() => {
+    async function setup() {
+      const storage = await initSecureStorage()
+      console.log(storage)
+
+      const secure = createStorageWrapper(storage)
+      console.log(secure)
+
+      setReady(true)
+    }
+    setup()
+  }, [])
+
   return (
     <Alf theme={theme}>
       <ThemeProvider theme={theme}>
-        <Splash isReady={true}>
+        <Splash isReady={ready}>
           <RootSiblingParent>
             <React.Fragment
               // Resets the entire tree below when it changes:

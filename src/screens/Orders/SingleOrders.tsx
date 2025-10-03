@@ -2,9 +2,9 @@ import {useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
 
-import {type NavigationProp} from '#/lib/routes/types'
+// import {useNavigation} from '@react-navigation/native'
+// import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {
@@ -41,10 +41,20 @@ export default function SingleTransaction() {
   const singleOrderHistoryMerchantReleaseFundModalControl =
     Dialog.useDialogControl()
   const timerModalControl = Dialog.useDialogControl()
+  // const { showPinLock } = usePinLock()
+
+  // async function verifyUser() {
+  //   const pin = await showPinLock()
+  //   if (pin) {
+  //     console.log('User verified with PIN:', pin)
+  //   } else {
+  //     console.log('User cancelled')
+  //   }
+  // }
 
   // SingleOrderHistoryMerchantReleaseFundModal
 
-  const navigation = useNavigation<NavigationProp>()
+  // const navigation = useNavigation<NavigationProp>()
 
   //   const openApprovedTimerModal = () => {
   //     setUserType("BUSINESS")
@@ -325,7 +335,8 @@ export default function SingleTransaction() {
             size="large"
             label={_(msg`Sign Up`)}
             onPress={() => {
-              navigation.navigate('OfflineUpdateSenderNameOrderScreen')
+              // navigation.navigate('OfflineUpdateSenderNameOrderScreen')
+              // verifyUser()
               // customerConfirmOrderPaymentModeModalControl.open()
               // openApprovedTimerModal()
             }}>

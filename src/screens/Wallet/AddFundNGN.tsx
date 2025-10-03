@@ -194,7 +194,7 @@ export default function AddFundNGN() {
                         <UserNote containerStyle={a.mt_xs}>
                           <Text>
                             <Trans>
-                              Please fill the following details to proceed.
+                              Please fill in the following details to proceed.
                             </Trans>
                           </Text>
                         </UserNote>
