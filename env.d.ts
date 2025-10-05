@@ -1,0 +1,26 @@
+declare module '@env' {
+  export const EXPO_PUBLIC_API_DEV_BASE_URL: string
+  export const EXPO_USE_FAST_SENDAFRIKA_STORE: string
+  export const EXPO_PUBLIC_API_PROD_BASE_URL: string
+  export const EXPO_PUBLIC_APP_SECRET_KEY: string
+  export const EXPO_PUBLIC_APP_SECRET_KEY_1: string
+  export const EXPO_PUBLIC_APP_SECRET_ENCRYPTION: string
+  export const EXPO_PUBLIC_APP_SECRET_ENCRYPTION_1: string
+  export const EXPO_PUBLIC_APP_SECRET_ENCRYPTION_RESET: string
+  export const EXPO_PUBLIC_MERCHANT_TOKEN: string
+  export const EXPO_PUBLIC_FLOW_ID: string
+  export const EXPO_PUBLIC_TALK_TOKEN: string
+  export const EXPO_PUBLIC_TALK_ID: string
+  export const EXPO_PUBLIC_REACT_QUERY_KEY: string
+  export const EXPO_PUBLIC_LABELERS_DETAILED_INFO_QUERY_KEY_ROOT: string
+  export const EXPO_PUBLIC_ACCOUNT_TYPE: string
+  export const EXPO_PUBLIC_SIGN_UP_STATE_KEY: string
+  export const EXPO_PUBLIC_SMS_DETAILS: string
+  export const EXPO_PUBLIC_EMAIL_DETAILS_KEY: string
+  export const EXPO_PUBLIC_PHONE_DETAILS_KEY: string
+  export const EXPO_PUBLIC_VERIFICATION_IDENTITY: string
+  export const EXPO_PUBLIC_APP_BASE_LOCAL: string
+  export const EXPO_PUBLIC_APP_BASE_URL: string
+  export const EXPO_PUBLIC_USE_STORE_DATA: string
+  export const EXPO_PUBLIC_USE_STORE_ID: string
+}

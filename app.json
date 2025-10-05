@@ -19,7 +19,7 @@
 
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.miraclemichael.sendafrikamoneyappstore",
+      "bundleIdentifier": "com",
       "config": {
         "usesNonExemptEncryption": false
       },

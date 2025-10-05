@@ -1,6 +1,7 @@
 import {useRef, useState} from 'react'
 import {AppState, type AppStateStatus} from 'react-native'
 import {MMKV} from 'react-native-mmkv'
+import {EXPO_PUBLIC_USE_STORE_ID, EXPO_USE_FAST_SENDAFRIKA_STORE} from '@env'
 import {createAsyncStoragePersister} from '@tanstack/query-async-storage-persister'
 import {focusManager, onlineManager, QueryClient} from '@tanstack/react-query'
 import {
@@ -12,11 +13,9 @@ import type React from 'react'
 import {isNative} from '#/platform/detection'
 import {listenNetworkConfirmed, listenNetworkLost} from '#/state/events'
 
-const ENCRYPTION_KEY = 'super-secret-mmkv-key'
-
 const mmkv = new MMKV({
-  id: 'query-cache',
-  encryptionKey: ENCRYPTION_KEY,
+  id: EXPO_PUBLIC_USE_STORE_ID,
+  encryptionKey: EXPO_USE_FAST_SENDAFRIKA_STORE,
 })
 
 // Wrap MMKV in async-compatible storage interface
@@ -28,9 +27,9 @@ const MMKVStorage = {
     const val = mmkv.getString(key)
     return val ?? null
   },
-  // removeItem: async (key: string) => {
-  //   mmkv.delete(key)
-  // },
+  removeItem: async (key: string) => {
+    mmkv.delete(key)
+  },
 }
 
 export const labelersDetailedInfoQueryKeyRoot = 'labelers-detailed-info'

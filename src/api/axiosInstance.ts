@@ -1,12 +1,11 @@
 import {
-  BASE_URL,
   getCurrentAccessToken,
   getCurrentRefreshToken,
   logout,
-  REFRESH_TOKEN_URL,
   setRefreshedTokens,
 } from './apiStorage'
 import {createAxiosClient} from './axiosClient'
+import {BASE_URL, REFRESH_TOKEN_URL} from './common/secretKeys'
 
 // * CALL CREATE AXIOS CLIENT TO MAKE REQUEST
 export const axiosInstance = createAxiosClient({

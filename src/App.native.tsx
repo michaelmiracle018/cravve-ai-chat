@@ -54,6 +54,13 @@ if (isAndroid) {
   ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
 }
 
+let secure: ReturnType<typeof createStorageWrapper> | null = null
+
+export function getSecureStorage() {
+  if (!secure) throw new Error('Secure storage not initialized yet!')
+  return secure
+}
+
 function InnerApp() {
   // const [isReady, setIsReady] = React.useState(false)
   const [ready, setReady] = useState(false)
@@ -64,10 +71,7 @@ function InnerApp() {
   useEffect(() => {
     async function setup() {
       const storage = await initSecureStorage()
-      console.log(storage)
-
-      const secure = createStorageWrapper(storage)
-      console.log(secure)
+      secure = createStorageWrapper(storage)
 
       setReady(true)
     }

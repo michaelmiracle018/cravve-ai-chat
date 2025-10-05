@@ -7,6 +7,7 @@ import {
   useMMKVObject,
   useMMKVString,
 } from 'react-native-mmkv'
+import {EXPO_USE_FAST_SENDAFRIKA_STORE} from '@env'
 
 const SERVICE = 'com.myapp.encryptionKey'
 
@@ -19,7 +20,7 @@ async function getOrCreateEncryptionKey(): Promise<string> {
   const randomKey =
     Math.random().toString(36).slice(2) + Date.now().toString(36)
 
-  await Keychain.setGenericPassword('secure-storage', randomKey, {
+  await Keychain.setGenericPassword(EXPO_USE_FAST_SENDAFRIKA_STORE, randomKey, {
     service: SERVICE,
     accessible: Keychain.ACCESSIBLE.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
   })
@@ -34,7 +35,7 @@ export async function initSecureStorage() {
   if (!secureStorage) {
     const encryptionKey = await getOrCreateEncryptionKey()
     secureStorage = new MMKV({
-      id: 'secure-storage',
+      id: EXPO_USE_FAST_SENDAFRIKA_STORE,
       encryptionKey,
     })
   }

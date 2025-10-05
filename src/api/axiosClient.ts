@@ -1,20 +1,22 @@
 import 'react-native-get-random-values'
 
 import {Platform} from 'react-native'
-// import {
-//   logUserOut,
-//   toggleUserVerificationAndSessionModal,
-// } from '~/reduxStore/features/authSlice'
-// import {store} from '~/reduxStore/store'
-// import {clearAllDataFromStorage} from '~/utils/storageData'
 import * as Application from 'expo-application'
 import axios from 'axios'
 import {v4 as uuidv4} from 'uuid'
 
+import {useAuthStore} from '#/stores/authStore'
+import {getSecureStorage} from '../App.native'
+const secure = getSecureStorage()
+export interface AuthTokens {
+  accessToken: string
+  refreshToken: string
+}
 import {displayErrorMessage} from '#/utils/displayErrorMessage'
 
 let failedQueue = []
 let isRefreshing = false
+const handleLogOut = useAuthStore.getState().logUserOut
 
 export function createAxiosClient({
   options,
@@ -55,8 +57,8 @@ export function createAxiosClient({
     },
     async error => {
       if (error?.response?.data?.name === 'UnauthorizedException') {
-        // await clearAllDataFromStorage()
-        // store.dispatch(logUserOut())
+        secure.clearAll()
+        await handleLogOut()
       }
       // YOU CAN ADD KYC CHECK HERE
       // if (error?.response?.data?.errorType === 'kyc_required') {
@@ -76,8 +78,8 @@ export function createAxiosClient({
         JSON.stringify(originalRequest.headers || {}),
       )
       if (error?.response?.data?.name === 'UnauthorizedException') {
-        // await clearAllDataFromStorage()
-        // store.dispatch(logUserOut())
+        secure.clearAll()
+        await handleLogOut()
       }
 
       if (error && error?.response?.data?.name !== 'TokenExpiredError') {
@@ -139,8 +141,8 @@ export function createAxiosClient({
           }, handleError)
           .catch(async err => {
             if (err?.response?.data?.name === 'TokenExpiredError') {
-              // await clearAllDataFromStorage()
-              // store.dispatch(logUserOut())
+              secure.clearAll()
+              await handleLogOut()
               displayErrorMessage(err)
             }
 
