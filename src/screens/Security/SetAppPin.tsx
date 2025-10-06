@@ -10,8 +10,11 @@ import {
 import * as Haptics from 'expo-haptics'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useMutation} from '@tanstack/react-query'
 
 import {useHaptics} from '#/lib/hooks/useHaptics'
+import {usePreventBack} from '#/lib/hooks/usePreventBack'
+import {useCloseAllActiveElements} from '#/state/util'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
@@ -21,6 +24,8 @@ import SetPin from '#/components/PinLock/SetPin'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
+import {serviceSetPin} from '#/services/pin.services'
+import {useAuthStore} from '#/stores/authStore'
 
 export default function SetAppPin() {
   const [keys, setKeys] = useState<string[]>([])
@@ -33,13 +38,33 @@ export default function SetAppPin() {
       transform: [{translateX: offset.value}],
     }
   })
-
+  const closeAllModalsActivity = useCloseAllActiveElements()
   const OFFSET = 20
   const TIME = 80
   const t = useTheme()
   const {_} = useLingui()
   const {notification} = useHaptics()
-  const isPending = false
+  const {userAccountType, authenticateUser, isLoadingAuth} = useAuthStore()
+  usePreventBack(true)
+
+  const {mutate, isPending} = useMutation({
+    mutationFn: (value: string) => serviceSetPin(value),
+    onSuccess: async () => {
+      setConfirmKeys([])
+      setKeys([])
+      setActiveStep(0)
+      toast.show(_(msg`Pin created successfully`), {type: 'success'})
+      closeAllModalsActivity()
+      await userAccountType()
+      await authenticateUser()
+      // secure.set(`${userID}-userWantPinSecurity`, true)
+    },
+    onError: async () => {
+      setConfirmKeys([])
+      setKeys([])
+      setActiveStep(0)
+    },
+  })
 
   useEffect(() => {
     if (keys.length === 6) {
@@ -62,12 +87,7 @@ export default function SetAppPin() {
       return
     } else {
       const newData = keys.join('')
-      console.log(newData, 'NEWDATA')
-      toast.show('Correct Pin', {
-        type: 'success',
-      })
-
-      //   mutate(newData)
+      mutate(newData)
     }
   }
 
@@ -85,7 +105,6 @@ export default function SetAppPin() {
                 style={style}
                 codeLength={codeLength}
                 canGoBackBtn={false}
-                // setActiveStep={setActiveStep}
               />
             </>
           ) : (
@@ -103,6 +122,7 @@ export default function SetAppPin() {
                 setKeys={setConfirmKeys}
                 style={style}
                 codeLength={codeLength}
+                isLoading={isPending || isLoadingAuth}
               />
             </>
           )}
@@ -138,6 +158,13 @@ export default function SetAppPin() {
                   <Trans>Ensure you do not share the pin with anyone.</Trans>
                 </Text>
               </UserNote>
+              <UserNote containerStyle={[a.mt_xs]}>
+                <Text>
+                  <Trans>
+                    Ensure no one is looking when entering your pin.
+                  </Trans>
+                </Text>
+              </UserNote>
             </View>
             <View style={[a.my_2xl, a.px_lg]}>
               <Button
@@ -147,13 +174,16 @@ export default function SetAppPin() {
                 label={_(msg`Log In`)}
                 disabled={
                   (confirmKeys.join('').length !== 6 ? true : false) ||
-                  isPending
+                  isPending ||
+                  isLoadingAuth
                 }
                 onPress={handleSetPinLock}>
                 <ButtonText>
                   <Trans>Create Pin</Trans>
                 </ButtonText>
-                <ButtonIcon icon={Loader} size="sm" />
+                {(isPending || isLoadingAuth) && (
+                  <ButtonIcon icon={Loader} size="sm" />
+                )}
               </Button>
             </View>
           </View>

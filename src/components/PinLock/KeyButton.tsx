@@ -69,7 +69,7 @@ export default function KeyButton({setKeys, keys, reset, canGoBackBtn}: Props) {
             <View style={[a.justify_center, a.align_center, a.flex_1]}>
               <Button
                 label="biometrics"
-                color="secondary"
+                color="negative_subtle"
                 style={[
                   a.justify_center,
                   a.align_center,

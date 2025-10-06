@@ -1,7 +1,15 @@
 import {View} from 'react-native'
+import Animated, {
+  LinearTransition,
+  ZoomIn,
+  ZoomOut,
+} from 'react-native-reanimated'
 
 import {atoms as a, useTheme} from '#/alf'
+import {ButtonIcon} from '../Button'
+import {Loader} from '../Loader'
 import {Text} from '../Typography'
+import {ANIMATION_VALUES} from './animationConfig'
 import KeyButton from './KeyButton'
 import PinCount from './PinCount'
 import {type CreatePinProps} from './types'
@@ -15,6 +23,7 @@ export default function ReEnterPin({
   subTitle,
   canGoBackBtn,
   reset,
+  isLoading,
 }: CreatePinProps) {
   const t = useTheme()
 
@@ -45,6 +54,17 @@ export default function ReEnterPin({
         </Text>
 
         <PinCount keys={keys} codeLength={codeLength} style={style} />
+        {isLoading && (
+          <Animated.View
+            layout={LinearTransition.springify().damping(
+              ANIMATION_VALUES.damping,
+            )}
+            entering={ZoomIn}
+            exiting={ZoomOut}
+            style={[a.justify_center, a.align_center, a.mt_xl]}>
+            <ButtonIcon icon={Loader} size="lg" />
+          </Animated.View>
+        )}
       </View>
 
       <KeyButton

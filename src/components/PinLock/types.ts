@@ -10,4 +10,5 @@ export interface CreatePinProps {
   subTitle?: string
   reset?: () => void
   canGoBackBtn?: boolean
+  isLoading?: boolean
 }

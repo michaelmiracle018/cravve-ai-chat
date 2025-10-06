@@ -1,13 +1,12 @@
-import 'react-native-get-random-values'
-
 import {Platform} from 'react-native'
+import uuid from 'react-native-uuid'
 import * as Application from 'expo-application'
 import axios from 'axios'
-import {v4 as uuidv4} from 'uuid'
 
 import {useAuthStore} from '#/stores/authStore'
 import {getSecureStorage} from '../App.native'
 const secure = getSecureStorage()
+
 export interface AuthTokens {
   accessToken: string
   refreshToken: string
@@ -40,7 +39,7 @@ export function createAxiosClient({
 
       config.headers.deviceId = deviceId
 
-      config.headers['idempotency-key'] = uuidv4()
+      config.headers['idempotency-key'] = uuid.v4()
 
       return config
     },

@@ -44,7 +44,7 @@ export default function HomeScreen() {
           style={[{backgroundColor: t.palette.primary_600}]}
           color="primary"
           size="large"
-          onPress={() => navigation.navigate('PinLockScreen')}
+          onPress={() => navigation.navigate('SignUpScreen')}
           label={_(msg`Create an account`)}>
           <ButtonText>
             <Trans>Create an account</Trans>
@@ -64,7 +64,7 @@ export default function HomeScreen() {
           <Button
             size="small"
             label={_(msg`Log In`)}
-            onPress={() => navigation.navigate('SetAppPinScreen')}>
+            onPress={() => navigation.navigate('LoginScreen')}>
             <ButtonText style={[{color: t.palette.primary_600}]}>
               <Trans>Log In</Trans>
             </ButtonText>

@@ -2,13 +2,22 @@ import {type NavigationState, type PartialState} from '@react-navigation/native'
 import {type NativeStackNavigationProp} from '@react-navigation/native-stack'
 
 export type {NativeStackScreenProps} from '@react-navigation/native-stack'
-
+type DeviceInfoProps = {
+  deviceOS: string
+  deviceName: string | null
+  deviceId: string | null
+}
 export type CommonNavigatorParams = {
   LoginScreen: undefined
   Examples: undefined
   ForgotPasswordScreen: undefined
   SignUpScreen: undefined
-  VerifyNewDeviceLogin: undefined
+  VerifyNewDeviceLogin: {
+    pinId?: string
+    deviceInfo?: DeviceInfoProps
+    emailOrPhone: string | undefined
+    password?: string
+  }
   MarketOrderScreen: undefined
   profileScreen: undefined
   ChangePasswordScreen: undefined
@@ -37,7 +46,13 @@ export type CommonNavigatorParams = {
   AccountBalanceCurrencyScreen: undefined
   Market: undefined
   PinLockScreen: undefined
-  SetAppPinScreen: undefined
+  SetAppPinScreen: {
+    userID: string | undefined
+    pinId?: string
+    deviceInfo?: DeviceInfoProps
+    emailOrPhone?: string | undefined
+    password?: string
+  }
   UpdatePinScreen: undefined
   OfflinePaymentScreen: undefined
   OfflineUpdateSenderNameOrderScreen: undefined

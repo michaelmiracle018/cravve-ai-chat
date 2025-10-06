@@ -25,7 +25,6 @@ import {Provider as A11yProvider} from '#/state/a11y'
 import {Provider as DialogStateProvider} from '#/state/dialogs'
 import {GlobalGestureEventsProvider} from '#/state/global-gesture-events'
 import {Provider as InvitesStateProvider} from '#/state/invites'
-// import {Provider as LightboxStateProvider} from '#/state/lightbox'
 import {Provider as ModalStateProvider} from '#/state/modals'
 import {init as initPersistedState} from '#/state/persisted'
 import {Provider as PrefsStateProvider} from '#/state/preferences'
@@ -41,8 +40,8 @@ import {useColorModeTheme} from '#/alf/util/useColorModeTheme'
 import {Provider as PolicyUpdateOverlayProvider} from '#/components/PolicyUpdateOverlay'
 import {Provider as PortalProvider} from '#/components/Portal'
 import {ToastOutlet} from '#/components/Toast'
-import {Splash} from '#/Splash'
 import {BottomSheetProvider} from '../modules/bottom-sheet'
+import {Splash} from './Splash'
 import {createStorageWrapper, initSecureStorage} from './utils/secureStorage'
 
 SplashScreen.preventAutoHideAsync()
@@ -50,7 +49,6 @@ if (isIOS) {
   SystemUI.setBackgroundColorAsync('black')
 }
 if (isAndroid) {
-  // iOS is handled by the config plugin -sfn
   ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
 }
 
@@ -62,7 +60,6 @@ export function getSecureStorage() {
 }
 
 function InnerApp() {
-  // const [isReady, setIsReady] = React.useState(false)
   const [ready, setReady] = useState(false)
 
   const theme = useColorModeTheme()
@@ -72,7 +69,6 @@ function InnerApp() {
     async function setup() {
       const storage = await initSecureStorage()
       secure = createStorageWrapper(storage)
-
       setReady(true)
     }
     setup()
