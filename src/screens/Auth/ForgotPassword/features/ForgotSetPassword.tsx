@@ -31,6 +31,8 @@ interface ForgotPasswordEmailProps {
     userForgotPasswordProps
   >
   setError: UseFormSetError<userForgotPasswordProps>
+  isLoading: boolean
+  setValidated: (value: boolean) => void
 }
 
 export default function ForgotSetPassword({
@@ -39,7 +41,8 @@ export default function ForgotSetPassword({
   handleSubmit,
   prevFormStep,
   onSubmit,
-  setError,
+  isLoading,
+  setValidated,
 }: ForgotPasswordEmailProps) {
   const {_} = useLingui()
   const t = useTheme()
@@ -77,7 +80,6 @@ export default function ForgotSetPassword({
                   secureTextEntry={true}
                   textContentType="password"
                   clearButtonMode="while-editing"
-                  //   onSubmitEditing={onPressNext}
                   editable={true}
                   onBlur={onBlur}
                   onChangeText={onChange}
@@ -88,7 +90,6 @@ export default function ForgotSetPassword({
             )}
           />
         </TextField.Root>
-        {/* <InputErrorMessage errors={errors} name="password" /> */}
         {errors?.password?.ref?.name === 'password' && (
           <Text style={[a.text_sm, a.mt_xs, {color: t.palette.negative_500}]}>
             {errors?.password?.message}
@@ -98,14 +99,7 @@ export default function ForgotSetPassword({
           <PasswordValidateCheck
             newPassword={watchPassword}
             onPasswordValidateChange={validatedBoolean => {
-              // setValidated(validatedBoolean)
-              const response = !validatedBoolean
-                ? _(msg`match all requirements.`)
-                : ''
-              setError('password', {
-                type: 'manual',
-                message: response,
-              })
+              setValidated(validatedBoolean)
             }}
             iconStyle={{width: 17, height: 17}}
             validationRules={[
@@ -164,7 +158,6 @@ export default function ForgotSetPassword({
                   secureTextEntry={true}
                   textContentType="password"
                   clearButtonMode="while-editing"
-                  //   onSubmitEditing={onPressNext}
                   editable={true}
                   onBlur={onBlur}
                   onChangeText={onChange}
@@ -183,28 +176,34 @@ export default function ForgotSetPassword({
         )}
       </View>
       <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+        {!isLoading && (
+          <Button
+            style={[
+              a.mt_2xl,
+              a.flex_1,
+              {backgroundColor: t.palette.primary_600},
+            ]}
+            label="Login"
+            color="primary"
+            size="large"
+            disabled={isLoading}
+            onPress={prevFormStep}>
+            <ButtonText>
+              <Trans>Prev</Trans>
+            </ButtonText>
+          </Button>
+        )}
         <Button
           style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
           label="Login"
           color="primary"
           size="large"
-          disabled={false}
-          onPress={prevFormStep}>
-          <ButtonText>
-            <Trans>Prev</Trans>
-          </ButtonText>
-        </Button>
-        <Button
-          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
-          label="Login"
-          color="primary"
-          size="large"
-          disabled={false}
+          disabled={isLoading}
           onPress={handleSubmit(onSubmit)}>
           <ButtonText>
             <Trans>Submit</Trans>
           </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
+          {isLoading && <ButtonIcon icon={Loader} />}
         </Button>
       </View>
     </ScreenTransition>

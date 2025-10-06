@@ -1,10 +1,13 @@
 import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
+import {useNavigation} from '@react-navigation/native'
+import {useQueryClient} from '@tanstack/react-query'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '../Button'
+import {getSecureStorage} from '#/App.native'
+import {Button, ButtonText} from '../Button'
 import SuccessSign from '../CustomSign/SuccessSign'
-import {Loader} from '../Loader'
 import {Text} from '../Typography'
 import {useMagicModal} from './components/MagicModalProvider'
 import MagicModalInner from './MagicModalInner'
@@ -12,6 +15,9 @@ import MagicModalInner from './MagicModalInner'
 export default function ForgetPasswordMagicModal() {
   const t = useTheme()
   const {hide} = useMagicModal()
+  const navigation = useNavigation<NavigationProp>()
+  const queryClient = useQueryClient()
+  const secure = getSecureStorage()
 
   return (
     <MagicModalInner>
@@ -21,7 +27,7 @@ export default function ForgetPasswordMagicModal() {
       <Text style={[a.text_md, a.font_bold, a.text_center, a.mt_xl]}>
         <Trans>Password Reset Successfully</Trans>
       </Text>
-      <Text style={[a.text_sm, a.text_center, a.mt_lg]}>
+      <Text style={[a.text_sm, a.text_center, a.mt_sm]}>
         <Trans>Continue to login with your newly created password.</Trans>
       </Text>
       <View>
@@ -32,12 +38,14 @@ export default function ForgetPasswordMagicModal() {
           size="large"
           disabled={false}
           onPress={() => {
+            queryClient.clear()
+            secure.clearAll()
             hide()
+            navigation.navigate('LoginScreen')
           }}>
           <ButtonText>
-            <Trans>Close</Trans>
+            <Trans>Continue</Trans>
           </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
         </Button>
       </View>
     </MagicModalInner>

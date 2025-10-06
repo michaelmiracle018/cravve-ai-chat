@@ -39,16 +39,16 @@ export default function ResendCodeTimer({
           </Text>
           <CountDown
             id="timerCount"
-            until={1000}
+            until={120}
             size={12}
             onFinish={handleTimerEnd}
             digitStyle={{
               backgroundColor: t.palette.white,
               borderWidth: 1,
-              borderColor: t.palette.black,
+              borderColor: t.palette.contrast_50,
             }}
             digitTxtStyle={[
-              a.text_lg,
+              a.text_sm,
               {
                 color: t.palette.primary_600,
               },

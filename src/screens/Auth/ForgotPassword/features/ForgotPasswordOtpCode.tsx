@@ -1,6 +1,8 @@
+import {useEffect, useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useMutation} from '@tanstack/react-query'
 import {
   type Control,
   Controller,
@@ -9,11 +11,14 @@ import {
 } from 'react-hook-form'
 
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Button, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
-import {Loader} from '#/components/Loader'
+import ResendCodeTimer from '#/components/ResendCodeTimer'
 import {ScreenTransition} from '#/components/ScreenTransition'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {serviceSendEmailResetPasswordCode} from '#/services/auth.service'
+import {type SendEmailProp} from '#/types'
 import {type userForgotPasswordProps} from '..'
 
 interface ForgotPasswordEmailProps {
@@ -21,19 +26,41 @@ interface ForgotPasswordEmailProps {
   errors: FieldErrors<userForgotPasswordProps>
   nextFormStep: () => void
   prevFormStep: () => void
+  email: string
 }
 
 export default function ForgotPasswordOtpCode({
   control,
-  // errors,
+  email,
   nextFormStep,
   prevFormStep,
 }: ForgotPasswordEmailProps) {
   const t = useTheme()
-
   const {errors} = useFormState({control})
-
   const {_} = useLingui()
+  const [showTimer, setShowTimer] = useState(false)
+
+  // ? MUTATION TO VERIFY EMAIL
+  const {mutate, isPending} = useMutation({
+    mutationFn: (value: SendEmailProp) =>
+      serviceSendEmailResetPasswordCode(value),
+    onSuccess: () => {
+      toast.show(_(msg`code has been sent to your email`), {type: 'success'})
+      setShowTimer(true)
+    },
+    onError: (error: any) => {
+      toast.api.dismiss()
+      const errorMessage = error?.response?.data?.message
+      toast.show(`${errorMessage}`, {type: 'error'})
+    },
+  })
+  const handleSendEmailCode = () => {
+    mutate({email})
+  }
+
+  useEffect(() => {
+    setShowTimer(true)
+  }, [])
 
   return (
     <ScreenTransition>
@@ -78,7 +105,7 @@ export default function ForgotPasswordOtpCode({
           label="Login"
           color="primary"
           size="large"
-          disabled={false}
+          disabled={isPending}
           onPress={prevFormStep}>
           <ButtonText>
             <Trans>Prev</Trans>
@@ -89,13 +116,20 @@ export default function ForgotPasswordOtpCode({
           label="Login"
           color="primary"
           size="large"
-          disabled={false}
+          disabled={isPending}
           onPress={nextFormStep}>
           <ButtonText>
             <Trans>Next</Trans>
           </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
         </Button>
+      </View>
+      <View style={[a.mt_2xl]}>
+        <ResendCodeTimer
+          showTimer={showTimer}
+          setShowTimer={setShowTimer}
+          handleResend={handleSendEmailCode}
+          isPending={false}
+        />
       </View>
     </ScreenTransition>
   )
