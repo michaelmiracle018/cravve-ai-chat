@@ -48,10 +48,6 @@ export type CommonNavigatorParams = {
   PinLockScreen: undefined
   SetAppPinScreen: {
     userID: string | undefined
-    pinId?: string
-    deviceInfo?: DeviceInfoProps
-    emailOrPhone?: string | undefined
-    password?: string
   }
   UpdatePinScreen: undefined
   OfflinePaymentScreen: undefined

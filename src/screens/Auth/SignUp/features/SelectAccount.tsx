@@ -31,13 +31,13 @@ export default function SelectAccount({
 
   const accountData = [
     {
-      title: _(msg`Personal Account`),
+      title: _(msg`Create Account`),
       description: _(msg`Trade fx quotes with verified merchants.`),
       accountName: 'INDIVIDUAL',
     },
     {
       title: _(msg`Agent Account`),
-      description: _(msg`Trade fx quotes with verified merchants.`),
+      description: _(msg`Create fx quotes and trade with users.`),
       accountName: 'BUSINESS',
     },
   ]
@@ -65,7 +65,6 @@ export default function SelectAccount({
                 },
               ]}
               key={account.title}
-              size="small"
               label={_(msg`account selection`)}
               onPress={() => {
                 reset()
@@ -110,6 +109,7 @@ export default function SelectAccount({
           )
         })}
       </View>
+      {/* <BecomeAnAgentDialog dialogControl={becomeAnAgentDialogControl} /> */}
     </>
   )
 }

@@ -1,9 +1,15 @@
+import {useAuthStore} from '#/stores/authStore'
 import AuthNavigation from './AuthNavigation'
 import MainNavigation from './MainNavigation'
 
 const AuthorizedNavigation = () => {
-  const isAuth = false
-  if (isAuth) {
+  const {isUserAuthenticated, getUserAccountType} = useAuthStore()
+
+  if (
+    isUserAuthenticated &&
+    (getUserAccountType?.accountType === 'BUSINESS' ||
+      getUserAccountType?.accountType === 'INDIVIDUAL')
+  ) {
     return (
       <>
         <MainNavigation />

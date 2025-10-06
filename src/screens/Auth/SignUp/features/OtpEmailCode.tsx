@@ -1,13 +1,17 @@
+import {useRef, useState} from 'react'
 import {View} from 'react-native'
-import {OtpInput} from 'react-native-otp-entry'
-import {Trans} from '@lingui/macro'
+import {OtpInput, type OtpInputRef} from 'react-native-otp-entry'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+import {useMutation} from '@tanstack/react-query'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-// import {useRef, useState} from 'react'
 import {Loader} from '#/components/Loader'
 import ResendCodeTimer from '#/components/ResendCodeTimer'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {serviceVerifyEmailAndPhone} from '#/services/auth.service'
 
 type Props = {
   setShowOtpEmail: (value: boolean) => void
@@ -28,13 +32,52 @@ export default function OtpEmailCode({
   setShowTimerEmail,
   showTimerEmail,
   handleResend,
-  //   pinId,
-  //   setValue,
-  //   isPending,
+  pinId,
+  setValue,
+  isPending,
 }: Props) {
-  //   const [otpCode, setOtpCode] = useState('')
-  //   const otpRef = useRef<OtpInputRef>(null)
   const t = useTheme()
+  const [otpCode, setOtpCode] = useState('')
+  const otpRef = useRef<OtpInputRef>(null)
+  const {_} = useLingui()
+
+  // ? MUTATION TO GET OPT CODE EMAIL
+  const {mutate: handleVerifyCode, isPending: isVerifyingCode} = useMutation({
+    mutationFn: (code: string) =>
+      serviceVerifyEmailAndPhone({
+        pinId,
+        pin: code,
+      }),
+    onSuccess: (response: any) => {
+      // Invalidate and refetch
+      const {result} = response.data
+
+      if (result.verified === true) {
+        otpRef.current?.clear()
+        toast.show(_(msg`Email verified successfully`), {type: 'success'})
+        setValue('isEmailVerified', true, {
+          shouldValidate: false,
+        })
+        nextFormStep()
+      }
+      if (result.verified === 'Expired') {
+        otpRef.current?.clear()
+        toast.show(_(msg`code has expired, please try again.`), {
+          type: 'warning',
+        })
+      }
+      if (result.attemptsRemaining > 0) {
+        const toastMsg = _(msg`Wrong code. Attempts Remaining is`)
+        toast.show(`${toastMsg} ${result?.attemptsRemaining}`, {
+          type: 'warning',
+        })
+      }
+    },
+    onError: (error: any) => {
+      const errorMessage = error?.response?.data?.message
+      toast.show(`${errorMessage}`, {type: 'success'})
+    },
+  })
 
   return (
     <View>
@@ -62,16 +105,15 @@ export default function OtpEmailCode({
           blurOnFilled={true}
           disabled={false}
           placeholder="******"
-          type="numeric"
-          secureTextEntry={true}
           focusStickBlinkingDuration={500}
-          onFocus={() => console.log('Focused')}
-          onBlur={() => console.log('Blurred')}
-          onTextChange={text => console.log(text)}
-          onFilled={text => console.log(`OTP is ${text}`)}
           textInputProps={{
             accessibilityLabel: 'One-Time Password',
           }}
+          onTextChange={setOtpCode}
+          secureTextEntry={true}
+          onFilled={text => handleVerifyCode(text)}
+          type="numeric"
+          ref={otpRef}
           textProps={{
             accessibilityRole: 'text',
             accessibilityLabel: 'OTP digit',
@@ -83,30 +125,36 @@ export default function OtpEmailCode({
         />
       </View>
       <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+        {!isVerifyingCode && (
+          <Button
+            style={[
+              a.mt_2xl,
+              a.flex_1,
+              {backgroundColor: t.palette.primary_600},
+            ]}
+            label="Login"
+            color="primary"
+            size="large"
+            disabled={isPending}
+            onPress={() => {
+              setShowOtpEmail(false)
+            }}>
+            <ButtonText>
+              <Trans>Back to email</Trans>
+            </ButtonText>
+          </Button>
+        )}
         <Button
           style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
           label="Login"
           color="primary"
           size="large"
-          disabled={false}
-          onPress={() => {
-            setShowOtpEmail(false)
-          }}>
-          <ButtonText>
-            <Trans>Back to email</Trans>
-          </ButtonText>
-        </Button>
-        <Button
-          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
-          label="Login"
-          color="primary"
-          size="large"
-          disabled={false}
-          onPress={nextFormStep}>
+          disabled={otpCode.length < 6 || isVerifyingCode}
+          onPress={() => handleVerifyCode(otpCode)}>
           <ButtonText>
             <Trans>Verify</Trans>
           </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
+          {isVerifyingCode && <ButtonIcon icon={Loader} />}
         </Button>
       </View>
       <View style={[a.mt_2xl]}>
@@ -114,7 +162,7 @@ export default function OtpEmailCode({
           showTimer={showTimerEmail}
           setShowTimer={setShowTimerEmail}
           handleResend={handleResend}
-          isPending={false}
+          isPending={isPending}
         />
       </View>
     </View>

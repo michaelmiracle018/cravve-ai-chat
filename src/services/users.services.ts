@@ -1,4 +1,4 @@
-import {axiosInstance} from '~/api/axiosInstance'
+import {axiosInstance} from '#/api/axiosInstance'
 
 // * GET USERS INFORMATION
 export async function serviceUserInformation() {

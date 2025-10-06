@@ -115,10 +115,6 @@ export default function LoginScreen() {
         } else {
           navigation.navigate('SetAppPinScreen', {
             userID: data?.result?.user?._id,
-            pinId: data?.result?.pinId,
-            deviceInfo,
-            emailOrPhone: variables?.email || variables?.phoneNumber,
-            password: variables?.password,
           })
         }
       }

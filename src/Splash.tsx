@@ -28,9 +28,7 @@ export function Splash({
   const isAnimationCompleteForQui = useSharedValue(false)
   const isAllAnimationComplete = useSharedValue(false)
   const [isAppReady, setAppReady] = useState(false)
-
   const backgroundColor = 'white'
-
   const offset = useSharedValue(0)
   const opacityK = useSharedValue(0)
   const offsetK = useSharedValue(0)
@@ -41,7 +39,7 @@ export function Splash({
       await SplashScreen.hideAsync()
       setTimeout(() => {
         setAppReady(true)
-      }, 1000)
+      }, 500)
     }
   }, [isReady])
 
@@ -124,9 +122,9 @@ export function Splash({
   )
 
   return (
-    <View style={[a.flex_1]}>
+    <View style={[a.flex_1, t.atoms.bg]}>
       {(isReady || isAppReady) && children}
-      {!isReady && (
+      {(!isReady || !isAppReady) && (
         <Animated.View
           exiting={FadeOut.duration(800)}
           pointerEvents="none"

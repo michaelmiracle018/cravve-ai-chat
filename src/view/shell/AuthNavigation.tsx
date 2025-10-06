@@ -7,6 +7,9 @@ import VerifyNewDeviceLogin from '#/screens/Auth/VerifyNewDeviceLogin'
 import Examples from '#/screens/Examples'
 import HomeScreen from '#/screens/Home/HomeScreen'
 import PinLockScreen from '#/screens/PinLockScreen'
+import Languagues from '#/screens/Profile/Languagues'
+import PrivacyAndPolicy from '#/screens/Profile/PrivacyAndPolicy'
+import TermsAndCondition from '#/screens/Profile/TermsAndCondition'
 import SetAppPin from '#/screens/Security/SetAppPin'
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
 
@@ -71,6 +74,28 @@ export default function AuthNavigation() {
         <Stack.Screen
           name="Examples"
           getComponent={() => Examples}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="PrivacyAndPolicyScreen"
+          getComponent={() => PrivacyAndPolicy}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="TermsAndConditionScreen"
+          getComponent={() => TermsAndCondition}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="LanguaguesScreen"
+          getComponent={() => Languagues}
           options={{
             headerShown: false,
           }}

@@ -8,6 +8,7 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, platform, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Toggle from '#/components/forms/Toggle'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
 import {Earth_Stroke2_Corner2_Rounded as EarthIcon} from '#/components/icons/Globe'
 import {Lock_Stroke2_Corner2_Rounded as LockIcon} from '#/components/icons/Lock'
@@ -16,6 +17,7 @@ import * as Layout from '#/components/Layout'
 import * as Prompt from '#/components/Prompt'
 import {Text} from '#/components/Typography'
 import {Feather, MaterialIcons} from '#/constants/icons'
+import {useGetProfileData} from '#/query-data/queries'
 
 interface SettingsButtonProps {
   testID?: string
@@ -32,10 +34,15 @@ export default function ProfileScreen() {
   const [isChecked, setIsChecked] = useState(false)
   const signOutPromptControl = Prompt.usePromptControl()
   const clearCachePromptControl = Prompt.usePromptControl()
-
+  // ?  FETCH USER INFORmATION
+  const {data: profileData, refetch} = useGetProfileData()
   const onToggleOptOut = useCallback(() => {
     setIsChecked(!isChecked)
   }, [isChecked])
+
+  const firstLetter = profileData?.firstName.charAt(0)
+  const secondLetter = profileData?.lastName.charAt(0)
+  useRefreshOnFocus(refetch)
 
   return (
     <>
@@ -61,15 +68,19 @@ export default function ProfileScreen() {
                     {width: 80, height: 80},
                     t.atoms.bg_contrast_25,
                   ]}>
-                  <Text style={[a.text_xl, a.font_medium]}>M M</Text>
+                  <Text
+                    style={[
+                      a.text_xl,
+                      a.font_medium,
+                    ]}>{`${firstLetter} ${secondLetter}`}</Text>
                 </View>
                 <View>
                   <Text style={[a.font_medium, a.mt_sm, a.text_2xl]}>
-                    Miracle Michael
+                    {profileData?.firstName} {profileData?.lastName}
                   </Text>
                 </View>
                 <Text style={[a.font_bold, a.mt_sm, a.text_md]}>
-                  miraclemicael@gmail.com
+                  {profileData?.email}
                 </Text>
                 <View style={[a.mt_md, a.flex_row, a.gap_xs]}>
                   <View
@@ -79,17 +90,27 @@ export default function ProfileScreen() {
                       a.py_xs,
                       a.rounded_lg,
                       {
-                        backgroundColor: t.palette.positive_100,
+                        backgroundColor: profileData?.userProfile
+                          ?.isUserVerified
+                          ? t.palette.positive_100
+                          : t.palette.negative_100,
                       },
                     ]}>
                     <Text
                       style={[
-                        a.font_bold,
+                        a.font_medium,
+                        a.text_sm,
                         {
-                          color: t.palette.positive_600,
+                          color: profileData?.userProfile?.isUserVerified
+                            ? t.palette.positive_600
+                            : t.palette.negative_600,
                         },
                       ]}>
-                      <Trans>Verified</Trans>
+                      {profileData?.userProfile?.isUserVerified ? (
+                        <Trans>Verified</Trans>
+                      ) : (
+                        <Trans>Not Verified</Trans>
+                      )}
                     </Text>
                   </View>
 
@@ -110,7 +131,11 @@ export default function ProfileScreen() {
                           color: t.palette.warning_600,
                         },
                       ]}>
-                      <Trans>User</Trans>
+                      {profileData?.userRole?.roleName === 'MERCHANT' ? (
+                        <Trans>Agent</Trans>
+                      ) : (
+                        <Trans>User</Trans>
+                      )}
                     </Text>
                   </View>
                 </View>

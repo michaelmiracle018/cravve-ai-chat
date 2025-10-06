@@ -157,7 +157,7 @@ export default function BusinessInformation({
                       returnKeyType="next"
                       onBlur={onBlur}
                       onChangeText={onChange}
-                      defaultValue={value}
+                      value={value}
                     />
                   </>
                 )}
@@ -317,8 +317,8 @@ export default function BusinessInformation({
                           keyboardType="email-address"
                           returnKeyType="next"
                           onBlur={onBlur}
-                          onChangeText={onChange}
-                          defaultValue={value}
+                          onChangeText={text => onChange(text.trim())}
+                          value={value}
                         />
                       </>
                     )}
@@ -353,13 +353,13 @@ export default function BusinessInformation({
                         <TextField.Input
                           testID="website"
                           style={[]}
-                          label={_(msg`Enter your wevsite`)}
+                          label={_(msg`Enter your website`)}
                           autoCapitalize="none"
                           keyboardType="email-address"
                           returnKeyType="next"
                           onBlur={onBlur}
-                          onChangeText={onChange}
-                          defaultValue={value}
+                          onChangeText={text => onChange(text.trim())}
+                          value={value}
                         />
                       </>
                     )}

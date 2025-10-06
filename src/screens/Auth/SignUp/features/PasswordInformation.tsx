@@ -1,20 +1,13 @@
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {
-  type Control,
-  Controller,
-  type FieldErrors,
-  type UseFormHandleSubmit,
-  type UseFormSetError,
-  useFormState,
-  useWatch,
-} from 'react-hook-form'
+import {useNavigation} from '@react-navigation/native'
+import {type Control, Controller, useFormState, useWatch} from 'react-hook-form'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Button, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
-import {Loader} from '#/components/Loader'
 import PasswordValidateCheck from '#/components/PasswordValidateCheck/PasswordValidateCheck'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
@@ -22,21 +15,12 @@ import {type userSignUpProps} from '..'
 
 interface ForgotPasswordEmailProps {
   control: Control<userSignUpProps, any>
-  errors: FieldErrors<userSignUpProps>
-  nextFormStep?: () => void
-  prevFormStep: () => void
-  onSubmit: (value: userSignUpProps) => void
-  handleSubmit: UseFormHandleSubmit<userSignUpProps, userSignUpProps>
-  setError: UseFormSetError<userSignUpProps>
+  setValidated: (value: boolean) => void
 }
 
 export default function ForgotSetPassword({
   control,
-  // errors,
-  handleSubmit,
-  prevFormStep,
-  onSubmit,
-  setError,
+  setValidated,
 }: ForgotPasswordEmailProps) {
   const {_} = useLingui()
   const t = useTheme()
@@ -45,6 +29,7 @@ export default function ForgotSetPassword({
     control,
     name: 'password',
   })
+  const navigation = useNavigation<NavigationProp>()
 
   return (
     <ScreenTransition>
@@ -77,8 +62,8 @@ export default function ForgotSetPassword({
                   //   onSubmitEditing={onPressNext}
                   editable={true}
                   onBlur={onBlur}
-                  onChangeText={onChange}
-                  defaultValue={value}
+                  onChangeText={text => onChange(text.trim())}
+                  value={value}
                   accessibilityHint={_(msg`Enter your password`)}
                 />
               </>
@@ -94,13 +79,7 @@ export default function ForgotSetPassword({
           <PasswordValidateCheck
             newPassword={watchPassword}
             onPasswordValidateChange={validatedBoolean => {
-              const response = !validatedBoolean
-                ? _(msg`match all requirements.`)
-                : ''
-              setError('password', {
-                type: 'manual',
-                message: response,
-              })
+              setValidated(validatedBoolean)
             }}
             iconStyle={{width: 17, height: 17}}
             validationRules={[
@@ -159,11 +138,10 @@ export default function ForgotSetPassword({
                   secureTextEntry={true}
                   textContentType="password"
                   clearButtonMode="while-editing"
-                  //   onSubmitEditing={onPressNext}
                   editable={true}
                   onBlur={onBlur}
-                  onChangeText={onChange}
-                  defaultValue={value}
+                  onChangeText={text => onChange(text.trim())}
+                  value={value}
                   accessibilityHint={_(msg`Enter your password`)}
                 />
               </>
@@ -176,30 +154,34 @@ export default function ForgotSetPassword({
           </Text>
         )}
       </View>
-      <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
-        <Button
-          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
-          label="Login"
-          color="primary"
-          size="large"
-          disabled={false}
-          onPress={prevFormStep}>
-          <ButtonText>
-            <Trans>Prev</Trans>
-          </ButtonText>
-        </Button>
-        <Button
-          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
-          label="Login"
-          color="primary"
-          size="large"
-          disabled={false}
-          onPress={handleSubmit(onSubmit)}>
-          <ButtonText>
-            <Trans>Submit</Trans>
-          </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
-        </Button>
+      <View>
+        <View style={[a.justify_center, a.align_center, a.mt_lg]}>
+          <Text style={[a.text_sm, a.font_bold, a.text_center]}>
+            <Trans>By signing up. I agree to SendAfrika's</Trans>
+          </Text>
+          <View>
+            <View
+              style={[a.flex_col, a.justify_start, a.align_center, a.mt_lg]}>
+              <Button
+                label={_(msg`Sign Up`)}
+                disabled={false}
+                onPress={() => navigation.navigate('TermsAndConditionScreen')}>
+                <ButtonText style={[{color: t.palette.primary_600}]}>
+                  <Trans>Terms & Conditions</Trans>
+                </ButtonText>
+              </Button>
+              <Button
+                style={[a.mt_sm]}
+                label={_(msg`Sign Up`)}
+                disabled={false}
+                onPress={() => navigation.navigate('PrivacyAndPolicyScreen')}>
+                <ButtonText style={[{color: t.palette.primary_600}]}>
+                  <Trans>Privacy Policy</Trans>
+                </ButtonText>
+              </Button>
+            </View>
+          </View>
+        </View>
       </View>
     </ScreenTransition>
   )

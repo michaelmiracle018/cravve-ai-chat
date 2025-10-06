@@ -87,8 +87,8 @@ export default function PersonalInformation({
                       keyboardType="email-address"
                       returnKeyType="next"
                       onBlur={onBlur}
-                      onChangeText={onChange}
-                      defaultValue={value}
+                      onChangeText={text => onChange(text.trim())}
+                      value={value}
                     />
                   </>
                 )}
@@ -122,8 +122,8 @@ export default function PersonalInformation({
                       keyboardType="email-address"
                       returnKeyType="next"
                       onBlur={onBlur}
-                      onChangeText={onChange}
-                      defaultValue={value}
+                      onChangeText={text => onChange(text.trim())}
+                      value={value}
                     />
                   </>
                 )}
@@ -157,8 +157,8 @@ export default function PersonalInformation({
                       keyboardType="email-address"
                       returnKeyType="next"
                       onBlur={onBlur}
-                      onChangeText={onChange}
-                      defaultValue={value}
+                      onChangeText={text => onChange(text.trim())}
+                      value={value}
                     />
                   </>
                 )}

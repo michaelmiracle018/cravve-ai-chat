@@ -41,6 +41,7 @@ import {Provider as PolicyUpdateOverlayProvider} from '#/components/PolicyUpdate
 import {Provider as PortalProvider} from '#/components/Portal'
 import {ToastOutlet} from '#/components/Toast'
 import {BottomSheetProvider} from '../modules/bottom-sheet'
+import {Provider as AuthStateProvider} from './context/AuthProvider'
 import {Splash} from './Splash'
 import {createStorageWrapper, initSecureStorage} from './utils/secureStorage'
 
@@ -82,20 +83,20 @@ function InnerApp() {
             <React.Fragment
               // Resets the entire tree below when it changes:
               key={'LLLL'}>
-              <QueryProvider currentDid={''}>
-                <PolicyUpdateOverlayProvider>
-                  {/* LabelDefsProvider MUST come before ModerationOptsProvider */}
-
-                  <HideBottomBarBorderProvider>
-                    <GestureHandlerRootView style={s.h100pct}>
-                      <GlobalGestureEventsProvider>
-                        <Shell />
-                        <ToastOutlet />
-                      </GlobalGestureEventsProvider>
-                    </GestureHandlerRootView>
-                  </HideBottomBarBorderProvider>
-                </PolicyUpdateOverlayProvider>
-              </QueryProvider>
+              <AuthStateProvider>
+                <QueryProvider currentDid={''}>
+                  <PolicyUpdateOverlayProvider>
+                    <HideBottomBarBorderProvider>
+                      <GestureHandlerRootView style={s.h100pct}>
+                        <GlobalGestureEventsProvider>
+                          <Shell />
+                          <ToastOutlet />
+                        </GlobalGestureEventsProvider>
+                      </GestureHandlerRootView>
+                    </HideBottomBarBorderProvider>
+                  </PolicyUpdateOverlayProvider>
+                </QueryProvider>
+              </AuthStateProvider>
             </React.Fragment>
           </RootSiblingParent>
         </Splash>

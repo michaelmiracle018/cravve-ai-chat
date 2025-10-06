@@ -15,6 +15,7 @@
   "exclude": [],
    "include": [
     "src",         
-    "env.d.ts"     
+    "env.d.ts",
+    "index.d.ts"   
   ]
 }

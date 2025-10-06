@@ -5,6 +5,7 @@ import market_exchange_img from '../../assets/images/market-exchange.png'
 import naira_sign from '../../assets/images/naira-sign.png'
 import processing from '../../assets/images/processing.png'
 import quick_trade from '../../assets/images/quick-trade.png'
+import sendAfrika_icon from '../../assets/images/sendafrika_light_logo.png'
 import sendAfrika_img from '../../assets/images/sendafrika-splash.png'
 
 export const Assets_Images = {
@@ -16,4 +17,5 @@ export const Assets_Images = {
   balance_market_trade,
   card_link,
   link,
+  sendAfrika_icon,
 }

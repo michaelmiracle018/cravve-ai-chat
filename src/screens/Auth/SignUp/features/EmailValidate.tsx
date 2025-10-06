@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useMutation} from '@tanstack/react-query'
 import {
   type Control,
   Controller,
@@ -17,7 +18,10 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
 import {Loader} from '#/components/Loader'
 import {ScreenTransition} from '#/components/ScreenTransition'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {serviceSmsOtpEmail} from '#/services/auth.service'
+import {type SendEmailProp} from '#/types'
 import {type userSignUpProps} from '..'
 import OtpEmailCode from './OtpEmailCode'
 
@@ -49,12 +53,24 @@ export default function EmailValidate({
   const [showOtpEmail, setShowOtpEmail] = useState(false)
   const [pinId, setPinId] = useState('')
 
+  // ? MUTATION TO VERIFY EMAIL
+  const {mutate, isPending} = useMutation({
+    mutationFn: (value: SendEmailProp) => serviceSmsOtpEmail(value),
+    onSuccess: async (response: any) => {
+      // Invalidate and refetch
+      const {result} = response.data
+      setPinId(result.pinId)
+      toast.show(_(msg`code has been sent to your email`), {type: 'success'})
+      setShowTimerEmail(true)
+      setShowOtpEmail(true)
+    },
+    onError: () => {},
+  })
+
   const goToEmailOtp = async () => {
     const formFilled = await trigger('email')
     if (!formFilled) return
-    setPinId('')
-    setShowOtpEmail(true)
-    setShowTimerEmail(false)
+    mutate({email: watchEmail})
   }
 
   return (
@@ -80,15 +96,14 @@ export default function EmailValidate({
                   <>
                     <TextField.Input
                       testID="emailInput"
-                      style={[]}
                       label={_(msg`Enter your email address`)}
                       autoCapitalize="none"
                       autoComplete="email"
                       keyboardType="email-address"
                       returnKeyType="next"
                       onBlur={onBlur}
-                      onChangeText={onChange}
-                      defaultValue={value}
+                      onChangeText={text => onChange(text.trim())}
+                      value={value}
                     />
                   </>
                 )}
@@ -102,6 +117,23 @@ export default function EmailValidate({
             )}
           </View>
           <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+            {!isPending && (
+              <Button
+                style={[
+                  a.mt_2xl,
+                  a.flex_1,
+                  {backgroundColor: t.palette.primary_600},
+                ]}
+                label="Login"
+                color="primary"
+                size="large"
+                disabled={false}
+                onPress={prevFormStep}>
+                <ButtonText>
+                  <Trans>Prev</Trans>
+                </ButtonText>
+              </Button>
+            )}
             <Button
               style={[
                 a.mt_2xl,
@@ -111,29 +143,12 @@ export default function EmailValidate({
               label="Login"
               color="primary"
               size="large"
-              disabled={false}
-              onPress={prevFormStep}>
-              <ButtonText>
-                <Trans>Prev</Trans>
-              </ButtonText>
-            </Button>
-            <Button
-              style={[
-                a.mt_2xl,
-                a.flex_1,
-                {backgroundColor: t.palette.primary_600},
-              ]}
-              label="Login"
-              color="primary"
-              size="large"
-              disabled={false}
-              onPress={() => {
-                goToEmailOtp()
-              }}>
+              disabled={isPending}
+              onPress={goToEmailOtp}>
               <ButtonText>
                 <Trans>Next</Trans>
               </ButtonText>
-              {false && <ButtonIcon icon={Loader} />}
+              {isPending && <ButtonIcon icon={Loader} />}
             </Button>
           </View>
         </>
@@ -145,10 +160,10 @@ export default function EmailValidate({
           nextFormStep={nextFormStep}
           showTimerEmail={showTimerEmail}
           setShowTimerEmail={setShowTimerEmail}
-          handleResend={() => {}}
+          handleResend={() => mutate({email: watchEmail})}
           pinId={pinId}
           setValue={setValue}
-          isPending={false}
+          isPending={isPending}
         />
       )}
     </ScreenTransition>

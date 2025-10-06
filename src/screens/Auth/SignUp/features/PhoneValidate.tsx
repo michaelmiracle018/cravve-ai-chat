@@ -2,6 +2,7 @@ import {useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useMutation} from '@tanstack/react-query'
 import {phone as validatePhone} from 'phone'
 import {
   type Control,
@@ -23,7 +24,9 @@ import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icon
 import {Loader} from '#/components/Loader'
 import MarketSelect from '#/components/MarketSelect/DropDownSelector/MarketSelect'
 import {ScreenTransition} from '#/components/ScreenTransition'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {serviceSmsOtpPhone} from '#/services/auth.service'
 import countriesJson from '../../../../../assets/countries/countries.json'
 import {type userSignUpProps} from '..'
 import OtpPhoneCode from './OtpPhoneCode'
@@ -59,13 +62,10 @@ export default function PhoneValidate({
   const {errors} = useFormState({control})
   const [showTimerPhone, setShowTimerPhone] = useState(false)
   const [showOtpPhone, setShowOtpPhone] = useState(false)
-  const [otpPinId, setPinId] = useState('')
+  const [otpPinId, setOtpPinId] = useState('')
   const currencyRefModal = useRef<DropdownSelectHandle | null>(null)
 
   const dialCode = `+${watchCountry?.dialCode}`
-
-  // const [pinId, setPinId] = useState('')
-  console.log(watchCountry, dialCode, 'kk')
 
   const {isValid} = validatePhone(`${dialCode}${watchPhoneNumber}`)
 
@@ -81,6 +81,22 @@ export default function PhoneValidate({
     }))
   }, [])
 
+  // ? MUTATION FOR PHONE VERIFY
+  const {mutate, isPending} = useMutation({
+    mutationFn: ({phoneNumber, dialCode}: any) =>
+      serviceSmsOtpPhone({phoneNumber, dialCode}),
+    onSuccess: (response: any) => {
+      const {result} = response.data
+      toast.show(_(msg`code has been sent to your phone number`), {
+        type: 'success',
+      })
+      setShowOtpPhone(true)
+      setShowTimerPhone(true)
+      setOtpPinId(result.pinId)
+    },
+    onError: () => {},
+  })
+
   const goToPhoneOtp = async () => {
     const formFilled = await trigger(['phoneNumber', 'country'])
     if (!formFilled) return
@@ -91,10 +107,7 @@ export default function PhoneValidate({
       })
       return
     }
-    setPinId('')
-    setShowOtpPhone(true)
-    setShowTimerPhone(false)
-    // mutate({dialCode, phoneNumber: watchPhoneNumber})
+    mutate({dialCode, phoneNumber: watchPhoneNumber})
   }
 
   return (
@@ -199,6 +212,23 @@ export default function PhoneValidate({
             )}
           </View>
           <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+            {!isPending && (
+              <Button
+                style={[
+                  a.mt_2xl,
+                  a.flex_1,
+                  {backgroundColor: t.palette.primary_600},
+                ]}
+                label="Login"
+                color="primary"
+                size="large"
+                disabled={isPending}
+                onPress={prevFormStep}>
+                <ButtonText>
+                  <Trans>Prev</Trans>
+                </ButtonText>
+              </Button>
+            )}
             <Button
               style={[
                 a.mt_2xl,
@@ -208,29 +238,12 @@ export default function PhoneValidate({
               label="Login"
               color="primary"
               size="large"
-              disabled={false}
-              onPress={prevFormStep}>
-              <ButtonText>
-                <Trans>Prev</Trans>
-              </ButtonText>
-            </Button>
-            <Button
-              style={[
-                a.mt_2xl,
-                a.flex_1,
-                {backgroundColor: t.palette.primary_600},
-              ]}
-              label="Login"
-              color="primary"
-              size="large"
-              disabled={false}
-              onPress={() => {
-                goToPhoneOtp()
-              }}>
+              disabled={isPending}
+              onPress={goToPhoneOtp}>
               <ButtonText>
                 <Trans>Next</Trans>
               </ButtonText>
-              {false && <ButtonIcon icon={Loader} />}
+              {isPending && <ButtonIcon icon={Loader} />}
             </Button>
           </View>
         </>
@@ -243,11 +256,8 @@ export default function PhoneValidate({
           otpPinId={otpPinId}
           setShowTimerPhone={setShowTimerPhone}
           showTimerPhone={showTimerPhone}
-          isPending={false}
-          handleResend={
-            () => {}
-            // mutate({dialCode, phoneNumber: watchPhoneNumber})
-          }
+          isPending={isPending}
+          handleResend={() => mutate({dialCode, phoneNumber: watchPhoneNumber})}
           setValue={setValue}
         />
       )}

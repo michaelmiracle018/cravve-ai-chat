@@ -1,13 +1,17 @@
+import {useRef, useState} from 'react'
 import {View} from 'react-native'
-import {OtpInput} from 'react-native-otp-entry'
-import {Trans} from '@lingui/macro'
+import {OtpInput, type OtpInputRef} from 'react-native-otp-entry'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+import {useMutation} from '@tanstack/react-query'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-// import {useRef, useState} from 'react'
 import {Loader} from '#/components/Loader'
 import ResendCodeTimer from '#/components/ResendCodeTimer'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {serviceVerifyEmailAndPhone} from '#/services/auth.service'
 
 type Props = {
   setShowOtpPhone: (value: boolean) => void
@@ -25,16 +29,54 @@ export default function OtpPhoneCode({
   setShowOtpPhone,
   watchPhoneNumber,
   nextFormStep,
-  // otpPinId,
+  otpPinId,
   setShowTimerPhone,
   showTimerPhone,
   handleResend,
-  // setValue,
-  // isPending,
+  setValue,
+  isPending,
 }: Props) {
-  //   const [otpCode, setOtpCode] = useState('')
-  //   const otpRef = useRef<OtpInputRef>(null)
   const t = useTheme()
+  const [otpCode, setOtpCode] = useState('')
+  const otpRef = useRef<OtpInputRef>(null)
+  const {_} = useLingui()
+
+  const {mutate: handleVerifyCode, isPending: isVerifyingCode} = useMutation({
+    mutationFn: (code: string) =>
+      serviceVerifyEmailAndPhone({
+        pinId: otpPinId,
+        pin: code,
+      }),
+    onSuccess: (response: any) => {
+      // Invalidate and refetch
+      const {result} = response.data
+
+      if (result.verified === true) {
+        otpRef.current?.clear()
+        toast.show(_(msg`Phone number verified successfully`), {
+          type: 'success',
+        })
+        setValue('isPhoneNumberVerified', true, {
+          shouldValidate: false,
+        })
+        nextFormStep()
+      }
+      if (result.verified === 'Expired') {
+        otpRef.current?.clear()
+        toast.show(
+          _(msg`code has expired, please click resend to get a new one`),
+        )
+      }
+
+      if (result.attemptsRemaining > 0) {
+        const toastMsg = _(msg`Wrong code. Attempts Remaining is`)
+        toast.show(`${toastMsg} ${result?.attemptsRemaining}`, {
+          type: 'warning',
+        })
+      }
+    },
+    onError: () => {},
+  })
 
   return (
     <View>
@@ -62,16 +104,15 @@ export default function OtpPhoneCode({
           blurOnFilled={true}
           disabled={false}
           placeholder="******"
-          type="numeric"
-          secureTextEntry={true}
           focusStickBlinkingDuration={500}
-          onFocus={() => console.log('Focused')}
-          onBlur={() => console.log('Blurred')}
-          onTextChange={text => console.log(text)}
-          onFilled={text => console.log(`OTP is ${text}`)}
           textInputProps={{
             accessibilityLabel: 'One-Time Password',
           }}
+          onTextChange={setOtpCode}
+          secureTextEntry={true}
+          onFilled={text => handleVerifyCode(text)}
+          type="numeric"
+          ref={otpRef}
           textProps={{
             accessibilityRole: 'text',
             accessibilityLabel: 'OTP digit',
@@ -83,30 +124,36 @@ export default function OtpPhoneCode({
         />
       </View>
       <View style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+        {!isVerifyingCode && (
+          <Button
+            style={[
+              a.mt_2xl,
+              a.flex_1,
+              {backgroundColor: t.palette.primary_600},
+            ]}
+            label="Login"
+            color="primary"
+            size="large"
+            disabled={false}
+            onPress={() => {
+              setShowOtpPhone(false)
+            }}>
+            <ButtonText>
+              <Trans>Back to Phone</Trans>
+            </ButtonText>
+          </Button>
+        )}
         <Button
           style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
           label="Login"
           color="primary"
           size="large"
-          disabled={false}
-          onPress={() => {
-            setShowOtpPhone(false)
-          }}>
-          <ButtonText>
-            <Trans>Back to Phone</Trans>
-          </ButtonText>
-        </Button>
-        <Button
-          style={[a.mt_2xl, a.flex_1, {backgroundColor: t.palette.primary_600}]}
-          label="Login"
-          color="primary"
-          size="large"
-          disabled={false}
+          disabled={otpCode.length < 6 || isVerifyingCode}
           onPress={nextFormStep}>
           <ButtonText>
             <Trans>Verify</Trans>
           </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
+          {isVerifyingCode && <ButtonIcon icon={Loader} />}
         </Button>
       </View>
       <View style={[a.mt_2xl]}>
@@ -114,7 +161,7 @@ export default function OtpPhoneCode({
           showTimer={showTimerPhone}
           setShowTimer={setShowTimerPhone}
           handleResend={handleResend}
-          isPending={false}
+          isPending={isPending}
         />
       </View>
     </View>
