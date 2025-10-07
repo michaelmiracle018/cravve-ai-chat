@@ -1,4 +1,4 @@
-import {axiosInstance} from '~/api/axiosInstance'
+import {axiosInstance} from '#/api/axiosInstance'
 
 // * GET SINGLE PAYMENT DETAILS
 export async function serviceGetAllPaymentDetails(search: string) {
@@ -14,10 +14,13 @@ export async function serviceGetAllPaymentDetails(search: string) {
       }
       urlParams = new URLSearchParams(query).toString()
     }
+    console.log(urlParams, 'URLPARAMS')
+
     const response = await axiosInstance.get(
       `/payment-details/filter/any-matched?${urlParams || ''}`,
     )
     const {result} = response.data
+
     if (result) return result
     return []
   } catch (error) {

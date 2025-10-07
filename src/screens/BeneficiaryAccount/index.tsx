@@ -1,10 +1,14 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+
 import {useCallback, useRef, useState} from 'react'
 import {Dimensions, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {useQuery} from '@tanstack/react-query'
 
 import {HITSLOP_20, HITSLOP_30} from '#/lib/constants'
+import useDebounce from '#/lib/hooks/useDebounce'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS, isNative} from '#/platform/detection'
@@ -15,26 +19,31 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {SearchInput} from '#/components/forms/SearchInput'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as Layout from '#/components/Layout'
+import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
 import {Text} from '#/components/Typography'
+import {AllPAYMENTDETAILS} from '#/query-data/querykeys'
+import {serviceGetAllPaymentDetails} from '#/services/payment.services'
+import {
+  type AllPaymentDetailsInterface,
+  type AllPaymentDetailsProps,
+} from '#/types'
 import RenderAccounts from './features/RenderAccounts'
 
 export default function BeneficiaryAccount() {
   const t = useTheme()
   const {_} = useLingui()
   const [query, setQuery] = useState('')
+  const debouncedSearchPayment = useDebounce(query, 400)
 
   const navigation = useNavigation<NavigationProp>()
   const setMinimalShellMode = useSetMinimalShellMode()
 
   const scrollElRef = useRef<ListMethods>(null)
-  const data = Array.from({length: 20}, (_, i) => ({
-    id: i.toString(),
-    title: `Item ${i + 1}`,
-  }))
   const headerOffset = useHeaderOffset()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
   const initialNumToRender = useInitialNumToRender()
@@ -49,15 +58,44 @@ export default function BeneficiaryAccount() {
     scrollToTop()
   }, [scrollToTop])
 
-  const MarketFooter = useCallback(() => {
-    return <RenderFooter />
-  }, [])
+  const {isLoading, data, refetch, isRefetching} = useQuery({
+    queryKey: [AllPAYMENTDETAILS, debouncedSearchPayment],
+    queryFn: ({queryKey}) => {
+      const [_key, search] = queryKey
+      return serviceGetAllPaymentDetails(search)
+    },
+  })
+
+  const renderItemList = useCallback(
+    ({item}: {item: AllPaymentDetailsInterface | any}) => (
+      <RenderAccounts {...item} />
+    ),
+    [data, debouncedSearchPayment],
+  )
+  async function onRefresh() {
+    refetch()
+  }
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
       navigation.goBack()
     }
   }, [navigation])
+
+  const renderFooter = useCallback(
+    () => (
+      <RenderFooter
+        isLoadingPage={isLoading}
+        isFetchingNextPageInfo={false}
+        itemLenght={data?.length}
+        hasNextPageInfo={false}
+      />
+    ),
+    [isLoading, data?.length],
+  )
+
+  useRefreshOnFocus(refetch)
+
   return (
     <Layout.Screen testID="WalletScreen" style={[t.atoms.bg]}>
       <View
@@ -95,7 +133,12 @@ export default function BeneficiaryAccount() {
           hitSlop={HITSLOP_20}
           color="secondary"
           size="small"
-          onPress={() => navigation.navigate('CreatBeneficiaryAccountScreen')}>
+          onPress={() =>
+            navigation.navigate('CreatBeneficiaryAccountScreen', {
+              currencyName: '',
+              routeFrom: 'BeneficiaryAccountScreen',
+            })
+          }>
           <ButtonText style={[a.text_md]}>
             <Trans>Account</Trans>
           </ButtonText>
@@ -128,39 +171,32 @@ export default function BeneficiaryAccount() {
               testID={true ? `${'kkk'}-flatlist` : undefined}
               ref={scrollElRef}
               data={data}
-              keyExtractor={item => item.id}
-              renderItem={() => (
-                <View>
-                  <RenderAccounts />
-                </View>
-              )}
+              keyExtractor={item =>
+                (item as unknown as AllPaymentDetailsProps)._id
+              }
+              renderItem={renderItemList}
               showsVerticalScrollIndicator={false}
-              // ListFooterComponent={
-              //   <View style={[{height: initialHeaderHeight + 200}]} />
-              // }
-              ListFooterComponent={MarketFooter}
-              // ListHeaderComponent={MarketTabHeader}
-              // refreshing={isPTRing}
-              // onRefresh={onRefresh}
-              // headerOffset={headerOffset}
-              // progressViewOffset={progressViewOffset}
+              ListFooterComponent={renderFooter}
+              refreshing={isRefetching}
+              ListEmptyComponent={
+                <View>
+                  {!isLoading && (
+                    <NoItemFound text={_(msg`No Account Found`)} />
+                  )}
+                </View>
+              }
+              onRefresh={onRefresh}
               contentContainerStyle={{
-                paddingBottom: 150,
+                paddingBottom: 100,
                 minHeight: Dimensions.get('window').height * 1.5,
               }}
               onScrolledDownChange={setIsScrolledDown}
-              // onEndReached={onEndReached}
-              onEndReachedThreshold={2} // number of posts left to trigger load more
+              onEndReachedThreshold={2}
               removeClippedSubviews={true}
-              // extraData={extraData}
-              // desktopFixedHeight={
-              //   desktopFixedHeightOffset ? desktopFixedHeightOffset : true
-              // }
               initialNumToRender={initialNumToRender}
               windowSize={9}
               maxToRenderPerBatch={isIOS ? 5 : 1}
               updateCellsBatchingPeriod={40}
-              // onItemSeen={onItemSeen}
             />
             {isScrolledDown && (
               <LoadLatestBtn

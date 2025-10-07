@@ -3,6 +3,7 @@ import card_link from '../../assets/images/Cards_Link.png'
 import link from '../../assets/images/Link.png'
 import market_exchange_img from '../../assets/images/market-exchange.png'
 import naira_sign from '../../assets/images/naira-sign.png'
+import page_img from '../../assets/images/page.png'
 import processing from '../../assets/images/processing.png'
 import quick_trade from '../../assets/images/quick-trade.png'
 import sendAfrika_icon from '../../assets/images/sendafrika_light_logo.png'
@@ -18,4 +19,5 @@ export const Assets_Images = {
   card_link,
   link,
   sendAfrika_icon,
+  page_img,
 }

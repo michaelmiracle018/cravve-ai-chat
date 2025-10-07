@@ -107,7 +107,8 @@ export default function ProfileScreen() {
         </Layout.Header.Outer>
         <Layout.Content keyboardShouldPersistTaps="handled">
           {isLoading ? (
-            <Layout.Center>
+            <Layout.Center
+              style={[a.flex_1, a.justify_center, a.align_center, a.mt_5xl]}>
               <Loader size="2xl" color={t.palette.primary_600} />
             </Layout.Center>
           ) : (

@@ -280,7 +280,6 @@ export default function Trade() {
                                   returnKeyType="default"
                                   onBlur={onBlur}
                                   onChangeText={text => {
-                                    //   console.log(text, 'amt')
                                     onChange(text.trim())
                                   }}
                                   value={formatAmount(value)}

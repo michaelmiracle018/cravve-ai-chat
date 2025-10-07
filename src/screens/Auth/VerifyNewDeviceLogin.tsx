@@ -166,7 +166,7 @@ export default function VerifyNewDeviceLogin({
                 <ButtonText>
                   <Trans>Verify Device</Trans>
                 </ButtonText>
-                {false && <ButtonIcon icon={Loader} />}
+                {isPending && <ButtonIcon icon={Loader} />}
               </Button>
             </View>
           </View>

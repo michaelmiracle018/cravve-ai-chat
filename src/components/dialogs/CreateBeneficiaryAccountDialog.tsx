@@ -1,0 +1,177 @@
+import {View} from 'react-native'
+import {msg, Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
+import {type UseFormReset} from 'react-hook-form'
+
+import {type NavigationProp} from '#/lib/routes/types'
+import {atoms as a, useTheme} from '#/alf'
+import * as Dialog from '#/components/Dialog'
+import * as toast from '#/components/Toast'
+import {AllPAYMENTDETAILS, FILTER_PAYMENT} from '#/query-data/querykeys'
+import {servicePostPaymentDetails} from '#/services/payment.services'
+import {type CreatePaymentTypeProps} from '#/types'
+import {Button, ButtonIcon, ButtonText} from '../Button'
+import SuccessSign from '../CustomSign/SuccessSign'
+import {Loader} from '../Loader'
+import {Text} from '../Typography'
+
+interface Props {
+  dialogControl: Dialog.DialogControlProps
+  modalType: string
+  accountName?: string | any | undefined
+  reset: UseFormReset<CreatePaymentTypeProps>
+  watchBankName: any
+  watchAccountNumber: string | any
+  currencyInfo: string | any
+  paymentInfo: string | any
+  watchAddress: string | any
+  watchCountryCFACode: string | any
+  countryCode: string | any
+  routeFrom: string
+}
+export default function CreateBeneficiaryAccountDialog({
+  dialogControl,
+  modalType,
+  accountName,
+  reset,
+  watchAccountNumber,
+  watchAddress,
+  watchBankName,
+  watchCountryCFACode,
+  countryCode,
+  currencyInfo,
+  paymentInfo,
+}: Props) {
+  const {_} = useLingui()
+  const t = useTheme()
+  const queryClient = useQueryClient()
+  const navigation = useNavigation<NavigationProp>()
+
+  // ? CREATE PAYMENT
+  const {mutate: mutateCreatePayment, isPending: isCreatingPayment} =
+    useMutation({
+      mutationFn: (value: any) => servicePostPaymentDetails(value),
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: [AllPAYMENTDETAILS],
+        })
+        queryClient.invalidateQueries({
+          queryKey: [FILTER_PAYMENT],
+        })
+        dialogControl.close()
+        reset()
+        toast.show(_(msg`Beneficiary account created successfully`), {
+          type: 'success',
+        })
+        navigation.goBack()
+      },
+      onError: () => {
+        dialogControl.close()
+      },
+    })
+
+  // FUNCTION TO CREATE PAYMENT
+  const handleCreatePayment = () => {
+    const bankInfo = watchBankName.split('-')
+
+    let bankName, bankCode
+    if (bankInfo.length === 2) {
+      bankCode = bankInfo[0]
+      bankName = bankInfo.slice(1).join('-')
+    } else if (bankInfo.length === 1) {
+      bankCode = ''
+      bankName = bankInfo[0]
+    }
+    const newData = {
+      accountName: accountName,
+      accountNumber: watchAccountNumber,
+      currency: currencyInfo,
+      bankCode,
+      bankName,
+    }
+    console.log(newData, 'DIALOG RES')
+
+    if (currencyInfo === 'XOF') {
+      mutateCreatePayment({
+        ...newData,
+        paymentType: paymentInfo,
+        address: watchAddress,
+        countryCode: watchCountryCFACode,
+      })
+    } else {
+      mutateCreatePayment({
+        ...newData,
+        paymentType: paymentInfo === 'MOMO' ? 'MOBILE_MONEY' : 'BANK',
+        countryCode,
+      })
+    }
+  }
+
+  return (
+    <Dialog.Outer control={dialogControl}>
+      <Dialog.Handle />
+      <Dialog.ScrollableInner label={_(msg` user infor`)}>
+        <View>
+          {modalType === 'verifyUserInfo' && (
+            <View>
+              <Text style={[a.text_lg, a.font_bold]}>Verify User Details</Text>
+              <Text style={[a.text_sm, a.mt_md]}>
+                Please ensure you've provided the right information.
+              </Text>
+            </View>
+          )}
+
+          {modalType === 'validateUser' && (
+            <View style={[a.justify_center, a.align_center]}>
+              <SuccessSign />
+              <Text style={[a.text_lg, a.font_bold, a.mt_md]}>
+                Account name is
+              </Text>
+              <Text
+                style={[
+                  a.text_md,
+                  a.font_bold,
+                  a.mt_md,
+                  {color: t.palette.primary_600},
+                ]}>
+                {accountName}
+              </Text>
+
+              <Text style={[a.text_sm, a.mt_md]}>Click create to continue</Text>
+            </View>
+          )}
+          <View style={[a.mt_2xl, a.align_center, a.gap_md]}>
+            <Button
+              style={[a.w_full]}
+              label="Login"
+              color="primary"
+              size="large"
+              disabled={isCreatingPayment}
+              onPress={handleCreatePayment}>
+              <ButtonText>
+                <Trans>Create Account</Trans>
+              </ButtonText>
+              {isCreatingPayment && <ButtonIcon icon={Loader} />}
+            </Button>
+            {!isCreatingPayment && (
+              <Button
+                style={[a.w_full, a.mt_md]}
+                label="Login"
+                color="secondary"
+                size="large"
+                disabled={isCreatingPayment}
+                onPress={() => dialogControl.close()}>
+                <ButtonText>
+                  <Trans>Close</Trans>
+                </ButtonText>
+              </Button>
+            )}
+          </View>
+        </View>
+        <Dialog.Close />
+      </Dialog.ScrollableInner>
+    </Dialog.Outer>
+  )
+}

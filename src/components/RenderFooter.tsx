@@ -1,23 +1,24 @@
-import {ActivityIndicator, View} from 'react-native'
+import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
 
 import {atoms as a, useTheme} from '#/alf'
+import {type RenderLoaderProps} from '#/types'
 import {useHeaderOffset} from './hooks/useHeaderOffset'
+import {Loader} from './Loader'
 import {Text} from './Typography'
 
-export default function RenderFooter() {
+export default function RenderFooter({
+  isLoadingPage,
+  isFetchingNextPageInfo,
+  hasNextPageInfo,
+  itemLenght,
+}: RenderLoaderProps) {
   const t = useTheme()
   const headerOffset = useHeaderOffset()
 
   function renderEndOfFeed() {
     return (
-      <View
-        style={[
-          a.w_full,
-          a.py_5xl,
-          // a.border_t,
-          // t.atoms.border_contrast_medium,
-        ]}>
+      <View style={[a.w_full, a.py_xl]}>
         <Text
           style={[
             t.atoms.text_contrast_medium,
@@ -33,14 +34,16 @@ export default function RenderFooter() {
 
   const offset = Math.max(headerOffset, 32) * 2
 
-  return false ? (
-    <View style={[a.pt_xl]}>
-      <ActivityIndicator size={'large'} />
+  return isLoadingPage ? (
+    <View style={[a.pt_xl, a.justify_center, a.align_center]}>
+      <Loader size="2xl" />
       <View style={{height: offset}} />
     </View>
-  ) : true ? (
-    <View style={{minHeight: offset}}>{renderEndOfFeed()}</View>
-  ) : (
-    <View style={{height: offset}} />
-  )
+  ) : isFetchingNextPageInfo ? (
+    <View style={[a.pt_xl, a.justify_center, a.align_center]}>
+      <Loader size="2xl" />
+    </View>
+  ) : !hasNextPageInfo && itemLenght ? (
+    <View style={[a.justify_center, a.align_center]}>{renderEndOfFeed()}</View>
+  ) : null
 }

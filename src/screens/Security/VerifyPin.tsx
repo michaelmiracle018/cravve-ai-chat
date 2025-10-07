@@ -27,7 +27,6 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import {magicModal} from '#/components/magicModal'
 import {ANIMATION_VALUES} from '#/components/PinLock/animationConfig'
 import {Key} from '#/components/PinLock/Key'
 import PinCount from '#/components/PinLock/PinCount'
@@ -79,11 +78,8 @@ export default function VerifyPin({setSwitchToPin}: Props) {
       notification(Haptics.NotificationFeedbackType.Success)
       await userAccountType()
       await authenticateUser()
-      setTimeout(() => {
-        setIsLoadingPage(false)
-        setKeys([])
-        magicModal.hideAll()
-      }, 100)
+      setIsLoadingPage(false)
+      setKeys([])
       closeAllModalsActivity()
     },
     onError: async (error: any) => {
@@ -149,13 +145,9 @@ export default function VerifyPin({setSwitchToPin}: Props) {
       if (isAuthenticated) {
         setIsLoadingPage(true)
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+        closeAllModalsActivity()
         await userAccountType()
         await authenticateUser()
-
-        setTimeout(() => {
-          closeAllModalsActivity()
-          setIsLoadingPage(false)
-        }, 300)
       } else {
         await logUserOut()
         closeAllModalsActivity()

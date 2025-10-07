@@ -19,6 +19,7 @@ export type CommonNavigatorParams = {
     email: string | undefined
     password?: string
   }
+  CreatePaymentType: {currencyName: string; routeFrom: string}
   MarketOrderScreen: undefined
   profileScreen: undefined
   ChangePasswordScreen: undefined
@@ -41,7 +42,7 @@ export type CommonNavigatorParams = {
   AddFundGHSOtpScreen: undefined
   AddFundNGNInformationScreen: undefined
   BeneficiaryAccountScreen: undefined
-  CreatBeneficiaryAccountScreen: undefined
+  CreatBeneficiaryAccountScreen: {currencyName: string; routeFrom: string}
   OrdersScreen: undefined
   SingleOrdersScreen: undefined
   AccountBalanceCurrencyScreen: undefined

@@ -1,3 +1,4 @@
+import {memo} from 'react'
 import {View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
@@ -5,11 +6,18 @@ import {useLingui} from '@lingui/react'
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import DeletePaymentAccount from '#/components/dialogs/QuoteDialog/DeletePaymentAccount'
+import DeletePaymentAccount from '#/components/dialogs/DeletePaymentAccount'
 import {Text} from '#/components/Typography'
 import {Feather} from '#/constants/icons'
+import {type AllPaymentDetailsProps} from '#/types'
 
-export default function RenderAccounts() {
+function RenderAccounts({
+  accountName,
+  accountNumber,
+  bankName,
+  _id,
+  currency,
+}: AllPaymentDetailsProps) {
   const t = useTheme()
   const {_} = useLingui()
   const deleteAccountDialogControl = Dialog.useDialogControl()
@@ -27,14 +35,16 @@ export default function RenderAccounts() {
           ]}>
           <View style={[a.flex_row, a.justify_between, a.align_end]}>
             <View>
-              <Text style={[a.font_normal, a.text_md]}>MTN</Text>
+              <Text style={[a.font_normal, a.text_md]}>{bankName}</Text>
               <Text style={[a.font_normal, a.text_md, a.mt_md]}>
-                Miracle Michael
+                {accountName}
               </Text>
               <Text style={[a.font_normal, a.text_md, a.mt_md]}>
-                07383893939
+                {accountNumber}
               </Text>
-              <Text style={[a.font_normal, a.text_md, a.mt_md]}>GHS</Text>
+              <Text style={[a.font_normal, a.text_md, a.mt_md]}>
+                {currency}
+              </Text>
             </View>
             <View>
               <Button
@@ -75,3 +85,5 @@ export default function RenderAccounts() {
     </>
   )
 }
+
+export default memo(RenderAccounts)

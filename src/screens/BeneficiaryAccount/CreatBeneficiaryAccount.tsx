@@ -1,29 +1,43 @@
-import {useCallback, useRef, useState} from 'react'
-import {View} from 'react-native'
+/* eslint-disable react-hooks/exhaustive-deps */
+
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {Keyboard, View} from 'react-native'
 import {LayoutAnimation} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-// import {NavigationProp} from '#/lib/routes/types'
 import {useFocusEffect} from '@react-navigation/native'
+import {useMutation, useQuery} from '@tanstack/react-query'
 import {Controller, useForm, useFormState, useWatch} from 'react-hook-form'
 
+import {
+  type CommonNavigatorParams,
+  type NativeStackScreenProps,
+} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import * as Dialog from '#/components/Dialog'
+import CreateBeneficiaryAccountDialog from '#/components/dialogs/CreateBeneficiaryAccountDialog'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
-// import * as Dialog from '#/components/Dialog'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
+import LoadingModal from '#/components/LoadingModal/LoadingModal'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
+import {BANK_DATA} from '#/query-data/querykeys'
+import {
+  getAllBankData,
+  validatePaymentDetails,
+} from '#/services/payment.services'
 import {
   countriesXOFCurrency,
   newCurrencyData,
+  paymentDataInfo,
   paymentFormSteps,
   paymentTypeByXAFCountries,
   paymentTypeByXOFCountries,
@@ -39,39 +53,36 @@ export type CreatePaymentTypeProps = {
   countryCFACode: string | null
   address: string
 }
-export default function CreatBeneficiaryAccount() {
+export default function CreatBeneficiaryAccount({
+  route,
+}: NativeStackScreenProps<CommonNavigatorParams, 'CreatePaymentType'>) {
   const [activeStep, setActiveStep] = useState(0)
-
   const t = useTheme()
   const {_} = useLingui()
-  // const specificQuoteDialogControl = Dialog.useDialogControl()
+  const {currencyName, routeFrom} = route?.params
+
+  const createAccountDialogControl = Dialog.useDialogControl()
   // const navigation = useNavigation<NavigationProp>()
   const closeRefModal = useRef<DropdownSelectHandle | null>(null)
-  // const [setPaymentTypeState] = useState<any>(null)
-
-  // const [setCountryCode] = useState<any>(null)
+  const [paymentTypeState, setPaymentTypeState] = useState<any>(null)
+  const [countryCode, setCountryCode] = useState<any>(null)
   const [countryBankCode, setCountryBankCode] = useState<any>(null)
-  const {
-    trigger,
-    control,
-    // reset,
-    handleSubmit,
-    // watch,
-    // setValue,
-    resetField,
-    // formState: {errors},
-  } = useForm<CreatePaymentTypeProps>({
-    defaultValues: {
-      currency: '',
-      paymentType: '',
-      accountName: '',
-      accountNumber: '',
-      bankName: '',
-      countryCFACode: '',
-      address: '',
-    },
-  })
+  const [modalType, setModalType] = useState('validateUser')
 
+  const {trigger, control, reset, handleSubmit, setValue, resetField} =
+    useForm<CreatePaymentTypeProps>({
+      defaultValues: {
+        currency: '',
+        paymentType: '',
+        accountName: '',
+        accountNumber: '',
+        bankName: '',
+        countryCFACode: '',
+        address: '',
+      },
+    })
+
+  const {errors} = useFormState({control})
   const currencyInfo = useWatch({
     control,
     name: 'currency',
@@ -80,58 +91,116 @@ export default function CreatBeneficiaryAccount() {
     control,
     name: 'paymentType',
   })
-  // const watchBankName = useWatch({
-  //   control,
-  //   name: 'bankName',
-  // })
-  // const watchAccountNumber = useWatch({
-  //   control,
-  //   name: 'accountNumber',
-  // })
-  // const watchCountryCFACode = useWatch({
-  //   control,
-  //   name: 'countryCFACode',
-  // })
-  // const watchAccountName = useWatch({
-  //   control,
-  //   name: 'accountName',
-  // })
+  const watchBankName = useWatch({
+    control,
+    name: 'bankName',
+  })
+  const watchAccountNumber = useWatch({
+    control,
+    name: 'accountNumber',
+  })
+  const watchCountryCFACode = useWatch({
+    control,
+    name: 'countryCFACode',
+  })
+  const watchAccountName = useWatch({
+    control,
+    name: 'accountName',
+  })
 
-  const {errors} = useFormState({control})
+  const watchAddress = useWatch({
+    control,
+    name: 'address',
+  })
+
+  // ? Validate PAYMENT
+  const {mutate: validateDetails, isPending: isPendingValidate} = useMutation({
+    mutationFn: (value: any) => validatePaymentDetails(value),
+    onSuccess: response => {
+      const {result} = response.data
+      setValue('accountName', result?.accountName.trim(), {
+        shouldValidate: true,
+      })
+      setValue('accountNumber', result?.accountNumber, {
+        shouldValidate: true,
+      })
+      setModalType('validateUser')
+      createAccountDialogControl.open()
+    },
+    onError: () => {
+      createAccountDialogControl.close()
+    },
+  })
+
+  // ? FETCH BANK DETAILS FOR USERS TO SELECT
+  const {isLoading: isLoadingBankData, data: bankData} = useQuery({
+    queryKey: [BANK_DATA, currencyInfo],
+    refetchOnMount: true,
+    queryFn: () => getAllBankData({currency: currencyInfo}),
+    enabled: !!currencyInfo && currencyInfo !== 'XOF',
+    staleTime: 1000 * 60 * 30,
+  })
+
+  const sortedBankInfo = useMemo(() => {
+    if (bankData) {
+      const newData = bankData.filter(
+        (item: any) => item.channel === paymentInfo,
+      )
+      const modifideData = newData.map((p: any) =>
+        p.name === 'Vodafone'
+          ? {...p, name: 'Telecel'} // you can also change code here if needed
+          : p,
+      )
+      return modifideData
+    }
+    return []
+  }, [paymentInfo])
+
+  const selectedBankData = useMemo(() => {
+    if (sortedBankInfo) {
+      let transformedData = sortedBankInfo.map((bank: any) => ({
+        label: bank.name,
+        value: `${bank.code}-${bank.name}`,
+      }))
+
+      return transformedData
+    }
+  }, [sortedBankInfo])
 
   // RESET INPUT AFTER SELECTING PAYMENT TYPE
-  // const resetUserInfo = () => {
-  //   resetField('bankName', {
-  //     keepError: true,
-  //   })
-  //   resetField('accountNumber', {
-  //     keepError: true,
-  //   })
-  //   resetField('accountName', {
-  //     keepError: true,
-  //   })
-  // }
+  const resetUserInfo = () => {
+    resetField('bankName', {
+      keepError: true,
+    })
+    resetField('accountNumber', {
+      keepError: true,
+    })
+    resetField('accountName', {
+      keepError: true,
+    })
+  }
 
-  // const resetSomeInputs = () => {
-  //   resetField('paymentType', {keepError: true})
-  //   resetField('bankName', {keepError: true})
-  //   resetField('accountName', {keepError: true})
-  //   resetField('accountNumber', {keepError: true})
-  //   resetField('countryCFACode', {keepError: true})
-  // }
+  const resetSomeInputs = () => {
+    resetField('paymentType', {keepError: true})
+    resetField('bankName', {keepError: true})
+    resetField('accountName', {keepError: true})
+    resetField('accountNumber', {keepError: true})
+    resetField('countryCFACode', {keepError: true})
+    resetField('address', {keepError: true})
+  }
 
   // SELECT AND SET INPUT VALUE TO DEFAULT
-  // const selectPaymentType = () => {
-  //   setPaymentTypeState(null)
-  //   setCountryCode(null)
-  //   resetSomeInputs()
-  //   paymentDataInfo.map(item => {
-  //     if (item.currency === currencyInfo) {
-  //       setPaymentTypeState(item.paymentType)
-  //       setCountryCode(item.countryCode)
-  //     }
-  //   })
-  // }
+  const selectPaymentType = () => {
+    setPaymentTypeState(null)
+    setCountryCode(null)
+    resetSomeInputs()
+    paymentDataInfo.map(item => {
+      if (item.currency === currencyInfo) {
+        setPaymentTypeState(item.paymentType)
+        setCountryCode(item.countryCode)
+      }
+    })
+  }
 
   // ? THIS IS FOR XOF CURRENCIES:  SELECT BANK CODE FOR XOF CURRENCIES
   const selectXOFBankCode = (value: string | null | any) => {
@@ -168,38 +237,185 @@ export default function CreatBeneficiaryAccount() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
     setActiveStep(cur => cur - 1)
   }
-  const onSubmit = async () => {}
+
+  const validateUserDetails = () => {
+    const bankInfo = watchBankName.split('-')
+    let bankCode
+    if (bankInfo.length === 2) {
+      bankCode = bankInfo[0]
+    }
+    validateDetails({
+      bankCode,
+      accountNumber: watchAccountNumber,
+      currency: currencyInfo,
+    })
+  }
+  // submit to verify account GHS/NGN
+  const onSubmit = async () => {
+    // setActiveStep(cur => cur + 1)
+    Keyboard.dismiss()
+    if (currencyInfo === 'XOF') {
+      setModalType('verifyUserInfo')
+      createAccountDialogControl.open()
+      return
+    } else {
+      validateUserDetails()
+    }
+  }
+
+  useEffect(() => {
+    selectPaymentType()
+  }, [currencyInfo])
+
+  useEffect(() => {
+    setValue('currency', !currencyName ? '' : currencyName, {
+      shouldValidate: false,
+    })
+  }, [])
 
   useFocusEffect(
     useCallback(() => {
       setActiveStep(0)
     }, []),
   )
+
   return (
-    <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Create Account</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
-      <Layout.Content keyboardShouldPersistTaps="handled">
-        <KeyboardAvoidingView
-          testID="add fund"
-          behavior="padding"
-          style={a.flex_1}>
-          <View style={[a.px_lg, a.pb_2xl, a.mt_2xl]}>
-            <Text
-              style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
-              Step {activeStep + 1} of {3}
-            </Text>
-            <LayoutAnimationConfig skipEntering skipExiting>
-              {activeStep === paymentFormSteps.length - 3 && (
-                <ScreenTransition>
-                  <>
+    <>
+      <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
+        <Layout.Header.Outer>
+          <Layout.Header.BackButton />
+          <Layout.Header.Content>
+            <Layout.Header.TitleText>
+              <Trans>Create Account</Trans>
+            </Layout.Header.TitleText>
+          </Layout.Header.Content>
+          <Layout.Header.Slot />
+        </Layout.Header.Outer>
+        <Layout.Content keyboardShouldPersistTaps="handled">
+          <KeyboardAvoidingView
+            testID="add fund"
+            behavior="padding"
+            style={a.flex_1}>
+            <View style={[a.px_lg, a.pb_2xl, a.mt_2xl]}>
+              <Text
+                style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
+                Step {activeStep + 1} of {3}
+              </Text>
+              <LayoutAnimationConfig skipEntering skipExiting>
+                {activeStep === paymentFormSteps.length - 3 && (
+                  <ScreenTransition>
+                    <>
+                      <View style={[a.mt_4xl]}>
+                        <Controller
+                          control={control}
+                          rules={{
+                            required: _(msg`This field is required.`),
+                          }}
+                          render={({field: {onChange, value}}: any) => {
+                            return (
+                              <DropdownSelect
+                                label={_(msg`Currency`)}
+                                selectedValue={value}
+                                onValueChange={(value: any) => {
+                                  onChange(value)
+                                }}
+                                disabled={
+                                  routeFrom === 'MarketOrder' ||
+                                  routeFrom === 'CreateAdvert' ||
+                                  routeFrom === 'EditAdvert' ||
+                                  routeFrom === 'QuickTrade' ||
+                                  routeFrom === 'CreateFxQuote' ||
+                                  routeFrom === 'WithdrawalScreen'
+                                }
+                                placeholder={_(msg`Select an option`)}
+                                canUnSelect={true}
+                                options={newCurrencyData}
+                                dropdownStyle={{
+                                  minWidth: 100,
+                                  paddingLeft: 7,
+                                }}
+                                labelStyle={[
+                                  a.text_sm,
+                                  a.font_bold,
+                                  t.atoms.text_contrast_medium,
+                                  {
+                                    paddingBottom: 7,
+                                  },
+                                ]}
+                                dropdownIconStyle={{top: 15, right: 8}}
+                                primaryColor={t.palette.positive_300}
+                                // isSearchable
+                                placeholderStyle={[
+                                  {
+                                    color: t.palette.contrast_500,
+                                  },
+                                  a.text_lg,
+                                ]}
+                                ref={closeRefModal}
+                                modalOptionsContainerStyle={{maxHeight: '88%'}}
+                                listHeaderComponent={
+                                  <DropDownHeader>
+                                    <View style={[a.justify_end, a.align_end]}>
+                                      <Button
+                                        label={_(msg`Close`)}
+                                        onPress={() =>
+                                          closeRefModal.current?.close()
+                                        }
+                                        size="small"
+                                        color="secondary"
+                                        shape="round">
+                                        <ButtonIcon icon={CloseIcon} />
+                                      </Button>
+                                    </View>
+                                  </DropDownHeader>
+                                }
+                              />
+                            )
+                          }}
+                          name="currency"
+                        />
+                        {errors?.currency?.ref?.name === 'currency' && (
+                          <Text
+                            style={[
+                              a.text_sm,
+                              a.mt_xs,
+                              {color: t.palette.negative_500},
+                            ]}>
+                            {errors?.currency?.message}
+                          </Text>
+                        )}
+                      </View>
+                      <View
+                        style={[
+                          a.mt_5xl,
+                          a.flex_row,
+                          a.align_center,
+                          a.gap_2xl,
+                        ]}>
+                        <Button
+                          style={[
+                            a.mt_2xl,
+                            a.flex_1,
+                            {backgroundColor: t.palette.primary_600},
+                          ]}
+                          label="add fund"
+                          color="primary"
+                          size="large"
+                          disabled={false}
+                          onPress={() => {
+                            nextPaymentStep()
+                          }}>
+                          <ButtonText>
+                            <Trans>Next</Trans>
+                          </ButtonText>
+                        </Button>
+                      </View>
+                    </>
+                  </ScreenTransition>
+                )}
+                {/* SECOND STEP */}
+                {activeStep === paymentFormSteps.length - 2 && (
+                  <ScreenTransition>
                     <View style={[a.mt_4xl]}>
                       <Controller
                         control={control}
@@ -209,22 +425,19 @@ export default function CreatBeneficiaryAccount() {
                         render={({field: {onChange, value}}: any) => {
                           return (
                             <DropdownSelect
-                              label={_(msg`Currency`)}
+                              label={_(msg`Payment Type`)}
                               selectedValue={value}
                               onValueChange={(value: any) => {
+                                resetUserInfo()
                                 onChange(value)
                               }}
-                              //  disabled={
-                              //       storedData?.routeFrom === 'MarketOrder' ||
-                              //       storedData?.routeFrom === 'CreateAdvert' ||
-                              //       storedData?.routeFrom === 'EditAdvert' ||
-                              //       storedData?.routeFrom === 'QuickTrade' ||
-                              //       storedData?.routeFrom === 'CreateFxQuote' ||
-                              //       storedData?.routeFrom === 'WithdrawalScreen'
-                              //     }
                               placeholder={_(msg`Select an option`)}
                               canUnSelect={true}
-                              options={newCurrencyData}
+                              options={
+                                currencyInfo === 'XOF'
+                                  ? paymentTypeForXOFCountries
+                                  : paymentTypeState
+                              }
                               dropdownStyle={{
                                 minWidth: 100,
                                 paddingLeft: 7,
@@ -239,7 +452,6 @@ export default function CreatBeneficiaryAccount() {
                               ]}
                               dropdownIconStyle={{top: 15, right: 8}}
                               primaryColor={t.palette.positive_300}
-                              // isSearchable
                               placeholderStyle={[
                                 {
                                   color: t.palette.contrast_500,
@@ -267,21 +479,122 @@ export default function CreatBeneficiaryAccount() {
                             />
                           )
                         }}
-                        name="currency"
+                        name="paymentType"
                       />
-                      {errors?.currency?.ref?.name === 'currency' && (
+                      {errors?.paymentType?.ref?.name === 'paymentType' && (
                         <Text
                           style={[
                             a.text_sm,
                             a.mt_xs,
                             {color: t.palette.negative_500},
                           ]}>
-                          {errors?.currency?.message}
+                          {errors?.paymentType?.message}
                         </Text>
                       )}
                     </View>
+                    {currencyInfo === 'XOF' && (
+                      <View style={[a.mt_2xl]}>
+                        <Controller
+                          control={control}
+                          rules={{
+                            required: _(msg`This field is required.`),
+                          }}
+                          render={({field: {onChange, value}}: any) => {
+                            return (
+                              <DropdownSelect
+                                label={_(msg`Country`)}
+                                selectedValue={value}
+                                onValueChange={(value: any) => {
+                                  if (currencyInfo === 'XOF') {
+                                    selectXOFBankCode(value)
+                                  } else {
+                                    selectXAFBankCode(value)
+                                  }
+
+                                  resetField('accountName', {
+                                    keepError: true,
+                                  })
+
+                                  onChange(value)
+                                }}
+                                placeholder={_(msg`Select an option`)}
+                                canUnSelect={true}
+                                options={countriesXOFCurrency}
+                                dropdownStyle={{
+                                  minWidth: 100,
+                                  paddingLeft: 7,
+                                }}
+                                labelStyle={[
+                                  a.text_sm,
+                                  a.font_bold,
+                                  t.atoms.text_contrast_medium,
+                                  {
+                                    paddingBottom: 7,
+                                  },
+                                ]}
+                                dropdownIconStyle={{top: 15, right: 8}}
+                                primaryColor={t.palette.positive_300}
+                                // isSearchable
+                                placeholderStyle={[
+                                  {
+                                    color: t.palette.contrast_500,
+                                  },
+                                  a.text_lg,
+                                ]}
+                                ref={closeRefModal}
+                                modalOptionsContainerStyle={{maxHeight: '88%'}}
+                                listHeaderComponent={
+                                  <DropDownHeader>
+                                    <View style={[a.justify_end, a.align_end]}>
+                                      <Button
+                                        label={_(msg`Close`)}
+                                        onPress={() =>
+                                          closeRefModal.current?.close()
+                                        }
+                                        size="small"
+                                        color="secondary"
+                                        shape="round">
+                                        <ButtonIcon icon={CloseIcon} />
+                                      </Button>
+                                    </View>
+                                  </DropDownHeader>
+                                }
+                              />
+                            )
+                          }}
+                          name="countryCFACode"
+                        />
+                        {errors?.countryCFACode?.ref?.name ===
+                          'countryCFACode' && (
+                          <Text
+                            style={[
+                              a.text_sm,
+                              a.mt_xs,
+                              {color: t.palette.negative_500},
+                            ]}>
+                            {errors?.countryCFACode?.message}
+                          </Text>
+                        )}
+                      </View>
+                    )}
+
                     <View
                       style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+                      <Button
+                        style={[
+                          a.mt_2xl,
+                          a.flex_1,
+                          {backgroundColor: t.palette.primary_600},
+                        ]}
+                        label="add fund"
+                        color="primary"
+                        size="large"
+                        disabled={false}
+                        onPress={prevPaymentStep}>
+                        <ButtonText>
+                          <Trans>Prev</Trans>
+                        </ButtonText>
+                      </Button>
                       <Button
                         style={[
                           a.mt_2xl,
@@ -300,91 +613,13 @@ export default function CreatBeneficiaryAccount() {
                         </ButtonText>
                       </Button>
                     </View>
-                  </>
-                </ScreenTransition>
-              )}
-              {/* SECOND STEP */}
-              {activeStep === paymentFormSteps.length - 2 && (
-                <ScreenTransition>
-                  <View style={[a.mt_4xl]}>
-                    <Controller
-                      control={control}
-                      rules={{
-                        required: _(msg`This field is required.`),
-                      }}
-                      render={({field: {onChange, value}}: any) => {
-                        return (
-                          <DropdownSelect
-                            label={_(msg`Payment Type`)}
-                            selectedValue={value}
-                            onValueChange={(value: any) => {
-                              onChange(value)
-                            }}
-                            placeholder={_(msg`Select an option`)}
-                            canUnSelect={true}
-                            options={
-                              currencyInfo === 'XOF'
-                                ? paymentTypeForXOFCountries
-                                : []
-                              // paymentTypeState
-                            }
-                            dropdownStyle={{
-                              minWidth: 100,
-                              paddingLeft: 7,
-                            }}
-                            labelStyle={[
-                              a.text_sm,
-                              a.font_bold,
-                              t.atoms.text_contrast_medium,
-                              {
-                                paddingBottom: 7,
-                              },
-                            ]}
-                            dropdownIconStyle={{top: 15, right: 8}}
-                            primaryColor={t.palette.positive_300}
-                            // isSearchable
-                            placeholderStyle={[
-                              {
-                                color: t.palette.contrast_500,
-                              },
-                              a.text_lg,
-                            ]}
-                            ref={closeRefModal}
-                            modalOptionsContainerStyle={{maxHeight: '88%'}}
-                            listHeaderComponent={
-                              <DropDownHeader>
-                                <View style={[a.justify_end, a.align_end]}>
-                                  <Button
-                                    label={_(msg`Close`)}
-                                    onPress={() =>
-                                      closeRefModal.current?.close()
-                                    }
-                                    size="small"
-                                    color="secondary"
-                                    shape="round">
-                                    <ButtonIcon icon={CloseIcon} />
-                                  </Button>
-                                </View>
-                              </DropDownHeader>
-                            }
-                          />
-                        )
-                      }}
-                      name="paymentType"
-                    />
-                    {errors?.paymentType?.ref?.name === 'paymentType' && (
-                      <Text
-                        style={[
-                          a.text_sm,
-                          a.mt_xs,
-                          {color: t.palette.negative_500},
-                        ]}>
-                        {errors?.paymentType?.message}
-                      </Text>
-                    )}
-                  </View>
-                  {currencyInfo === 'XOF' && (
-                    <View style={[a.mt_2xl]}>
+                  </ScreenTransition>
+                )}
+
+                {(activeStep === paymentFormSteps.length - 1 ||
+                  activeStep > paymentFormSteps.length - 1) && (
+                  <ScreenTransition>
+                    <View style={[a.mt_4xl]}>
                       <Controller
                         control={control}
                         rules={{
@@ -393,24 +628,23 @@ export default function CreatBeneficiaryAccount() {
                         render={({field: {onChange, value}}: any) => {
                           return (
                             <DropdownSelect
-                              label={_(msg`Country`)}
+                              label={
+                                paymentInfo === 'MOMO' ||
+                                paymentInfo === 'MOBILE_MONEY'
+                                  ? _(msg`Mobile Network`)
+                                  : _(msg`Bank Name`)
+                              }
                               selectedValue={value}
                               onValueChange={(value: any) => {
-                                if (currencyInfo === 'XOF') {
-                                  selectXOFBankCode(value)
-                                } else {
-                                  selectXAFBankCode(value)
-                                }
-
-                                resetField('accountName', {
-                                  keepError: true,
-                                })
-
                                 onChange(value)
                               }}
                               placeholder={_(msg`Select an option`)}
                               canUnSelect={true}
-                              options={countriesXOFCurrency}
+                              options={
+                                currencyInfo === 'XOF'
+                                  ? countryBankCode
+                                  : selectedBankData
+                              }
                               dropdownStyle={{
                                 minWidth: 100,
                                 paddingLeft: 7,
@@ -425,7 +659,7 @@ export default function CreatBeneficiaryAccount() {
                               ]}
                               dropdownIconStyle={{top: 15, right: 8}}
                               primaryColor={t.palette.positive_300}
-                              // isSearchable
+                              isSearchable={selectedBankData?.length > 10}
                               placeholderStyle={[
                                 {
                                   color: t.palette.contrast_500,
@@ -453,340 +687,239 @@ export default function CreatBeneficiaryAccount() {
                             />
                           )
                         }}
-                        name="countryCFACode"
+                        name="bankName"
                       />
-                      {errors?.countryCFACode?.ref?.name ===
-                        'countryCFACode' && (
+                      {errors?.bankName?.ref?.name === 'bankName' && (
                         <Text
                           style={[
                             a.text_sm,
                             a.mt_xs,
                             {color: t.palette.negative_500},
                           ]}>
-                          {errors?.countryCFACode?.message}
+                          {errors?.bankName?.message}
                         </Text>
                       )}
                     </View>
-                  )}
-
-                  <View
-                    style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
-                    <Button
-                      style={[
-                        a.mt_2xl,
-                        a.flex_1,
-                        {backgroundColor: t.palette.primary_600},
-                      ]}
-                      label="add fund"
-                      color="primary"
-                      size="large"
-                      disabled={false}
-                      onPress={prevPaymentStep}>
-                      <ButtonText>
-                        <Trans>Prev</Trans>
-                      </ButtonText>
-                    </Button>
-                    <Button
-                      style={[
-                        a.mt_2xl,
-                        a.flex_1,
-                        {backgroundColor: t.palette.primary_600},
-                      ]}
-                      label="add fund"
-                      color="primary"
-                      size="large"
-                      disabled={false}
-                      onPress={() => {
-                        nextPaymentStep()
-                      }}>
-                      <ButtonText>
-                        <Trans>Next</Trans>
-                      </ButtonText>
-                    </Button>
-                  </View>
-                </ScreenTransition>
-              )}
-
-              {(activeStep === paymentFormSteps.length - 1 ||
-                activeStep > paymentFormSteps.length - 1) && (
-                <ScreenTransition>
-                  <View style={[a.mt_4xl]}>
-                    <Controller
-                      control={control}
-                      rules={{
-                        required: _(msg`This field is required.`),
-                      }}
-                      render={({field: {onChange, value}}: any) => {
-                        return (
-                          <DropdownSelect
-                            label={
-                              paymentInfo === 'MOMO' ||
-                              paymentInfo === 'MOBILE_MONEY'
-                                ? _(msg`Mobile Network`)
-                                : _(msg`Bank Name`)
-                            }
-                            selectedValue={value}
-                            onValueChange={(value: any) => {
-                              onChange(value)
-                            }}
-                            placeholder={_(msg`Select an option`)}
-                            canUnSelect={true}
-                            options={
-                              currencyInfo === 'XOF' ? countryBankCode : []
-                              // selectedBankData
-                            }
-                            dropdownStyle={{
-                              minWidth: 100,
-                              paddingLeft: 7,
-                            }}
-                            labelStyle={[
-                              a.text_sm,
-                              a.font_bold,
-                              t.atoms.text_contrast_medium,
-                              {
-                                paddingBottom: 7,
-                              },
-                            ]}
-                            dropdownIconStyle={{top: 15, right: 8}}
-                            primaryColor={t.palette.positive_300}
-                            // isSearchable
-                            placeholderStyle={[
-                              {
-                                color: t.palette.contrast_500,
-                              },
-                              a.text_lg,
-                            ]}
-                            ref={closeRefModal}
-                            modalOptionsContainerStyle={{maxHeight: '88%'}}
-                            listHeaderComponent={
-                              <DropDownHeader>
-                                <View style={[a.justify_end, a.align_end]}>
-                                  <Button
-                                    label={_(msg`Close`)}
-                                    onPress={() =>
-                                      closeRefModal.current?.close()
-                                    }
-                                    size="small"
-                                    color="secondary"
-                                    shape="round">
-                                    <ButtonIcon icon={CloseIcon} />
-                                  </Button>
-                                </View>
-                              </DropDownHeader>
-                            }
-                          />
-                        )
-                      }}
-                      name="bankName"
-                    />
-                    {errors?.bankName?.ref?.name === 'bankName' && (
-                      <Text
-                        style={[
-                          a.text_sm,
-                          a.mt_xs,
-                          {color: t.palette.negative_500},
-                        ]}>
-                        {errors?.bankName?.message}
-                      </Text>
-                    )}
-                  </View>
-                  {currencyInfo === 'XOF' && (
-                    <>
-                      <View style={[a.mt_2xl]}>
-                        <TextField.LabelText nativeID="add fund">
-                          <Trans>Address</Trans>
-                        </TextField.LabelText>
-                        <View>
-                          <View style={[a.flex_1]}>
-                            <TextField.Root>
-                              <Controller
-                                control={control}
-                                name="address"
-                                rules={{
-                                  required: 'This field is required.',
-                                }}
-                                render={({
-                                  field: {onChange, onBlur, value},
-                                }) => (
-                                  <>
-                                    <TextField.Input
-                                      testID="address"
-                                      style={[a.text_lg, a.px_0, a.mx_0]}
-                                      placeholder={_(msg`Enter your address`)}
-                                      label={_(msg`Enter your address`)}
-                                      autoCapitalize="none"
-                                      // autoComplete="cc-number"
-                                      keyboardType="email-address"
-                                      returnKeyType="default"
-                                      onBlur={onBlur}
-                                      onChangeText={text => {
-                                        onChange(text.trim())
-                                      }}
-                                      value={value}
-                                    />
-                                  </>
-                                )}
-                              />
-                            </TextField.Root>
-                          </View>
-                        </View>
-                        {errors?.address?.ref?.name === 'address' && (
-                          <Text
-                            style={[
-                              a.text_sm,
-                              a.mt_xs,
-                              {color: t.palette.negative_500},
-                            ]}>
-                            {errors?.address?.message}
-                          </Text>
-                        )}
-                      </View>
-                      <View style={[a.mt_2xl]}>
-                        <TextField.LabelText nativeID="add fund">
-                          <Trans>Account Name</Trans>
-                        </TextField.LabelText>
-                        <View>
-                          <View style={[a.flex_1]}>
-                            <TextField.Root>
-                              <Controller
-                                control={control}
-                                name="accountName"
-                                rules={{
-                                  required: 'This field is required.',
-                                }}
-                                render={({
-                                  field: {onChange, onBlur, value},
-                                }) => (
-                                  <>
-                                    <TextField.Input
-                                      testID="accountName"
-                                      style={[a.text_lg, a.px_0, a.mx_0]}
-                                      placeholder={_(
-                                        msg`Enter your account name`,
-                                      )}
-                                      label={_(msg`Enter your account name`)}
-                                      autoCapitalize="none"
-                                      // autoComplete="cc-number"
-                                      keyboardType="email-address"
-                                      returnKeyType="default"
-                                      onBlur={onBlur}
-                                      onChangeText={text => {
-                                        onChange(text.trim())
-                                      }}
-                                      value={value}
-                                    />
-                                  </>
-                                )}
-                              />
-                            </TextField.Root>
-                          </View>
-                        </View>
-                        {errors?.accountName?.ref?.name === 'accountName' && (
-                          <Text
-                            style={[
-                              a.text_sm,
-                              a.mt_xs,
-                              {color: t.palette.negative_500},
-                            ]}>
-                            {errors?.accountName?.message}
-                          </Text>
-                        )}
-                      </View>
-                    </>
-                  )}
-                  <View style={[a.mt_2xl]}>
-                    <TextField.LabelText nativeID="add fund">
-                      {paymentInfo === 'MOMO' ? (
-                        <Trans>Mobile Number</Trans>
-                      ) : (
-                        <Trans>Account Number</Trans>
-                      )}
-                    </TextField.LabelText>
-                    <View>
-                      <View style={[a.flex_1]}>
-                        <TextField.Root>
-                          <Controller
-                            control={control}
-                            name="accountNumber"
-                            rules={{
-                              required: 'This field is required.',
-                            }}
-                            render={({field: {onChange, onBlur, value}}) => (
-                              <>
-                                <TextField.Input
-                                  testID="accountNumber"
-                                  style={[a.text_lg, a.px_0, a.mx_0]}
-                                  placeholder={_(
-                                    msg`Enter your account number`,
-                                  )}
-                                  label={_(msg`Enter your account number`)}
-                                  autoCapitalize="none"
-                                  // autoComplete="cc-number"
-                                  keyboardType="numeric"
-                                  returnKeyType="default"
-                                  onBlur={onBlur}
-                                  onChangeText={text => {
-                                    onChange(text.trim())
+                    {currencyInfo === 'XOF' && (
+                      <>
+                        <View style={[a.mt_2xl]}>
+                          <TextField.LabelText nativeID="add fund">
+                            <Trans>Address</Trans>
+                          </TextField.LabelText>
+                          <View>
+                            <View style={[a.flex_1]}>
+                              <TextField.Root>
+                                <Controller
+                                  control={control}
+                                  name="address"
+                                  rules={{
+                                    required: 'This field is required.',
                                   }}
-                                  value={value}
+                                  render={({
+                                    field: {onChange, onBlur, value},
+                                  }) => (
+                                    <>
+                                      <TextField.Input
+                                        testID="address"
+                                        style={[a.text_lg, a.px_0, a.mx_0]}
+                                        placeholder={_(msg`Enter your address`)}
+                                        label={_(msg`Enter your address`)}
+                                        autoCapitalize="none"
+                                        // autoComplete="cc-number"
+                                        keyboardType="email-address"
+                                        returnKeyType="default"
+                                        onBlur={onBlur}
+                                        onChangeText={text => {
+                                          onChange(text.trim())
+                                        }}
+                                        value={value}
+                                      />
+                                    </>
+                                  )}
                                 />
-                              </>
-                            )}
-                          />
-                        </TextField.Root>
+                              </TextField.Root>
+                            </View>
+                          </View>
+                          {errors?.address?.ref?.name === 'address' && (
+                            <Text
+                              style={[
+                                a.text_sm,
+                                a.mt_xs,
+                                {color: t.palette.negative_500},
+                              ]}>
+                              {errors?.address?.message}
+                            </Text>
+                          )}
+                        </View>
+                        <View style={[a.mt_2xl]}>
+                          <TextField.LabelText nativeID="add fund">
+                            <Trans>Account Name</Trans>
+                          </TextField.LabelText>
+                          <View>
+                            <View style={[a.flex_1]}>
+                              <TextField.Root>
+                                <Controller
+                                  control={control}
+                                  name="accountName"
+                                  rules={{
+                                    required: 'This field is required.',
+                                  }}
+                                  render={({
+                                    field: {onChange, onBlur, value},
+                                  }) => (
+                                    <>
+                                      <TextField.Input
+                                        testID="accountName"
+                                        style={[a.text_lg, a.px_0, a.mx_0]}
+                                        placeholder={_(
+                                          msg`Enter your account name`,
+                                        )}
+                                        label={_(msg`Enter your account name`)}
+                                        autoCapitalize="none"
+                                        // autoComplete="cc-number"
+                                        keyboardType="email-address"
+                                        returnKeyType="default"
+                                        onBlur={onBlur}
+                                        onChangeText={text => {
+                                          onChange(text)
+                                        }}
+                                        value={value}
+                                      />
+                                    </>
+                                  )}
+                                />
+                              </TextField.Root>
+                            </View>
+                          </View>
+                          {errors?.accountName?.ref?.name === 'accountName' && (
+                            <Text
+                              style={[
+                                a.text_sm,
+                                a.mt_xs,
+                                {color: t.palette.negative_500},
+                              ]}>
+                              {errors?.accountName?.message}
+                            </Text>
+                          )}
+                        </View>
+                      </>
+                    )}
+                    <View style={[a.mt_2xl]}>
+                      <TextField.LabelText nativeID="add fund">
+                        {paymentInfo === 'MOMO' ? (
+                          <Trans>Mobile Number</Trans>
+                        ) : (
+                          <Trans>Account Number</Trans>
+                        )}
+                      </TextField.LabelText>
+                      <View>
+                        <View style={[a.flex_1]}>
+                          <TextField.Root>
+                            <Controller
+                              control={control}
+                              name="accountNumber"
+                              rules={{
+                                required: 'This field is required.',
+                              }}
+                              render={({field: {onChange, onBlur, value}}) => (
+                                <>
+                                  <TextField.Input
+                                    testID="accountNumber"
+                                    style={[a.text_lg, a.px_0, a.mx_0]}
+                                    placeholder={_(
+                                      msg`Enter your account number`,
+                                    )}
+                                    label={_(msg`Enter your account number`)}
+                                    autoCapitalize="none"
+                                    // autoComplete="cc-number"
+                                    keyboardType="numeric"
+                                    returnKeyType="default"
+                                    onBlur={onBlur}
+                                    onChangeText={text => {
+                                      onChange(text.trim())
+                                    }}
+                                    value={value}
+                                  />
+                                </>
+                              )}
+                            />
+                          </TextField.Root>
+                        </View>
+                      </View>
+                      {errors?.accountNumber?.ref?.name === 'accountNumber' && (
+                        <Text
+                          style={[
+                            a.text_sm,
+                            a.mt_xs,
+                            {color: t.palette.negative_500},
+                          ]}>
+                          {errors?.accountNumber?.message}
+                        </Text>
+                      )}
+                      <View
+                        style={[
+                          a.mt_5xl,
+                          a.flex_row,
+                          a.align_center,
+                          a.gap_2xl,
+                        ]}>
+                        {!isPendingValidate && (
+                          <Button
+                            style={[
+                              a.mt_2xl,
+                              a.flex_1,
+                              {backgroundColor: t.palette.primary_600},
+                            ]}
+                            label="Login"
+                            color="primary"
+                            size="large"
+                            disabled={isPendingValidate}
+                            onPress={prevPaymentStep}>
+                            <ButtonText>
+                              <Trans>Prev</Trans>
+                            </ButtonText>
+                          </Button>
+                        )}
+                        <Button
+                          style={[
+                            a.mt_2xl,
+                            a.flex_1,
+                            {backgroundColor: t.palette.primary_600},
+                          ]}
+                          label="Login"
+                          color="primary"
+                          size="large"
+                          disabled={isPendingValidate}
+                          onPress={handleSubmit(onSubmit)}>
+                          <ButtonText>
+                            <Trans>Submit</Trans>
+                          </ButtonText>
+                          {isPendingValidate && <ButtonIcon icon={Loader} />}
+                        </Button>
                       </View>
                     </View>
-                    {errors?.accountNumber?.ref?.name === 'accountNumber' && (
-                      <Text
-                        style={[
-                          a.text_sm,
-                          a.mt_xs,
-                          {color: t.palette.negative_500},
-                        ]}>
-                        {errors?.accountNumber?.message}
-                      </Text>
-                    )}
-                    <View
-                      style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
-                      <Button
-                        style={[
-                          a.mt_2xl,
-                          a.flex_1,
-                          {backgroundColor: t.palette.primary_600},
-                        ]}
-                        label="Login"
-                        color="primary"
-                        size="large"
-                        disabled={false}
-                        onPress={prevPaymentStep}>
-                        <ButtonText>
-                          <Trans>Prev</Trans>
-                        </ButtonText>
-                      </Button>
-                      <Button
-                        style={[
-                          a.mt_2xl,
-                          a.flex_1,
-                          {backgroundColor: t.palette.primary_600},
-                        ]}
-                        label="Login"
-                        color="primary"
-                        size="large"
-                        disabled={false}
-                        onPress={handleSubmit(onSubmit)}>
-                        <ButtonText>
-                          <Trans>Submit</Trans>
-                        </ButtonText>
-                        {false && <ButtonIcon icon={Loader} />}
-                      </Button>
-                    </View>
-                  </View>
-                </ScreenTransition>
-              )}
-            </LayoutAnimationConfig>
-          </View>
-        </KeyboardAvoidingView>
-      </Layout.Content>
-    </Layout.Screen>
+                  </ScreenTransition>
+                )}
+              </LayoutAnimationConfig>
+            </View>
+          </KeyboardAvoidingView>
+        </Layout.Content>
+      </Layout.Screen>
+      <LoadingModal modalVisible={isLoadingBankData} />
+      <CreateBeneficiaryAccountDialog
+        dialogControl={createAccountDialogControl}
+        accountName={watchAccountName}
+        modalType={modalType}
+        reset={reset}
+        paymentInfo={paymentInfo}
+        watchAccountNumber={watchAccountNumber}
+        watchAddress={watchAddress}
+        watchBankName={watchBankName}
+        watchCountryCFACode={watchCountryCFACode}
+        countryCode={countryCode}
+        currencyInfo={currencyInfo}
+        routeFrom={routeFrom}
+      />
+    </>
   )
 }
