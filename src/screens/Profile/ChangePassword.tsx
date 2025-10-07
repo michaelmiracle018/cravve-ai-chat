@@ -1,6 +1,8 @@
+import {useState} from 'react'
 import {KeyboardAvoidingView, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useMutation} from '@tanstack/react-query'
 import {useForm} from 'react-hook-form'
 import {Controller, useWatch} from 'react-hook-form'
 
@@ -9,10 +11,12 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import {magicModal} from '#/components/magicModal'
+import {magicModal, useMagicModal} from '#/components/magicModal'
 import ChangePasswordMagicModal from '#/components/magicModal/ChangePasswordMagicModal'
 import PasswordValidateCheck from '#/components/PasswordValidateCheck/PasswordValidateCheck'
 import {Text} from '#/components/Typography'
+import {serviceChangePassword} from '#/services/auth.service'
+import {type ChangePasswordInterface} from '#/types'
 
 export interface ChangePasswordProps {
   oldPassword: string
@@ -22,11 +26,13 @@ export interface ChangePasswordProps {
 export default function ChangePassword() {
   const t = useTheme()
   const {_} = useLingui()
+  const {hide} = useMagicModal()
+  const [validated, setValidated] = useState(false)
+
   const {
     control,
-    // reset,
-    // handleSubmit,
-    // watch,
+    reset,
+    handleSubmit,
     setError,
     formState: {errors},
   } = useForm<ChangePasswordProps>({
@@ -41,10 +47,6 @@ export default function ChangePassword() {
     name: 'newPassword',
   })
 
-  //   const onSubmit = async (value: ChangePasswordProps) => {
-  //     console.log('Form submitted:', value)
-  //   }
-
   const showChangePasswordMagicModal = async () => {
     magicModal.show(() => <ChangePasswordMagicModal />, {
       onBackButtonPress: () => {},
@@ -53,6 +55,32 @@ export default function ChangePassword() {
       style: {
         padding: 8,
       },
+    })
+  }
+
+  const {mutate, isPending} = useMutation({
+    mutationFn: (value: ChangePasswordInterface) =>
+      serviceChangePassword(value),
+    onSuccess: () => {
+      reset()
+      showChangePasswordMagicModal()
+    },
+    onError: () => {
+      hide()
+    },
+  })
+
+  const onSubmit = async (value: ChangePasswordProps) => {
+    if (!validated) {
+      setError('newPassword', {
+        type: 'manual',
+        message: 'match all requirements.',
+      })
+      return
+    }
+    mutate({
+      oldPassword: value.oldPassword,
+      newPassword: value.newPassword,
     })
   }
   return (
@@ -102,8 +130,8 @@ export default function ChangePassword() {
                           //   onSubmitEditing={onPressNext}
                           editable={true}
                           onBlur={onBlur}
-                          onChangeText={onChange}
-                          defaultValue={value}
+                          onChangeText={text => onChange(text.trim())}
+                          value={value}
                           accessibilityHint={_(msg`Enter your old password`)}
                         />
                       </>
@@ -150,8 +178,8 @@ export default function ChangePassword() {
                           //   onSubmitEditing={onPressNext}
                           editable={true}
                           onBlur={onBlur}
-                          onChangeText={onChange}
-                          defaultValue={value}
+                          onChangeText={text => onChange(text.trim())}
+                          value={value}
                           accessibilityHint={_(msg`Enter your new password`)}
                         />
                       </>
@@ -172,13 +200,7 @@ export default function ChangePassword() {
                   <PasswordValidateCheck
                     newPassword={watchNewPassword}
                     onPasswordValidateChange={validatedBoolean => {
-                      const response = !validatedBoolean
-                        ? _(msg`match all requirements.`)
-                        : ''
-                      setError('newPassword', {
-                        type: 'manual',
-                        message: response,
-                      })
+                      setValidated(validatedBoolean)
                     }}
                     iconStyle={{width: 17, height: 17}}
                     validationRules={[
@@ -246,8 +268,8 @@ export default function ChangePassword() {
                           //   onSubmitEditing={onPressNext}
                           editable={true}
                           onBlur={onBlur}
-                          onChangeText={onChange}
-                          defaultValue={value}
+                          onChangeText={text => onChange(text.trim())}
+                          value={value}
                           accessibilityHint={_(msg`Retype your new password`)}
                         />
                       </>
@@ -274,15 +296,12 @@ export default function ChangePassword() {
                 label="Login"
                 color="primary"
                 size="large"
-                disabled={false}
-                onPress={() => {
-                  //   handleSubmit(onSubmit)
-                  showChangePasswordMagicModal()
-                }}>
+                disabled={isPending}
+                onPress={handleSubmit(onSubmit)}>
                 <ButtonText>
                   <Trans>Submit</Trans>
                 </ButtonText>
-                {false && <ButtonIcon icon={Loader} />}
+                {isPending && <ButtonIcon icon={Loader} />}
               </Button>
             </View>
           </KeyboardAvoidingView>

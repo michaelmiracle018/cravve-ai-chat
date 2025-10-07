@@ -80,7 +80,8 @@ export default function LoginScreen() {
         navigation.navigate('VerifyNewDeviceLogin', {
           pinId: data?.result?.pinId,
           deviceInfo,
-          emailOrPhone: variables?.email || variables?.phoneNumber,
+          email: variables?.email,
+          phone: variables?.phoneNumber,
           password: variables?.password,
         })
         return

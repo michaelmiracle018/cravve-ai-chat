@@ -72,6 +72,7 @@ export default function ReEnterPin({
         keys={keys}
         canGoBackBtn={canGoBackBtn}
         reset={reset}
+        isLoading={isLoading}
       />
     </>
   )

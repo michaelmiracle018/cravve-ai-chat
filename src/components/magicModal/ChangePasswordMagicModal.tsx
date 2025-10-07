@@ -1,10 +1,12 @@
 import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
+import {useQueryClient} from '@tanstack/react-query'
 
+import {useCloseAllActiveElements} from '#/state/util'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '../Button'
+import {useAuthStore} from '#/stores/authStore'
+import {Button, ButtonText} from '../Button'
 import SuccessSign from '../CustomSign/SuccessSign'
-import {Loader} from '../Loader'
 import {Text} from '../Typography'
 import {useMagicModal} from './components/MagicModalProvider'
 import MagicModalInner from './MagicModalInner'
@@ -12,6 +14,17 @@ import MagicModalInner from './MagicModalInner'
 export default function ChangePasswordMagicModal() {
   const t = useTheme()
   const {hide} = useMagicModal()
+  const queryClient = useQueryClient()
+  const {logUserOut, removeUserAccountType} = useAuthStore()
+  const closeAllActiveElement = useCloseAllActiveElements()
+
+  const handleSignOutUser = async () => {
+    queryClient.clear()
+    await logUserOut()
+    await removeUserAccountType()
+    hide()
+    closeAllActiveElement()
+  }
 
   return (
     <MagicModalInner>
@@ -31,13 +44,10 @@ export default function ChangePasswordMagicModal() {
           color="primary"
           size="large"
           disabled={false}
-          onPress={() => {
-            hide()
-          }}>
+          onPress={handleSignOutUser}>
           <ButtonText>
-            <Trans>Close</Trans>
+            <Trans>Continue</Trans>
           </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
         </Button>
       </View>
     </MagicModalInner>

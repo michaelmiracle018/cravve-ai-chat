@@ -33,6 +33,7 @@ import {Provider as StarterPackProvider} from '#/state/shell/starter-pack'
 import {Shell} from '#/view/shell'
 import {Provider as MarketStateProvider} from '#/screens/Market/context/marketContext/index'
 import {Provider as OrderHistoryContext} from '#/screens/Orders/context/orderHistoryContext/index'
+import {Provider as ProfileStateProvider} from '#/screens/Profile/context/profileContext/index'
 import {Provider as QuoteStateProvider} from '#/screens/Quotes/context/quoteTabContext/index'
 import {Provider as TransactionsHistory} from '#/screens/Wallet/context/transactionHistoryContext/index'
 import {ThemeProvider as Alf} from '#/alf'
@@ -84,18 +85,20 @@ function InnerApp() {
               // Resets the entire tree below when it changes:
               key={'LLLL'}>
               <AuthStateProvider>
-                <QueryProvider currentDid={''}>
-                  <PolicyUpdateOverlayProvider>
-                    <HideBottomBarBorderProvider>
-                      <GestureHandlerRootView style={s.h100pct}>
-                        <GlobalGestureEventsProvider>
-                          <Shell />
-                          <ToastOutlet />
-                        </GlobalGestureEventsProvider>
-                      </GestureHandlerRootView>
-                    </HideBottomBarBorderProvider>
-                  </PolicyUpdateOverlayProvider>
-                </QueryProvider>
+                <ProfileStateProvider>
+                  <QueryProvider currentDid={''}>
+                    <PolicyUpdateOverlayProvider>
+                      <HideBottomBarBorderProvider>
+                        <GestureHandlerRootView style={s.h100pct}>
+                          <GlobalGestureEventsProvider>
+                            <Shell />
+                            <ToastOutlet />
+                          </GlobalGestureEventsProvider>
+                        </GestureHandlerRootView>
+                      </HideBottomBarBorderProvider>
+                    </PolicyUpdateOverlayProvider>
+                  </QueryProvider>
+                </ProfileStateProvider>
               </AuthStateProvider>
             </React.Fragment>
           </RootSiblingParent>

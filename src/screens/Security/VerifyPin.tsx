@@ -14,7 +14,6 @@ import Animated, {
 import * as Haptics from 'expo-haptics'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-// import {useCloseAllActiveElements} from '#/state/util'
 import {useNavigation} from '@react-navigation/native'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 
@@ -154,10 +153,9 @@ export default function VerifyPin({setSwitchToPin}: Props) {
         await authenticateUser()
 
         setTimeout(() => {
-          setIsLoadingPage(false)
-          magicModal.hideAll()
           closeAllModalsActivity()
-        }, 100)
+          setIsLoadingPage(false)
+        }, 300)
       } else {
         await logUserOut()
         closeAllModalsActivity()

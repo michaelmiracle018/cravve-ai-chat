@@ -15,7 +15,8 @@ export type CommonNavigatorParams = {
   VerifyNewDeviceLogin: {
     pinId?: string
     deviceInfo?: DeviceInfoProps
-    emailOrPhone: string | undefined
+    phone: string | undefined
+    email: string | undefined
     password?: string
   }
   MarketOrderScreen: undefined

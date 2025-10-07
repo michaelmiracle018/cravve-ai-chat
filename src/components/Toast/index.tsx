@@ -16,7 +16,7 @@ export {DURATION} from '#/components/Toast/const'
  * component tree.
  */
 export function ToastOutlet() {
-  return <Toaster pauseWhenPageIsHidden gap={a.gap_sm.gap} />
+  return <Toaster pauseWhenPageIsHidden gap={a.gap_sm.gap} duration={7000} />
 }
 
 /**

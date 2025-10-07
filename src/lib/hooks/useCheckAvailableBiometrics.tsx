@@ -9,17 +9,36 @@ export function useCheckAvailableBiometrics() {
 
   const checkAvailableBiometrics = async () => {
     try {
-      const savedBiometric = await LocalAuthentication.isEnrolledAsync()
-      if (!savedBiometric) {
+      // Check if the device supports biometric authentication at all
+      const isHardwareAvailable = await LocalAuthentication.hasHardwareAsync()
+      if (!isHardwareAvailable) {
         toast.show(
-          _(msg`No biometric records found. Enable one in your phone settings`),
-          {type: 'success'},
+          _(msg`Your device does not support biometric authentication.`),
+          {
+            type: 'error',
+          },
         )
-        return
+        return false
       }
-      return savedBiometric
+
+      // Check if any biometric data is enrolled (fingerprint, face, etc.)
+      const isEnrolled = await LocalAuthentication.isEnrolledAsync()
+      if (!isEnrolled) {
+        toast.show(
+          _(
+            msg`No biometric records found. Please enable Face ID or Fingerprint in your phone settings.`,
+          ),
+          {type: 'warning'},
+        )
+        return false
+      }
+
+      return true
     } catch (error) {
-      toast.show(_(msg`An error occurred`), {type: 'success'})
+      toast.show(_(msg`An error occurred while checking biometrics.`), {
+        type: 'error',
+      })
+      return false
     }
   }
 

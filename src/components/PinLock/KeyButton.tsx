@@ -13,12 +13,19 @@ interface Props {
   keys: string[]
   reset?: () => void | any
   canGoBackBtn?: boolean
+  isLoading?: boolean
 }
 
-export default function KeyButton({setKeys, keys, reset, canGoBackBtn}: Props) {
+export default function KeyButton({
+  setKeys,
+  keys,
+  reset,
+  canGoBackBtn,
+  isLoading,
+}: Props) {
   const height = 15
   const maxLength = 6
-  const isFull = keys.length >= maxLength
+  const isFull = keys.length >= maxLength || isLoading
   const isEmpty = keys.length === 0
 
   // Keypad rows (memoized like VerifyPin)
