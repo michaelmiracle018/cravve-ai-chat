@@ -1,5 +1,4 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-
 import {useEffect} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
@@ -53,7 +52,6 @@ export default function SpecificQuote({
     queryFn: () => serviceFetchSingleCurrencyPair(id),
     enabled: !!id,
   })
-  console.log(quoteData)
 
   // * HANDLE EDIT ADVERT
   const handleEditAdvert = async () => {
@@ -141,7 +139,7 @@ export default function SpecificQuote({
 
                   {borderColor: t.palette.contrast_25, borderWidth: 1.5},
                 ]}>
-                {false && (
+                {quoteData?.scheduler?.setAutomatedTrade && (
                   <View style={[a.flex_row, a.justify_between, a.align_center]}>
                     <NotificationBanner
                       text={_(msg`Automated Trade`)}
@@ -152,7 +150,10 @@ export default function SpecificQuote({
                     <View>
                       <CountTimer
                         timeStamp={quoteData?.scheduler?.automatedUntil}
-                        timerContainerStyle={{borderTopRightRadius: 12}}
+                        timerContainerStyle={{
+                          borderTopRightRadius: 6,
+                          marginTop: -1,
+                        }}
                       />
                     </View>
                   </View>

@@ -66,14 +66,19 @@ export default function CreateQuote() {
   })
 
   const showQuoteSuccessMagicModal = async () => {
-    magicModal.show(() => <QuoteSuccessMagicModal />, {
-      onBackButtonPress: () => {},
-      onBackdropPress: () => {},
-      swipeDirection: undefined,
-      style: {
-        padding: 8,
+    magicModal.show(
+      () => (
+        <QuoteSuccessMagicModal title={_(msg`Quote created successfully`)} />
+      ),
+      {
+        onBackButtonPress: () => {},
+        onBackdropPress: () => {},
+        swipeDirection: undefined,
+        style: {
+          padding: 8,
+        },
       },
-    })
+    )
   }
 
   return (

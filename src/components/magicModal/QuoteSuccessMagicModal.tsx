@@ -2,14 +2,17 @@ import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
 
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '../Button'
+import {Button, ButtonText} from '../Button'
 import SuccessSign from '../CustomSign/SuccessSign'
-import {Loader} from '../Loader'
 import {Text} from '../Typography'
 import {useMagicModal} from './components/MagicModalProvider'
 import MagicModalInner from './MagicModalInner'
 
-export default function QuoteSuccessMagicModal() {
+interface Props {
+  title: string
+}
+
+export default function QuoteSuccessMagicModal({title}: Props) {
   const t = useTheme()
   const {hide} = useMagicModal()
 
@@ -19,7 +22,7 @@ export default function QuoteSuccessMagicModal() {
         <SuccessSign />
       </View>
       <Text style={[a.text_md, a.font_bold, a.text_center, a.mt_xl]}>
-        <Trans>Quote created successfully</Trans>
+        {title}
       </Text>
       <Text style={[a.text_sm, a.text_center, a.mt_lg]}>
         <Trans>Your quote is now live on the market.</Trans>
@@ -37,7 +40,6 @@ export default function QuoteSuccessMagicModal() {
           <ButtonText>
             <Trans>Close</Trans>
           </ButtonText>
-          {false && <ButtonIcon icon={Loader} />}
         </Button>
       </View>
     </MagicModalInner>

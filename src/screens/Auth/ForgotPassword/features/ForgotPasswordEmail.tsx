@@ -77,7 +77,6 @@ export default function ForgotPasswordEmail({
       return
     }
     if (watchEmail && isValid) {
-      console.log(watchEmail)
       mutate({email: watchEmail})
     }
   }

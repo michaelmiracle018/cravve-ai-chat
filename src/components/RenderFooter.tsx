@@ -1,3 +1,4 @@
+import {memo} from 'react'
 import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
 
@@ -7,7 +8,7 @@ import {useHeaderOffset} from './hooks/useHeaderOffset'
 import {Loader} from './Loader'
 import {Text} from './Typography'
 
-export default function RenderFooter({
+function RenderFooter({
   isLoadingPage,
   isFetchingNextPageInfo,
   hasNextPageInfo,
@@ -34,16 +35,14 @@ export default function RenderFooter({
 
   const offset = Math.max(headerOffset, 32) * 9
 
-  return isLoadingPage ? (
+  return isLoadingPage || isFetchingNextPageInfo ? (
     <View style={[a.pt_xl, a.justify_center, a.align_center]}>
       <Loader size="2xl" />
       <View style={{height: offset}} />
-    </View>
-  ) : isFetchingNextPageInfo ? (
-    <View style={[a.pt_xl, a.justify_center, a.align_center]}>
-      <Loader size="2xl" />
     </View>
   ) : !hasNextPageInfo && itemLenght ? (
     <View style={[a.justify_center, a.align_center]}>{renderEndOfFeed()}</View>
   ) : null
 }
+
+export default memo(RenderFooter)

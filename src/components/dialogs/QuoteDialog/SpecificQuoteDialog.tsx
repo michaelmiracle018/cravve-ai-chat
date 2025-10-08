@@ -203,7 +203,7 @@ export default function SpecificQuoteDialog({
                 label={_(msg`Set automatic quote`)}
                 onPress={() => {
                   dialogControl.close()
-                  navigation.navigate('AutomaticQuoteScreen')
+                  navigation.navigate('AutomaticQuoteScreen', {id, scheduler})
                 }}>
                 <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                   <View

@@ -1,21 +1,35 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm} from 'react-hook-form'
 
 import {HITSLOP_20} from '#/lib/constants'
-import {type NavigationProp} from '#/lib/routes/types'
+import {
+  type CommonNavigatorParams,
+  type NativeStackScreenProps,
+  type NavigationProp,
+} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
 import * as Toggle from '#/components/forms/Toggle'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
 import {AntDesign} from '#/constants/icons'
+import {
+  FETCHALLMARKETS,
+  GET_ALL_ADVERTS,
+  SINGLE_CURRENCY_PAIR,
+  UPDATE_CURRENCY_PAIR,
+} from '#/query-data/querykeys'
+import {serviceUpdateCurrencyPair} from '#/services/currencyPair.services'
 
 interface FormProps {
   automatedUntil: number
@@ -25,19 +39,17 @@ interface FormProps {
 
 const MIN_VALUE = 1 // Minimum allowed value
 const MAX_VALUE = 24
-export default function AutomaticQuote() {
+export default function AutomaticQuote({
+  route,
+}: NativeStackScreenProps<CommonNavigatorParams, 'AutomaticQuoteScreen'>) {
   const t = useTheme()
   const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
   const [isChecked, setIsChecked] = useState(true)
+  const queryClient = useQueryClient()
+  const {id, scheduler} = route.params
 
-  const {
-    control,
-    // reset,
-    handleSubmit,
-    watch,
-    setValue,
-  } = useForm<FormProps>({
+  const {control, reset, handleSubmit, watch, setValue} = useForm<FormProps>({
     defaultValues: {
       automatedUntil: 1,
       consentToAutomatedTrade: false,
@@ -47,30 +59,56 @@ export default function AutomaticQuote() {
   const watchAutomatedUntil = watch('automatedUntil')
 
   const handleInputChange = (text: string) => {
-    // Remove all non-digit characters
     const cleanedText = text.replace(/[^0-9]/g, '')
-
-    // Convert to number, default to MIN_VALUE if empty
     let num = cleanedText ? parseInt(cleanedText, 10) : MIN_VALUE
-
-    // Enforce range between MIN_VALUE and MAX_VALUE
     num = Math.max(MIN_VALUE, Math.min(MAX_VALUE, num))
-
     setValue('automatedUntil', num)
   }
+  const {mutate, isPending} = useMutation({
+    mutationFn: (value: any) => serviceUpdateCurrencyPair(value),
+    mutationKey: [UPDATE_CURRENCY_PAIR],
+    onSuccess: () => {
+      toast.api.dismiss()
+      const timeInHours =
+        Number(watchAutomatedUntil) > 1 ? _(msg`hours`) : _(msg`hour`)
+      const toastMsg = _(msg`Automated trade has been set for`)
+      toast.show(`${toastMsg} ${watchAutomatedUntil} ${timeInHours}`)
+      queryClient.invalidateQueries({
+        queryKey: [SINGLE_CURRENCY_PAIR],
+      })
+      queryClient.invalidateQueries({
+        queryKey: [FETCHALLMARKETS],
+      })
+      queryClient.invalidateQueries({
+        queryKey: [GET_ALL_ADVERTS],
+      })
+      navigation.goBack()
+      reset()
+    },
+  })
 
   const onSubmit = async (value: FormProps) => {
-    console.log(value, 'JJ')
-    navigation.navigate('AppearanceScreen')
+    if (!value.consentToAutomatedTrade) {
+      const toastMsg = _(msg`Please check the box to consent.`)
+      toast.show(`${toastMsg}`, {type: 'warning'})
+      return
+    }
+    const data = {
+      scheduler: {
+        automatedUntil: Number(value.automatedUntil),
+        consentToAutomatedTrade: value.consentToAutomatedTrade,
+        setAutomatedTrade: true,
+      },
+    }
+    mutate({id, data})
   }
 
   useEffect(() => {
-    setIsChecked(true)
-    setValue('consentToAutomatedTrade', true, {
+    setIsChecked(scheduler?.consentToAutomatedTrade)
+    setValue('consentToAutomatedTrade', scheduler?.consentToAutomatedTrade, {
       shouldValidate: true,
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [scheduler?.consentToAutomatedTrade])
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
@@ -115,7 +153,6 @@ export default function AutomaticQuote() {
                   label={_(msg`Minus`)}
                   hitSlop={HITSLOP_20}
                   color="secondary"
-                  size="small"
                   onPress={() => {
                     setValue('automatedUntil', watchAutomatedUntil - 1, {
                       shouldValidate: false,
@@ -124,7 +161,14 @@ export default function AutomaticQuote() {
                   <AntDesign
                     name="minus"
                     size={24}
-                    style={[{color: t.palette.contrast_900}]}
+                    style={[
+                      {
+                        color:
+                          watchAutomatedUntil <= 1
+                            ? t.palette.contrast_400
+                            : t.palette.contrast_900,
+                      },
+                    ]}
                   />
                 </Button>
               </View>
@@ -144,7 +188,6 @@ export default function AutomaticQuote() {
                           style={[a.text_lg, a.px_0, a.mx_0]}
                           label={'1'}
                           autoCapitalize="none"
-                          //   autoComplete="cc-number"
                           keyboardType="numeric"
                           returnKeyType="default"
                           onBlur={onBlur}
@@ -175,7 +218,6 @@ export default function AutomaticQuote() {
                   hitSlop={HITSLOP_20}
                   disabled={watchAutomatedUntil > 23}
                   color="secondary"
-                  size="small"
                   onPress={() => {
                     setValue('automatedUntil', watchAutomatedUntil + 1, {
                       shouldValidate: false,
@@ -184,29 +226,30 @@ export default function AutomaticQuote() {
                   <AntDesign
                     name="plus"
                     size={24}
-                    style={[{color: t.palette.contrast_900}]}
+                    style={[
+                      {
+                        color:
+                          watchAutomatedUntil > 23
+                            ? t.palette.contrast_400
+                            : t.palette.contrast_900,
+                      },
+                    ]}
                   />
                 </Button>
               </View>
             </View>
-            {/* {errors?.automatedUntil?.ref?.name === 'automatedUntil' && (
-              <Text
-                style={[
-                  a.text_sm,
-                  a.mt_xs,
-                  a.text_right,
-                  {color: t.palette.negative_500},
-                ]}>
-                {errors?.automatedUntil?.message}
-              </Text>
-            )} */}
           </View>
           <View style={[a.mt_xl]}>
             <Toggle.Item
-              disabled={false}
+              disabled={scheduler?.consentToAutomatedTrade}
               name="Automated Quote"
               value={isChecked}
-              onChange={setIsChecked}
+              onChange={() => {
+                setIsChecked(!isChecked)
+                setValue('consentToAutomatedTrade', !isChecked, {
+                  shouldValidate: false,
+                })
+              }}
               label="Click me">
               <Toggle.Switch />
               <Toggle.LabelText>
@@ -255,12 +298,12 @@ export default function AutomaticQuote() {
               label="Login"
               color="primary"
               size="large"
-              disabled={false}
+              disabled={isPending}
               onPress={handleSubmit(onSubmit)}>
               <ButtonText>
                 <Trans>Submit</Trans>
               </ButtonText>
-              {false && <ButtonIcon icon={Loader} />}
+              {isPending && <ButtonIcon icon={Loader} />}
             </Button>
           </View>
         </View>

@@ -52,6 +52,7 @@ export default function Quotes() {
     isFetchingNextPage,
     refetch,
     isError,
+    isRefetching,
   } = useInfiniteQuery({
     queryKey: [GET_ALL_ADVERTS],
     queryFn: async ({pageParam = 1}) => {
@@ -74,7 +75,7 @@ export default function Quotes() {
       return mergeData
     }
   }, [data?.pages])
-  console.log(isFetchingNextPage)
+  console.log(isFetchingNextPage, isLoadingAdvert, isRefetching, 'All_QUOTES')
 
   const onEndReached = useCallback(async () => {
     if (isFetchingNextPage || !hasNextPage || isError) return
@@ -96,7 +97,13 @@ export default function Quotes() {
         hasNextPageInfo={hasNextPage}
       />
     )
-  }, [])
+  }, [
+    isLoadingAdvert,
+    isFetchingNextPage,
+    currencyPair?.length,
+    hasNextPage,
+    isRefetching,
+  ])
 
   const renderItemList = useCallback(
     ({item}: {item: QuoteProps | any}) => <RenderQuotesList {...item} />,
@@ -152,7 +159,7 @@ export default function Quotes() {
             </View>
           }
           ListFooterComponent={MarketFooter}
-          refreshing={isLoadingAdvert}
+          refreshing={isRefetching}
           onRefresh={onRefresh}
           contentContainerStyle={{
             paddingBottom: 150,

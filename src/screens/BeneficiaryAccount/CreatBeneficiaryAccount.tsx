@@ -322,7 +322,7 @@ export default function CreatBeneficiaryAccount({
                                 disabled={
                                   routeFrom === 'MarketOrder' ||
                                   routeFrom === 'CreateAdvert' ||
-                                  routeFrom === 'EditAdvert' ||
+                                  routeFrom === 'EditQuoteScreen' ||
                                   routeFrom === 'QuickTrade' ||
                                   routeFrom === 'CreateFxQuote' ||
                                   routeFrom === 'WithdrawalScreen'

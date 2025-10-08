@@ -68,6 +68,8 @@ export async function serviceFilterPaymentDetails({
   tradingCurrency,
   targetCurrency,
 }: any) {
+  console.log(tradingCurrency, targetCurrency, 'PAYYY')
+
   try {
     const currencyPair = `${tradingCurrency}-${targetCurrency}`
     const response = await axiosInstance.get(
@@ -75,6 +77,7 @@ export async function serviceFilterPaymentDetails({
     )
 
     const {result} = response.data
+    console.log(result, 'PAYMENT')
 
     return result
   } catch (error) {

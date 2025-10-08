@@ -13,7 +13,6 @@ export {Outlet} from '#/components/PolicyUpdateOverlay/Portal'
 
 export function PolicyUpdateOverlay() {
   const {state} = usePolicyUpdateContext()
-  // console.log(state, 'JJJ')
 
   // useEffect(() => {
   //   /**

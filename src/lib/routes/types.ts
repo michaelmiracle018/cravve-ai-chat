@@ -1,6 +1,8 @@
 import {type NavigationState, type PartialState} from '@react-navigation/native'
 import {type NativeStackNavigationProp} from '@react-navigation/native-stack'
 
+import {type SchedulerProps} from '#/types'
+
 export type {NativeStackScreenProps} from '@react-navigation/native-stack'
 type DeviceInfoProps = {
   deviceOS: string
@@ -46,7 +48,7 @@ export type CommonNavigatorParams = {
       tradingRateCurrency: string
     }
   }
-  AutomaticQuoteScreen: undefined
+  AutomaticQuoteScreen: {id: string; scheduler: SchedulerProps}
   TransactionHistoryScreen: undefined
   SingleTransactionScreen: undefined
   MoveFundScreen: undefined

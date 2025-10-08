@@ -45,7 +45,8 @@ export default function VerifyPinUserInactivity() {
 
   function handleSetPinLock() {
     const newData = keys.join('')
-    console.log(newData, 'newData')
+    console.log(newData)
+
     // mutate(newData)
   }
   const handleKeyPress = useCallback((val: string) => {

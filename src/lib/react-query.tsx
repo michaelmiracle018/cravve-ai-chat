@@ -1,9 +1,9 @@
 import {useRef, useState} from 'react'
 import {AppState, type AppStateStatus} from 'react-native'
-import {MMKV} from 'react-native-mmkv'
-import {EXPO_PUBLIC_USE_STORE_ID, EXPO_USE_FAST_SENDAFRIKA_STORE} from '@env'
+import CryptoJS from 'react-native-crypto-js'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import {createAsyncStoragePersister} from '@tanstack/query-async-storage-persister'
-import {focusManager, onlineManager, QueryClient} from '@tanstack/react-query'
+import {focusManager, QueryClient} from '@tanstack/react-query'
 import {
   PersistQueryClientProvider,
   type PersistQueryClientProviderProps,
@@ -11,86 +11,27 @@ import {
 import type React from 'react'
 
 import {isNative} from '#/platform/detection'
-import {listenNetworkConfirmed, listenNetworkLost} from '#/state/events'
+import {
+  LABELERS_DETAILED_INFO_QUERY_KEY_ROOT,
+  REACT_QUERY_KEY,
+} from '#/api/common/secretKeys'
 
-const mmkv = new MMKV({
-  id: EXPO_PUBLIC_USE_STORE_ID,
-  encryptionKey: EXPO_USE_FAST_SENDAFRIKA_STORE,
-})
-
-// Wrap MMKV in async-compatible storage interface
-const MMKVStorage = {
-  setItem: async (key: string, value: string) => {
-    mmkv.set(key, value)
-  },
-  getItem: async (key: string) => {
-    const val = mmkv.getString(key)
-    return val ?? null
-  },
-  removeItem: async (key: string) => {
-    mmkv.delete(key)
-  },
-}
-
-export const labelersDetailedInfoQueryKeyRoot = 'labelers-detailed-info'
+// any query keys in this array will be persisted to AsyncStorage
+export const labelersDetailedInfoQueryKeyRoot =
+  LABELERS_DETAILED_INFO_QUERY_KEY_ROOT
 const STORED_CACHE_QUERY_KEY_ROOTS = [labelersDetailedInfoQueryKeyRoot]
+const SECRET_KEY = REACT_QUERY_KEY // Use a strong secret key for encryption
 
-async function checkIsOnline(): Promise<boolean> {
-  try {
-    const controller = new AbortController()
-    setTimeout(() => {
-      controller.abort()
-    }, 15e3)
-    const res = await fetch('https://public.api.bsky.app/xrpc/_health', {
-      signal: controller.signal,
-    })
-    const json = await res.json()
-    return !!json.version
-  } catch (e) {
-    return false
-  }
+// Encrypt function
+const encryptData = (data: any) => {
+  return CryptoJS.AES.encrypt(data, SECRET_KEY!).toString()
 }
 
-let receivedNetworkLost = false
-let receivedNetworkConfirmed = false
-let isNetworkStateUnclear = false
-
-listenNetworkLost(() => {
-  receivedNetworkLost = true
-  onlineManager.setOnline(false)
-})
-
-listenNetworkConfirmed(() => {
-  receivedNetworkConfirmed = true
-  onlineManager.setOnline(true)
-})
-
-let checkPromise: Promise<void> | undefined
-function checkIsOnlineIfNeeded() {
-  if (checkPromise) return
-  receivedNetworkLost = false
-  receivedNetworkConfirmed = false
-  checkPromise = checkIsOnline().then(nextIsOnline => {
-    checkPromise = undefined
-    if (nextIsOnline && receivedNetworkLost) {
-      isNetworkStateUnclear = true
-    }
-    if (!nextIsOnline && receivedNetworkConfirmed) {
-      isNetworkStateUnclear = true
-    }
-    if (!isNetworkStateUnclear) {
-      onlineManager.setOnline(nextIsOnline)
-    }
-  })
+// Decrypt function
+const decryptData = (data: any) => {
+  const bytes = CryptoJS.AES.decrypt(data, SECRET_KEY!)
+  return bytes.toString(CryptoJS.enc.Utf8)
 }
-
-setInterval(() => {
-  if (AppState.currentState === 'active') {
-    if (!onlineManager.isOnline() || isNetworkStateUnclear) {
-      checkIsOnlineIfNeeded()
-    }
-  }
-}, 2000)
 
 focusManager.setEventListener(onFocus => {
   if (isNative) {
@@ -103,6 +44,11 @@ focusManager.setEventListener(onFocus => {
 
     return () => subscription.remove()
   } else if (typeof window !== 'undefined' && window.addEventListener) {
+    // these handlers are a bit redundant but focus catches when the browser window
+    // is blurred/focused while visibilitychange seems to only handle when the
+    // window minimizes (both of them catch tab changes)
+    // there's no harm to redundant fires because refetchOnWindowFocus is only
+    // used with queries that employ stale data times
     const handler = () => onFocus()
     window.addEventListener('focus', handler, false)
     window.addEventListener('visibilitychange', handler, false)
@@ -117,18 +63,30 @@ const createQueryClient = () =>
   new QueryClient({
     defaultOptions: {
       queries: {
+        notifyOnChangeProps: 'all',
+        // NOTE
+        // refetchOnWindowFocus breaks some UIs (like feeds)
+        // so we only selectively want to enable this
+        // -prf
         refetchOnWindowFocus: false,
+        // Structural sharing between responses makes it impossible to rely on
+        // "first seen" timestamps on objects to determine if they're fresh.
+        // Disable this optimization so that we can rely on "first seen" timestamps.
         structuralSharing: false,
+        // We don't want to retry queries by default, because in most cases we
+        // want to fail early and show a response to the user. There are
+        // exceptions, and those can be made on a per-query basis. For others, we
+        // should give users controls to retry.
         retry: false,
         staleTime: 1000 * 60 * 60 * 0.5,
-        gcTime: 1000 * 60 * 60,
+        networkMode: 'offlineFirst',
       },
     },
   })
 
 const dehydrateOptions: PersistQueryClientProviderProps['persistOptions']['dehydrateOptions'] =
   {
-    shouldDehydrateMutation: () => false,
+    shouldDehydrateMutation: (_: any) => false,
     shouldDehydrateQuery: (query: any) => {
       return STORED_CACHE_QUERY_KEY_ROOTS.includes(String(query.queryKey[0]))
     },
@@ -142,7 +100,11 @@ export function QueryProvider({
   currentDid: string | undefined
 }) {
   return (
-    <QueryProviderInner key={currentDid} currentDid={currentDid}>
+    <QueryProviderInner
+      // Enforce we never reuse cache between users.
+      // These two props MUST stay in sync.
+      key={currentDid}
+      currentDid={currentDid}>
       {children}
     </QueryProviderInner>
   )
@@ -161,21 +123,22 @@ function QueryProviderInner({
       'Something is very wrong. Expected did to be stable due to key above.',
     )
   }
-
-  const [queryClient] = useState(() => createQueryClient())
-
-  const [persistOptions] = useState(() => {
+  // We create the query client here so that it's scoped to a specific DID.
+  // Do not move the query client creation outside of this component.
+  const [queryClient, _setQueryClient] = useState(() => createQueryClient())
+  const buildType = process.env.NODE_ENV === 'production' ? 'prod' : 'dev'
+  const [persistOptions, _setPersistOptions] = useState(() => {
     const asyncPersister = createAsyncStoragePersister({
-      storage: MMKVStorage, // 🔥 use MMKV with encryption
-      key: 'queryClient-' + (currentDid ?? 'logged-out'),
-      throttleTime: 2000,
+      storage: AsyncStorage,
+      key: `queryClient-${buildType}-` + (currentDid ?? 'logged-out'),
+      serialize: data => encryptData(JSON.stringify(data)),
+      deserialize: data => JSON.parse(decryptData(data)),
     })
     return {
       persister: asyncPersister,
       dehydrateOptions,
     }
   })
-
   return (
     <PersistQueryClientProvider
       client={queryClient}

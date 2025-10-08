@@ -16,8 +16,6 @@ interface Props {
 export default function TimerModal({dialogControl, userType}: Props) {
   const {_} = useLingui()
 
-  console.log(userType, 'KK')
-
   return (
     <Dialog.Outer control={dialogControl}>
       <Dialog.Handle />

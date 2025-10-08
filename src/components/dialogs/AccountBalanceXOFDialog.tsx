@@ -32,12 +32,6 @@ export default function AccountBalanceXOFDialog({dialogControl}: Props) {
   // const [isChecked, setIsChecked] = useState(false)
   const navigation = useNavigation<NavigationProp>()
 
-  // const onToggleOptOut = useCallback(() => {
-  //   setIsChecked(!isChecked)
-  // }, [isChecked])
-
-  // console.log(isChecked);
-
   return (
     <Dialog.Outer control={dialogControl}>
       <Dialog.Handle />

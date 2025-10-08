@@ -42,6 +42,7 @@ import {Provider as PolicyUpdateOverlayProvider} from '#/components/PolicyUpdate
 import {Provider as PortalProvider} from '#/components/Portal'
 import {ToastOutlet} from '#/components/Toast'
 import {BottomSheetProvider} from '../modules/bottom-sheet'
+import {ACCOUNT_TYPE, SECRET_RESET_KEY} from './api/common/secretKeys'
 import {Provider as AuthStateProvider} from './context/AuthProvider'
 import {Splash} from './Splash'
 import {createStorageWrapper, initSecureStorage} from './utils/secureStorage'
@@ -63,6 +64,7 @@ export function getSecureStorage() {
 
 function InnerApp() {
   const [ready, setReady] = useState(false)
+  const [useId, setUserId] = useState('')
 
   const theme = useColorModeTheme()
   const {_} = useLingui()
@@ -71,6 +73,8 @@ function InnerApp() {
     async function setup() {
       const storage = await initSecureStorage()
       secure = createStorageWrapper(storage)
+      const data = secure.get<{userID: string | any}>(ACCOUNT_TYPE)
+      setUserId(data?.userID)
       setReady(true)
     }
     setup()
@@ -83,10 +87,10 @@ function InnerApp() {
           <RootSiblingParent>
             <React.Fragment
               // Resets the entire tree below when it changes:
-              key={'LLLL'}>
+              key={useId ? useId : SECRET_RESET_KEY}>
               <AuthStateProvider>
                 <ProfileStateProvider>
-                  <QueryProvider currentDid={''}>
+                  <QueryProvider currentDid={useId ? useId : SECRET_RESET_KEY}>
                     <PolicyUpdateOverlayProvider>
                       <HideBottomBarBorderProvider>
                         <GestureHandlerRootView style={s.h100pct}>
