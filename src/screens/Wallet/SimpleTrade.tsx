@@ -294,24 +294,26 @@ export default function Trade() {
                   backgroundColor: t.palette.contrast_25,
                 },
               ]}>
-              <View style={[a.flex_row, a.justify_between, a.align_center]}>
-                <NotificationBanner
-                  text={_(msg`Automated Trade`)}
-                  bannerContainerStyle={{
-                    borderTopLeftRadius: 12,
-                    marginTop: -4,
-                  }}
-                />
-                <View>
-                  <CountTimer
-                    timeStamp={
-                      calculatedAmountInfo?.currencyPair?.scheduler
-                        ?.automatedUntil
-                    }
-                    timerContainerStyle={{borderTopRightRadius: 12}}
+              {calculatedAmountInfo?.currencyPair?.scheduler
+                ?.setAutomatedTrade && (
+                <View style={[a.flex_row, a.justify_between, a.align_center]}>
+                  <NotificationBanner
+                    text={_(msg`Automated Trade`)}
+                    bannerContainerStyle={{
+                      borderTopLeftRadius: 12,
+                    }}
                   />
+                  <View>
+                    <CountTimer
+                      timeStamp={
+                        calculatedAmountInfo?.currencyPair?.scheduler
+                          ?.automatedUntil
+                      }
+                      timerContainerStyle={{borderTopRightRadius: 12}}
+                    />
+                  </View>
                 </View>
-              </View>
+              )}
               <View style={[a.px_xs, a.py_xl]}>
                 {isCalculatingAmount ? (
                   <View style={[a.mb_sm]}>
@@ -767,7 +769,9 @@ export default function Trade() {
                   disabled={isCalculatingAmount || isMakingOrder}
                   onPress={handleSubmit(onSubmit)}>
                   <ButtonText style={[a.text_sm]}>
-                    <Trans>Convert</Trans> {'GHS'} to {'NGN'}
+                    <Trans>Convert</Trans> {watchFirstCurrency?.value}
+                    <Trans>to</Trans>
+                    {watchSecondCurrency?.value}
                   </ButtonText>
                   {isMakingOrder && <ButtonIcon icon={Loader} />}
                 </Button>

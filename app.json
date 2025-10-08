@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "owner": "senda",
     "primaryColor": "#1083fe",
-
+    "newArchEnabled": true,
     "splash": {
       "image": "./assets/sendafrika_light_logo.png",
       "resizeMode": "contain",

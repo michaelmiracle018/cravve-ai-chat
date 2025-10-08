@@ -1,0 +1,175 @@
+import React, {memo} from 'react'
+import {RefreshControl, type ViewToken} from 'react-native'
+import {
+  FlashList,
+  type FlashListProps,
+  type FlashListRef,
+} from '@shopify/flash-list'
+import {runOnJS, useSharedValue} from 'react-native-reanimated'
+import {updateActiveVideoViewAsync} from '@haileyok/bluesky-video'
+
+import {useAnimatedScrollHandler} from '#/lib/hooks/useAnimatedScrollHandler_FIXED'
+import {useDedupe} from '#/lib/hooks/useDedupe'
+import {useScrollHandlers} from '#/lib/ScrollContext'
+import {addStyle} from '#/lib/styles'
+import {isIOS} from '#/platform/detection'
+import {useTheme} from '#/alf'
+
+export type ScrollableListProps<ItemT = any> = Omit<
+  FlashListProps<ItemT>,
+  | 'onMomentumScrollBegin'
+  | 'onMomentumScrollEnd'
+  | 'onScroll'
+  | 'onScrollBeginDrag'
+  | 'onScrollEndDrag'
+  | 'refreshControl'
+  | 'contentOffset'
+> & {
+  onScrolledDownChange?: (isScrolledDown: boolean) => void
+  headerOffset?: number
+  refreshing?: boolean
+  onRefresh?: () => void
+  onItemSeen?: (item: ItemT) => void
+  desktopFixedHeight?: number | boolean
+  disableFullWindowScroll?: boolean
+  sideBorders?: boolean
+  progressViewOffset?: number
+  estimatedItemSize: number // ⚡ Required for FlashList
+}
+
+export type ScrollableListRef<ItemT = any> = React.RefObject<
+  FlashListRef<ItemT>
+>
+
+const SCROLLED_DOWN_LIMIT = 200
+
+// ⚡ Component
+let ScrollableList = React.forwardRef<FlashListRef<any>, ScrollableListProps>(
+  (
+    {
+      onScrolledDownChange,
+      refreshing,
+      onRefresh,
+      onItemSeen,
+      headerOffset,
+      style,
+      progressViewOffset,
+      automaticallyAdjustsScrollIndicatorInsets = false,
+      estimatedItemSize,
+      ...props
+    },
+    ref,
+  ): React.ReactElement => {
+    const isScrolledDown = useSharedValue(false)
+    const t = useTheme()
+    const dedupe = useDedupe(400)
+
+    function handleScrolledDownChange(didScrollDown: boolean) {
+      onScrolledDownChange?.(didScrollDown)
+    }
+
+    const {
+      onBeginDrag: onBeginDragFromContext,
+      onEndDrag: onEndDragFromContext,
+      onScroll: onScrollFromContext,
+      onMomentumEnd: onMomentumEndFromContext,
+    } = useScrollHandlers()
+
+    const scrollHandler = useAnimatedScrollHandler({
+      onBeginDrag(e, ctx) {
+        onBeginDragFromContext?.(e, ctx)
+      },
+      onEndDrag(e, ctx) {
+        runOnJS(updateActiveVideoViewAsync)()
+        onEndDragFromContext?.(e, ctx)
+      },
+      onScroll(e, ctx) {
+        onScrollFromContext?.(e, ctx)
+        const didScrollDown = e.contentOffset.y > SCROLLED_DOWN_LIMIT
+
+        if (isScrolledDown.get() !== didScrollDown) {
+          isScrolledDown.set(didScrollDown)
+          if (onScrolledDownChange) {
+            runOnJS(handleScrolledDownChange)(didScrollDown)
+          }
+        }
+
+        if (isIOS) {
+          runOnJS(dedupe)(updateActiveVideoViewAsync)
+        }
+      },
+      onMomentumEnd(e, ctx) {
+        runOnJS(updateActiveVideoViewAsync)()
+        onMomentumEndFromContext?.(e, ctx)
+      },
+    })
+
+    const [onViewableItemsChanged, viewabilityConfig] = React.useMemo(() => {
+      if (!onItemSeen) return [undefined, undefined]
+      return [
+        (info: {
+          viewableItems: Array<ViewToken>
+          changed: Array<ViewToken>
+        }) => {
+          for (const item of info.changed) {
+            if (item.isViewable) onItemSeen(item.item)
+          }
+        },
+        {
+          itemVisiblePercentThreshold: 40,
+          minimumViewTime: 500,
+        },
+      ]
+    }, [onItemSeen])
+
+    let refreshControl
+    if (refreshing !== undefined || onRefresh !== undefined) {
+      refreshControl = (
+        <RefreshControl
+          key={t.atoms.text.color}
+          refreshing={refreshing ?? false}
+          onRefresh={onRefresh}
+          tintColor={t.atoms.text.color}
+          titleColor={t.atoms.text.color}
+          progressViewOffset={progressViewOffset ?? headerOffset}
+        />
+      )
+    }
+
+    let contentOffset
+    if (headerOffset != null) {
+      style = addStyle(style, {paddingTop: headerOffset})
+      contentOffset = {x: 0, y: headerOffset * -1}
+    }
+
+    // ⚡ FlashList render
+    return (
+      <FlashList
+        ref={ref}
+        showsVerticalScrollIndicator
+        onViewableItemsChanged={onViewableItemsChanged}
+        viewabilityConfig={viewabilityConfig}
+        automaticallyAdjustContentInsets={
+          automaticallyAdjustsScrollIndicatorInsets
+        }
+        scrollIndicatorInsets={{
+          top: headerOffset,
+          right: 1,
+          ...props.scrollIndicatorInsets,
+        }}
+        indicatorStyle={t.scheme === 'dark' ? 'white' : 'black'}
+        contentOffset={contentOffset}
+        refreshControl={refreshControl}
+        onScroll={scrollHandler}
+        scrollEventThrottle={1}
+        style={style}
+        {...props}
+      />
+    )
+  },
+)
+
+ScrollableList.displayName = 'ScrollableList'
+ScrollableList = memo(ScrollableList)
+
+export {ScrollableList}

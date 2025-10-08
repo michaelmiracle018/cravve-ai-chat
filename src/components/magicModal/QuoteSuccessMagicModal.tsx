@@ -1,6 +1,8 @@
 import {View} from 'react-native'
 import {Trans} from '@lingui/macro'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '../Button'
 import SuccessSign from '../CustomSign/SuccessSign'
@@ -15,6 +17,7 @@ interface Props {
 export default function QuoteSuccessMagicModal({title}: Props) {
   const t = useTheme()
   const {hide} = useMagicModal()
+  const navigation = useNavigation<NavigationProp>()
 
   return (
     <MagicModalInner>
@@ -36,6 +39,7 @@ export default function QuoteSuccessMagicModal({title}: Props) {
           disabled={false}
           onPress={() => {
             hide()
+            navigation.goBack()
           }}>
           <ButtonText>
             <Trans>Close</Trans>

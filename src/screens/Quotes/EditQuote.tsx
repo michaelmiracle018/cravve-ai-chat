@@ -7,7 +7,7 @@ import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
-import {Controller, useForm, useWatch} from 'react-hook-form'
+import {Controller, useForm, useFormState, useWatch} from 'react-hook-form'
 
 import useDebounce from '#/lib/hooks/useDebounce'
 import {
@@ -21,7 +21,6 @@ import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {PlusLarge_Stroke2_Corner0_Rounded} from '#/components/icons/Plus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
@@ -31,6 +30,7 @@ import QuoteSuccessMagicModal from '#/components/magicModal/QuoteSuccessMagicMod
 import {Skeleton} from '#/components/Skeleton'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import UserNote from '#/components/UserNote'
 import {FontAwesome5} from '#/constants/icons'
 import {
   CURRENCY_PAIR_RATE,
@@ -82,7 +82,6 @@ export default function EditQuote({
     handleSubmit: handleSubmitAdvert,
     setError,
     clearErrors,
-    formState: {errors},
   } = useForm<EditQuoteProps>({
     defaultValues: {
       firstRate: tradingCurrencyRate,
@@ -93,6 +92,8 @@ export default function EditQuote({
       paymentMethod: payId,
     },
   })
+  const {errors} = useFormState({control})
+
   const watchFirstRate = useWatch({
     control,
     name: 'firstRate',
@@ -119,7 +120,7 @@ export default function EditQuote({
     name: 'paymentMethod',
   })
 
-  const debouncedFirstRate = useDebounce(watchFirstRate, 400)
+  const debouncedFirstRate = useDebounce(watchFirstRate, 800)
 
   const checkNumber = validateAndFixNumbers(debouncedFirstRate)
 
@@ -160,7 +161,6 @@ export default function EditQuote({
   const {
     isLoading: isLoadingNewRate,
     data: newCurrencyRate,
-    isRefetching: isRefetchingNewRate,
     refetch: refetchNewRate,
   } = useQuery({
     queryKey: [
@@ -336,6 +336,7 @@ export default function EditQuote({
       },
       paymentDetails: value.paymentMethod,
     }
+
     mutate({id, data})
   }
 
@@ -347,7 +348,7 @@ export default function EditQuote({
       targetCurrency === 'NGN' ||
       targetCurrency === 'XOF'
     ) {
-      navigation.push('CreatBeneficiaryAccountScreen', {
+      navigation.navigate('CreatBeneficiaryAccountScreen', {
         currencyName: tradingCurrency,
         routeFrom: 'EditQuoteScreen',
       })
@@ -371,6 +372,8 @@ export default function EditQuote({
 
   useRefreshOnFocus(refetchNewRate)
   useRefreshOnFocus(refetchPaymentDetails)
+  // console.log(isRefetchingNewRate, isLoadingNewRate, isFetchingPayment, isRefetchingNewRate, newCurrencyRate, "IIIijjjjjjj");
+
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <Layout.Header.Outer>
@@ -543,7 +546,7 @@ export default function EditQuote({
                 <Text style={[a.text_xs]}>
                   <Trans>Price range:</Trans>
                 </Text>
-                {isLoadingNewRate || isRefetchingNewRate ? (
+                {isLoadingNewRate ? (
                   <Skeleton style={[{width: 70, height: 13}]} />
                 ) : (
                   <View style={[a.flex_row, a.gap_xs]}>
@@ -559,7 +562,7 @@ export default function EditQuote({
                 )}
 
                 <Text style={[a.text_xs]}>to</Text>
-                {isLoadingNewRate || isRefetchingNewRate ? (
+                {isLoadingNewRate ? (
                   <Skeleton style={[{width: 70, height: 13}]} />
                 ) : (
                   <View style={[a.flex_row, a.gap_xs]}>
@@ -738,7 +741,6 @@ export default function EditQuote({
                   control={control}
                   rules={{
                     required: _(msg`This field is required.`),
-                    maxLength: 12,
                   }}
                   render={({field: {onChange, value}}: any) => (
                     <DropdownSelect
@@ -767,10 +769,7 @@ export default function EditQuote({
                                 <ButtonText>
                                   <Trans>Add account</Trans>
                                 </ButtonText>
-                                <ButtonIcon
-                                  icon={PlusLarge_Stroke2_Corner0_Rounded}
-                                  size="sm"
-                                />
+                                <ButtonIcon icon={Plus} size="sm" />
                               </Button>
                             )}
                           </View>
@@ -843,27 +842,49 @@ export default function EditQuote({
                 )}
               </View>
             )}
-
+            <View style={[a.mt_lg]}>
+              <View
+                style={[
+                  a.border,
+                  a.rounded_xs,
+                  a.px_xs,
+                  a.py_md,
+                  {borderColor: t.palette.contrast_25, borderWidth: 1.5},
+                ]}>
+                <Text
+                  style={[
+                    a.font_bold,
+                    a.text_md,
+                    a.text_center,
+                    a.rounded_xs,
+                    {backgroundColor: t.palette.warning_200, width: 50},
+                  ]}>
+                  <Trans>Note</Trans>
+                </Text>
+                <UserNote containerStyle={a.mt_xs}>
+                  <Text>
+                    <Trans>
+                      By clicking submit, you agree you have provided the right
+                      information.
+                    </Trans>
+                  </Text>
+                </UserNote>
+              </View>
+            </View>
             <View style={[a.mt_5xl]}>
               <Button
                 style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
                 label="Login"
                 color="primary"
                 size="large"
-                disabled={
-                  isPending ||
-                  isFetchingPayment ||
-                  isLoadingNewRate ||
-                  isRefetchingNewRate
-                }
+                disabled={isPending || isFetchingPayment || isLoadingNewRate}
                 onPress={handleSubmitAdvert(onSubmit)}>
                 <ButtonText>
-                  <Trans>Sign In</Trans>
+                  <Trans>Submit</Trans>
                 </ButtonText>
-                {(isPending ||
-                  isFetchingPayment ||
-                  isLoadingNewRate ||
-                  isRefetchingNewRate) && <ButtonIcon icon={Loader} />}
+                {(isPending || isFetchingPayment || isLoadingNewRate) && (
+                  <ButtonIcon icon={Loader} />
+                )}
               </Button>
             </View>
           </View>

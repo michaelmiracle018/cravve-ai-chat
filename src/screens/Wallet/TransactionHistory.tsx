@@ -1,8 +1,11 @@
-import {useCallback, useRef, useState} from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {Dimensions, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {useInfiniteQuery} from '@tanstack/react-query'
 
 import {HITSLOP_20, HITSLOP_30} from '#/lib/constants'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
@@ -16,11 +19,17 @@ import {Button, ButtonIcon} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import TransactionTypeDialog from '#/components/dialogs/TransactionTypeDialog'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import * as Layout from '#/components/Layout'
+import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
 import {Text} from '#/components/Typography'
 import {Entypo} from '#/constants/icons'
+import {FETCH_ALL_TRANSACTION_HISTORY} from '#/query-data/querykeys'
+import {getAllTransactionHistory} from '#/services/transaction.history.services'
+import {type TransactionsHistoryFlashListProps} from '#/types'
+import {useTransactionsHistorySelector} from './context/transactionHistoryContext'
 import RenderTransactionNew from './features/RenderTransactionNew'
 import TransactionHistoryTab from './features/TransactionHistoryTab'
 
@@ -31,6 +40,10 @@ export default function TransactionHistory() {
 
   const t = useTheme()
   const {_} = useLingui()
+  const {selectTransactionType, filterTransactionsHistory} =
+    useTransactionsHistorySelector()
+  const transactionType = selectTransactionType?.title
+
   const [isScrolledDown, setIsScrolledDown] = useState(false)
   const initialNumToRender = useInitialNumToRender()
   const headerOffset = useHeaderOffset()
@@ -49,22 +62,102 @@ export default function TransactionHistory() {
     scrollToTop()
   }, [scrollToTop])
 
-  const data = Array.from({length: 100}, (_, i) => ({
-    id: i.toString(),
-    title: `Item ${i + 1}`,
-  }))
+  const {
+    data,
+    fetchNextPage,
+    isLoading,
+    hasNextPage,
+    isFetchingNextPage,
+    isError,
+    isRefetching,
+    refetch,
+  } = useInfiniteQuery({
+    queryKey: [
+      FETCH_ALL_TRANSACTION_HISTORY,
+      {filterTransactionsHistory, transactionType},
+    ],
+    refetchOnMount: true,
+    queryFn: ({pageParam = 1}) =>
+      getAllTransactionHistory({
+        status: filterTransactionsHistory,
+        limit: 15,
+        transactionType,
+        pageParam,
+      }),
 
-  const RenderTransactionHistory = useCallback(() => {
-    return <RenderTransactionNew />
-  }, [])
+    initialPageParam: 1,
+    getNextPageParam: (lastPage: any) => {
+      if (lastPage?.nextPage !== null) return lastPage?.nextPage
+      return null
+    },
+    enabled: !!filterTransactionsHistory,
+  })
+
+  const allowedTypes = new Set([
+    'CREDIT',
+    'DEBIT',
+    'SWAP-DEBIT',
+    'SWAP-CREDIT',
+    'REFUND',
+  ])
+
+  const transactionHistoryData = useMemo(() => {
+    if (!data) return []
+
+    const merged = data.pages.flatMap(page => page?.data || [])
+
+    return merged.filter(txn => allowedTypes.has(txn.transactionType))
+  }, [data, filterTransactionsHistory])
+
+  const renderItemList = useCallback(
+    ({item}: {item: TransactionsHistoryFlashListProps | any}) => (
+      <RenderTransactionNew {...item} />
+    ),
+    [filterTransactionsHistory, transactionHistoryData],
+  )
+
+  async function onRefresh() {
+    await refetch()
+  }
+
+  const LoadMoreTransaction = useCallback(async () => {
+    if (isFetchingNextPage || !hasNextPage || isError) return
+    try {
+      await fetchNextPage()
+    } catch (err) {
+      throw err
+    }
+  }, [
+    filterTransactionsHistory,
+    isFetchingNextPage,
+    fetchNextPage,
+    isError,
+    hasNextPage,
+  ])
 
   const MarketFooter = useCallback(() => {
-    return <RenderFooter />
-  }, [])
+    return (
+      <RenderFooter
+        isLoadingPage={isLoading}
+        isFetchingNextPageInfo={isFetchingNextPage}
+        hasNextPageInfo={hasNextPage}
+        itemLenght={transactionHistoryData?.length}
+      />
+    )
+  }, [isLoading, isFetchingNextPage, hasNextPage, isRefetching])
+
+  useRefreshOnFocus(refetch)
+
+  useEffect(() => {
+    const timeout = setTimeout(scrollToTop, 100)
+    return () => clearTimeout(timeout)
+  }, [transactionType])
+
+  console.log(hasNextPage, 'KKKKKKKKK')
 
   return (
     <>
-      <Layout.Screen testID="WalletScreen" style={[t.atoms.bg]}>
+      <Layout.Screen testID="transaction" style={[t.atoms.bg]}>
         <View
           style={[
             a.px_lg,
@@ -111,7 +204,6 @@ export default function TransactionHistory() {
                 height: 42,
               },
             ]}
-            testID=""
             label={_(msg`wallet`)}
             hitSlop={HITSLOP_20}
             color="secondary"
@@ -130,38 +222,43 @@ export default function TransactionHistory() {
 
         <View>
           <List
+            key={transactionType}
             keyboardShouldPersistTaps="handled"
-            testID={true ? `${'accountWallet'}-flatlist` : undefined}
+            testID={true ? `${'transaction'}-flatlist` : undefined}
             ref={scrollElRef}
-            data={data}
-            keyExtractor={item => item.id}
-            renderItem={RenderTransactionHistory}
+            data={transactionHistoryData}
+            keyExtractor={item =>
+              (item as unknown as TransactionsHistoryFlashListProps)._id
+            }
+            renderItem={renderItemList}
             ListFooterComponent={MarketFooter}
-            // ListHeaderComponent={{}}
-            // refreshing={isPTRing}
-            // onRefresh={onRefresh}
-            // headerOffset={headerOffset}
-            // progressViewOffset={progressViewOffset}
+            ListEmptyComponent={
+              <View>
+                {!isFetchingNextPage && !isLoading && (
+                  <NoItemFound text={_(msg`No Transaction Found`)} />
+                )}
+              </View>
+            }
+            refreshing={isRefetching}
+            onRefresh={onRefresh}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={[
               {
-                paddingBottom: 100,
+                paddingBottom: 150,
                 minHeight: Dimensions.get('window').height * 2,
               },
             ]}
             onScrolledDownChange={setIsScrolledDown}
-            // onEndReached={onEndReached}
-            onEndReachedThreshold={2} // number of posts left to trigger load more
+            onEndReached={LoadMoreTransaction}
+            onEndReachedThreshold={0.5}
             removeClippedSubviews={true}
-            // extraData={extraData}
-            // desktopFixedHeight={
-            //   desktopFixedHeightOffset ? desktopFixedHeightOffset : true
-            // }
+            scrollEnabled={!isFetchingNextPage}
             initialNumToRender={initialNumToRender}
             windowSize={9}
             maxToRenderPerBatch={isIOS ? 5 : 1}
             updateCellsBatchingPeriod={40}
-            // onItemSeen={onItemSeen}
+            scrollEventThrottle={16}
+            decelerationRate={0.94}
           />
           {isScrolledDown && (
             <LoadLatestBtn

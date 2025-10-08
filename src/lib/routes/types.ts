@@ -50,7 +50,7 @@ export type CommonNavigatorParams = {
   }
   AutomaticQuoteScreen: {id: string; scheduler: SchedulerProps}
   TransactionHistoryScreen: undefined
-  SingleTransactionScreen: undefined
+  SingleTransactionScreen: {id: string}
   MoveFundScreen: undefined
   WithdrawalScreen: {name: string}
   AddFundGHSScreen: undefined
@@ -60,7 +60,10 @@ export type CommonNavigatorParams = {
   AddFundGHSOtpScreen: undefined
   AddFundNGNInformationScreen: undefined
   BeneficiaryAccountScreen: undefined
-  CreatBeneficiaryAccountScreen: {currencyName: string; routeFrom: string}
+  CreatBeneficiaryAccountScreen: {
+    currencyName: string | undefined
+    routeFrom: string
+  }
   OrdersScreen: undefined
   SingleOrdersScreen: {loginUserID: string; _id: string; routeFrom: string}
   AccountBalanceCurrencyScreen: undefined

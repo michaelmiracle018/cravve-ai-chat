@@ -4,7 +4,7 @@ import {Dimensions, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {useInfiniteQuery} from '@tanstack/react-query'
+import {useInfiniteQuery, useQueryClient} from '@tanstack/react-query'
 
 import {HITSLOP_20} from '#/lib/constants'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
@@ -21,7 +21,11 @@ import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
-import {GET_ALL_ADVERTS} from '#/query-data/querykeys'
+import {
+  CURRENCY_PAIR_RATE,
+  FILTER_PAYMENT,
+  GET_ALL_ADVERTS,
+} from '#/query-data/querykeys'
 import {serviceGetAllCurrencyPair} from '#/services/currencyPair.services'
 import {type QuoteProps} from '#/types'
 import RenderQuotesList from './features/RenderQuotesList'
@@ -31,6 +35,7 @@ export default function Quotes() {
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
   const setMinimalShellMode = useSetMinimalShellMode()
+  const queryClient = useQueryClient()
 
   const scrollElRef = useRef<ListMethods>(null)
   const headerOffset = useHeaderOffset()
@@ -93,7 +98,6 @@ export default function Quotes() {
       <RenderFooter
         isLoadingPage={isLoadingAdvert}
         isFetchingNextPageInfo={isFetchingNextPage}
-        itemLenght={currencyPair?.length}
         hasNextPageInfo={hasNextPage}
       />
     )
@@ -126,7 +130,13 @@ export default function Quotes() {
           hitSlop={HITSLOP_20}
           color="secondary"
           size="small"
-          onPress={() => navigation.navigate('CreateQuoteScreen')}>
+          onPress={async () => {
+            await Promise.all([
+              queryClient.invalidateQueries({queryKey: [CURRENCY_PAIR_RATE]}),
+              queryClient.invalidateQueries({queryKey: [FILTER_PAYMENT]}),
+            ])
+            navigation.navigate('CreateQuoteScreen')
+          }}>
           <ButtonText style={[a.text_md]}>
             <Trans>Quote</Trans>
           </ButtonText>
