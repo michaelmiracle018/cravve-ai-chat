@@ -54,7 +54,7 @@ const CountTimer = ({timeStamp, timerContainerStyle}: Props) => {
         timerContainerStyle,
         {backgroundColor: t.palette.contrast_100},
       ]}>
-      <Text style={[a.text_md, a.font_normal, a.text_center]}>
+      <Text style={[a.text_sm, a.font_normal, a.text_center]}>
         {formatTime(timeLeft)}
       </Text>
     </View>

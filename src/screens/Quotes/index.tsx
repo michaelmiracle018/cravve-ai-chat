@@ -1,8 +1,10 @@
-import {useCallback, useRef, useState} from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+import {useCallback, useMemo, useRef, useState} from 'react'
 import {Dimensions, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {useInfiniteQuery} from '@tanstack/react-query'
 
 import {HITSLOP_20} from '#/lib/constants'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
@@ -14,9 +16,14 @@ import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as Layout from '#/components/Layout'
+import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
+import {GET_ALL_ADVERTS} from '#/query-data/querykeys'
+import {serviceGetAllCurrencyPair} from '#/services/currencyPair.services'
+import {type QuoteProps} from '#/types'
 import RenderQuotesList from './features/RenderQuotesList'
 
 export default function Quotes() {
@@ -26,10 +33,6 @@ export default function Quotes() {
   const setMinimalShellMode = useSetMinimalShellMode()
 
   const scrollElRef = useRef<ListMethods>(null)
-  const data = Array.from({length: 20}, (_, i) => ({
-    id: i.toString(),
-    title: `Item ${i + 1}`,
-  }))
   const headerOffset = useHeaderOffset()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
   const initialNumToRender = useInitialNumToRender()
@@ -40,17 +43,75 @@ export default function Quotes() {
     })
     setMinimalShellMode(false)
   }, [headerOffset, setMinimalShellMode])
+
+  const {
+    data,
+    fetchNextPage,
+    isLoading: isLoadingAdvert,
+    hasNextPage,
+    isFetchingNextPage,
+    refetch,
+    isError,
+  } = useInfiniteQuery({
+    queryKey: [GET_ALL_ADVERTS],
+    queryFn: async ({pageParam = 1}) => {
+      return await serviceGetAllCurrencyPair({
+        selectedItem: 'All',
+        pageParam,
+      })
+    },
+    initialPageParam: 1,
+    getNextPageParam: lastPage => lastPage?.nextPage ?? null,
+    refetchOnMount: true,
+  })
+
+  const currencyPair = useMemo(() => {
+    if (data?.pages) {
+      let mergeData: any[] = []
+      for (let d of data?.pages) {
+        mergeData = mergeData.concat(...(d?.data || []))
+      }
+      return mergeData
+    }
+  }, [data?.pages])
+  console.log(isFetchingNextPage)
+
+  const onEndReached = useCallback(async () => {
+    if (isFetchingNextPage || !hasNextPage || isError) return
+    try {
+      await fetchNextPage()
+    } catch (error) {}
+  }, [isFetchingNextPage, hasNextPage, isError, fetchNextPage])
+
   const onPressLoadLatest = useCallback(() => {
     scrollToTop()
   }, [scrollToTop])
 
   const MarketFooter = useCallback(() => {
-    return <RenderFooter />
+    return (
+      <RenderFooter
+        isLoadingPage={isLoadingAdvert}
+        isFetchingNextPageInfo={isFetchingNextPage}
+        itemLenght={currencyPair?.length}
+        hasNextPageInfo={hasNextPage}
+      />
+    )
   }, [])
+
+  const renderItemList = useCallback(
+    ({item}: {item: QuoteProps | any}) => <RenderQuotesList {...item} />,
+    [],
+  )
+  async function onRefresh() {
+    await refetch()
+  }
+
+  // refetch on mount
+  useRefreshOnFocus(refetch)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <View style={[a.px_lg, a.justify_end, a.align_end, a.mb_md]}>
+      <View style={[a.px_lg, a.justify_end, a.align_end, a.mb_lg]}>
         <Button
           style={[{backgroundColor: t.palette.contrast_25}, a.gap_sm]}
           testID="profileHeaderDropdownBtn"
@@ -65,50 +126,54 @@ export default function Quotes() {
           <ButtonIcon icon={Plus} size="lg" />
         </Button>
       </View>
+      <View
+        style={[
+          a.border_b,
+          a.rounded_xs,
+          a.flex_1,
+          {borderColor: t.palette.contrast_25, borderWidth: 1},
+        ]}
+      />
       <View style={[a.px_lg]}>
         <List
           keyboardShouldPersistTaps="handled"
           testID={true ? `${'kkk'}-flatlist` : undefined}
           ref={scrollElRef}
-          data={data}
-          keyExtractor={item => item.id}
-          renderItem={() => (
-            <View>
-              <RenderQuotesList />
-            </View>
-          )}
+          data={currencyPair}
+          keyExtractor={item => (item as unknown as QuoteProps)._id}
+          renderItem={renderItemList}
           showsVerticalScrollIndicator={false}
-          // ListFooterComponent={
-          //   <View style={[{height: initialHeaderHeight + 200}]} />
-          // }
+          ListEmptyComponent={
+            <View>
+              {((!isFetchingNextPage && !isLoadingAdvert) ||
+                currencyPair?.length === 0) && (
+                <NoItemFound text={_(msg`No Quote Found`)} />
+              )}
+            </View>
+          }
           ListFooterComponent={MarketFooter}
-          // ListHeaderComponent={MarketTabHeader}
-          // refreshing={isPTRing}
-          // onRefresh={onRefresh}
-          // headerOffset={headerOffset}
-          // progressViewOffset={progressViewOffset}
+          refreshing={isLoadingAdvert}
+          onRefresh={onRefresh}
           contentContainerStyle={{
-            minHeight: Dimensions.get('window').height * 1.5,
+            paddingBottom: 150,
+            minHeight: Dimensions.get('window').height * 1,
           }}
+          scrollEnabled={!isFetchingNextPage}
           onScrolledDownChange={setIsScrolledDown}
-          // onEndReached={onEndReached}
-          onEndReachedThreshold={2} // number of posts left to trigger load more
+          onEndReached={onEndReached}
+          onEndReachedThreshold={1} // number of posts left to trigger load more
           removeClippedSubviews={true}
-          // extraData={extraData}
-          // desktopFixedHeight={
-          //   desktopFixedHeightOffset ? desktopFixedHeightOffset : true
-          // }
           initialNumToRender={initialNumToRender}
           windowSize={9}
           maxToRenderPerBatch={isIOS ? 5 : 1}
           updateCellsBatchingPeriod={40}
-          // onItemSeen={onItemSeen}
         />
         {isScrolledDown && (
           <LoadLatestBtn
             onPress={onPressLoadLatest}
             label={_(msg`Load new posts`)}
             showIndicator={true}
+            additionalBottomInset={150}
           />
         )}
       </View>

@@ -91,7 +91,6 @@ export default function CreateBeneficiaryAccountDialog({
       bankCode,
       bankName,
     }
-    console.log(newData, 'DIALOG RES')
 
     if (currencyInfo === 'XOF') {
       mutateCreatePayment({

@@ -32,7 +32,7 @@ export default function RenderFooter({
     )
   }
 
-  const offset = Math.max(headerOffset, 32) * 2
+  const offset = Math.max(headerOffset, 32) * 9
 
   return isLoadingPage ? (
     <View style={[a.pt_xl, a.justify_center, a.align_center]}>

@@ -1,6 +1,6 @@
 import {type AxiosRequestConfig} from 'axios'
 
-import {axiosInstance} from '~/api/axiosInstance'
+import {axiosInstance} from '#/api/axiosInstance'
 
 export function createOrder(data: any) {
   return axiosInstance.post(`/orders`, data)

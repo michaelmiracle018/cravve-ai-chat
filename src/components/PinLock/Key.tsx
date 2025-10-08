@@ -27,9 +27,9 @@ export const Key = (props: {
         a.align_center,
         // a.border,
         a.rounded_full,
-        {borderColor: t.palette.contrast_900, width: 70, height: 70},
+        {borderColor: t.palette.contrast_900, width: 80, height: 80},
       ]}>
-      <Text style={[a.text_2xl]}>{props.label}</Text>
+      <Text style={[a.text_3xl, a.font_bold]}>{props.label}</Text>
     </Button>
   )
 }

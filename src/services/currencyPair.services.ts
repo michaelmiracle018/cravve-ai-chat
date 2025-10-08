@@ -1,5 +1,5 @@
-import {axiosInstance} from '~/api/axiosInstance'
-import {type MarketGetAllCurrencypairProps} from '~/types'
+import {axiosInstance} from '#/api/axiosInstance'
+import {type MarketGetAllCurrencypairProps} from '#/types'
 
 // * FETCH ALL CURRENCY PAIR MARKET
 export async function serviceGetAllCurrencyPairMarket({
@@ -24,7 +24,7 @@ export async function serviceGetAllCurrencyPairMarket({
 
 // GET ALL CURRECNCY PAIRS
 export async function serviceGetAllCurrencyPair({
-  selectedItem,
+  selectedItem = 'All',
   pageParam,
 }: any) {
   try {
@@ -108,8 +108,8 @@ export async function serviceFetchSingleCurrencyPair(id: string) {
   try {
     const response = await axiosInstance.get(`/currency-pairs/${id}`)
     const {data} = response
-
-    return data
+    if (data) return data?.result
+    return null
   } catch (error) {
     throw error
   }

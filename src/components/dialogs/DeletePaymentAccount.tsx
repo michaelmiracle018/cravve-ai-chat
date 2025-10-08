@@ -1,21 +1,61 @@
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {atoms as a} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import {Loader} from '#/components/Loader'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {AllPAYMENTDETAILS} from '#/query-data/querykeys'
+import {serviceDeletePaymentDetails} from '#/services/payment.services'
 
 interface Props {
   dialogControl: Dialog.DialogControlProps
+  id: string
+  accountName: string
+  accountNumber: string
+  bankName: string
+  currency: string
 }
 
-export default function DeletePaymentAccount({dialogControl}: Props) {
+export default function DeletePaymentAccount({
+  dialogControl,
+  id,
+  accountName,
+  accountNumber,
+  currency,
+}: Props) {
   const {_} = useLingui()
-  // const [isChecked, setIsChecked] = useState(false)
+  const queryClient = useQueryClient()
+
+  // ? DELETE PAYMENT
+  const {mutate, isPending} = useMutation({
+    mutationFn: (value: string) => serviceDeletePaymentDetails(value),
+    onSuccess: (response: any) => {
+      const {data} = response
+      if (data?.statusCode === 200) {
+        toast.show(_(msg`Beneficiary account deleted successfully`), {
+          type: 'success',
+        })
+        queryClient.invalidateQueries({
+          queryKey: [AllPAYMENTDETAILS],
+        })
+      }
+      dialogControl.close()
+    },
+    onError: () => {
+      dialogControl.close()
+    },
+  })
+
+  // * DELETING A PAYMENT DETAILS
+  const deletePaymentDetails = async () => {
+    mutate(id)
+  }
 
   return (
     <Dialog.Outer control={dialogControl}>
@@ -43,9 +83,11 @@ export default function DeletePaymentAccount({dialogControl}: Props) {
               </Trans>
             </Text>
             <View style={[a.mt_md]}>
-              <Text style={[a.text_md]}>Miracle Michael</Text>
+              <Text style={[a.text_md]}>{accountName}</Text>
 
-              <Text style={[a.text_md]}>Access Bank {''} (GHS)</Text>
+              <Text style={[a.text_md]}>
+                {accountNumber} ({currency})
+              </Text>
             </View>
             <View style={[a.mt_2xl, a.align_center, a.gap_md]}>
               <Button
@@ -53,24 +95,26 @@ export default function DeletePaymentAccount({dialogControl}: Props) {
                 label="Login"
                 color="negative"
                 size="large"
-                disabled={false}
-                onPress={() => {}}>
+                disabled={isPending}
+                onPress={deletePaymentDetails}>
                 <ButtonText>
                   <Trans>Delete</Trans>
                 </ButtonText>
+                {isPending && <ButtonIcon icon={Loader} />}
               </Button>
-              <Button
-                style={[a.w_full]}
-                label="Login"
-                color="secondary"
-                size="large"
-                disabled={false}
-                onPress={() => dialogControl.close()}>
-                <ButtonText>
-                  <Trans>Cancel</Trans>
-                </ButtonText>
-                {false && <ButtonIcon icon={Loader} />}
-              </Button>
+              {!isPending && (
+                <Button
+                  style={[a.w_full]}
+                  label="Login"
+                  color="secondary"
+                  size="large"
+                  disabled={isPending}
+                  onPress={() => dialogControl.close()}>
+                  <ButtonText>
+                    <Trans>Cancel</Trans>
+                  </ButtonText>
+                </Button>
+              )}
             </View>
           </View>
         </View>

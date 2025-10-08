@@ -7,20 +7,23 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {Text} from '#/components/Typography'
+import {useAuthStore} from '#/stores/authStore'
 import Trade from '../SimpleTrade'
 import AccountBalanceWallet from './AccountBalanceWallet'
 
 export default function AccountBalance() {
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
+  const {getUserAccountType} = useAuthStore()
 
   return (
     <View style={[a.mt_sm]}>
       <AccountBalanceWallet />
-
-      <View>
-        <Trade />
-      </View>
+      {getUserAccountType?.accountType === 'INDIVIDUAL' && (
+        <View>
+          <Trade />
+        </View>
+      )}
       <View style={[a.mt_xl, a.px_lg]}>
         <View style={[a.flex_row, a.justify_between, a.align_center]}>
           <Text style={[a.font_bold, a.text_md]}>
@@ -30,10 +33,7 @@ export default function AccountBalance() {
             <Button
               size="small"
               label={_(msg`View More`)}
-              style={[
-                //   {backgroundColor: t.palette.primary_25},
-                a.rounded_full,
-              ]}
+              style={[a.rounded_full]}
               onPress={() => {
                 navigation.navigate('TransactionHistoryScreen')
               }}>

@@ -28,8 +28,24 @@ export type CommonNavigatorParams = {
   TermsAndConditionScreen: undefined
   LanguaguesScreen: undefined
   CreateQuoteScreen: undefined
-  EditQuoteScreen: undefined
-  SpecificQuoteScreen: undefined
+  EditQuoteScreen: {
+    tradingCurrency: string
+    id: string
+    targetCurrency: string
+    tradingCurrencyRate: string
+    targetCurrencyRate: string
+    min: string
+    max: string
+    tradeType: string
+    bankName: string
+    accountNumber: string
+    amountRangeCurrencyName: string
+    payId: string
+    currencyRateDisplay: {
+      targetRateCurrency: string
+      tradingRateCurrency: string
+    }
+  }
   AutomaticQuoteScreen: undefined
   TransactionHistoryScreen: undefined
   SingleTransactionScreen: undefined
@@ -44,7 +60,7 @@ export type CommonNavigatorParams = {
   BeneficiaryAccountScreen: undefined
   CreatBeneficiaryAccountScreen: {currencyName: string; routeFrom: string}
   OrdersScreen: undefined
-  SingleOrdersScreen: undefined
+  SingleOrdersScreen: {loginUserID: string; _id: string; routeFrom: string}
   AccountBalanceCurrencyScreen: undefined
   Market: undefined
   PinLockScreen: undefined
@@ -54,6 +70,7 @@ export type CommonNavigatorParams = {
   UpdatePinScreen: undefined
   OfflinePaymentScreen: undefined
   OfflineUpdateSenderNameOrderScreen: undefined
+  SpecificQuoteScreen: {id: string}
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {

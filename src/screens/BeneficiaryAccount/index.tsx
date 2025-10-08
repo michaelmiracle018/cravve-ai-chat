@@ -7,7 +7,7 @@ import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useQuery} from '@tanstack/react-query'
 
-import {HITSLOP_20, HITSLOP_30} from '#/lib/constants'
+import {HITSLOP_10, HITSLOP_30} from '#/lib/constants'
 import useDebounce from '#/lib/hooks/useDebounce'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
@@ -130,7 +130,7 @@ export default function BeneficiaryAccount() {
           style={[{backgroundColor: t.palette.contrast_25}, a.gap_sm]}
           testID="profileHeaderDropdownBtn"
           label={_(msg`More options`)}
-          hitSlop={HITSLOP_20}
+          hitSlop={HITSLOP_10}
           color="secondary"
           size="small"
           onPress={() =>
@@ -142,7 +142,7 @@ export default function BeneficiaryAccount() {
           <ButtonText style={[a.text_md]}>
             <Trans>Account</Trans>
           </ButtonText>
-          <ButtonIcon icon={Plus} size="lg" />
+          <ButtonIcon icon={Plus} size="md" />
         </Button>
       </View>
       <View>

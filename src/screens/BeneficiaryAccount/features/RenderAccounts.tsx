@@ -81,7 +81,14 @@ function RenderAccounts({
           </View>
         </View>
       </View>
-      <DeletePaymentAccount dialogControl={deleteAccountDialogControl} />
+      <DeletePaymentAccount
+        dialogControl={deleteAccountDialogControl}
+        accountName={accountName}
+        accountNumber={accountNumber}
+        bankName={bankName}
+        id={_id}
+        currency={currency}
+      />
     </>
   )
 }
