@@ -19,6 +19,12 @@ export const WITHDRAWAL_PAYMENT_DETAILS = 'withdrawal_payment_details'
 export const WITHDRAW_MONEY = 'withdraw_money'
 export const CALCULATED_CHARGES_WITHDRAWAL = 'calculated_charges_withdraw'
 export const FETCH_ALL_TRANSACTION_HISTORY = 'fetch_all_transaction_history'
+export const FETCH_ALL_TRANSACTION_HISTORY_SMALL_DATA =
+  'fetch_all_transaction_history_small_data'
+
+export const FETCH_ALL_TRANSACTION_HISTORY_SPECIFIC_CURRENCY =
+  'fetch_all_transaction_history_specific_currency'
+
 export const FETCH_SPECIFIC_TRANSACTION_HISTORY =
   'fetch_specific_transaction_history'
 export const UPDATE_CURRENCY_PAIR = 'update_currency_pair'

@@ -1,11 +1,11 @@
 import {type AxiosRequestConfig} from 'axios'
 
-import {axiosInstance} from '~/api/axiosInstance'
-import {type withdrawalInfoProps} from '~/bottomSheetModals/WithdrawalInformationModal'
+import {axiosInstance} from '#/api/axiosInstance'
 import {
   type AddFundScreenFormSubmitValueProps,
   type CreateNGNAccountFormProps,
-} from '~/types'
+  type withdrawalInfoProps,
+} from '#/types'
 
 // * GET ALL ACCOUNT BALANCE
 export async function serviceGetAccountBalances() {

@@ -12,10 +12,8 @@ import {
 import {HITSLOP_20} from '#/lib/constants'
 import {mergeRefs} from '#/lib/merge-refs'
 import {
-  android,
   applyFonts,
   atoms as a,
-  ios,
   platform,
   type TextStyleProp,
   tokens,
@@ -199,10 +197,11 @@ export function createInput(Component: typeof TextInput) {
         textAlignVertical: rest.multiline ? 'top' : undefined,
         minHeight: rest.multiline ? 80 : undefined,
         minWidth: 0,
+        paddingVertical: 14,
       },
-      ios({paddingTop: 12, paddingBottom: 13}),
+      // ios({paddingTop: 12, paddingBottom: 12}),
       // Needs to be sm on Paper, md on Fabric for some godforsaken reason -sfn
-      android(a.py_sm),
+      // android(a.py_md),
       // fix for autofill styles covering border
       web({
         paddingTop: 10,

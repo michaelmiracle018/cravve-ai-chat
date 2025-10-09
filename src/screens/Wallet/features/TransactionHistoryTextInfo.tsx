@@ -32,6 +32,7 @@ export default function TransactionHistoryTextInfo({
     await Clipboard.setStringAsync(data)
     const copied = await Clipboard.getStringAsync()
     if (copied) {
+      toast.api.dismiss()
       toast.show(_(msg`Text copied to clipboard`), {type: 'success'})
     }
   }

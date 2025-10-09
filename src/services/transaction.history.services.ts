@@ -23,6 +23,30 @@ export async function getAllTransactionHistory({
   }
 }
 
+export async function getAllTransactionHistoryByCurrency({
+  status,
+  pageParam,
+  limit,
+  transactionType,
+  currency,
+}: {
+  status: string
+  pageParam: number
+  limit: number
+  transactionType: string
+  currency?: string
+}) {
+  try {
+    const response = await axiosInstance.get(
+      `/transactions?status=${status}&page=${pageParam}&limit=${limit}&transactionType=${transactionType}&currency=${currency}`,
+    )
+    const {result} = response.data
+    return result
+  } catch (error) {
+    throw error
+  }
+}
+
 export async function serviceGetSpecificTransactionHistory({id}: {id: string}) {
   try {
     const response = await axiosInstance.get(`/transactions/${id}`)

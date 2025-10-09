@@ -99,6 +99,7 @@ export default function Quotes() {
         isLoadingPage={isLoadingAdvert}
         isFetchingNextPageInfo={isFetchingNextPage}
         hasNextPageInfo={hasNextPage}
+        itemLenght={currencyPair?.length}
       />
     )
   }, [

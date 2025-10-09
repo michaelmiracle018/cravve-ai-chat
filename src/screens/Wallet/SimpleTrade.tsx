@@ -475,6 +475,7 @@ export default function Trade() {
                                       {marginRight: -12},
                                     ]}
                                     label="0.00"
+                                    placeholder="0.00"
                                     autoCapitalize="none"
                                     autoComplete="cc-number"
                                     keyboardType="numeric"
@@ -769,9 +770,8 @@ export default function Trade() {
                   disabled={isCalculatingAmount || isMakingOrder}
                   onPress={handleSubmit(onSubmit)}>
                   <ButtonText style={[a.text_sm]}>
-                    <Trans>Convert</Trans> {watchFirstCurrency?.value}
-                    <Trans>to</Trans>
-                    {watchSecondCurrency?.value}
+                    <Trans>Convert</Trans> {watchFirstCurrency?.value}{' '}
+                    <Trans>to</Trans> {watchSecondCurrency?.value}
                   </ButtonText>
                   {isMakingOrder && <ButtonIcon icon={Loader} />}
                 </Button>

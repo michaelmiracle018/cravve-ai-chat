@@ -187,7 +187,7 @@ export default function BeneficiaryAccount() {
               }
               onRefresh={onRefresh}
               contentContainerStyle={{
-                paddingBottom: 100,
+                paddingBottom: 50,
                 minHeight: Dimensions.get('window').height * 1.5,
               }}
               onScrolledDownChange={setIsScrolledDown}

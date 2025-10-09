@@ -1,175 +1,466 @@
-import React, {memo} from 'react'
-import {RefreshControl, type ViewToken} from 'react-native'
-import {
-  FlashList,
-  type FlashListProps,
-  type FlashListRef,
-} from '@shopify/flash-list'
-import {runOnJS, useSharedValue} from 'react-native-reanimated'
-import {updateActiveVideoViewAsync} from '@haileyok/bluesky-video'
+import {useState, useMemo, JSX} from 'react'
+import {View, Text, ActivityIndicator} from 'react-native'
+import * as Print from 'expo-print'
+import * as Sharing from 'expo-sharing'
+import * as FileSystem from 'expo-file-system'
+import {toast} from 'sonner-native'
+import {useQuery} from '@tanstack/react-query'
+import {FETCH_SPECIFIC_TRANSACTION_HISTORY} from '#/query-data/querykeys'
+import {serviceGetSpecificTransactionHistory} from '#/services/transaction.history.services'
+import {SpecificTransactionsHistoryProps} from '#/types'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
+import {addCommas} from '#/utils/addCommas'
+import {Button, ButtonText} from '#/components/Button'
+import {Trans} from '@lingui/macro'
+import {atoms as a, useTheme} from '#/alf'
+import {Feather} from '#/constants/icons'
 
-import {useAnimatedScrollHandler} from '#/lib/hooks/useAnimatedScrollHandler_FIXED'
-import {useDedupe} from '#/lib/hooks/useDedupe'
-import {useScrollHandlers} from '#/lib/ScrollContext'
-import {addStyle} from '#/lib/styles'
-import {isIOS} from '#/platform/detection'
-import {useTheme} from '#/alf'
+export default function ReceiptScreen({id}: {id: string}): JSX.Element {
+  const [isGenerating, setIsGenerating] = useState(false)
 
-export type ScrollableListProps<ItemT = any> = Omit<
-  FlashListProps<ItemT>,
-  | 'onMomentumScrollBegin'
-  | 'onMomentumScrollEnd'
-  | 'onScroll'
-  | 'onScrollBeginDrag'
-  | 'onScrollEndDrag'
-  | 'refreshControl'
-  | 'contentOffset'
-> & {
-  onScrolledDownChange?: (isScrolledDown: boolean) => void
-  headerOffset?: number
-  refreshing?: boolean
-  onRefresh?: () => void
-  onItemSeen?: (item: ItemT) => void
-  desktopFixedHeight?: number | boolean
-  disableFullWindowScroll?: boolean
-  sideBorders?: boolean
-  progressViewOffset?: number
-  estimatedItemSize: number // ⚡ Required for FlashList
+  // Fetch single transaction
+  const {
+    isLoading,
+    isRefetching,
+    data,
+    refetch: refetchSingleTransactionHistory,
+  } = useQuery({
+    queryKey: [FETCH_SPECIFIC_TRANSACTION_HISTORY, id],
+    refetchOnMount: true,
+    queryFn: () => serviceGetSpecificTransactionHistory({id}),
+    enabled: !!id,
+  })
+
+  const singleTransactionData = useMemo(() => {
+    return data ? (data as SpecificTransactionsHistoryProps) : null
+  }, [data])
+
+  useRefreshOnFocus(refetchSingleTransactionHistory)
+
+  function formatDate(createdAt: string | Date): string {
+    const dateObject = new Date(createdAt)
+    return `${dateObject.toLocaleDateString()} ${dateObject.toLocaleTimeString()}`
+  }
+
+  const createReceiptHtml = async (): Promise<string> => {
+    return `
+ <div style="background: #fff; padding: 40px 16px; font-family: 'Segoe UI', Roboto, Arial, sans-serif;">
+  <div style="max-width: 640px; margin: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 32px;">
+
+    <!-- Brand Header -->
+    <div style="text-align: center; margin-bottom: 24px;">
+     <div style="display: flex; justify-content: start; align-items: start;">
+
+       <img 
+       src="https://res.cloudinary.com/dhzxbh8hx/image/upload/v1758357951/sendafrika-splash_mcjc4q.png" 
+       alt="SendAfrika Logo" 
+       style="width: 200px; height: 100px; object-fit: contain;" 
+       />
+      </div>
+
+
+      <h2 style="margin: 18px 0 0; font-size: 30px; font-weight: 700; color: #111827;">
+        ${singleTransactionData?.currency} ${addCommas(Number(singleTransactionData?.amount))}
+      </h2>
+    </div>
+
+    <!-- Receipt Title -->
+    <p style="margin: 20px 0; text-align:center; font-size: 22px; color: #111827; font-weight: 700;">
+      Transaction Receipt
+    </p>
+
+    <!-- Transaction Table -->
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #374151;">
+      <tbody>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Transaction ID</td>
+          <td style="padding: 12px 16px; color: #2563eb; font-weight: 500; text-align: right;">${singleTransactionData?.transactionId}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Transaction Type</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.transactionType}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Amount</td>
+          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.amount))} ${singleTransactionData?.currency}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Charges</td>
+          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.additionalCharges))} ${singleTransactionData?.currency}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Total Amount</td>
+          <td style="padding: 12px 16px; font-weight: 800; color: #111827; text-align: right;">
+            ${addCommas(Number(singleTransactionData?.totalAmount))} ${singleTransactionData?.currency}
+          </td>
+        </tr>
+
+        ${
+          singleTransactionData?.paymentDetails
+            ? `
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Transaction Date</td>
+          <td style="padding: 12px 16px; text-align: right;">${formatDate(singleTransactionData?.createdAt)}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Account Name</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountName}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Account Number</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountNumber}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Currency</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.currency}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Bank Name</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.bankName}</td>
+        </tr>`
+            : ''
+        }
+      </tbody>
+    </table>
+
+    <!-- Footer -->
+    <hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e7eb;" />
+    <p style="text-align: center; font-size: 13px; color: #6b7280; line-height: 1.6; margin: 0;">
+      Thank you for using <strong>SENDAFRIKA LTD</strong>.<br />
+      For more information, visit <a href="https://web.sendafrika.net/" style="color: #2563eb; text-decoration: none;">sendAfrika</a>
+    </p>
+
+  
+  </div>
+</div>
+    `
+  }
+
+  const generateAndSharePdf = async (): Promise<void> => {
+    if (isGenerating) return
+    setIsGenerating(true)
+
+    try {
+      const htmlContent = await createReceiptHtml()
+      const {uri} = await Print.printToFileAsync({html: htmlContent})
+
+      if (!uri) {
+        toast.error('Failed to generate PDF file')
+        return
+      }
+
+      // Custom filename (unique per transaction)
+    const documentDir = (FileSystem as any).documentDirectory as string
+const newFileUri = `${documentDir}SendAfrika-Receipt-${
+  singleTransactionData?.transactionId || Date.now()
+}.pdf`
+
+
+      // If file exists already, delete to avoid error
+      const fileInfo = 
+      
+      await FileSystem.getInfoAsync(newFileUri)
+      if (fileInfo.exists) {
+        await FileSystem.deleteAsync(newFileUri, {idempotent: true})
+      }
+
+      // Move/rename file
+      await FileSystem.moveAsync({
+        from: uri,
+        to: newFileUri,
+      })
+      
+
+      const sharingAvailable = await Sharing.isAvailableAsync()
+      if (!sharingAvailable) {
+        toast.error(`Sharing is not available. PDF saved at: ${newFileUri}`)
+        return
+      }
+
+      await Sharing.shareAsync(newFileUri, {
+        UTI: '.pdf',
+        mimeType: 'application/pdf',
+      })
+    } catch (error: any) {
+      toast.error(
+        `Failed to generate or share receipt: ${error.message || 'Unknown error'}`,
+      )
+    } finally {
+      setIsGenerating(false)
+    }
+  }
+
+  const t = useTheme()
+
+  return (
+    <View style={[a.px_lg, a.mt_2xl]}>
+      <Button
+        size="small"
+        label={`Customer Service`}
+        onPress={generateAndSharePdf}>
+        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+          {isGenerating ? (
+            <ActivityIndicator size="small" color="#000" />
+          ) : (
+            <Feather name="share-2" size={24} color={t.palette.contrast_900} />
+          )}
+
+          <ButtonText disabled={isLoading || isRefetching || isGenerating}>
+            {isGenerating ? (
+              <Trans>Generating...</Trans>
+            ) : (
+              <Trans>Share Receipt</Trans>
+            )}
+          </ButtonText>
+        </View>
+      </Button>
+    </View>
+  )
 }
 
-export type ScrollableListRef<ItemT = any> = React.RefObject<
-  FlashListRef<ItemT>
->
 
-const SCROLLED_DOWN_LIMIT = 200
 
-// ⚡ Component
-let ScrollableList = React.forwardRef<FlashListRef<any>, ScrollableListProps>(
-  (
-    {
-      onScrolledDownChange,
-      refreshing,
-      onRefresh,
-      onItemSeen,
-      headerOffset,
-      style,
-      progressViewOffset,
-      automaticallyAdjustsScrollIndicatorInsets = false,
-      estimatedItemSize,
-      ...props
-    },
-    ref,
-  ): React.ReactElement => {
-    const isScrolledDown = useSharedValue(false)
-    const t = useTheme()
-    const dedupe = useDedupe(400)
 
-    function handleScrolledDownChange(didScrollDown: boolean) {
-      onScrolledDownChange?.(didScrollDown)
-    }
 
-    const {
-      onBeginDrag: onBeginDragFromContext,
-      onEndDrag: onEndDragFromContext,
-      onScroll: onScrollFromContext,
-      onMomentumEnd: onMomentumEndFromContext,
-    } = useScrollHandlers()
 
-    const scrollHandler = useAnimatedScrollHandler({
-      onBeginDrag(e, ctx) {
-        onBeginDragFromContext?.(e, ctx)
-      },
-      onEndDrag(e, ctx) {
-        runOnJS(updateActiveVideoViewAsync)()
-        onEndDragFromContext?.(e, ctx)
-      },
-      onScroll(e, ctx) {
-        onScrollFromContext?.(e, ctx)
-        const didScrollDown = e.contentOffset.y > SCROLLED_DOWN_LIMIT
 
-        if (isScrolledDown.get() !== didScrollDown) {
-          isScrolledDown.set(didScrollDown)
-          if (onScrolledDownChange) {
-            runOnJS(handleScrolledDownChange)(didScrollDown)
-          }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import {useState, useMemo, JSX} from 'react'
+import {View,  ActivityIndicator} from 'react-native'
+import * as Print from 'expo-print'
+import * as Sharing from 'expo-sharing'
+import {File, Paths} from 'expo-file-system'
+import * as toast from '#/components/Toast'
+import {useQuery} from '@tanstack/react-query'
+import {FETCH_SPECIFIC_TRANSACTION_HISTORY} from '#/query-data/querykeys'
+import {serviceGetSpecificTransactionHistory} from '#/services/transaction.history.services'
+import {SpecificTransactionsHistoryProps} from '#/types'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
+import {addCommas} from '#/utils/addCommas'
+import {Button, ButtonText} from '#/components/Button'
+import {msg, Trans} from '@lingui/macro'
+import {atoms as a, useTheme} from '#/alf'
+import {Feather} from '#/constants/icons'
+import { useLingui } from '@lingui/react'
+
+export default function ReceiptScreen({id}: {id: string}): JSX.Element {
+  const [isGenerating, setIsGenerating] = useState(false)
+
+  // Fetch single transaction
+  const {
+    isLoading,
+    isRefetching,
+    data,
+    refetch: refetchSingleTransactionHistory,
+  } = useQuery({
+    queryKey: [FETCH_SPECIFIC_TRANSACTION_HISTORY, id],
+    refetchOnMount: true,
+    queryFn: () => serviceGetSpecificTransactionHistory({id}),
+    enabled: !!id,
+  })
+
+  const singleTransactionData = useMemo(() => {
+    return data ? (data as SpecificTransactionsHistoryProps) : null
+  }, [data])
+
+  useRefreshOnFocus(refetchSingleTransactionHistory)
+
+  function formatDate(createdAt: string | Date): string {
+    const dateObject = new Date(createdAt)
+    return `${dateObject.toLocaleDateString()} ${dateObject.toLocaleTimeString()}`
+  }
+
+  const createReceiptHtml = async (): Promise<string> => {
+    return `
+ <div style="background: #fff; padding: 40px 16px; font-family: 'Segoe UI', Roboto, Arial, sans-serif;">
+  <div style="max-width: 640px; margin: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 32px;">
+
+    <!-- Brand Header -->
+    <div style="text-align: center; margin-bottom: 24px;">
+     <div style="display: flex; justify-content: start; align-items: start;">
+
+       <img 
+       src="https://res.cloudinary.com/dhzxbh8hx/image/upload/v1758357951/sendafrika-splash_mcjc4q.png" 
+       alt="SendAfrika Logo" 
+       style="width: 200px; height: 100px; object-fit: contain;" 
+       />
+      </div>
+
+
+      <h2 style="margin: 18px 0 0; font-size: 30px; font-weight: 700; color: #111827;">
+        ${singleTransactionData?.currency} ${addCommas(Number(singleTransactionData?.amount))}
+      </h2>
+    </div>
+
+    <!-- Receipt Title -->
+    <p style="margin: 20px 0; text-align:center; font-size: 22px; color: #111827; font-weight: 700;">
+      Transaction Receipt
+    </p>
+
+    <!-- Transaction Table -->
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #374151;">
+      <tbody>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Transaction ID</td>
+          <td style="padding: 12px 16px; color: #2563eb; font-weight: 500; text-align: right;">${singleTransactionData?.transactionId}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Transaction Type</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.transactionType}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Amount</td>
+          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.amount))} ${singleTransactionData?.currency}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Charges</td>
+          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.additionalCharges))} ${singleTransactionData?.currency}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Total Amount</td>
+          <td style="padding: 12px 16px; font-weight: 800; color: #111827; text-align: right;">
+            ${addCommas(Number(singleTransactionData?.totalAmount))} ${singleTransactionData?.currency}
+          </td>
+        </tr>
+
+        ${
+          singleTransactionData?.paymentDetails
+            ? `
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Transaction Date</td>
+          <td style="padding: 12px 16px; text-align: right;">${formatDate(singleTransactionData?.createdAt)}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Account Name</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountName}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Account Number</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountNumber}</td>
+        </tr>
+        <tr style="background: #f9fafb;">
+          <td style="padding: 12px 16px; font-weight: 600;">Currency</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.currency}</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; font-weight: 600;">Bank Name</td>
+          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.bankName}</td>
+        </tr>`
+            : ''
         }
+      </tbody>
+    </table>
 
-        if (isIOS) {
-          runOnJS(dedupe)(updateActiveVideoViewAsync)
-        }
-      },
-      onMomentumEnd(e, ctx) {
-        runOnJS(updateActiveVideoViewAsync)()
-        onMomentumEndFromContext?.(e, ctx)
-      },
-    })
+    <!-- Footer -->
+    <hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e7eb;" />
+    <p style="text-align: center; font-size: 13px; color: #6b7280; line-height: 1.6; margin: 0;">
+      Thank you for using <strong>SENDAFRIKA LTD</strong>.<br />
+      For more information, visit <a href="https://web.sendafrika.net/" style="color: #2563eb; text-decoration: none;">sendAfrika</a>
+    </p>
 
-    const [onViewableItemsChanged, viewabilityConfig] = React.useMemo(() => {
-      if (!onItemSeen) return [undefined, undefined]
-      return [
-        (info: {
-          viewableItems: Array<ViewToken>
-          changed: Array<ViewToken>
-        }) => {
-          for (const item of info.changed) {
-            if (item.isViewable) onItemSeen(item.item)
-          }
-        },
-        {
-          itemVisiblePercentThreshold: 40,
-          minimumViewTime: 500,
-        },
-      ]
-    }, [onItemSeen])
+  
+  </div>
+</div>
+    `
+  }
 
-    let refreshControl
-    if (refreshing !== undefined || onRefresh !== undefined) {
-      refreshControl = (
-        <RefreshControl
-          key={t.atoms.text.color}
-          refreshing={refreshing ?? false}
-          onRefresh={onRefresh}
-          tintColor={t.atoms.text.color}
-          titleColor={t.atoms.text.color}
-          progressViewOffset={progressViewOffset ?? headerOffset}
-        />
+  const generateAndSharePdf = async (): Promise<void> => {
+    if (isGenerating) return
+    setIsGenerating(true)
+    
+const {_} = useLingui()
+    try {
+      const htmlContent = await createReceiptHtml()
+      const {uri} = await Print.printToFileAsync({html: htmlContent})
+
+      if (!uri) {
+        toast.show(_(msg`Failed to generate PDF file`), {type: "error"})
+        return
+      }
+
+      // Create a File object for the temporary source URI
+      const sourceFile = new File(uri)
+
+      // Create the destination File object
+      const destinationFile = new File(
+        Paths.document,
+        `SendAfrika-Receipt-${singleTransactionData?.transactionId || Date.now()}.pdf`,
       )
+      
+      // Check if the destination file exists and delete it if it does
+      const exists =  destinationFile.exists
+      if (exists) {
+         destinationFile.delete()
+      }
+
+      // Move the file using the source File object's move method
+       sourceFile.move(destinationFile);
+      
+      const sharingAvailable = await Sharing.isAvailableAsync()
+      if (!sharingAvailable) {
+        const toastMsg = _(msg`Sharing is not available. PDF saved at`)
+        toast.show(` ${toastMsg} :${destinationFile.uri}`, {type: "warning"})
+        return
+      }
+
+      await Sharing.shareAsync(destinationFile.uri, {
+        UTI: '.pdf',
+        mimeType: 'application/pdf',
+      })
+    } catch (error: any) {
+      const toastMsg = _(msg`Failed to generate or share receipt`)
+      const toastMsg_1 = _(msg`Unknown error`)
+      toast.show(
+        `${toastMsg}: ${error.message || toastMsg_1}`,
+      )
+    } finally {
+      setIsGenerating(false)
     }
+  }
+  const t = useTheme()
 
-    let contentOffset
-    if (headerOffset != null) {
-      style = addStyle(style, {paddingTop: headerOffset})
-      contentOffset = {x: 0, y: headerOffset * -1}
-    }
 
-    // ⚡ FlashList render
-    return (
-      <FlashList
-        ref={ref}
-        showsVerticalScrollIndicator
-        onViewableItemsChanged={onViewableItemsChanged}
-        viewabilityConfig={viewabilityConfig}
-        automaticallyAdjustContentInsets={
-          automaticallyAdjustsScrollIndicatorInsets
-        }
-        scrollIndicatorInsets={{
-          top: headerOffset,
-          right: 1,
-          ...props.scrollIndicatorInsets,
-        }}
-        indicatorStyle={t.scheme === 'dark' ? 'white' : 'black'}
-        contentOffset={contentOffset}
-        refreshControl={refreshControl}
-        onScroll={scrollHandler}
-        scrollEventThrottle={1}
-        style={style}
-        {...props}
-      />
-    )
-  },
-)
 
-ScrollableList.displayName = 'ScrollableList'
-ScrollableList = memo(ScrollableList)
+  return (
+    <View style={[a.px_lg, a.mt_2xl]}>
+      <Button
+        size="small"
+        label={`Customer Service`}
+        onPress={generateAndSharePdf}>
+        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+          {isGenerating ? (
+            <ActivityIndicator size="small" color="#000" />
+          ) : (
+            <Feather name="share-2" size={24} color={t.palette.contrast_900} />
+          )}
 
-export {ScrollableList}
+          <ButtonText disabled={isLoading || isRefetching || isGenerating}>
+            {isGenerating ? (
+              <Trans>Generating...</Trans>
+            ) : (
+              <Trans>Share Receipt</Trans>
+            )}
+          </ButtonText>
+        </View>
+      </Button>
+    </View>
+  )
+}

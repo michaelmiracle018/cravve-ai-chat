@@ -309,8 +309,6 @@ export default function LoginScreen() {
                           secureTextEntry={true}
                           textContentType="password"
                           clearButtonMode="while-editing"
-                          //   onSubmitEditing={onPressNext}
-                          // editable={true}
                           onBlur={onBlur}
                           onChangeText={text => onChange(text.trim())}
                           value={value}

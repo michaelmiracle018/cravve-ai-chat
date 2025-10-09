@@ -8,6 +8,7 @@ import processing from '../../assets/images/processing.png'
 import quick_trade from '../../assets/images/quick-trade.png'
 import sendAfrika_icon from '../../assets/images/sendafrika_light_logo.png'
 import sendAfrika_img from '../../assets/images/sendafrika-splash.png'
+import xof_img from '../../assets/images/xof.png'
 
 export const Assets_Images = {
   sendAfrika_img,
@@ -20,4 +21,5 @@ export const Assets_Images = {
   link,
   sendAfrika_icon,
   page_img,
+  xof_img,
 }

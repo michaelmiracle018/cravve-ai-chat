@@ -384,6 +384,17 @@ export interface TransactionsHistoryFlashListProps {
   status: string
   createdAt: string
   _id: string
+  user: {
+    firstName: string
+    lastName: string
+  }
+}
+
+export interface withdrawalInfoProps {
+  amount: number
+  paymentId: string
+  walletId: string
+  pins: string
 }
 
 interface PaymentDetailsProps {

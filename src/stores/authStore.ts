@@ -12,6 +12,10 @@ export interface AuthTokens {
 
 type AccountType = {
   accountType: string
+  userID: string
+  firstName: string
+  lastName: string
+  userEmail: string
 }
 
 interface AuthState {

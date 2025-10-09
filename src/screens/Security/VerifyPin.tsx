@@ -8,8 +8,6 @@ import Animated, {
   withRepeat,
   withSequence,
   withTiming,
-  ZoomIn,
-  ZoomOut,
 } from 'react-native-reanimated'
 import * as Haptics from 'expo-haptics'
 import {msg, Trans} from '@lingui/macro'
@@ -24,7 +22,7 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS} from '#/platform/detection'
 import {useCloseAllActiveElements} from '#/state/util'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Button, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import {ANIMATION_VALUES} from '#/components/PinLock/animationConfig'
@@ -184,15 +182,9 @@ export default function VerifyPin({setSwitchToPin}: Props) {
           <PinCount keys={keys} codeLength={codeLength} style={style} />
 
           {(isPending || isLoadingPage) && (
-            <Animated.View
-              layout={LinearTransition.springify().damping(
-                ANIMATION_VALUES.damping,
-              )}
-              entering={ZoomIn}
-              exiting={ZoomOut}
-              style={[a.justify_center, a.align_center, a.mt_xl]}>
-              <ButtonIcon icon={Loader} size="lg" />
-            </Animated.View>
+            <View style={[a.justify_center, a.align_center, a.mt_xl]}>
+              <Loader size="xl" />
+            </View>
           )}
         </View>
       </View>

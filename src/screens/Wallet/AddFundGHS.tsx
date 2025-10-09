@@ -108,7 +108,7 @@ export default function AddFundGHS() {
                   </TextField.Root>
                 </View>
                 <View>
-                  <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
+                  <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
                 </View>
               </View>
               {errors?.amount?.ref?.name === 'amount' && (

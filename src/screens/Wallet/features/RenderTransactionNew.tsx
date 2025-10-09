@@ -8,19 +8,12 @@ import {Text} from '#/components/Typography'
 import {AntDesign, Feather, MaterialCommunityIcons} from '#/constants/icons'
 import {type TransactionsHistoryFlashListProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
+import {formatDateToShortMonthDay} from '#/utils/formatDateToShortMonthDay'
 
 export default function RenderTransactionNew(
   props: TransactionsHistoryFlashListProps,
 ) {
-  const {
-    // transactionId,
-    transactionType,
-    // createdAt,
-    // currency,
-    // amount,
-    _id,
-    // status,
-  } = props
+  const {transactionType, createdAt, currency, amount, _id, user} = props
   const navigation = useNavigation<NavigationProp>()
 
   const t = useTheme()
@@ -88,13 +81,19 @@ export default function RenderTransactionNew(
               />
             ) : null}
             <View>
-              <Text style={[a.text_sm, a.font_bold]}>{'Miracle Michael'}</Text>
-              <Text style={[a.text_sm]}>{'Aug 29'}</Text>
+              <Text
+                style={[
+                  a.text_sm,
+                  a.font_bold,
+                ]}>{`${user?.firstName} ${user?.lastName}`}</Text>
+              <Text style={[a.text_sm]}>
+                {formatDateToShortMonthDay(createdAt)}
+              </Text>
             </View>
           </View>
           <View>
             <Text style={[a.text_sm, a.font_bold]}>
-              {addCommas(Number(1000))} {''}NGN
+              {addCommas(Number(amount))} {currency}
             </Text>
           </View>
         </View>

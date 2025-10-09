@@ -35,10 +35,7 @@ function RenderAccounts({
           ]}>
           <View style={[a.flex_row, a.justify_between, a.align_end]}>
             <View>
-              <Text style={[a.font_normal, a.text_md]}>{bankName}</Text>
-              <Text style={[a.font_normal, a.text_md, a.mt_md]}>
-                {accountName}
-              </Text>
+              <Text style={[a.font_normal, a.text_md]}>{accountName}</Text>
               <Text style={[a.font_normal, a.text_md, a.mt_md]}>
                 {accountNumber}
               </Text>

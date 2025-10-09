@@ -176,7 +176,7 @@ export default function AddFundXOFMobileMoneyPage() {
                       </TextField.Root>
                     </View>
                     <View>
-                      <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
+                      <Text style={[a.font_bold, a.text_lg]}>XOF</Text>
                     </View>
                   </View>
                   <InputErrorMessage name="amount" errors={errors} />

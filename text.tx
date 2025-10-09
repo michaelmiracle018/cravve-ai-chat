@@ -1135,3 +1135,27 @@ export function Splash({
     </View>
   )
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//  <Text style={[a.text_lg,a.rounded_xs, {
+                            //   backgroundColor: (currencyShortHand === 'XOF' || currencyShortHand === 'XAF') ? t.palette.positive_700 : 'transparent',
+                            //   color: t.palette.contrast_25}]}>
+                            //             {currencyShortHand}
+                            // </Text>

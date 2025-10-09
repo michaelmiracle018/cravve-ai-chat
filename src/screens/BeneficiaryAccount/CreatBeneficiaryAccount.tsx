@@ -325,7 +325,8 @@ export default function CreatBeneficiaryAccount({
                                   routeFrom === 'EditQuoteScreen' ||
                                   routeFrom === 'QuickTrade' ||
                                   routeFrom === 'CreateFxQuote' ||
-                                  routeFrom === 'WithdrawalScreen'
+                                  routeFrom === 'WithdrawalScreen' ||
+                                  routeFrom === 'Wallet'
                                 }
                                 placeholder={_(msg`Select an option`)}
                                 canUnSelect={true}

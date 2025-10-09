@@ -1,4 +1,5 @@
-import {type StyleProp, View, type ViewStyle} from 'react-native'
+import {ScrollView, type StyleProp, View, type ViewStyle} from 'react-native'
+import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
@@ -8,9 +9,15 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import AccountBalanceXOFDialog from '#/components/dialogs/AccountBalanceXOFDialog'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
-import {AntDesign, Feather, MaterialIcons} from '#/constants/icons'
+import {AntDesign, Feather} from '#/constants/icons'
+import {Assets_Images} from '#/constants/images'
+import {useGetProfileData} from '#/query-data/queries'
+import {useAuthStore} from '#/stores/authStore'
+import {type NumberDecimal} from '#/types'
 import {addCommas} from '#/utils/addCommas'
 
 type ActionButtonProps = {
@@ -25,98 +32,223 @@ type ActionButtonProps = {
   }
 }
 
-export default function AccountBalanceCurrencyWalletHeader() {
+interface Props {
+  showBalance: boolean
+  _id: string
+  currency: string
+  currentBalance: NumberDecimal
+  loginUserID: string | undefined
+  accountType: string | undefined
+  flagEmoji: any
+  currencyShortHand: string
+  symbol: string
+  walletType: string | any
+  fromWalletId: string | any
+  toWalletId: string | undefined
+  accountReference: string | undefined | null
+}
+
+export default function AccountBalanceCurrencyWalletHeader({
+  flagEmoji,
+  walletType,
+  fromWalletId,
+  toWalletId,
+  accountReference,
+  showBalance,
+  _id,
+  currencyShortHand,
+  currency,
+  currentBalance,
+  accountType,
+}: Props) {
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
   const accountBalanceCurrencyDialogControl = Dialog.useDialogControl()
+  const {getUserAccountType} = useAuthStore()
+  const {data, refetch} = useGetProfileData()
+
+  useRefreshOnFocus(refetch)
+
   return (
     <>
       <View style={[a.px_lg, a.mt_2xl]}>
         <View style={[a.justify_center, a.align_center]}>
           <View style={[a.flex_row, a.align_center, a.gap_lg]}>
-            <Text style={[a.text_5xl]}>🇳🇬</Text>
-            <Text style={[a.text_2xl, a.font_medium]}>NGN</Text>
-          </View>
-          <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>
-            {addCommas(Number(40000))}
-          </Text>
-          <View
-            style={[
-              a.flex_row,
-              a.justify_center,
-              a.align_center,
-              a.gap_lg,
-              a.mt_4xl,
-              a.flex_wrap,
-            ]}>
-            <View>
-              <ActionButton
-                icon={<Plus style={[{color: t.palette.contrast_900}]} />}
-                label={_(msg`Add Fund`)}
-                palette={t.palette}
-                testID={_(msg`Add Fund`)}
-                onPress={() => {
-                  // navigation.navigate('MoveFundScreen')
-                  accountBalanceCurrencyDialogControl.open()
-                }}
-              />
-            </View>
-            <View>
-              <ActionButton
-                icon={
-                  <Feather
-                    name="arrow-up-right"
-                    size={24}
-                    style={[{color: t.palette.contrast_900}]}
+            {/* <Text style={[a.text_5xl]}>{flagEmoji}</Text> */}
+            <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+              {currencyShortHand === 'XOF' || currencyShortHand === 'XAF' ? (
+                <View
+                  style={[
+                    a.rounded_sm,
+                    a.justify_center,
+                    a.align_center,
+                    a.mt_md,
+                    {
+                      width: 40,
+                      height: 35,
+                      backgroundColor: t.palette.positive_700,
+                    },
+                  ]}>
+                  <Image
+                    accessibilityIgnoresInvertColors
+                    source={Assets_Images.xof_img}
+                    style={{
+                      width: 30,
+                      height: 30,
+                    }}
                   />
-                }
-                label={_(msg`Send Money`)}
-                palette={t.palette}
-                testID={_(msg`Send Money`)}
-                onPress={() => {
-                  navigation.navigate('WithdrawalScreen', {
-                    name: _(msg`Send Money`),
-                  })
-                }}
-              />
+                </View>
+              ) : (
+                <Text style={[a.text_4xl]}>{flagEmoji}</Text>
+              )}
             </View>
-            <View>
-              <ActionButton
-                icon={
-                  <AntDesign
-                    name="swap"
-                    size={20}
-                    color={t.palette.contrast_900}
-                  />
-                }
-                label={_(msg`Move Fund`)}
-                palette={t.palette}
-                testID={_(msg`Move Fund`)}
-                onPress={() => {
-                  navigation.navigate('MoveFundScreen')
-                  // accountBalanceCurrencyDialogControl.open()
-                }}
-              />
-            </View>
-            <View>
-              <ActionButton
-                icon={
-                  <MaterialIcons
-                    name="payments"
-                    size={17}
-                    style={[{color: t.palette.contrast_900}]}
-                  />
-                }
-                label={_(msg`Add Account`)}
-                palette={t.palette}
-                testID={_(msg`Add Account`)}
-                onPress={() => {
-                  navigation.navigate('MoveFundScreen')
-                }}
-              />
+            <View
+              style={[
+                a.rounded_full,
+                a.border,
+                a.justify_center,
+                a.align_center,
+                {width: 60, height: 60},
+                t.atoms.border_contrast_medium,
+              ]}>
+              <Text style={[a.text_2xl, a.font_medium]}>{currency}</Text>
             </View>
           </View>
+          {!showBalance ? (
+            <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>*****</Text>
+          ) : (
+            <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>
+              {Number(currentBalance?.$numberDecimal) === 0
+                ? '0.00'
+                : addCommas(Number(currentBalance?.$numberDecimal))}
+            </Text>
+          )}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <View
+              style={[
+                a.flex_row,
+                a.justify_center,
+                a.align_center,
+                a.gap_lg,
+                a.mt_4xl,
+                a.flex_wrap,
+              ]}>
+              {walletType === 'MAIN_WALLET' && (
+                <>
+                  <View>
+                    <ActionButton
+                      icon={<Plus style={[{color: t.palette.contrast_900}]} />}
+                      label={_(msg`Add Fund`)}
+                      palette={t.palette}
+                      testID={_(msg`Add Fund`)}
+                      onPress={() => {
+                        const isBusinessOrIndividual =
+                          accountType === 'BUSINESS' ||
+                          accountType === 'INDIVIDUAL'
+
+                        if (isBusinessOrIndividual && currency === 'XOF') {
+                          accountBalanceCurrencyDialogControl.open()
+                          return
+                        }
+
+                        if (isBusinessOrIndividual && currency === 'GHS') {
+                          navigation.navigate('AddFundGHSScreen', {
+                            currencyName: currency,
+                            amount: currentBalance?.$numberDecimal,
+                            walletId: _id,
+                          })
+                          return
+                        }
+
+                        if (isBusinessOrIndividual && currency === 'NGN') {
+                          const status =
+                            data?.userProfile?.usegraphAccountStatus
+
+                          if (accountReference && status === 'ACTIVE') {
+                            navigation.navigate('AddFundNGNInformationScreen', {
+                              walletId: _id,
+                            })
+                            return
+                          }
+
+                          if (
+                            !accountReference ||
+                            (accountReference && status === 'FAILED')
+                          ) {
+                            navigation.navigate('AddFundNGNScreen', {
+                              currencyName: currency,
+                              amount: currentBalance?.$numberDecimal,
+                              walletId: _id,
+                            })
+                            return
+                          }
+
+                          if (status === 'PENDING') {
+                            toast.show(
+                              _(
+                                'Account creation pending, please wait a little while',
+                              ),
+                              {type: 'warning'},
+                            )
+                            return
+                          }
+                        }
+                      }}
+                    />
+                  </View>
+                  <View>
+                    <ActionButton
+                      icon={
+                        <Feather
+                          name="arrow-up-right"
+                          size={24}
+                          style={[{color: t.palette.contrast_900}]}
+                        />
+                      }
+                      label={_(msg`Send Money`)}
+                      palette={t.palette}
+                      testID={_(msg`Send Money`)}
+                      onPress={() => {
+                        navigation.navigate('WithdrawalScreen', {
+                          currencyName: currency,
+                          amount: currentBalance?.$numberDecimal,
+                          walletId: _id,
+                          name: _(msg`Send Money`),
+                        })
+                      }}
+                    />
+                  </View>
+                </>
+              )}
+              {getUserAccountType?.accountType === 'BUSINESS' && (
+                <View>
+                  <ActionButton
+                    icon={
+                      <AntDesign
+                        name="swap"
+                        size={20}
+                        color={t.palette.contrast_900}
+                      />
+                    }
+                    label={_(msg`Move Fund`)}
+                    palette={t.palette}
+                    testID={_(msg`Move Fund`)}
+                    onPress={() => {
+                      navigation.navigate('MoveFundScreen', {
+                        currencyName: currency,
+                        amount: currentBalance?.$numberDecimal,
+                        walletId: _id,
+                        fromWalletId,
+                        toWalletId,
+                        walletType,
+                      })
+                    }}
+                  />
+                </View>
+              )}
+            </View>
+          </ScrollView>
         </View>
         <View style={[a.mt_xl]}>
           <View style={[a.flex_row, a.justify_between, a.align_center]}>
@@ -145,6 +277,11 @@ export default function AccountBalanceCurrencyWalletHeader() {
       </View>
       <AccountBalanceXOFDialog
         dialogControl={accountBalanceCurrencyDialogControl}
+        accountType={accountType}
+        currencyName={currency}
+        amount={currentBalance?.$numberDecimal}
+        walletId={_id}
+        paymentChannel={'BANK'}
       />
     </>
   )

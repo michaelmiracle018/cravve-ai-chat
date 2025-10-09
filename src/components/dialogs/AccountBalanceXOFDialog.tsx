@@ -9,10 +9,16 @@ import {atoms as a} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 
 interface Props {
   dialogControl: Dialog.DialogControlProps
+  currencyName: string
+  amount: string | number
+  walletId: string
+  paymentChannel?: string
+  accountType: string | undefined
 }
 
 type ActionButtonProps = {
@@ -27,7 +33,14 @@ type ActionButtonProps = {
   }
 }
 
-export default function AccountBalanceXOFDialog({dialogControl}: Props) {
+export default function AccountBalanceXOFDialog({
+  dialogControl,
+  accountType,
+  amount,
+  walletId,
+  paymentChannel,
+  currencyName,
+}: Props) {
   const {_} = useLingui()
   // const [isChecked, setIsChecked] = useState(false)
   const navigation = useNavigation<NavigationProp>()
@@ -43,8 +56,22 @@ export default function AccountBalanceXOFDialog({dialogControl}: Props) {
               testID="Edit fx quote"
               label={_(msg`Edit fx quote`)}
               onPress={() => {
+                if (accountType === 'INDIVIDUAL') {
+                  dialogControl.close()
+                  toast.show(
+                    _(
+                      msg`Cannot add fund through the bank at the moment. Please select the  mobile money option.`,
+                    ),
+                  )
+                  return
+                }
                 dialogControl.close()
-                navigation.navigate('AddFundBankXOFScreen')
+                navigation.navigate('AddFundBankXOFScreen', {
+                  currencyName,
+                  amount,
+                  walletId,
+                  paymentChannel,
+                })
               }}>
               <View>
                 <Text style={[a.font_medium, a.text_md]}>
@@ -59,7 +86,12 @@ export default function AccountBalanceXOFDialog({dialogControl}: Props) {
               label={_(msg`Edit fx quote`)}
               onPress={() => {
                 dialogControl.close()
-                navigation.navigate('AddFundXOFMobileMoneyPageScreen')
+                navigation.navigate('AddFundXOFMobileMoneyPageScreen', {
+                  currencyName,
+                  amount,
+                  walletId,
+                  paymentChannel,
+                })
               }}>
               <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                 <Text style={[a.font_medium, a.text_md]}>

@@ -1,7 +1,7 @@
 import {type NavigationState, type PartialState} from '@react-navigation/native'
 import {type NativeStackNavigationProp} from '@react-navigation/native-stack'
 
-import {type SchedulerProps} from '#/types'
+import {type NumberDecimal, type SchedulerProps} from '#/types'
 
 export type {NativeStackScreenProps} from '@react-navigation/native-stack'
 type DeviceInfoProps = {
@@ -48,17 +48,54 @@ export type CommonNavigatorParams = {
       tradingRateCurrency: string
     }
   }
+
   AutomaticQuoteScreen: {id: string; scheduler: SchedulerProps}
   TransactionHistoryScreen: undefined
-  SingleTransactionScreen: {id: string}
-  MoveFundScreen: undefined
-  WithdrawalScreen: {name: string}
-  AddFundGHSScreen: undefined
-  AddFundNGNScreen: undefined
-  AddFundXOFMobileMoneyPageScreen: undefined
-  AddFundBankXOFScreen: undefined
+  SingleTransactionScreen: {id: string; routeName?: string}
+  MoveFundScreen: {
+    currencyName: string
+    amount: string | number
+    walletId: string
+    paymentChannel?: string
+    fromWalletId: string
+    toWalletId: string | undefined
+    walletType: string
+  }
+  WithdrawalScreen: {
+    name: string
+    currencyName: string
+    amount: string | number
+    walletId: string
+    paymentChannel?: string
+  }
+  AddFundGHSScreen: {
+    currencyName: string
+    amount: string | number
+    walletId: string
+    paymentChannel?: string
+  }
+  AddFundNGNScreen: {
+    currencyName: string
+    amount: string | number
+    walletId: string
+    paymentChannel?: string
+  }
+  AddFundXOFMobileMoneyPageScreen: {
+    currencyName: string
+    amount: string | number
+    walletId: string
+    paymentChannel?: string
+  }
+  AddFundBankXOFScreen: {
+    currencyName: string
+    amount: string | number
+    walletId: string
+    paymentChannel?: string
+  }
   AddFundGHSOtpScreen: undefined
-  AddFundNGNInformationScreen: undefined
+  AddFundNGNInformationScreen: {
+    walletId: string
+  }
   BeneficiaryAccountScreen: undefined
   CreatBeneficiaryAccountScreen: {
     currencyName: string | undefined
@@ -66,7 +103,21 @@ export type CommonNavigatorParams = {
   }
   OrdersScreen: undefined
   SingleOrdersScreen: {loginUserID: string; _id: string; routeFrom: string}
-  AccountBalanceCurrencyScreen: undefined
+  AccountBalanceCurrencyScreen: {
+    showBalance: boolean
+    _id: string
+    currency: string
+    currentBalance: NumberDecimal
+    loginUserID: string | undefined
+    accountType: string | undefined
+    flagEmoji: any
+    currencyShortHand: string
+    symbol: string
+    walletType?: string
+    fromWalletId?: string
+    toWalletId?: string | undefined
+    accountReference: string | undefined | null
+  }
   Market: undefined
   PinLockScreen: undefined
   SetAppPinScreen: {

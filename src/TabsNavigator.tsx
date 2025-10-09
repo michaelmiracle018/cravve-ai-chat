@@ -10,11 +10,13 @@ import MarketScreen from './screens/Market'
 import Orders from './screens/Orders'
 import Quotes from './screens/Quotes'
 import Wallet from './screens/Wallet'
+import {useAuthStore} from './stores/authStore'
 
 const Tab = createBottomTabNavigator<TabsParamList>()
 
 export default function TabsNavigator() {
-  const getUserAccountType = {accountType: 'BUSINESS'}
+  const {getUserAccountType} = useAuthStore()
+
   const t = useTheme()
 
   return (

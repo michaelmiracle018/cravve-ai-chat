@@ -25,7 +25,9 @@ interface WithdrawalProps {
 export default function WithdrawalScreen({
   route,
 }: NativeStackScreenProps<CommonNavigatorParams, 'WithdrawalScreen'>) {
-  const {name} = route.params
+  const {name, currencyName} = route.params
+  console.log(currencyName)
+
   const t = useTheme()
   const {_} = useLingui()
   const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
@@ -101,7 +103,7 @@ export default function WithdrawalScreen({
                 </TextField.Root>
               </View>
               <View>
-                <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
+                <Text style={[a.font_bold, a.text_lg]}>{currencyName}</Text>
               </View>
             </View>
             {errors?.amount?.ref?.name === 'amount' && (

@@ -1,25 +1,157 @@
-import {useState} from 'react'
-import {ScrollView, TouchableOpacity, View} from 'react-native'
+/* eslint-disable react-hooks/exhaustive-deps */
+
+import {useMemo, useState} from 'react'
+import {RefreshControl, ScrollView, TouchableOpacity, View} from 'react-native'
+import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {useQuery} from '@tanstack/react-query'
 
 import {HITSLOP_20} from '#/lib/constants'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as ToggleButton from '#/components/forms/ToggleButton'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {Eye_Stroke2_Corner0_Rounded as Eye} from '#/components/icons/Eye'
 import {EyeSlash_Stroke2_Corner0_Rounded as EyeSlash} from '#/components/icons/EyeSlash'
+import {Skeleton} from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
+import {Assets_Images} from '#/constants/images'
+import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
+import {serviceGetAccountBalances} from '#/services/accounts.balance.services'
+import {useAuthStore} from '#/stores/authStore'
+import {type AccountBalanceProps, type NumberDecimal} from '#/types'
+import {addCommas} from '#/utils/addCommas'
+import withdrawalCountriesJson from '../../../../assets/countries/withdrawalCountries.json'
+
+interface AccountProps {
+  _id: string
+  currency: string
+  currentBalance: NumberDecimal | any
+  flagEmoji: string
+  currencyShortHand: string
+  symbol: string
+  walletType: string
+  accounts: AccountBalanceProps[]
+  accountReference: string | undefined | null
+}
 
 export default function AccountBalanceWallet() {
-  const [showBalance, setShowBalance] = useState(true)
+  const [showBalance, setShowBalance] = useState(false)
   const [selectAccountType, setSelectAccountType] = useState('MAIN_WALLET')
+  const {getUserAccountType} = useAuthStore()
 
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
+
+  // ?  FETCH USER INFORmATION
+  const {
+    isLoading,
+    data: balanceData,
+    refetch,
+    isRefetching,
+  } = useQuery({
+    queryKey: [ACCOUNT_BALANCES],
+    queryFn: () => serviceGetAccountBalances(),
+    // staleTime: 1000 * 60 * 30,
+  })
+
+  const newAccountBalanceData = useMemo(() => {
+    return (
+      balanceData?.map((balance: AccountBalanceProps) => {
+        const flag = withdrawalCountriesJson?.find(
+          f => f?.currencyShortHand === balance?.currency,
+        )
+        return {...balance, ...flag} as any
+      }) || []
+    )
+  }, [balanceData, withdrawalCountriesJson])
+
+  const newBusinessAccountData = useMemo(() => {
+    return (
+      newAccountBalanceData?.filter(
+        (item: AccountBalanceProps) => item?.walletType === selectAccountType,
+      ) || []
+    )
+  }, [selectAccountType, newAccountBalanceData])
+
+  const openBalanceModalBusiness = ({
+    accountReference,
+    _id,
+    currency,
+    currentBalance,
+    flagEmoji,
+    currencyShortHand,
+    symbol,
+    walletType,
+    accounts,
+  }: AccountProps) => {
+    const otherAccount = accounts?.find(account => account?._id !== _id)
+    const toWalletId = otherAccount?._id
+
+    navigation.navigate('AccountBalanceCurrencyScreen', {
+      showBalance,
+      _id,
+      currency,
+      currentBalance,
+      loginUserID: getUserAccountType?.userID,
+      accountType: getUserAccountType?.accountType,
+      flagEmoji,
+      currencyShortHand,
+      symbol,
+      walletType,
+      fromWalletId: _id,
+      toWalletId,
+      accountReference,
+    })
+  }
+
+  const openBalanceModalIndividual = ({
+    accountReference,
+    _id,
+    currency,
+    currentBalance,
+    flagEmoji,
+    currencyShortHand,
+    symbol,
+    walletType,
+  }: AccountBalanceProps) => {
+    navigation.navigate('AccountBalanceCurrencyScreen', {
+      showBalance,
+      _id,
+      currency,
+      currentBalance,
+      loginUserID: getUserAccountType?.userID,
+      accountType: getUserAccountType?.accountType,
+      flagEmoji,
+      currencyShortHand,
+      symbol,
+      walletType,
+      accountReference,
+    })
+  }
+
+  // ? REFRESH TO GET UPDATED BALANCES
+  async function onRefresh() {
+    await refetch()
+  }
+
+  // Optional refresh control
+  const refreshControl =
+    isRefetching !== undefined || onRefresh ? (
+      <RefreshControl
+        key={t.atoms.text.color}
+        refreshing={isRefetching ?? false}
+        onRefresh={onRefresh}
+        tintColor={t.atoms.text.color}
+        titleColor={t.atoms.text.color}
+        progressViewOffset={10}
+      />
+    ) : undefined
+  useRefreshOnFocus(refetch)
   return (
     <View>
       <View
@@ -63,140 +195,269 @@ export default function AccountBalanceWallet() {
           </View>
         </View>
       </View>
-      <View style={[a.px_lg, a.mb_md]}>
-        <View>
-          <View style={[a.gap_sm, a.mt_sm, a.mb_3xl]}>
-            <ToggleButton.Group
-              label={_(msg`Auth mode`)}
-              values={[selectAccountType]}
-              onChange={([value]) => setSelectAccountType(value)}>
-              <ToggleButton.Button
-                name="TRADING_WALLET"
-                label={_(msg`TRADING_WALLET`)}>
-                <ToggleButton.ButtonText>
-                  <Trans>Trading Account</Trans>
-                </ToggleButton.ButtonText>
-              </ToggleButton.Button>
-              <ToggleButton.Button
-                name="MAIN_WALLET"
-                label={_(msg`MAIN_WALLET`)}>
-                <ToggleButton.ButtonText>
-                  <Trans>Main Account</Trans>
-                </ToggleButton.ButtonText>
-              </ToggleButton.Button>
-            </ToggleButton.Group>
-          </View>
-
+      {isLoading ? (
+        <View style={[a.flex_row]}>
+          {[1, 2, 3].map(item => (
+            <View key={item} style={[a.px_lg, a.mb_md]}>
+              <Skeleton
+                style={{
+                  width: 150,
+                  height: 130,
+                  borderRadius: 20,
+                }}
+              />
+            </View>
+          ))}
+        </View>
+      ) : getUserAccountType?.accountType === 'BUSINESS' ? (
+        <View style={[a.px_lg, a.mb_md]}>
           <View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              <TouchableOpacity
-                accessibilityRole="button"
-                style={[
-                  a.rounded_md,
-                  a.px_md,
-                  a.mr_xl,
-                  {
-                    backgroundColor: t.palette.contrast_25,
-                    height: 150,
-                    width: 170,
-                  },
-                ]}
-                activeOpacity={1}
-                onPress={() =>
-                  navigation.navigate('AccountBalanceCurrencyScreen')
-                }>
-                <View
-                  style={[
-                    a.flex_col,
-                    a.justify_between,
-                    a.flex_1,
-                    a.align_start,
-                  ]}>
-                  <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                    <Text style={[a.text_3xl]}>🇬🇭</Text>
-                    <ButtonText style={[a.font_bold, a.text_md]}>
-                      <Trans>GHS</Trans>
-                    </ButtonText>
-                  </View>
-                  <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                    <Text style={[a.text_xl, a.font_heavy]}>
-                      {showBalance ? '0.00' : '****'}
-                    </Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-              <TouchableOpacity
-                accessibilityRole="button"
-                style={[
-                  a.rounded_md,
-                  a.px_md,
-                  a.mr_xl,
-                  {
-                    backgroundColor: t.palette.contrast_25,
-                    height: 150,
-                    width: 170,
-                  },
-                ]}
-                activeOpacity={1}
-                onPress={() => {}}>
-                <View
-                  style={[
-                    a.flex_col,
-                    a.justify_between,
-                    a.flex_1,
-                    a.align_start,
-                  ]}>
-                  <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                    <Text style={[a.text_3xl]}>🇳🇬</Text>
-                    <ButtonText style={[a.font_bold, a.text_md]}>
-                      <Trans>GHS</Trans>
-                    </ButtonText>
-                  </View>
-                  <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                    <Text style={[a.text_xl, a.font_heavy]}>
-                      {showBalance ? '0.00' : '****'}
-                    </Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-              <TouchableOpacity
-                accessibilityRole="button"
-                style={[
-                  a.rounded_md,
-                  a.px_md,
-                  {
-                    backgroundColor: t.palette.contrast_25,
-                    height: 150,
-                    width: 170,
-                  },
-                ]}
-                activeOpacity={1}
-                onPress={() => {}}>
-                <View
-                  style={[
-                    a.flex_col,
-                    a.justify_between,
-                    a.flex_1,
-                    a.align_start,
-                  ]}>
-                  <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                    <Text style={[a.text_3xl]}>🇬🇭</Text>
-                    <ButtonText style={[a.font_bold, a.text_md]}>
-                      <Trans>GHS</Trans>
-                    </ButtonText>
-                  </View>
-                  <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                    <Text style={[a.text_xl, a.font_heavy]}>
-                      {showBalance ? '0.00' : '****'}
-                    </Text>
-                    {/* <ChevronRightIcon style={[{color: t.palette.contrast_900}]} /> */}
-                  </View>
-                </View>
-              </TouchableOpacity>
+            <View style={[a.gap_sm, a.mt_sm, a.mb_3xl]}>
+              <ToggleButton.Group
+                label={_(msg`Auth mode`)}
+                values={[selectAccountType]}
+                onChange={([value]) => setSelectAccountType(value)}>
+                <ToggleButton.Button
+                  name="TRADING_WALLET"
+                  label={_(msg`TRADING_WALLET`)}>
+                  <ToggleButton.ButtonText>
+                    <Trans>Trading Account</Trans>
+                  </ToggleButton.ButtonText>
+                </ToggleButton.Button>
+                <ToggleButton.Button
+                  name="MAIN_WALLET"
+                  label={_(msg`MAIN_WALLET`)}>
+                  <ToggleButton.ButtonText>
+                    <Trans>Main Account</Trans>
+                  </ToggleButton.ButtonText>
+                </ToggleButton.Button>
+              </ToggleButton.Group>
+            </View>
+
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              refreshControl={refreshControl}>
+              {newBusinessAccountData?.map(
+                ({
+                  accountReference,
+                  _id,
+                  currency,
+                  currentBalance,
+                  flagEmoji,
+                  currencyShortHand,
+                  symbol,
+                  walletType,
+                }: AccountBalanceProps) => {
+                  const accountBalance =
+                    Number(currentBalance?.$numberDecimal) === 0
+                      ? '0.00'
+                      : addCommas(Number(currentBalance?.$numberDecimal))
+                  return (
+                    <TouchableOpacity
+                      key={_id}
+                      accessibilityRole="button"
+                      style={[
+                        a.rounded_md,
+                        a.px_md,
+                        a.mr_xl,
+                        a.pb_xs,
+                        {
+                          backgroundColor: t.palette.contrast_25,
+                          height: 150,
+                          width: 190,
+                        },
+                      ]}
+                      activeOpacity={1}
+                      onPress={() => {
+                        const accounts = newAccountBalanceData.filter(
+                          (item: AccountBalanceProps) =>
+                            item.currency === currency,
+                        )
+                        openBalanceModalBusiness({
+                          accountReference,
+                          _id,
+                          currency,
+                          currentBalance,
+                          flagEmoji,
+                          currencyShortHand,
+                          symbol,
+                          walletType,
+                          accounts,
+                        })
+                      }}>
+                      <View
+                        style={[
+                          a.flex_col,
+                          a.justify_between,
+                          a.flex_1,
+                          a.align_start,
+                        ]}>
+                        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                          {currencyShortHand === 'XOF' ||
+                          currencyShortHand === 'XAF' ? (
+                            <View
+                              style={[
+                                a.rounded_sm,
+                                a.justify_center,
+                                a.align_center,
+                                a.mt_md,
+                                {
+                                  width: 40,
+                                  height: 35,
+                                  backgroundColor: t.palette.positive_700,
+                                },
+                              ]}>
+                              <Image
+                                accessibilityIgnoresInvertColors
+                                source={Assets_Images.xof_img}
+                                style={{
+                                  width: 30,
+                                  height: 30,
+                                }}
+                              />
+                            </View>
+                          ) : (
+                            <Text style={[a.text_4xl]}>{flagEmoji}</Text>
+                          )}
+                          <ButtonText
+                            style={[
+                              a.font_bold,
+                              a.text_lg,
+                              currencyShortHand === 'XOF' ||
+                              currencyShortHand === 'XAF'
+                                ? a.mt_sm
+                                : null,
+                            ]}>
+                            {currency}
+                          </ButtonText>
+                        </View>
+                        <View style={[a.flex_row, a.gap_xs, a.align_center]}>
+                          <Text style={[a.text_xl, a.font_heavy]}>
+                            {showBalance ? accountBalance : '*****'}
+                          </Text>
+                        </View>
+                      </View>
+                    </TouchableOpacity>
+                  )
+                },
+              )}
             </ScrollView>
           </View>
         </View>
-      </View>
+      ) : getUserAccountType?.accountType === 'INDIVIDUAL' ? (
+        <View style={[a.px_lg, a.mb_md]}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            refreshControl={refreshControl}>
+            {newAccountBalanceData?.map(
+              ({
+                accountReference,
+                _id,
+                currency,
+                currentBalance,
+                flagEmoji,
+                currencyShortHand,
+                symbol,
+                walletType,
+              }: AccountBalanceProps) => {
+                const accountBalance =
+                  Number(currentBalance?.$numberDecimal) === 0
+                    ? '0.00'
+                    : addCommas(Number(currentBalance?.$numberDecimal))
+                return (
+                  <TouchableOpacity
+                    key={_id}
+                    accessibilityRole="button"
+                    style={[
+                      a.rounded_md,
+                      a.px_md,
+                      a.mr_xl,
+                      a.pb_xs,
+                      {
+                        backgroundColor: t.palette.contrast_25,
+                        height: 150,
+                        width: 190,
+                      },
+                    ]}
+                    activeOpacity={1}
+                    onPress={() =>
+                      openBalanceModalIndividual({
+                        accountReference,
+                        _id,
+                        currency,
+                        currentBalance,
+                        flagEmoji,
+                        currencyShortHand,
+                        symbol,
+                        walletType,
+                      })
+                    }>
+                    <View
+                      style={[
+                        a.flex_col,
+                        a.justify_between,
+                        a.flex_1,
+                        a.align_start,
+                      ]}>
+                      <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                        {currencyShortHand === 'XOF' ||
+                        currencyShortHand === 'XAF' ? (
+                          <View
+                            style={[
+                              a.rounded_sm,
+                              a.justify_center,
+                              a.align_center,
+                              a.mt_md,
+                              {
+                                width: 40,
+                                height: 35,
+                                backgroundColor: t.palette.positive_700,
+                              },
+                            ]}>
+                            <Image
+                              accessibilityIgnoresInvertColors
+                              source={Assets_Images.xof_img}
+                              style={{
+                                width: 30,
+                                height: 30,
+                              }}
+                            />
+                          </View>
+                        ) : (
+                          <Text style={[a.text_4xl]}>{flagEmoji}</Text>
+                        )}
+                        <ButtonText
+                          style={[
+                            a.font_bold,
+                            a.text_lg,
+                            currencyShortHand === 'XOF' ||
+                            currencyShortHand === 'XAF'
+                              ? a.mt_sm
+                              : null,
+                          ]}>
+                          {currency}
+                        </ButtonText>
+                      </View>
+                      <View style={[a.flex_row, a.gap_xs, a.align_center]}>
+                        <Text style={[a.text_xl, a.font_heavy]}>
+                          {showBalance ? accountBalance : '*****'}
+                        </Text>
+                      </View>
+                    </View>
+                  </TouchableOpacity>
+                )
+              },
+            )}
+          </ScrollView>
+        </View>
+      ) : (
+        // ⚪ Fallback (no account type or unknown)
+        <View>
+          <Text>No account data available.</Text>
+        </View>
+      )}
     </View>
   )
 }
