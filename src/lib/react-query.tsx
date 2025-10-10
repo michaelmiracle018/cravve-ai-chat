@@ -80,6 +80,7 @@ const createQueryClient = () =>
         retry: false,
         staleTime: 1000 * 60 * 60 * 0.5,
         networkMode: 'offlineFirst',
+        gcTime: 1000 * 60 * 60,
       },
     },
   })

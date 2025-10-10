@@ -13,7 +13,15 @@ import {formatDateToShortMonthDay} from '#/utils/formatDateToShortMonthDay'
 export default function RenderTransactionNew(
   props: TransactionsHistoryFlashListProps,
 ) {
-  const {transactionType, createdAt, currency, amount, _id, user} = props
+  const {
+    transactionType,
+    createdAt,
+    currency,
+    amount,
+    _id,
+    user,
+    paymentDetails,
+  } = props
   const navigation = useNavigation<NavigationProp>()
 
   const t = useTheme()
@@ -81,14 +89,20 @@ export default function RenderTransactionNew(
               />
             ) : null}
             <View>
-              <Text
-                style={[
-                  a.text_sm,
-                  a.font_bold,
-                ]}>{`${user?.firstName} ${user?.lastName}`}</Text>
-              <Text style={[a.text_sm]}>
-                {formatDateToShortMonthDay(createdAt)}
-              </Text>
+              {paymentDetails ? (
+                <Text>{paymentDetails?.accountName}</Text>
+              ) : (
+                <Text
+                  style={[
+                    a.text_sm,
+                    a.font_bold,
+                  ]}>{`${user?.firstName} ${user?.lastName}`}</Text>
+              )}
+              <>
+                <Text style={[a.text_sm]}>
+                  {formatDateToShortMonthDay(createdAt)}
+                </Text>
+              </>
             </View>
           </View>
           <View>

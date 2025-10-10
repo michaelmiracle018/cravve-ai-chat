@@ -75,7 +75,6 @@ export default function AccountBalanceCurrencyWalletHeader({
       <View style={[a.px_lg, a.mt_2xl]}>
         <View style={[a.justify_center, a.align_center]}>
           <View style={[a.flex_row, a.align_center, a.gap_lg]}>
-            {/* <Text style={[a.text_5xl]}>{flagEmoji}</Text> */}
             <View style={[a.flex_row, a.align_center, a.gap_sm]}>
               {currencyShortHand === 'XOF' || currencyShortHand === 'XAF' ? (
                 <View
@@ -85,8 +84,8 @@ export default function AccountBalanceCurrencyWalletHeader({
                     a.align_center,
                     a.mt_md,
                     {
-                      width: 40,
-                      height: 35,
+                      width: 45,
+                      height: 40,
                       backgroundColor: t.palette.positive_700,
                     },
                   ]}>
@@ -100,7 +99,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                   />
                 </View>
               ) : (
-                <Text style={[a.text_4xl]}>{flagEmoji}</Text>
+                <Text style={[a.text_4xl, a.rounded_lg]}>{flagEmoji}</Text>
               )}
             </View>
             <View

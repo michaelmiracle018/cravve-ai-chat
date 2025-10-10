@@ -183,7 +183,7 @@ export default function VerifyPin({setSwitchToPin}: Props) {
 
           {(isPending || isLoadingPage) && (
             <View style={[a.justify_center, a.align_center, a.mt_xl]}>
-              <Loader size="xl" />
+              <Loader size="xl" style={[{color: t.palette.primary_600}]} />
             </View>
           )}
         </View>

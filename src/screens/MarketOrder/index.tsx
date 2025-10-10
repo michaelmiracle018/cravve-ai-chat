@@ -1,20 +1,37 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import {useEffect} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
-import {Controller, useForm} from 'react-hook-form'
+import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
+import {Controller, useForm, useWatch} from 'react-hook-form'
+import {roundToUp} from 'round-to'
 
-import {type NavigationProp} from '#/lib/routes/types'
+import useDebounce from '#/lib/hooks/useDebounce'
+import useWait from '#/lib/hooks/useWait'
+import {
+  type CommonNavigatorParams,
+  type NativeStackScreenProps,
+} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
+import NotificationBanner from '#/components/NotificationBanner'
+import {Skeleton} from '#/components/Skeleton'
+import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
 import {Feather, FontAwesome5} from '#/constants/icons'
+import {FETCH_ALL_ORDERS, MARKETORDER} from '#/query-data/querykeys'
+import {getSingleMarketId} from '#/services/currencyPair.services'
+import {calculateOrderAmount, createOrder} from '#/services/order.services'
+import {type MakeOrderProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
-import {formatAmount} from '#/utils/formatAmount'
+import {checkIsNumber} from '#/utils/checkIsNumber'
+import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
 import MarketOrderPaymentInfo from './features/MarketOrderPaymentInfo'
 
 export interface MarketOrderInputPropss {
@@ -24,25 +41,253 @@ export interface MarketOrderInputPropss {
   paymentMethod: any
 }
 
-export default function MarketOrder() {
-  const navigation = useNavigation<NavigationProp>()
+export default function MarketOrder({
+  route,
+}: NativeStackScreenProps<CommonNavigatorParams, 'MarketOrderScreen'>) {
+  const {_id, targetCurrency, tradingCurrency, currencyRateDisplay} =
+    route.params
+  // const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
   const t = useTheme()
+  const waitValue = useWait(300)
+  const queryClient = useQueryClient()
 
   const {
     control,
     handleSubmit,
     watch,
     setValue,
+    setError,
+    clearErrors,
     formState: {errors},
   } = useForm<MarketOrderInputPropss>({
     defaultValues: {
       amount: '',
-      firstCurrency: '',
-      secondCurrency: '',
+      firstCurrency: tradingCurrency,
+      secondCurrency: targetCurrency,
       paymentMethod: '',
     },
   })
+
+  const firstCurrencyName = useWatch({
+    control,
+    name: 'firstCurrency',
+  })
+  const secondCurrencyName = useWatch({
+    control,
+    name: 'secondCurrency',
+  })
+  const amountFigure = useWatch({
+    control,
+    name: 'amount',
+  })
+
+  const debouncedAmount = useDebounce(amountFigure, 500)
+
+  //   ? FETCH SINGLE MARKET AD
+  const {
+    isLoading: isFetchingOrder,
+    data: marketData,
+    refetch: refetchSingleMarket,
+    isRefetching: isRefetchingOrder,
+  } = useQuery({
+    queryKey: [MARKETORDER, _id],
+    queryFn: () => getSingleMarketId(_id),
+    enabled: !!_id && !!waitValue,
+  })
+
+  // ? FUNCTION FOR CALCULATION ORDER
+  const {
+    mutate: calculateOrderValue,
+    isPending: isCalculatingAmount,
+    data: calculatedAmountInfo,
+    reset,
+  } = useMutation({
+    mutationFn: (value: any) => calculateOrderAmount(value),
+    onSuccess: () => {
+      // setCalculatedAmountInfo(response)
+    },
+    onError: () => {},
+  })
+
+  // ==========================CALCULATE LIMIT========================================
+
+  // * Convert to number
+  function convertToNumber(amount: string | number) {
+    return Number(amount)
+  }
+
+  // * Make Calculation here
+  function calculateAmount(amount1: any, amount2: any, amount3: any) {
+    const data =
+      (convertToNumber(amount1) / convertToNumber(amount2)) *
+      convertToNumber(amount3)
+    return Number(roundToUp(data, 2))
+  }
+
+  // * CALCULATE AMOUNT TO DISPLAY LIMITS, MAKE CHECKS AND DISPLAY ERRORS
+  const firstLimit = convertToNumber(
+    marketData?.tradingAmountRange?.min?.$numberDecimal,
+  )
+  const lastLimit = convertToNumber(
+    marketData?.tradingAmountRange?.max?.$numberDecimal,
+  )
+
+  function calculateLimit() {
+    const toastMsg = _(msg`limit is between`)
+
+    const tradingCurrencyAmount = convertToNumber(
+      marketData?.rate?.tradingCurrencyRate?.$numberDecimal,
+    )
+    const targetCurrencyAmount = convertToNumber(
+      marketData?.rate?.targetCurrencyRate?.$numberDecimal,
+    )
+    const amount = Number(debouncedAmount)
+
+    let newFirstLimit: number
+    let newLastLimit: number
+
+    const setLimitError = (min: number, max: number) => {
+      setError('amount', {
+        type: 'manual',
+        message: `${toastMsg} (${min} - ${max}) ${firstCurrencyName}`,
+      })
+      reset()
+    }
+
+    // CASE 1: amountRangeCurrency === firstCurrencyName
+    if (marketData?.amountRangeCurrency === firstCurrencyName) {
+      if (amount >= firstLimit && amount <= lastLimit) {
+        calculateOrderValue({
+          tradeInAmount: amount,
+          tradeInCurrency: firstCurrencyName,
+          currencyPair: _id,
+        })
+      } else {
+        setLimitError(firstLimit, lastLimit)
+      }
+      return
+    }
+
+    // CASE 2: amountRangeCurrency === tradingRateCurrency
+    if (
+      marketData?.amountRangeCurrency ===
+      currencyRateDisplay.tradingRateCurrency
+    ) {
+      newFirstLimit = calculateAmount(
+        firstLimit,
+        tradingCurrencyAmount,
+        targetCurrencyAmount,
+      )
+      newLastLimit = calculateAmount(
+        lastLimit,
+        tradingCurrencyAmount,
+        targetCurrencyAmount,
+      )
+
+      if (amount >= newFirstLimit && amount <= newLastLimit) {
+        calculateOrderValue({
+          tradeInAmount: amount,
+          tradeInCurrency: firstCurrencyName,
+          currencyPair: _id,
+        })
+      } else {
+        setLimitError(newFirstLimit, newLastLimit)
+      }
+      return
+    }
+
+    // CASE 3: amountRangeCurrency === targetRateCurrency
+    if (
+      marketData?.amountRangeCurrency === currencyRateDisplay.targetRateCurrency
+    ) {
+      newFirstLimit = calculateAmount(
+        firstLimit,
+        targetCurrencyAmount,
+        tradingCurrencyAmount,
+      )
+      newLastLimit = calculateAmount(
+        lastLimit,
+        targetCurrencyAmount,
+        tradingCurrencyAmount,
+      )
+
+      if (amount >= newFirstLimit && amount <= newLastLimit) {
+        calculateOrderValue({
+          tradeInAmount: amount,
+          tradeInCurrency: firstCurrencyName,
+          currencyPair: _id,
+        })
+      } else {
+        setLimitError(newFirstLimit, newLastLimit)
+      }
+    }
+  }
+
+  // * FUNCTION TO CURRENCY EXCHANGE
+  function getCalculatedAmount() {
+    const checkNumber = checkIsNumber(debouncedAmount)
+
+    if (checkNumber === 0) {
+      reset()
+      clearErrors('amount')
+      return
+    }
+
+    if (!checkNumber) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Invalid parameter`),
+      })
+      reset()
+      return
+    }
+
+    clearErrors('amount')
+
+    if (debouncedAmount && firstCurrencyName && secondCurrencyName) {
+      calculateLimit()
+    } else if (!debouncedAmount) {
+      reset()
+    }
+  }
+
+  useEffect(() => {
+    getCalculatedAmount()
+  }, [debouncedAmount, firstCurrencyName])
+
+  // =======================CALCULATE LIMT END===========================
+
+  // ? FUNCTION TO MAKE ORDER
+  const {mutate: submitToMakeOrder, isPending: isMakingOrder} = useMutation({
+    mutationFn: (value: MakeOrderProps) => createOrder(value),
+    onSuccess: async (response: any) => {
+      const {result} = response.data
+      console.log(result)
+
+      await queryClient.invalidateQueries({
+        queryKey: [FETCH_ALL_ORDERS],
+      })
+      // navigation.push('SingleOrderHistory', {
+      //   loginUserID: storedData?.userID,
+      //   _id: result?._id,
+      //   routeFrom: 'MarketOrder',
+      // })
+    },
+    onError: () => {},
+  })
+
+  const onSubmit = async (value: MarketOrderInputPropss) => {
+    const validAmount = validateAndFixNumbers(value.amount)
+
+    submitToMakeOrder({
+      tradeInAmount: Number(validAmount),
+      tradeInCurrency: firstCurrencyName,
+      currencyPair: _id,
+    })
+  }
+
+  useRefreshOnFocus(refetchSingleMarket)
 
   const handleSwapCurrency = () => {
     const firstCurrency = watch('firstCurrency')
@@ -52,9 +297,6 @@ export default function MarketOrder() {
     setValue('secondCurrency', firstCurrency, {shouldValidate: true})
   }
 
-  const onSubmit = async (value: MarketOrderInputPropss) => {
-    console.log(value, 'JJJ')
-  }
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <Layout.Header.Outer>
@@ -62,13 +304,13 @@ export default function MarketOrder() {
         <Layout.Header.Content>
           <Layout.Header.TitleText
             style={[a.flex_row, a.justify_between, a.gap_lg]}>
-            NGN{' '}
+            {tradingCurrency}{' '}
             <FontAwesome5
               name="exchange-alt"
               size={17}
               style={[{color: t.palette.contrast_900}]}
             />{' '}
-            GHS
+            {targetCurrency}
           </Layout.Header.TitleText>
         </Layout.Header.Content>
         <Layout.Header.Slot />
@@ -78,235 +320,306 @@ export default function MarketOrder() {
           <View
             style={[
               a.border,
-              a.rounded_xs,
-              a.px_xs,
-              a.py_xl,
+              a.rounded_md,
+              // a.py_xl,
               {
                 borderColor: t.palette.contrast_25,
                 borderWidth: 2,
                 backgroundColor: t.palette.contrast_25,
               },
             ]}>
-            <View>
-              <View style={[a.flex_row, a.gap_sm, a.align_center]}>
-                <View style={[a.flex_row, a.gap_sm]}>
-                  <Text style={[a.text_md, a.font_medium]}>
-                    <Trans>Rate:</Trans>
-                  </Text>
-                  <View style={[a.flex_row, a.gap_sm]}>
-                    <Text style={[a.text_md]}>NGN</Text>
-                    <Text style={[a.text_md]}>{addCommas(1000)}</Text>
-                  </View>
-                  <Text style={[a.font_bold, a.text_md]}>=</Text>
-
-                  <View style={[a.flex_row, a.gap_sm]}>
-                    <Text style={[a.text_md]}>GHS</Text>
-                    <Text style={[a.text_md]}>{addCommas(90000)}</Text>
-                  </View>
-                </View>
-                <Button
-                  style={[{backgroundColor: t.palette.contrast_50}]}
-                  size="small"
-                  color="secondary"
-                  label={_(msg`customer care`)}
-                  shape="square"
-                  onPress={() => navigation.navigate('Examples')}>
-                  <Feather
-                    name="refresh-cw"
-                    size={15}
-                    style={[t.atoms.text_contrast_high]}
+            {marketData?.scheduler?.setAutomatedTrade && (
+              <View style={[a.flex_row, a.justify_between, a.align_center]}>
+                <NotificationBanner
+                  text={_(msg`Automated Trade`)}
+                  bannerContainerStyle={{
+                    borderTopLeftRadius: 12,
+                  }}
+                />
+                <View>
+                  <CountTimer
+                    timeStamp={marketData?.scheduler?.automatedUntil}
+                    timerContainerStyle={{borderTopRightRadius: 12}}
                   />
-                </Button>
-              </View>
-              <View style={[a.mt_xs, a.flex_row]}>
-                <Text style={[a.text_md, a.font_medium]}>
-                  <Trans>Limit:</Trans>
-                </Text>
-                <View style={[a.flex_row, a.gap_xs]}>
-                  <Text style={[a.font_normal, a.text_md]}>
-                    {' '}
-                    {addCommas(1000)} {''} - {addCommas(4000)}{' '}
-                  </Text>
                 </View>
-                <Text>NGN</Text>
               </View>
-            </View>
-            <View
-              style={[
-                a.border_b,
-                a.rounded_xs,
-                a.my_4xl,
-                {borderColor: t.palette.contrast_100, borderWidth: 2},
-              ]}
-            />
-            <View>
-              {/*         FIRST  */}
+            )}
+            <View style={[a.px_xs, a.py_xl]}>
               <View>
-                <TextField.LabelText nativeID="amount">
-                  <Trans>Enter amount</Trans>
-                </TextField.LabelText>
-                <View style={[a.flex_row, a.align_center]}>
-                  <View>
-                    <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
-                  </View>
-                  <View style={[a.flex_1]}>
-                    <TextField.Root>
-                      <Controller
-                        control={control}
-                        name="amount"
-                        rules={{
-                          required: 'Amount is required',
-                        }}
-                        render={({field: {onChange, onBlur, value}}) => (
-                          <>
-                            <TextField.Input
-                              testID="amount"
-                              style={[
-                                a.text_2xl,
-                                a.text_right,
-                                a.px_0,
-                                a.mx_0,
-                                a.font_bold,
-                                {marginRight: -13},
-                              ]}
-                              label="0.00"
-                              autoCapitalize="none"
-                              autoComplete="cc-number"
-                              keyboardType="numeric"
-                              returnKeyType="default"
-                              onBlur={onBlur}
-                              onChangeText={text => {
-                                //   console.log(text, 'amt')
-                                onChange(text.trim())
-                              }}
-                              defaultValue={formatAmount(value)}
-                            />
-                          </>
-                        )}
+                {isFetchingOrder ? (
+                  <Skeleton style={[{width: '70%', height: 20}, a.my_sm]} />
+                ) : (
+                  <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                    <View style={[a.flex_row, a.gap_sm]}>
+                      <Text style={[a.text_md, a.font_medium]}>
+                        <Trans>Rate:</Trans>
+                      </Text>
+                      <View style={[a.flex_row, a.gap_sm]}>
+                        <Text style={[a.text_md]}>
+                          {marketData?.currencyRateDisplay?.tradingRateCurrency}
+                        </Text>
+                        <Text style={[a.text_md]}>
+                          {addCommas(
+                            marketData?.rate?.tradingCurrencyRate
+                              ?.$numberDecimal,
+                          )}
+                        </Text>
+                      </View>
+                      <Text style={[a.font_bold, a.text_md]}>=</Text>
+
+                      <View style={[a.flex_row, a.gap_sm]}>
+                        <Text style={[a.text_md]}>
+                          {marketData?.currencyRateDisplay?.targetRateCurrency}
+                        </Text>
+                        <Text style={[a.text_md]}>
+                          {addCommas(
+                            marketData?.rate?.targetCurrencyRate
+                              ?.$numberDecimal,
+                          )}
+                        </Text>
+                      </View>
+                    </View>
+                    <Button
+                      style={[{backgroundColor: t.palette.contrast_50}]}
+                      size="small"
+                      color="secondary"
+                      label={_(msg`customer care`)}
+                      shape="square"
+                      onPress={() => refetchSingleMarket()}>
+                      <Feather
+                        name="refresh-cw"
+                        size={15}
+                        style={[t.atoms.text_contrast_high]}
                       />
-                    </TextField.Root>
+                    </Button>
                   </View>
-                </View>
-                {errors?.amount?.ref?.name === 'amount' && (
-                  <Text
-                    style={[
-                      a.text_sm,
-                      a.mt_xs,
-                      a.text_right,
-                      {color: t.palette.negative_500},
-                    ]}>
-                    {errors?.amount?.message || 'Validation error'}
-                  </Text>
+                )}
+                {isFetchingOrder ? (
+                  <Skeleton style={{width: '60%', height: 20}} />
+                ) : (
+                  <View style={[a.mt_xs, a.flex_row]}>
+                    <Text style={[a.text_md, a.font_medium]}>
+                      <Trans>Limit:</Trans>
+                    </Text>
+                    <View style={[a.flex_row, a.gap_xs]}>
+                      <Text style={[a.font_normal, a.text_md]}>
+                        {' '}
+                        {addCommas(
+                          marketData?.tradingAmountRange?.min?.$numberDecimal,
+                        )}
+                        {''} -{' '}
+                        {addCommas(
+                          marketData?.tradingAmountRange?.max?.$numberDecimal,
+                        )}{' '}
+                      </Text>
+                    </View>
+                    <Text>{marketData?.amountRangeCurrency}</Text>
+                  </View>
                 )}
               </View>
-            </View>
-            <View
-              style={[a.flex_row, a.align_center, a.my_2xl, {width: '100%'}]}>
-              {/* Left Line */}
               <View
                 style={[
                   a.border_b,
                   a.rounded_xs,
-                  a.flex_1,
+                  a.my_4xl,
                   {borderColor: t.palette.contrast_100, borderWidth: 2},
                 ]}
               />
-
-              {/* Circle with Icon */}
-
-              <Button
-                label={_(msg`market order`)}
-                onPress={handleSwapCurrency}
-                style={[
-                  a.border,
-                  a.rounded_full,
-                  a.justify_center,
-                  a.align_center,
-                  {
-                    width: 42,
-                    height: 42,
-                    borderColor: t.palette.contrast_100,
-                    borderWidth: 2,
-                    transform: [{rotate: '90deg'}],
-                  },
-                ]}>
-                <FontAwesome5
-                  name="exchange-alt"
-                  size={18}
-                  style={[{color: t.palette.contrast_900}]}
-                />
-              </Button>
-
-              {/* Right Line */}
-              <View
-                style={[
-                  a.border_b,
-                  a.rounded_xs,
-                  a.flex_1,
-                  {borderColor: t.palette.contrast_100, borderWidth: 2},
-                ]}
-              />
-            </View>
-
-            <View style={[a.flex_row, a.justify_between, a.align_center]}>
-              <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
               <View>
-                <Text
+                {/*         FIRST  */}
+                <View>
+                  <TextField.LabelText nativeID="amount">
+                    <Trans>Enter amount</Trans>
+                  </TextField.LabelText>
+                  <View style={[a.flex_row, a.align_center]}>
+                    <View>
+                      <Text style={[a.font_bold, a.text_2xl]}>
+                        {firstCurrencyName}
+                      </Text>
+                    </View>
+                    <View style={[a.flex_1]}>
+                      <TextField.Root>
+                        <Controller
+                          control={control}
+                          name="amount"
+                          rules={{
+                            required: 'Amount is required',
+                          }}
+                          render={({field: {onChange, onBlur, value}}) => (
+                            <>
+                              <TextField.Input
+                                testID="amount"
+                                style={[
+                                  a.text_2xl,
+                                  a.text_right,
+                                  // a.px_0,
+                                  // a.py_md,
+                                  a.font_bold,
+                                  {marginRight: -13, minHeight: 50},
+                                ]}
+                                label="0.00"
+                                autoCapitalize="none"
+                                autoComplete="cc-number"
+                                keyboardType="numeric"
+                                returnKeyType="default"
+                                onBlur={onBlur}
+                                onChangeText={text => {
+                                  //   console.log(text, 'amt')
+                                  onChange(text.trim())
+                                }}
+                                value={value}
+                              />
+                            </>
+                          )}
+                        />
+                      </TextField.Root>
+                    </View>
+                  </View>
+                  {errors?.amount?.ref?.name === 'amount' && (
+                    <Text
+                      style={[
+                        a.text_sm,
+                        a.mt_xs,
+                        a.text_right,
+                        {color: t.palette.negative_500},
+                      ]}>
+                      {errors?.amount?.message}
+                    </Text>
+                  )}
+                </View>
+              </View>
+              <View
+                style={[a.flex_row, a.align_center, a.my_2xl, {width: '100%'}]}>
+                {/* Left Line */}
+                <View
                   style={[
-                    a.text_2xl,
-                    a.text_right,
-                    a.px_0,
-                    a.mr_0,
-                    a.font_bold,
+                    a.border_b,
+                    a.rounded_xs,
+                    a.flex_1,
+                    {borderColor: t.palette.contrast_100, borderWidth: 2},
+                  ]}
+                />
+
+                {/* Circle with Icon */}
+
+                <Button
+                  label={_(msg`market order`)}
+                  onPress={handleSwapCurrency}
+                  disabled={isCalculatingAmount || isFetchingOrder}
+                  style={[
+                    a.border,
+                    a.rounded_full,
+                    a.justify_center,
+                    a.align_center,
+                    {
+                      width: 42,
+                      height: 42,
+                      borderColor: t.palette.contrast_100,
+                      borderWidth: 2,
+                      transform: [{rotate: '90deg'}],
+                    },
                   ]}>
-                  0.00
+                  {isCalculatingAmount || isFetchingOrder ? (
+                    <Loader
+                      size="2xl"
+                      style={[{color: t.palette.primary_600}]}
+                    />
+                  ) : (
+                    <FontAwesome5
+                      name="exchange-alt"
+                      size={18}
+                      style={[{color: t.palette.contrast_900}]}
+                    />
+                  )}
+                </Button>
+
+                {/* Right Line */}
+                <View
+                  style={[
+                    a.border_b,
+                    a.rounded_xs,
+                    a.flex_1,
+                    {borderColor: t.palette.contrast_100, borderWidth: 2},
+                  ]}
+                />
+              </View>
+
+              <View style={[a.flex_row, a.justify_between, a.align_center]}>
+                <Text style={[a.font_bold, a.text_2xl]}>
+                  {secondCurrencyName}
                 </Text>
+                <View>
+                  {isCalculatingAmount || !calculatedAmountInfo ? (
+                    <Text
+                      style={[
+                        a.text_2xl,
+                        a.text_right,
+                        a.px_0,
+                        a.mr_0,
+                        a.font_bold,
+                      ]}>
+                      0.00
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        a.text_2xl,
+                        a.text_right,
+                        a.px_0,
+                        a.mr_0,
+                        a.font_bold,
+                      ]}>
+                      {addCommas(calculatedAmountInfo?.convertedAmount)}
+                    </Text>
+                  )}
+                </View>
+              </View>
+              <View>
+                <View
+                  style={[
+                    a.border_b,
+                    a.rounded_xs,
+                    a.flex_1,
+                    a.mt_4xl,
+                    {borderColor: t.palette.contrast_100, borderWidth: 2},
+                  ]}
+                />
+              </View>
+
+              <View>
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`You'll Pay`)}
+                  amount={calculatedAmountInfo?.amountToBePaidByCustomer}
+                  currency={calculatedAmountInfo?.customerCurrency}
+                />
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`Amount We'll Send`)}
+                  amount={calculatedAmountInfo?.customerAmountToTransact}
+                  currency={calculatedAmountInfo?.customerCurrency}
+                />
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`Service Charge`)}
+                  amount={calculatedAmountInfo?.customerServiceCharge}
+                  currency={calculatedAmountInfo?.customerCurrency}
+                />
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`You'll Receive`)}
+                  amount={calculatedAmountInfo?.traderAmountToTransact}
+                  currency={calculatedAmountInfo?.traderCurrency}
+                />
               </View>
             </View>
-            <View>
-              <View
-                style={[
-                  a.border_b,
-                  a.rounded_xs,
-                  a.flex_1,
-                  a.mt_4xl,
-                  {borderColor: t.palette.contrast_100, borderWidth: 2},
-                ]}
-              />
-            </View>
-
-            <View>
-              <MarketOrderPaymentInfo
-                calculatedAmountInfo={true}
-                isLoading={false}
-                title={_(msg`You'll Pay`)}
-                amount={1000}
-                currency={'GHS'}
-              />
-              <MarketOrderPaymentInfo
-                calculatedAmountInfo={true}
-                isLoading={true}
-                title={_(msg`Amount We'll Send`)}
-                amount={1000}
-                currency={'GHS'}
-              />
-              <MarketOrderPaymentInfo
-                calculatedAmountInfo={true}
-                isLoading={true}
-                title={_(msg`Service Charge`)}
-                amount={1000}
-                currency={'GHS'}
-              />
-              <MarketOrderPaymentInfo
-                calculatedAmountInfo={true}
-                isLoading={false}
-                title={_(msg`You'll Receive`)}
-                amount={1000}
-                currency={'NGN'}
-              />
-            </View>
           </View>
-          {false && (
+
+          {marketData?.scheduler?.setAutomatedTrade && (
             <View style={[a.mt_lg]}>
               <View
                 style={[
@@ -358,24 +671,22 @@ export default function MarketOrder() {
             label="Login"
             color="primary"
             size="large"
-            disabled={false}
+            disabled={
+              isMakingOrder ||
+              isFetchingOrder ||
+              isCalculatingAmount ||
+              isRefetchingOrder
+            }
             onPress={handleSubmit(onSubmit)}>
-            <ButtonText>
-              <Trans>Convert</Trans> {'GHS'} to {'NGN'}
-            </ButtonText>
-            {false && <ButtonIcon icon={Loader} />}
+            {isMakingOrder || isFetchingOrder || isCalculatingAmount ? (
+              <ButtonIcon icon={Loader} />
+            ) : (
+              <ButtonText>
+                <Trans>Convert</Trans> {tradingCurrency} <Trans> to</Trans>{' '}
+                {targetCurrency}
+              </ButtonText>
+            )}
           </Button>
-
-          {/* <View style={[a.mt_5xl, a.px_md]}>
-            <Button
-              style={[{backgroundColor: t.palette.primary_600}]}
-              label="Login"
-              color="primary"
-              size="large"
-              onPress={() => navigation.navigate('Examples')}>
-              <ButtonText>Examples</ButtonText>
-            </Button>
-          </View> */}
         </View>
       </Layout.Content>
     </Layout.Screen>

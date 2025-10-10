@@ -151,7 +151,7 @@ export interface MakePaymentXOFInfoProps {
 }
 
 export interface MarketGetAllCurrencypairProps {
-  tradingType: string
+  tradingType?: string
   tradingCurrency: string | undefined
   targetCurrency: string | undefined
   pageParam: number
@@ -387,6 +387,10 @@ export interface TransactionsHistoryFlashListProps {
   user: {
     firstName: string
     lastName: string
+  }
+  paymentDetails: {
+    accountName: string
+    bankName: string
   }
 }
 

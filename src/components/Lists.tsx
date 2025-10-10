@@ -47,7 +47,7 @@ export function ListFooter({
         flatten(style),
       ]}>
       {isFetchingNextPage ? (
-        <Loader size="xl" />
+        <Loader size="xl" style={[{color: t.palette.primary_600}]} />
       ) : error ? (
         <ListFooterMaybeError error={error} onRetry={onRetry} />
       ) : !hasNextPage && showEndMessage ? (

@@ -30,7 +30,7 @@ export default function MarketTabs() {
         <Button
           style={[{backgroundColor: t.palette.primary_600}, a.rounded_full]}
           size="large"
-          color="secondary"
+          color="primary"
           label={_(msg`Sign Up`)}
           shape="square"
           onPress={handleMarketSwapCurrency}>

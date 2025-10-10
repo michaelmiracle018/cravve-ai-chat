@@ -79,7 +79,7 @@ export default function SingleTransaction({
         refreshControl={refreshControl}>
         {isLoadingSingleTransaction ? (
           <View style={[a.flex_1, a.justify_center, a.align_center, a.mt_5xl]}>
-            <Loader size="2xl" />
+            <Loader size="2xl" style={[{color: t.palette.primary_600}]} />
           </View>
         ) : !data ? (
           <View style={[a.justify_center, a.align_center]}>

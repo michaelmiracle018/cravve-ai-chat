@@ -1,25 +1,29 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo} from 'react'
-import {View} from 'react-native'
+import {useCallback, useMemo, useRef, useState} from 'react'
+import {Dimensions, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {HITSLOP_20, HITSLOP_30} from '#/lib/constants'
+import {HITSLOP_30} from '#/lib/constants'
+import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
-import ScrollableList from '#/view/com/util/ScrollableList'
+import {isIOS, isNative} from '#/platform/detection'
+import {useSetMinimalShellMode} from '#/state/shell'
+import {List, type ListMethods} from '#/view/com/util/List'
+import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import TransactionTypeDialog from '#/components/dialogs/TransactionTypeDialog'
+import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
 import {Text} from '#/components/Typography'
-import {Entypo} from '#/constants/icons'
 import {FETCH_ALL_TRANSACTION_HISTORY} from '#/query-data/querykeys'
 import {getAllTransactionHistory} from '#/services/transaction.history.services'
 import {type TransactionsHistoryFlashListProps} from '#/types'
@@ -33,9 +37,25 @@ export default function TransactionHistory() {
 
   const t = useTheme()
   const {_} = useLingui()
-  const {selectTransactionType, filterTransactionsHistory} =
-    useTransactionsHistorySelector()
-  const transactionType = selectTransactionType?.title
+  const {filterTransactionsHistory} = useTransactionsHistorySelector()
+
+  const setMinimalShellMode = useSetMinimalShellMode()
+
+  const scrollElRef = useRef<ListMethods>(null)
+  const headerOffset = useHeaderOffset()
+  const [isScrolledDown, setIsScrolledDown] = useState(false)
+  const initialNumToRender = useInitialNumToRender()
+  const scrollToTop = useCallback(() => {
+    scrollElRef.current?.scrollToOffset({
+      animated: isNative,
+      offset: -headerOffset,
+    })
+    setMinimalShellMode(false)
+  }, [headerOffset, setMinimalShellMode])
+
+  const onPressLoadLatest = useCallback(() => {
+    scrollToTop()
+  }, [scrollToTop])
 
   const {
     data,
@@ -47,16 +67,13 @@ export default function TransactionHistory() {
     isRefetching,
     refetch,
   } = useInfiniteQuery({
-    queryKey: [
-      FETCH_ALL_TRANSACTION_HISTORY,
-      {filterTransactionsHistory, transactionType},
-    ],
+    queryKey: [FETCH_ALL_TRANSACTION_HISTORY, {filterTransactionsHistory}],
     refetchOnMount: true,
     queryFn: ({pageParam = 1}) =>
       getAllTransactionHistory({
         status: filterTransactionsHistory,
         limit: 15,
-        transactionType,
+        transactionType: '',
         pageParam,
       }),
 
@@ -161,36 +178,14 @@ export default function TransactionHistory() {
               </Text>
             </View>
           </View>
-          <Button
-            style={[
-              a.justify_center,
-              a.align_center,
-              a.rounded_full,
-              {
-                backgroundColor: t.palette.contrast_25,
-                width: 42,
-                height: 42,
-              },
-            ]}
-            label={_(msg`wallet`)}
-            hitSlop={HITSLOP_20}
-            color="secondary"
-            size="small"
-            onPress={() => transactionTypeDialogControl.open()}>
-            <Entypo
-              name="dots-three-vertical"
-              size={18}
-              style={[{color: t.palette.contrast_900}]}
-            />
-          </Button>
         </View>
         <View>
           <TransactionHistoryTab />
         </View>
         <View style={[a.flex_1]}>
-          <ScrollableList
-            estimatedItemSize={500}
-            key={transactionType}
+          <List
+            ref={scrollElRef}
+            key={filterTransactionsHistory}
             keyboardShouldPersistTaps="handled"
             testID={true ? `${'transaction'}-flatlist` : undefined}
             data={transactionHistoryData}
@@ -209,19 +204,30 @@ export default function TransactionHistory() {
             refreshing={isRefetching}
             onRefresh={onRefresh}
             showsVerticalScrollIndicator={false}
-            // contentContainerStyle={[
-            //   {
-            //     // paddingBottom: 190,
-            //     // minHeight: Dimensions.get('window').height * 2,
-            //   },
-            // ]}
+            contentContainerStyle={[
+              {
+                // paddingBottom: 190,
+                minHeight: Dimensions.get('window').height * 1,
+              },
+            ]}
             onEndReached={LoadMoreTransaction}
             onEndReachedThreshold={0.2}
             removeClippedSubviews={true}
             scrollEnabled={!isFetchingNextPage}
-            scrollEventThrottle={16}
-            decelerationRate={0.97}
+            onScrolledDownChange={setIsScrolledDown}
+            initialNumToRender={initialNumToRender}
+            windowSize={9}
+            maxToRenderPerBatch={isIOS ? 5 : 1}
+            updateCellsBatchingPeriod={40}
           />
+          {isScrolledDown && (
+            <LoadLatestBtn
+              onPress={onPressLoadLatest}
+              label={_(msg`Load new posts`)}
+              showIndicator={true}
+              additionalBottomInset={150}
+            />
+          )}
         </View>
       </Layout.Screen>
       <TransactionTypeDialog dialogControl={transactionTypeDialogControl} />

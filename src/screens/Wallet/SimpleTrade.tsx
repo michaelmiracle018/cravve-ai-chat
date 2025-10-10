@@ -30,7 +30,7 @@ import {FontAwesome5} from '#/constants/icons'
 import {CALCULATE_ORDER_VALUE, FETCH_ALL_ORDERS} from '#/query-data/querykeys'
 import {calculateOrderAmount, createOrder} from '#/services/order.services'
 import {addCommas} from '#/utils/addCommas'
-import {formatAmount} from '#/utils/formatAmount'
+import {checkIsNumber} from '#/utils/checkIsNumber'
 import countriesJson from '../../../assets/countries/countries.json'
 import MarketOrderPaymentInfo from '../MarketOrder/features/MarketOrderPaymentInfo'
 
@@ -58,11 +58,11 @@ export default function Trade() {
   const {storedData} = useFetchUserFromStorage(ACCOUNT_TYPE)
   const {showPinLock} = usePinLock()
 
-  function removeCommas(value: any): any {
-    const strValue = String(value)
-    const cleanValue = strValue.replace(/,/g, '')
-    return Number(cleanValue)
-  }
+  // function removeCommas(value: any): any {
+  //   const strValue = String(value)
+  //   const cleanValue = strValue.replace(/,/g, '')
+  //   return Number(cleanValue)
+  // }
 
   const {
     control,
@@ -70,8 +70,8 @@ export default function Trade() {
     setValue,
     watch,
     resetField,
-    setError,
     clearErrors,
+    setError,
     formState: {errors},
   } = useForm<MarketOrderInputProps>({
     defaultValues: {
@@ -93,7 +93,7 @@ export default function Trade() {
     control,
     name: 'amount',
   })
-  const debouncedAmount = useDebounce(removeCommas(watchAmount), 1000)
+  const debouncedAmount = useDebounce(watchAmount, 1000)
 
   // ? FUNCTION TO MAKE ORDER
   const {mutate: submitToMakeOrder, isPending: isMakingOrder} = useMutation({
@@ -104,7 +104,6 @@ export default function Trade() {
         queryKey: [FETCH_ALL_ORDERS],
       })
       resetField('amount')
-      resetField('paymentMethod')
       toast.show(_(msg`Order created successfully`), {type: 'success'})
       navigation.push('SingleOrdersScreen', {
         loginUserID: storedData?.userID,
@@ -132,7 +131,6 @@ export default function Trade() {
     },
     onError: () => {},
   })
-  console.log(calculatedAmountInfo, 'kkk')
 
   async function verifyUser() {
     const pin = await showPinLock()
@@ -167,6 +165,24 @@ export default function Trade() {
     verifyUser()
   }
   function calculateQuickTradeAmount() {
+    console.log(debouncedAmount)
+    const checkNumber = checkIsNumber(debouncedAmount)
+
+    if (checkNumber === 0) {
+      resetCalculateOrderValue()
+      clearErrors('amount')
+      return
+    }
+
+    if (!checkNumber) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Invalid parameter`),
+      })
+      resetCalculateOrderValue()
+      return
+    }
+
     if (debouncedAmount) {
       clearErrors('amount')
       if (
@@ -186,7 +202,6 @@ export default function Trade() {
 
   useEffect(() => {
     calculateQuickTradeAmount()
-    resetField('paymentMethod')
   }, [debouncedAmount, watchFirstCurrency?.value, watchSecondCurrency?.value])
 
   useMemo(() => {
@@ -469,10 +484,14 @@ export default function Trade() {
                                     style={[
                                       a.text_2xl,
                                       a.text_right,
-                                      a.px_0,
-                                      a.mx_0,
+                                      // a.px_0,
+                                      // a.py_md,
                                       a.font_bold,
-                                      {marginRight: -12},
+                                      {
+                                        marginRight: -13,
+                                        zIndex: 99,
+                                        minHeight: 50,
+                                      },
                                     ]}
                                     label="0.00"
                                     placeholder="0.00"
@@ -484,7 +503,7 @@ export default function Trade() {
                                     onChangeText={text => {
                                       onChange(text.trim())
                                     }}
-                                    value={formatAmount(value)}
+                                    value={value}
                                   />
                                 </>
                               )}
@@ -493,8 +512,6 @@ export default function Trade() {
                         </View>
                       </View>
                     </View>
-                    {/* <InputErrorMessage errors={errors} name="amount" /> */}
-
                     {errors?.amount?.ref?.name === 'amount' && (
                       <Text
                         style={[
@@ -545,7 +562,10 @@ export default function Trade() {
                       },
                     ]}>
                     {isCalculatingAmount ? (
-                      <Loader size="xl" />
+                      <Loader
+                        size="xl"
+                        style={[{color: t.palette.primary_600}]}
+                      />
                     ) : (
                       <FontAwesome5
                         name="exchange-alt"

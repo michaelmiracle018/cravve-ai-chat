@@ -71,7 +71,7 @@ export default function ResendCodeTimer({
             <Trans>Didn't receive a code?</Trans>
           </Text>
           {isPending ? (
-            <Loader />
+            <Loader style={[{color: t.palette.primary_600}]} />
           ) : (
             <Button
               size="small"

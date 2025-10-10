@@ -3,14 +3,13 @@ import {type MarketGetAllCurrencypairProps} from '#/types'
 
 // * FETCH ALL CURRENCY PAIR MARKET
 export async function serviceGetAllCurrencyPairMarket({
-  tradingType,
   targetCurrency,
   tradingCurrency,
   pageParam,
 }: MarketGetAllCurrencypairProps) {
   try {
     const res = await axiosInstance.get(
-      `/currency-pairs/all/markets?tradingType=${tradingType}&tradingCurrency=${tradingCurrency}&targetCurrency=${targetCurrency}&page=${pageParam}&limit=${15}`,
+      `/currency-pairs/all/markets?tradingCurrency=${tradingCurrency}&targetCurrency=${targetCurrency}&page=${pageParam}&limit=${15}`,
     )
     const {
       result: {data, nextPage},
@@ -136,8 +135,8 @@ export async function getSingleMarketId(id: string) {
   try {
     const response = await axiosInstance.get(`/currency-pairs/${id}`)
     const {result} = response.data
-
-    return result
+    if (result) return result
+    return null
   } catch (error) {
     throw error
   }

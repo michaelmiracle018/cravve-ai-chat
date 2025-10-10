@@ -13,7 +13,8 @@ export async function calculateOrderAmount(data: any) {
       data,
     )
     const {result} = response.data
-    return result
+    if (result) return result
+    return null
   } catch (error) {
     throw error
   }

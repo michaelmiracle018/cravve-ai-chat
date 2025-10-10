@@ -1,6 +1,6 @@
 import {Modal, StyleSheet, View} from 'react-native'
 
-import {atoms as a} from '#/alf'
+import {atoms as a, useTheme} from '#/alf'
 import {Loader} from '../Loader'
 import {Text} from '../Typography'
 import {type LoadingModalProps} from './props'
@@ -12,6 +12,7 @@ export default function LoadingModal({
   modalStyle,
   textStyle,
 }: LoadingModalProps) {
+  const t = useTheme()
   return (
     <Modal
       animationType="fade"
@@ -28,7 +29,7 @@ export default function LoadingModal({
             a.justify_center,
             a.align_center,
           ]}>
-          <Loader size="2xl" />
+          <Loader size="2xl" style={[{color: t.palette.primary_600}]} />
           <Text style={[a.text_md, darkMode && {color: 'white'}, textStyle]}>
             {title}
           </Text>

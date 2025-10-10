@@ -195,7 +195,7 @@ export function createInput(Component: typeof TextInput) {
         // paddingVertical doesn't work w/multiline - esb
         lineHeight: a.text_md.fontSize * 1.1875,
         textAlignVertical: rest.multiline ? 'top' : undefined,
-        minHeight: rest.multiline ? 80 : undefined,
+        minHeight: rest.multiline ? 80 : 40,
         minWidth: 0,
         paddingVertical: 14,
       },

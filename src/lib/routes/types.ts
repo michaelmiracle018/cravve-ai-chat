@@ -22,7 +22,16 @@ export type CommonNavigatorParams = {
     password?: string
   }
   CreatePaymentType: {currencyName: string; routeFrom: string}
-  MarketOrderScreen: undefined
+  MarketOrderScreen: {
+    _id: string
+    // tradeType: string
+    targetCurrency?: string
+    tradingCurrency?: string
+    currencyRateDisplay: {
+      targetRateCurrency: string
+      tradingRateCurrency: string
+    }
+  }
   profileScreen: undefined
   ChangePasswordScreen: undefined
   AppearanceScreen: undefined

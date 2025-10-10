@@ -37,7 +37,7 @@ function RenderFooter({
 
   return isLoadingPage || isFetchingNextPageInfo ? (
     <View style={[a.pt_xl, a.justify_center, a.align_center]}>
-      <Loader size="2xl" />
+      <Loader size="2xl" style={[{color: t.palette.primary_600}]} />
       <View style={{height: offset}} />
     </View>
   ) : !hasNextPageInfo && itemLenght ? (

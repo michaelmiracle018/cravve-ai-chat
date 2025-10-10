@@ -1,14 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo} from 'react'
+import {useCallback, useMemo, useRef, useState} from 'react'
 import {Dimensions, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
+import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
-import ScrollableList from '#/view/com/util/ScrollableList'
+import {isIOS, isNative} from '#/platform/detection'
+import {useSetMinimalShellMode} from '#/state/shell'
+import {List, type ListMethods} from '#/view/com/util/List'
+import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
+import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
@@ -43,6 +48,24 @@ export default function AccountBalanceCurrency({
   const t = useTheme()
   const {_} = useLingui()
 
+  const setMinimalShellMode = useSetMinimalShellMode()
+
+  const scrollElRef = useRef<ListMethods>(null)
+  const headerOffset = useHeaderOffset()
+  const [isScrolledDown, setIsScrolledDown] = useState(false)
+  const initialNumToRender = useInitialNumToRender()
+  const scrollToTop = useCallback(() => {
+    scrollElRef.current?.scrollToOffset({
+      animated: isNative,
+      offset: -headerOffset,
+    })
+    setMinimalShellMode(false)
+  }, [headerOffset, setMinimalShellMode])
+
+  const onPressLoadLatest = useCallback(() => {
+    scrollToTop()
+  }, [scrollToTop])
+
   const {data, isLoading, refetch} = useInfiniteQuery({
     queryKey: [FETCH_ALL_TRANSACTION_HISTORY_SPECIFIC_CURRENCY, currency],
     refetchOnMount: true,
@@ -62,8 +85,6 @@ export default function AccountBalanceCurrency({
     },
     enabled: !!currency,
   })
-
-  console.log(data, 'DATA')
 
   const allowedTypes = new Set([
     'CREDIT',
@@ -105,10 +126,10 @@ export default function AccountBalanceCurrency({
       </Layout.Header.Outer>
 
       <View style={[a.flex_1]}>
-        <ScrollableList
+        <List
+          ref={scrollElRef}
           keyboardShouldPersistTaps="handled"
           testID={true ? `${'accountWallet'}-flatlist` : undefined}
-          estimatedItemSize={500}
           key={'accountWallet-flatlist'}
           data={transactionHistoryData}
           keyExtractor={item =>
@@ -167,7 +188,7 @@ export default function AccountBalanceCurrency({
                         </View>
                       </View>
                       <View>
-                        <Skeleton style={{width: 100, height: 25}} />
+                        <Skeleton style={{width: 100, height: 20}} />
                       </View>
                     </View>
                   ))}
@@ -181,7 +202,21 @@ export default function AccountBalanceCurrency({
             minHeight: Dimensions.get('window').height * 1,
           }}
           removeClippedSubviews={true}
+          //  scrollEnabled={!transactionHistoryData?.length}
+          onScrolledDownChange={setIsScrolledDown}
+          initialNumToRender={initialNumToRender}
+          windowSize={9}
+          maxToRenderPerBatch={isIOS ? 5 : 1}
+          updateCellsBatchingPeriod={40}
         />
+        {isScrolledDown && (
+          <LoadLatestBtn
+            onPress={onPressLoadLatest}
+            label={_(msg`Load new posts`)}
+            showIndicator={true}
+            additionalBottomInset={150}
+          />
+        )}
       </View>
     </Layout.Screen>
   )

@@ -29,13 +29,6 @@ export default function MoreWrap() {
       route: 'Market',
     },
     {
-      id: 888,
-      title: _(msg`Create a receipient account`),
-      img: Assets_Images.processing,
-      route: 'CreatBeneficiaryAccountScreen',
-      isWhite: true,
-    },
-    {
       id: 788800,
       title: _(msg`Generate a payment link`),
       img: Assets_Images.card_link,

@@ -781,7 +781,10 @@ export default function CreateQuote() {
                           </Text>
                           <View style={[a.mt_2xl]}>
                             {isFetchingPayment ? (
-                              <Loader size="xl" />
+                              <Loader
+                                size="xl"
+                                style={[{color: t.palette.primary_600}]}
+                              />
                             ) : (
                               <Button
                                 style={[

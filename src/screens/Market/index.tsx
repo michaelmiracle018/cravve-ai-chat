@@ -1,7 +1,10 @@
-import {useCallback, useRef, useState} from 'react'
-import {Dimensions, StyleSheet, View} from 'react-native'
+/* eslint-disable react-hooks/exhaustive-deps */
+
+import {useCallback, useMemo, useRef, useState} from 'react'
+import {Dimensions, View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useInfiniteQuery} from '@tanstack/react-query'
 
 // import {useNavigation} from '@react-navigation/native'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
@@ -12,36 +15,26 @@ import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {useTheme} from '#/alf'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
+import NoItemFound from '#/components/NoItemFound'
 import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import RenderFooter from '#/components/RenderFooter'
+import {FETCHALLMARKETS} from '#/query-data/querykeys'
+import {serviceGetAllCurrencyPairMarket} from '#/services/currencyPair.services'
+import {type MarketGetAllCurrencypairInfoProps} from '#/types'
+import {useMarketSelector} from './context/marketContext'
 import MarketTabs from './features/MarketTabs'
 import RenderMarketTrades from './features/RenderMarketTrades'
 
 export default function MarketScreen() {
   // const navigation = useNavigation<NavigationProp>()
 
-  // const {state: policyUpdateState} = usePolicyUpdateContext()
-  // const pagerRef = useRef<PagerRef>(null)
-  // const onPageScrollStateChanged = useCallback(
-  //   (state: 'idle' | 'dragging' | 'settling') => {
-  //     'worklet'
-  //     if (state === 'dragging') {
-  //       setMinimalShellMode(false)
-  //     }
-  //   },
-  //   [setMinimalShellMode],
-  // )
   const t = useTheme()
   const {_} = useLingui()
   const setMinimalShellMode = useSetMinimalShellMode()
-  // const [initialHeaderHeight] = React.useState(10)
 
   const scrollElRef = useRef<ListMethods>(null)
-  const data = Array.from({length: 20}, (_, i) => ({
-    id: i.toString(),
-    title: `Item ${i + 1}`,
-  }))
   const headerOffset = useHeaderOffset()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
   const initialNumToRender = useInitialNumToRender()
@@ -56,9 +49,84 @@ export default function MarketScreen() {
     scrollToTop()
   }, [scrollToTop])
 
+  const {marketTargetCurrency, marketTradingCurrency} = useMarketSelector()
+  const tradingCurrency = marketTradingCurrency?.value
+  const targetCurrency = marketTargetCurrency?.value
+  // const openLink = useOpenLink()
+
+  const {
+    data,
+    fetchNextPage,
+    isLoading,
+    hasNextPage,
+    isFetchingNextPage,
+    isError,
+    isRefetching,
+    refetch,
+  } = useInfiniteQuery({
+    queryKey: [FETCHALLMARKETS, {tradingCurrency, targetCurrency}],
+    queryFn: ({pageParam = 1}) =>
+      serviceGetAllCurrencyPairMarket({
+        tradingCurrency,
+        targetCurrency,
+        pageParam,
+      }),
+    initialPageParam: 1,
+    getNextPageParam: lastPage => {
+      if (lastPage?.nextPage !== null) return lastPage?.nextPage
+      return null
+    },
+    enabled: !!tradingCurrency && !!targetCurrency,
+  })
+
+  // ? ASSIGN MARKET TO DISPLAY
+  const marketData = useMemo(() => {
+    if (data) {
+      const mergeData = []
+      for (let d of data?.pages) {
+        mergeData.push(...(d?.data || []))
+      }
+      return mergeData
+    }
+  }, [data, targetCurrency, tradingCurrency])
+
+  // ? REFRESH MARKET
+  async function onRefresh() {
+    await refetch()
+  }
+
+  const onEndReached = useCallback(async () => {
+    if (isFetchingNextPage || !hasNextPage || isError) return
+    try {
+      await fetchNextPage()
+    } catch (err) {
+      throw err
+    }
+  }, [
+    targetCurrency,
+    tradingCurrency,
+    isFetchingNextPage,
+    fetchNextPage,
+    isError,
+    hasNextPage,
+  ])
+  const renderMarketItem = useCallback(
+    ({item}: {item: MarketGetAllCurrencypairInfoProps | any}) => {
+      return <RenderMarketTrades {...item} />
+    },
+    [tradingCurrency, targetCurrency],
+  )
+
   const MarketFooter = useCallback(() => {
-    return <RenderFooter />
-  }, [])
+    return (
+      <RenderFooter
+        isLoadingPage={isLoading}
+        isFetchingNextPageInfo={isFetchingNextPage}
+        hasNextPageInfo={hasNextPage}
+        itemLenght={marketData?.length}
+      />
+    )
+  }, [isLoading, isFetchingNextPage, hasNextPage, marketData?.length])
 
   // const MarketTabHeader = useCallback(() => {
   //   return (
@@ -77,26 +145,13 @@ export default function MarketScreen() {
   //   )
   // }, [])
 
+  useRefreshOnFocus(refetch)
+
   return (
     <>
       <Layout.Screen testID="Markets" style={[t.atoms.bg]}>
-        <View testID={'kk'}>
+        <View>
           <View>
-            {/* <View style={[a.mb_md, a.px_lg, a.justify_end, a.align_end]}>
-              <Button
-                style={[{backgroundColor: t.palette.contrast_25}]}
-                size="small"
-                color="secondary"
-                label={_(msg`customer care`)}
-                shape="square"
-                onPress={() => navigation.navigate('OrdersScreen')}>
-                <FontAwesome
-                  name="file-text"
-                  size={19}
-                  style={[t.atoms.text_contrast_high]}
-                />
-              </Button>
-            </View> */}
             <View>
               <MarketTabs />
             </View>
@@ -105,40 +160,35 @@ export default function MarketScreen() {
             keyboardShouldPersistTaps="handled"
             testID={true ? `${'kkk'}-flatlist` : undefined}
             ref={scrollElRef}
-            data={data}
-            keyExtractor={item => item.id}
-            renderItem={() => (
-              <View style={styles.item}>
-                <RenderMarketTrades />
+            data={marketData}
+            keyExtractor={item =>
+              (item as unknown as MarketGetAllCurrencypairInfoProps)._id
+            }
+            renderItem={renderMarketItem}
+            ListEmptyComponent={
+              <View>
+                {((!isLoading && !isFetchingNextPage) ||
+                  marketData?.length === 0) && (
+                  <NoItemFound text={_(msg`No market Found`)} />
+                )}
               </View>
-            )}
-            // ListFooterComponent={
-            //   <View style={[{height: initialHeaderHeight + 200}]} />
-            // }
+            }
             ListFooterComponent={MarketFooter}
-            // ListHeaderComponent={}
-            // refreshing={isPTRing}
-            // onRefresh={onRefresh}
-            // headerOffset={headerOffset}
-            // progressViewOffset={progressViewOffset}
+            refreshing={isRefetching}
+            onRefresh={onRefresh}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
-              paddingBottom: 100,
-              minHeight: Dimensions.get('window').height * 1.5,
+              paddingBottom: 150,
+              minHeight: Dimensions.get('window').height * 1,
             }}
             onScrolledDownChange={setIsScrolledDown}
-            // onEndReached={onEndReached}
+            onEndReached={onEndReached}
             onEndReachedThreshold={2} // number of posts left to trigger load more
             removeClippedSubviews={true}
-            // extraData={extraData}
-            // desktopFixedHeight={
-            //   desktopFixedHeightOffset ? desktopFixedHeightOffset : true
-            // }
             initialNumToRender={initialNumToRender}
             windowSize={9}
             maxToRenderPerBatch={isIOS ? 5 : 1}
             updateCellsBatchingPeriod={40}
-            // onItemSeen={onItemSeen}
           />
           {isScrolledDown && (
             <LoadLatestBtn
@@ -154,11 +204,3 @@ export default function MarketScreen() {
     </>
   )
 }
-
-const styles = StyleSheet.create({
-  item: {
-    padding: 15,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ddd',
-  },
-})

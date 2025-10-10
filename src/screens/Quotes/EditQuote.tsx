@@ -474,7 +474,7 @@ export default function EditQuote({
             </View>
             <View style={[a.justify_center, a.align_center, a.my_md]}>
               {isFetchingPayment || isLoadingNewRate ? (
-                <Loader size="2xl" />
+                <Loader size="2xl" style={[{color: t.palette.primary_600}]} />
               ) : (
                 <FontAwesome5
                   name="exchange-alt"
@@ -755,7 +755,10 @@ export default function EditQuote({
                           </Text>
                           <View style={[a.mt_2xl]}>
                             {isFetchingPayment ? (
-                              <Loader size="xl" />
+                              <Loader
+                                size="xl"
+                                style={[{color: t.palette.primary_600}]}
+                              />
                             ) : (
                               <Button
                                 style={[
