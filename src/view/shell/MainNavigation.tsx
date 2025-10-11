@@ -5,6 +5,7 @@ import CreatBeneficiaryAccount from '#/screens/BeneficiaryAccount/CreatBeneficia
 import Examples from '#/screens/Examples'
 import MarketOrder from '#/screens/MarketOrder'
 import Orders from '#/screens/Orders'
+import SingleOrderHistoryMerchantReleaseFund from '#/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund'
 import OfflinePayment from '#/screens/Orders/OfflinePayment'
 import OfflineUpdateSenderNameOrder from '#/screens/Orders/OfflineUpdateSenderNameOrder'
 import SingleOrders from '#/screens/Orders/SingleOrders'
@@ -296,6 +297,14 @@ export default function MainNavigation() {
         <Stack.Screen
           name="OfflineUpdateSenderNameOrderScreen"
           getComponent={() => OfflineUpdateSenderNameOrder}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="SingleOrderHistoryMerchantReleaseFundScreen"
+          getComponent={() => SingleOrderHistoryMerchantReleaseFund}
           options={{
             headerShown: false,
           }}

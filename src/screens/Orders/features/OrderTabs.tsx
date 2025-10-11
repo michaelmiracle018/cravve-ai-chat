@@ -5,6 +5,7 @@ import {useLingui} from '@lingui/react'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
+import {useAuthStore} from '#/stores/authStore'
 import {
   useOrderHistorySelector,
   useOrderHistorySelectorControl,
@@ -16,8 +17,7 @@ export default function OrderTab() {
   const {setFilterOrderHistory, setSelectedFilter} =
     useOrderHistorySelectorControl()
   const {selectedFilter} = useOrderHistorySelector()
-
-  const storedData = {accountType: 'BUSINESS'}
+  const {getUserAccountType} = useAuthStore()
 
   const filterOrderStatus = [
     {
@@ -72,7 +72,7 @@ export default function OrderTab() {
     /* eslint-disable react-hooks/exhaustive-deps */
   }, [])
   const mapFilterData = useMemo(() => {
-    return storedData?.accountType === 'BUSINESS'
+    return getUserAccountType?.accountType === 'BUSINESS'
       ? filterOrderStatus
       : filterStatusIndividual
     /* eslint-disable react-hooks/exhaustive-deps */

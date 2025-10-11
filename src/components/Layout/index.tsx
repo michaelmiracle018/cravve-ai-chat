@@ -90,6 +90,7 @@ export const Content = memo(
 
     return (
       <Animated.ScrollView
+        showsVerticalScrollIndicator={false}
         ref={ref}
         id="content"
         automaticallyAdjustsScrollIndicatorInsets={false}

@@ -1,7 +1,15 @@
 import {type NavigationState, type PartialState} from '@react-navigation/native'
 import {type NativeStackNavigationProp} from '@react-navigation/native-stack'
+import {
+  type QueryObserverResult,
+  type RefetchOptions,
+} from '@tanstack/react-query'
 
-import {type NumberDecimal, type SchedulerProps} from '#/types'
+import {
+  type NumberDecimal,
+  type Orederprops,
+  type SchedulerProps,
+} from '#/types'
 
 export type {NativeStackScreenProps} from '@react-navigation/native-stack'
 type DeviceInfoProps = {
@@ -133,8 +141,24 @@ export type CommonNavigatorParams = {
     userID: string | undefined
   }
   UpdatePinScreen: undefined
-  OfflinePaymentScreen: undefined
-  OfflineUpdateSenderNameOrderScreen: undefined
+  OfflinePaymentScreen: {
+    refetchSingleOrder: (
+      options?: RefetchOptions | undefined,
+    ) => Promise<QueryObserverResult<any, Error>>
+    id: string
+    singleOrderData: Orederprops
+  }
+  OfflineUpdateSenderNameOrderScreen: {
+    id: string
+    setUpdatedData: (value: Orederprops) => void
+  }
+  SingleOrderHistoryMerchantReleaseFundScreen: {
+    refetchSingleOrder: (
+      options?: RefetchOptions | undefined,
+    ) => Promise<QueryObserverResult<any, Error>>
+    id: string
+    singleOrderData: Orederprops
+  }
   SpecificQuoteScreen: {id: string}
 }
 

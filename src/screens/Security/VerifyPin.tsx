@@ -71,6 +71,7 @@ export default function VerifyPin({setSwitchToPin}: Props) {
   const {mutate, isPending} = useMutation({
     mutationFn: (value: string) => serviceVerifiedPin(value),
     onSuccess: async () => {
+      queryClient.clear()
       setIsLoadingPage(true)
       closeAllModalsActivity()
       notification(Haptics.NotificationFeedbackType.Success)

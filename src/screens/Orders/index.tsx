@@ -1,24 +1,29 @@
-import {useCallback, useRef, useState} from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+import {useCallback, useMemo, useRef, useState} from 'react'
 import {Dimensions, View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useInfiniteQuery} from '@tanstack/react-query'
 
-// import {useNavigation} from '@react-navigation/native'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-// import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {useTheme} from '#/alf'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
+import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
+import {FETCH_ALL_ORDERS} from '#/query-data/querykeys'
+import {getAllOrderHistory} from '#/services/order.services'
+import {type Orederprops} from '#/types'
+import {useOrderHistorySelector} from './context/orderHistoryContext'
 import OrderTab from './features/OrderTabs'
 import RenderOrderLists from './features/RenderOrderLists'
 
 export default function Orders() {
-  // const navigation = useNavigation<NavigationProp>()
   const t = useTheme()
   const {_} = useLingui()
   const [isScrolledDown, setIsScrolledDown] = useState(false)
@@ -39,54 +44,82 @@ export default function Orders() {
     scrollToTop()
   }, [scrollToTop])
 
-  const data = Array.from({length: 100}, (_, i) => ({
-    id: i.toString(),
-    title: `Item ${i + 1}`,
-  }))
+  const {filterOrderHistory: selectedFilter} = useOrderHistorySelector()
 
-  const RenderOrders = useCallback(() => {
-    return <RenderOrderLists />
-  }, [])
+  const {
+    data,
+    fetchNextPage,
+    isLoading,
+    hasNextPage,
+    isFetchingNextPage,
+    isError,
+    isRefetching,
+    refetch,
+  } = useInfiniteQuery({
+    queryKey: [FETCH_ALL_ORDERS, {selectedFilter}],
+    refetchOnMount: true,
+    queryFn: ({pageParam = 1}) =>
+      getAllOrderHistory({
+        status:
+          selectedFilter === 'to_approved'
+            ? 'PENDING'
+            : selectedFilter === 'ALL'
+              ? ''
+              : selectedFilter,
+
+        pageParam,
+      }),
+
+    initialPageParam: 1,
+    getNextPageParam: lastPage => {
+      if (lastPage?.nextPage !== null) return lastPage?.nextPage
+      return null
+    },
+    enabled: !!selectedFilter,
+  })
+
+  const LoadMoreOrders = useCallback(async () => {
+    if (isFetchingNextPage || !hasNextPage || isError) return
+    try {
+      await fetchNextPage()
+    } catch (err) {
+      throw err
+    }
+  }, [selectedFilter, isFetchingNextPage, fetchNextPage, isError, hasNextPage])
+
+  const orderData = useMemo(() => {
+    if (data) {
+      const mergeData = []
+      for (let d of data.pages) {
+        mergeData.push(...(d.data || []))
+      }
+      return mergeData
+    }
+  }, [data, selectedFilter])
+
+  const renderItemList = useCallback(
+    ({item}: {item: Orederprops | any}) => <RenderOrderLists {...item} />,
+    [selectedFilter, orderData],
+  )
+
+  async function onRefresh() {
+    await refetch()
+  }
+  useRefreshOnFocus(refetch)
 
   const MarketFooter = useCallback(() => {
-    return <RenderFooter />
-  }, [])
+    return (
+      <RenderFooter
+        isLoadingPage={isLoading}
+        isFetchingNextPageInfo={isFetchingNextPage}
+        itemLenght={orderData?.length}
+        hasNextPageInfo={hasNextPage}
+      />
+    )
+  }, [isLoading, isFetchingNextPage, hasNextPage, orderData?.length])
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      {/* <View
-        style={[
-          a.px_lg,
-          a.flex_row,
-          a.justify_between,
-          a.align_center,
-          a.pb_lg,
-        ]}>
-        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-          <View style={[a.flex_row, a.align_center]}>
-            <Button
-              label={_(msg`Go back`)}
-              size="small"
-              variant="ghost"
-              color="secondary"
-              shape="square"
-              onPress={() => {
-                navigation.goBack()
-              }}
-              hitSlop={HITSLOP_30}
-              style={[
-                {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-                a.bg_transparent,
-              ]}>
-              <ButtonIcon icon={ArrowLeft_Stroke2_Corner0_Rounded} size="lg" />
-            </Button>
-
-            <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-              <Trans>Orders</Trans>
-            </Text>
-          </View>
-        </View>
-      </View> */}
       <View>
         <OrderTab />
       </View>
@@ -94,37 +127,38 @@ export default function Orders() {
         <View>
           <List
             keyboardShouldPersistTaps="handled"
-            testID={true ? `${'accountWallet'}-flatlist` : undefined}
+            testID={true ? `${'orders'}-flatlist` : undefined}
             ref={scrollElRef}
-            data={data}
-            keyExtractor={item => item.id}
-            renderItem={RenderOrders}
+            data={orderData}
+            keyExtractor={item => (item as unknown as Orederprops)._id}
+            renderItem={renderItemList}
             ListFooterComponent={MarketFooter}
-            // ListHeaderComponent={{}}
-            // refreshing={isPTRing}
-            // onRefresh={onRefresh}
-            // headerOffset={headerOffset}
-            // progressViewOffset={progressViewOffset}
+            refreshing={isRefetching}
+            onRefresh={onRefresh}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={[
               {
-                paddingBottom: 100,
+                paddingBottom: 170,
                 minHeight: Dimensions.get('window').height * 2,
               },
             ]}
+            ListEmptyComponent={
+              <View>
+                {((!isFetchingNextPage && !isLoading) ||
+                  orderData?.length === 0) && (
+                  <NoItemFound text={_(msg`No Order Found`)} />
+                )}
+              </View>
+            }
             onScrolledDownChange={setIsScrolledDown}
-            // onEndReached={onEndReached}
+            onEndReached={LoadMoreOrders}
             onEndReachedThreshold={2} // number of posts left to trigger load more
             removeClippedSubviews={true}
-            // extraData={extraData}
-            // desktopFixedHeight={
-            //   desktopFixedHeightOffset ? desktopFixedHeightOffset : true
-            // }
             initialNumToRender={initialNumToRender}
             windowSize={9}
             maxToRenderPerBatch={isIOS ? 5 : 1}
             updateCellsBatchingPeriod={40}
-            // onItemSeen={onItemSeen}
+            scrollEnabled={!isFetchingNextPage}
           />
           {isScrolledDown && (
             <LoadLatestBtn

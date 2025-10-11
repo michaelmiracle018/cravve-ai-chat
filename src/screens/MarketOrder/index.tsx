@@ -3,6 +3,7 @@ import {useEffect} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 import {roundToUp} from 'round-to'
@@ -12,6 +13,7 @@ import useWait from '#/lib/hooks/useWait'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
+  type NavigationProp,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -28,6 +30,7 @@ import {Feather, FontAwesome5} from '#/constants/icons'
 import {FETCH_ALL_ORDERS, MARKETORDER} from '#/query-data/querykeys'
 import {getSingleMarketId} from '#/services/currencyPair.services'
 import {calculateOrderAmount, createOrder} from '#/services/order.services'
+import {useAuthStore} from '#/stores/authStore'
 import {type MakeOrderProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
 import {checkIsNumber} from '#/utils/checkIsNumber'
@@ -46,11 +49,12 @@ export default function MarketOrder({
 }: NativeStackScreenProps<CommonNavigatorParams, 'MarketOrderScreen'>) {
   const {_id, targetCurrency, tradingCurrency, currencyRateDisplay} =
     route.params
-  // const navigation = useNavigation<NavigationProp>()
+  const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
   const t = useTheme()
   const waitValue = useWait(300)
   const queryClient = useQueryClient()
+  const {getUserAccountType} = useAuthStore()
 
   const {
     control,
@@ -268,11 +272,11 @@ export default function MarketOrder({
       await queryClient.invalidateQueries({
         queryKey: [FETCH_ALL_ORDERS],
       })
-      // navigation.push('SingleOrderHistory', {
-      //   loginUserID: storedData?.userID,
-      //   _id: result?._id,
-      //   routeFrom: 'MarketOrder',
-      // })
+      navigation.push('SingleOrdersScreen', {
+        loginUserID: getUserAccountType?.userID,
+        _id: result?._id,
+        routeFrom: 'MarketOrder',
+      })
     },
     onError: () => {},
   })

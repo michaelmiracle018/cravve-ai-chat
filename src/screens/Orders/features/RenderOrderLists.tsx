@@ -1,7 +1,9 @@
+import {memo} from 'react'
 import {TouchableOpacity, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {roundToUp} from 'round-to'
 
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
@@ -10,72 +12,94 @@ import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/compon
 import {Text} from '#/components/Typography'
 import Colors from '#/constants/Colors'
 import {FontAwesome5} from '#/constants/icons'
+import {useAuthStore} from '#/stores/authStore'
+import {type Orederprops} from '#/types'
+import {addCommas} from '#/utils/addCommas'
 
-type Status = 'PROCESSING' | 'FAILED' | 'SUCCESS'
+type Status =
+  | 'PROCESSING'
+  | 'FAILED'
+  | 'SUCCESS'
+  | 'APPROVED'
+  | 'PENDING'
+  | 'CANCELLED'
 
-export default function RenderOrderLists() {
+function RenderOrderLists(props: Orederprops) {
+  const {
+    _id,
+    amountToBePaidByCustomer,
+    customerCurrency,
+    amountToBePaidByTrader,
+    traderCurrency,
+    createdAt,
+    orderNumber,
+    user,
+    status,
+    currencyPair: {
+      currencyPair: {targetCurrency, tradingCurrency},
+      rate: {targetCurrencyRate, tradingCurrencyRate},
+    },
+  } = props
   const navigation = useNavigation<NavigationProp>()
   const t = useTheme()
   const {_} = useLingui()
 
-  //   const status = 'SUCCESS'
+  const {getUserAccountType} = useAuthStore()
 
-  const status: Status = 'PROCESSING'
+  const statusColors: Record<Status, string> = {
+    PROCESSING: Colors.warning,
+    FAILED: Colors.danger,
+    SUCCESS: Colors.light_green,
+    APPROVED: Colors.primary,
+    PENDING: Colors.light_warning,
+    CANCELLED: Colors.danger,
+  }
+
+  const color = statusColors[status as Status] || null
 
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('SingleOrdersScreen')}
+      onPress={() =>
+        navigation.navigate('SingleOrdersScreen', {
+          loginUserID: getUserAccountType.userID,
+          _id,
+          routeFrom: 'OrderScreen',
+        })
+      }
       accessibilityRole="button"
       style={[a.px_lg, a.mt_md]}
       activeOpacity={1}>
       <View>
         <View style={[a.flex_row, a.justify_between, a.align_center]}>
           <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-            <Text style={[a.text_md, a.font_bold]}>{'NGN'}</Text>
+            <Text style={[a.text_md, a.font_bold]}>{tradingCurrency}</Text>
             <FontAwesome5
               name="exchange-alt"
               size={17}
               style={[{color: t.palette.contrast_900}]}
             />
-            <Text style={[a.text_md, a.font_bold]}>{'GHS'}</Text>
+            <Text style={[a.text_md, a.font_bold]}>{targetCurrency}</Text>
           </View>
           <View style={[a.flex_row, a.align_center]}>
-            <Text
-              style={[
-                a.font_medium,
-                a.text_md,
-                {
-                  color:
-                    status === 'PROCESSING'
-                      ? Colors.warning
-                      : status === 'FAILED'
-                        ? Colors.danger
-                        : status === 'SUCCESS'
-                          ? Colors.light_green
-                          : undefined,
-                },
-              ]}>
+            <Text style={[a.font_bold, a.text_md, color ? {color} : undefined]}>
               {status === 'PROCESSING'
                 ? _(msg`PROCESSING`)
                 : status === 'FAILED'
                   ? _(msg`FAILED`)
                   : status === 'SUCCESS'
                     ? _(msg`SUCCESS`)
-                    : null}
+                    : status === 'PENDING'
+                      ? _(msg`PENDING`)
+                      : status === 'APPROVED'
+                        ? _(msg`APPROVED`)
+                        : _(msg`CANCELLED`)}
             </Text>
 
             <ChevronRightIcon
               size="sm"
               style={[
                 {
-                  color:
-                    status === 'PROCESSING'
-                      ? Colors.warning
-                      : status === 'FAILED'
-                        ? Colors.danger
-                        : status === 'SUCCESS'
-                          ? Colors.light_green
-                          : undefined,
+                  color: color || undefined,
                 },
               ]}
             />
@@ -83,14 +107,37 @@ export default function RenderOrderLists() {
         </View>
         <View style={[a.flex_row, a.justify_between, a.align_center, a.mt_lg]}>
           <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-            <Text style={[a.text_md]}>NGN</Text>
-            <Text style={[a.text_md]}>1000</Text>
+            <Text style={[a.text_md]}>{tradingCurrency}</Text>
+            <Text style={[a.text_md]}>
+              {tradingCurrencyRate?.$numberDecimal}
+            </Text>
             <Text style={[a.text_md]}>=</Text>
-            <Text style={[a.text_md]}>GHS</Text>
-            <Text style={[a.text_md]}>8.5</Text>
+            <Text style={[a.text_md]}>{targetCurrency}</Text>
+            <Text style={[a.text_md]}>
+              {targetCurrencyRate?.$numberDecimal}
+            </Text>
           </View>
           <View>
-            <Text>10 GHS</Text>
+            {user === getUserAccountType?.userID ? (
+              <Text>
+                {addCommas(
+                  roundToUp(
+                    Number(amountToBePaidByCustomer?.$numberDecimal),
+                    2,
+                  ),
+                )}{' '}
+                {''}
+                {customerCurrency}
+              </Text>
+            ) : (
+              <Text>
+                {addCommas(
+                  roundToUp(Number(amountToBePaidByTrader?.$numberDecimal), 2),
+                )}{' '}
+                {''}
+                {traderCurrency}
+              </Text>
+            )}
           </View>
         </View>
 
@@ -98,16 +145,14 @@ export default function RenderOrderLists() {
           <Text style={[a.font_normal, a.text_md]}>
             <Trans>Created At</Trans>
           </Text>
-          <FormattedDate createdAt={null} />
+          <FormattedDate createdAt={createdAt} />
         </View>
 
         <View style={[a.flex_row, a.justify_between, a.align_center, a.mt_lg]}>
           <Text style={[a.font_normal, a.text_md]}>
             <Trans>Order Number</Trans>
           </Text>
-          <Text style={[a.font_normal, a.text_md]}>
-            <Trans>Ord 90838838388</Trans>
-          </Text>
+          <Text style={[a.font_normal, a.text_md]}>{orderNumber}</Text>
         </View>
         <View
           style={[
@@ -122,3 +167,5 @@ export default function RenderOrderLists() {
     </TouchableOpacity>
   )
 }
+
+export default memo(RenderOrderLists)

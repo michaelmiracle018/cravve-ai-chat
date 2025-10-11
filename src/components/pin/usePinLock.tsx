@@ -53,6 +53,7 @@ const PinLockModal = ({
     (val: string) => setKeys(prev => [...prev, val]),
     [],
   )
+
   const handleBackspace = useCallback(
     () => setKeys(prev => prev.slice(0, -1)),
     [],
@@ -162,31 +163,41 @@ const PinLockModal = ({
 /* ================= usePinLock Hook ================= */
 export function usePinLock() {
   const [modalId, setModalId] = useState<string | null>(null)
+  const [isShowing, setIsShowing] = useState(false)
 
   const showPinLock = useCallback((): Promise<string | null> => {
+    // 🛑 Prevent opening multiple modals
+    if (isShowing || modalId) return Promise.resolve(null)
+
+    setIsShowing(true)
+
     return new Promise(resolve => {
       const res = magicModal.show(() => (
         <PinLockModal
           onClose={() => {
             magicModal.hide(res.modalID)
             setModalId(null)
+            setIsShowing(false)
             resolve(null)
           }}
           onVerified={pin => {
             magicModal.hide(res.modalID)
             setModalId(null)
+            setIsShowing(false)
             resolve(pin)
           }}
         />
       ))
+
       setModalId(res.modalID)
     })
-  }, [])
+  }, [isShowing, modalId])
 
   const hidePinLock = useCallback(() => {
     if (modalId) {
       magicModal.hide(modalId)
       setModalId(null)
+      setIsShowing(false)
     }
   }, [modalId])
 

@@ -7,7 +7,6 @@ import {useFocusEffect, useNavigation} from '@react-navigation/native'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 
-import useFetchUserFromStorage from '#/lib/fetchUserFromStorage'
 import useDebounce from '#/lib/hooks/useDebounce'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
@@ -25,10 +24,10 @@ import CountTimer from '#/components/Timer/CountTimer'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
-import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
 import {FontAwesome5} from '#/constants/icons'
 import {CALCULATE_ORDER_VALUE, FETCH_ALL_ORDERS} from '#/query-data/querykeys'
 import {calculateOrderAmount, createOrder} from '#/services/order.services'
+import {useAuthStore} from '#/stores/authStore'
 import {addCommas} from '#/utils/addCommas'
 import {checkIsNumber} from '#/utils/checkIsNumber'
 import countriesJson from '../../../assets/countries/countries.json'
@@ -55,7 +54,7 @@ export default function Trade() {
   const t = useTheme()
   const refModal = useRef<DropdownSelectHandle | null>(null)
   const queryClient = useQueryClient()
-  const {storedData} = useFetchUserFromStorage(ACCOUNT_TYPE)
+  const {getUserAccountType} = useAuthStore()
   const {showPinLock} = usePinLock()
 
   // function removeCommas(value: any): any {
@@ -106,7 +105,7 @@ export default function Trade() {
       resetField('amount')
       toast.show(_(msg`Order created successfully`), {type: 'success'})
       navigation.push('SingleOrdersScreen', {
-        loginUserID: storedData?.userID,
+        loginUserID: getUserAccountType?.userID,
         _id: result?._id,
         routeFrom: 'QuickTrade',
       })
