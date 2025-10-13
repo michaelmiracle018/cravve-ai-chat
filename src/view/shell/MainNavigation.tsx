@@ -40,21 +40,11 @@ const createMyNavigator = createNavigatorFactory(CreateNativeStackNavigator)
 const Stack = createMyNavigator()
 
 export default function MainNavigation() {
-  const getUserAccountType = {accountType: 'Business'}
   return (
     <>
-      <Stack.Navigator
-        initialRouteName={
-          getUserAccountType?.accountType === 'BUSINESS'
-            ? 'MarketScreen'
-            : 'QuickTrade'
-        }>
+      <Stack.Navigator initialRouteName={'HomeScreen'}>
         <Stack.Screen
-          name={
-            getUserAccountType?.accountType === 'BUSINESS'
-              ? 'MarketScreen'
-              : 'QuickTrade'
-          }
+          name={'HomeScreen'}
           getComponent={() => TabsNavigator}
           options={{
             headerShown: false,

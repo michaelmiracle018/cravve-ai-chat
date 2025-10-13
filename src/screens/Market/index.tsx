@@ -6,9 +6,7 @@ import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-// import {useNavigation} from '@react-navigation/native'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-// import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
@@ -18,7 +16,6 @@ import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
-import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import RenderFooter from '#/components/RenderFooter'
 import {FETCHALLMARKETS} from '#/query-data/querykeys'
 import {serviceGetAllCurrencyPairMarket} from '#/services/currencyPair.services'
@@ -28,8 +25,6 @@ import MarketTabs from './features/MarketTabs'
 import RenderMarketTrades from './features/RenderMarketTrades'
 
 export default function MarketScreen() {
-  // const navigation = useNavigation<NavigationProp>()
-
   const t = useTheme()
   const {_} = useLingui()
   const setMinimalShellMode = useSetMinimalShellMode()
@@ -52,7 +47,6 @@ export default function MarketScreen() {
   const {marketTargetCurrency, marketTradingCurrency} = useMarketSelector()
   const tradingCurrency = marketTradingCurrency?.value
   const targetCurrency = marketTargetCurrency?.value
-  // const openLink = useOpenLink()
 
   const {
     data,
@@ -200,7 +194,6 @@ export default function MarketScreen() {
           )}
         </View>
       </Layout.Screen>
-      <PolicyUpdateOverlay />
     </>
   )
 }

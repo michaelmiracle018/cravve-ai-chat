@@ -54,19 +54,31 @@ export default function HomeScreen() {
     checkIfUserHasToken()
   }, [])
 
+  const isLightImage = t?.name === 'light' ? true : false
+
   return (
     <>
       {isLoadingProfileData ? (
         <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
           <View
             style={[a.align_center, a.justify_center, a.flex_1, t.atoms.bg]}>
-            <Image
-              source={Assets_Images.sendAfrika_icon}
-              style={{width: 100, height: 100, zIndex: 99}}
-              accessibilityIgnoresInvertColors
-              accessibilityLabel="SendAfrika Logo"
-              accessibilityHint="Tap to learn more about our company"
-            />
+            {isLightImage ? (
+              <Image
+                source={Assets_Images.sendAfrika_icon}
+                style={{width: 100, height: 100, zIndex: 99}}
+                accessibilityIgnoresInvertColors
+                accessibilityLabel="SendAfrika Logo"
+                accessibilityHint="Tap to learn more about our company"
+              />
+            ) : (
+              <Image
+                source={Assets_Images.sendAfrika_dark_img}
+                style={{width: 100, height: 100, zIndex: 99}}
+                accessibilityIgnoresInvertColors
+                accessibilityLabel="SendAfrika Logo"
+                accessibilityHint="Tap to learn more about our company"
+              />
+            )}
             <Text style={[a.mt_xl]}>
               <Trans>Please wait a moment...</Trans>
             </Text>

@@ -21,40 +21,6 @@ export function Content({state}: {state: PolicyUpdateState}) {
     state.complete()
   }, [state])
 
-  const linkStyle = [a.text_md]
-  const links = {
-    terms: {
-      overridePresentation: false,
-      to: `https://bsky.social/about/support/tos`,
-      label: _(msg`Terms of Service`),
-    },
-    privacy: {
-      overridePresentation: false,
-      to: `https://bsky.social/about/support/privacy-policy`,
-      label: _(msg`Privacy Policy`),
-    },
-    copyright: {
-      overridePresentation: false,
-      to: `https://bsky.social/about/support/copyright`,
-      label: _(msg`Copyright Policy`),
-    },
-    guidelines: {
-      overridePresentation: false,
-      to: `https://bsky.social/about/support/community-guidelines`,
-      label: _(msg`Community Guidelines`),
-    },
-    blog: {
-      overridePresentation: false,
-      to: `https://bsky.social/about/blog/08-14-2025-updated-terms-and-policies`,
-      label: _(msg`Our blog post`),
-    },
-  }
-  const linkButtonStyles = {
-    overridePresentation: false,
-    color: 'secondary',
-    size: 'small',
-  } as const
-
   const label = isAndroid
     ? _(
         msg`We’re updating our Terms of Service, Privacy Policy, and Copyright Policy, effective September 15th, 2025. We're also updating our Community Guidelines, and we want your input! These new guidelines will take effect on October 15th, 2025. Learn more about these changes and how to share your thoughts with us by reading our blog post.`,
@@ -96,7 +62,7 @@ export function Content({state}: {state: PolicyUpdateState}) {
             <Text emoji style={[a.text_2xl, a.font_bold, a.leading_snug]}>
               <Trans>Hey there 👋</Trans>
             </Text>
-            <Text style={[a.leading_snug, a.text_md]}></Text>
+            <Text style={[a.leading_snug, a.text_md]} />
             <Text style={[a.leading_snug, a.text_md]}>hello</Text>
             <Text style={[a.leading_snug, a.text_md]}>
               <Trans>

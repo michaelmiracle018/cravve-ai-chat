@@ -34,7 +34,7 @@ export function Overlay({
 
       <View style={[a.fixed, a.inset_0, !reduceMotionEnabled && a.fade_in]}>
         {gtPhone ? (
-          <View style={[a.absolute, a.inset_0, {opacity: 0.8}]}>
+          <View style={[a.absolute, a.inset_0, {opacity: 0.4}]}>
             <View
               style={[
                 a.fixed,
@@ -52,7 +52,7 @@ export function Overlay({
               t.atoms.bg.backgroundColor,
             ]}
             start={[0.5, 0]}
-            end={[0.5, 1]}
+            end={[0.7, 1]}
             style={[a.absolute, a.inset_0]}
           />
         )}

@@ -7,7 +7,6 @@
     "icon": "./assets/sendafrika_light_logo.png",
     "userInterfaceStyle": "automatic",
     "owner": "senda",
-    "primaryColor": "#1083fe",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/sendafrika_light_logo.png",
@@ -89,12 +88,11 @@
       [
         "expo-build-properties",
         {
-          "ios": { "deploymentTarget": "15.1", "newArchEnabled": false },
+          "ios": { "deploymentTarget": "15.1" },
           "android": {
             "compileSdkVersion": 35,
             "targetSdkVersion": 35,
             "buildToolsVersion": "35.0.0",
-            "newArchEnabled": false,
             "enableProguardInReleaseBuilds": true
           }
         }

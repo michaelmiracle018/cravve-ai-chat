@@ -12,6 +12,7 @@ import {atoms as a, useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
+import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import {Skeleton} from '#/components/Skeleton'
 import {FETCH_ALL_TRANSACTION_HISTORY_SMALL_DATA} from '#/query-data/querykeys'
 import {getAllTransactionHistory} from '#/services/transaction.history.services'
@@ -153,6 +154,7 @@ export default function Wallet() {
           />
         </View>
       </Layout.Screen>
+      <PolicyUpdateOverlay />
     </>
   )
 }

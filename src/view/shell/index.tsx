@@ -19,14 +19,12 @@ import {
 } from '#/components/PolicyUpdateOverlay'
 import {Outlet as PortalOutlet} from '#/components/Portal'
 import {BottomSheetOutlet} from '../../../modules/bottom-sheet'
-// import {updateActiveViewAsync} from '../../../modules/expo-bluesky-swiss-army/src/VisibilityView'
 import AllNavigation from './AllNavigation'
 import Navigation from './Navigation'
 
 function ShellInner() {
   const insets = useSafeAreaInsets()
   const {state: policyUpdateState} = usePolicyUpdateContext()
-  // const canGoBack = useNavigationState(state => !isStateAtTabRoot(state))
   const closeAnyActiveElement = useCloseAnyActiveElement()
 
   useEffect(() => {
@@ -41,15 +39,6 @@ function ShellInner() {
     }
   }, [closeAnyActiveElement])
 
-  // HACK
-  // expo-video doesn't like it when you try and move a `player` to another `VideoView`. Instead, we need to actually
-  // unregister that player to let the new screen register it. This is only a problem on Android, so we only need to
-  // apply it there.
-  // The `state` event should only fire whenever we push or pop to a screen, and should not fire consecutively quickly.
-  // To be certain though, we will also dedupe these calls.
-  // const navigation = useNavigation()
-  // const dedupe = useDedupe(1000)
-
   return (
     <>
       <View style={[a.h_full]}>
@@ -61,16 +50,7 @@ function ShellInner() {
         />
         <Navigation />
       </View>
-
-      {/* <Composer winHeight={winDim.height} /> */}
       <ModalsContainer />
-      {/* <MutedWordsDialog /> */}
-      {/* <SigninDialog /> */}
-      {/* <EmailDialog /> */}
-      {/* <AgeAssuranceRedirectDialog /> */}
-      {/* <InAppBrowserConsentDialog /> */}
-      {/* <LinkWarningDialog /> */}
-      {/* <Lightbox /> */}
 
       {/* Until policy update has been completed by the user, don't render anything that is portaled */}
       {policyUpdateState.completed && (
