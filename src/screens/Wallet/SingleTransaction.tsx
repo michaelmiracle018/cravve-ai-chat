@@ -111,7 +111,7 @@ export default function SingleTransaction({
                             ? Colors.danger
                             : data?.status === 'SUCCESS'
                               ? Colors.light_green
-                              : undefined, // ✅ instead of false
+                              : undefined,
                     },
                   ]}>
                   {data?.status === 'PROCESSING'

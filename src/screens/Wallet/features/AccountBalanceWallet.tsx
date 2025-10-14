@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-
-import {useMemo, useState} from 'react'
+import {useMemo} from 'react'
 import {RefreshControl, ScrollView, TouchableOpacity, View} from 'react-native'
 import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
@@ -22,6 +21,7 @@ import {Assets_Images} from '#/constants/images'
 import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
 import {serviceGetAccountBalances} from '#/services/accounts.balance.services'
 import {useAuthStore} from '#/stores/authStore'
+import {useWalletStore} from '#/stores/walletStore'
 import {type AccountBalanceProps, type NumberDecimal} from '#/types'
 import {addCommas} from '#/utils/addCommas'
 import withdrawalCountriesJson from '../../../../assets/countries/withdrawalCountries.json'
@@ -39,9 +39,9 @@ interface AccountProps {
 }
 
 export default function AccountBalanceWallet() {
-  const [showBalance, setShowBalance] = useState(false)
-  const [selectAccountType, setSelectAccountType] = useState('MAIN_WALLET')
   const {getUserAccountType} = useAuthStore()
+  const {showBalance, setSelectAccountType, selectAccountType, toggleBalance} =
+    useWalletStore()
 
   const t = useTheme()
   const {_} = useLingui()
@@ -183,9 +183,7 @@ export default function AccountBalanceWallet() {
               hitSlop={HITSLOP_20}
               color="secondary"
               size="small"
-              onPress={() => {
-                setShowBalance(!showBalance)
-              }}>
+              onPress={toggleBalance}>
               {showBalance ? (
                 <EyeSlash size="md" style={[{color: t.palette.contrast_900}]} />
               ) : (

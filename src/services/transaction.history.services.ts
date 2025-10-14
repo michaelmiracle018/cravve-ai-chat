@@ -63,7 +63,7 @@ export async function serviceInitiateTransaction({
   amountFigure,
   walletId,
 }: {
-  amountFigure: string
+  amountFigure: number | undefined
   walletId: string
 }) {
   const amount = Number(amountFigure)

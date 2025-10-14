@@ -22,7 +22,7 @@ interface Props {
 }
 
 type ActionButtonProps = {
-  icon: React.ReactNode // can be any icon component
+  icon: React.ReactNode
   label: string
   onPress: () => void
   style?: StyleProp<ViewStyle>
@@ -38,11 +38,9 @@ export default function AccountBalanceXOFDialog({
   accountType,
   amount,
   walletId,
-  paymentChannel,
   currencyName,
 }: Props) {
   const {_} = useLingui()
-  // const [isChecked, setIsChecked] = useState(false)
   const navigation = useNavigation<NavigationProp>()
 
   return (
@@ -70,7 +68,7 @@ export default function AccountBalanceXOFDialog({
                   currencyName,
                   amount,
                   walletId,
-                  paymentChannel,
+                  paymentChannel: 'BANK',
                 })
               }}>
               <View>
@@ -90,7 +88,7 @@ export default function AccountBalanceXOFDialog({
                   currencyName,
                   amount,
                   walletId,
-                  paymentChannel,
+                  paymentChannel: 'MOBILE_MONEY',
                 })
               }}>
               <View style={[a.flex_row, a.gap_sm, a.align_center]}>

@@ -1494,3 +1494,21 @@ export function Splash({
     </View>
   )
 }
+
+
+
+
+ <DateField
+                        testID="datepicker"
+                        value={date}
+                        onChangeDate={newDate => {
+                          setDate(new Date(newDate))
+                        }}
+                        label={_(msg`datepicker`)}
+                        accessibilityHint={_(msg`Enter your date`)}
+                        maximumDate={
+                          maximumDate
+                            ? new Date(toSimpleDateString(maximumDate))
+                            : undefined
+                        }
+                      />

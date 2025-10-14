@@ -186,7 +186,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                           if (status === 'PENDING') {
                             toast.show(
                               _(
-                                'Account creation pending, please wait a little while',
+                                msg`Account creation pending, please wait a little while'`,
                               ),
                               {type: 'warning'},
                             )

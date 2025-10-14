@@ -776,9 +776,6 @@ export default function CreateQuote() {
                       }}
                       listEmptyComponent={
                         <View style={[a.justify_center, a.align_center]}>
-                          <Text style={[a.text_md]}>
-                            <Trans>No options available</Trans>
-                          </Text>
                           <View style={[a.mt_2xl]}>
                             {isFetchingPayment ? (
                               <Loader
@@ -786,23 +783,30 @@ export default function CreateQuote() {
                                 style={[{color: t.palette.primary_600}]}
                               />
                             ) : (
-                              <Button
-                                style={[
-                                  {backgroundColor: t.palette.primary_600},
-                                ]}
-                                label="Login"
-                                color="primary"
-                                size="small"
-                                disabled={isLoadingNewRate || isFetchingPayment}
-                                onPress={handleCreatePayment}>
-                                <ButtonText>
-                                  <Trans>Add account</Trans>
-                                </ButtonText>
-                                <ButtonIcon
-                                  icon={PlusLarge_Stroke2_Corner0_Rounded}
-                                  size="sm"
-                                />
-                              </Button>
+                              <View>
+                                <Text style={[a.text_md, a.mb_md]}>
+                                  <Trans>No options available</Trans>
+                                </Text>
+                                <Button
+                                  style={[
+                                    {backgroundColor: t.palette.primary_600},
+                                  ]}
+                                  label="Login"
+                                  color="primary"
+                                  size="small"
+                                  disabled={
+                                    isLoadingNewRate || isFetchingPayment
+                                  }
+                                  onPress={handleCreatePayment}>
+                                  <ButtonText>
+                                    <Trans>Add account</Trans>
+                                  </ButtonText>
+                                  <ButtonIcon
+                                    icon={PlusLarge_Stroke2_Corner0_Rounded}
+                                    size="sm"
+                                  />
+                                </Button>
+                              </View>
                             )}
                           </View>
                         </View>

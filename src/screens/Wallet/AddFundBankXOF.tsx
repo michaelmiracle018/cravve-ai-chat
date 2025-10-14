@@ -1,31 +1,42 @@
-/* eslint-disable bsky-internal/avoid-unwrapped-text */
-
 import {useCallback, useState} from 'react'
 import {View} from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {useMutation} from '@tanstack/react-query'
 import {Controller, useForm} from 'react-hook-form'
 
 import {HITSLOP_30} from '#/lib/constants'
-import {type NavigationProp} from '#/lib/routes/types'
+import {
+  type CommonNavigatorParams,
+  type NativeStackScreenProps,
+  type NavigationProp,
+} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
 import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
+import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import {magicModal} from '#/components/magicModal'
 import BackAddFundBankMagicModal from '#/components/magicModal/BackAddFundBankMagicModal'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
-import UserNote from '#/components/UserNote'
-import {addCommas} from '#/utils/addCommas'
+import {serviceCreditWallet} from '#/services/accounts.balance.services'
+import {
+  type AddFundScreenFormSubmitValueProps,
+  type newDataProps,
+} from '#/types'
 import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
-import TransactionHistoryTextInfo from './features/TransactionHistoryTextInfo'
+import AddFundBankXOFData from './features/AddFundBankXOFData'
 
-export default function AddFundBankXOF() {
+export default function AddFundBankXOF({
+  route,
+}: NativeStackScreenProps<CommonNavigatorParams, 'AddFundBankXOFScreen'>) {
+  const {currencyName, walletId, paymentChannel} = route.params
+
   const t = useTheme()
   const {_} = useLingui()
   const [switchPage, setSwitchPage] = useState(false)
@@ -42,6 +53,23 @@ export default function AddFundBankXOF() {
     },
   })
 
+  // * SUBMIT FORM VALUES
+  const {
+    mutate,
+    isPending: isSubmittingValues,
+    data,
+    variables,
+  } = useMutation({
+    mutationFn: (value: AddFundScreenFormSubmitValueProps) =>
+      serviceCreditWallet(value),
+    onSuccess: () => {
+      setSwitchPage(true)
+    },
+    onError: () => {
+      setSwitchPage(false)
+    },
+  })
+
   const showBackAddFundBankMagicModal = async () => {
     magicModal.show(() => <BackAddFundBankMagicModal />, {
       onBackButtonPress: () => {},
@@ -55,6 +83,13 @@ export default function AddFundBankXOF() {
 
   const onSubmit = async (value: {amount: string}) => {
     const validAmount = validateAndFixNumbers(value.amount)
+    if (Number(validAmount) === 0) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Enter an amount greater than zero to proceed`),
+      })
+      return
+    }
 
     if (!validAmount) {
       setError('amount', {
@@ -63,14 +98,12 @@ export default function AddFundBankXOF() {
       })
       return
     }
-    if (Number(validAmount) === 0) {
-      setError('amount', {
-        type: 'manual',
-        message: _(msg`Enter an amount greater than zero to proceed`),
-      })
-      return
-    }
-    setSwitchPage(true)
+    const data = {
+      amount: Number(validAmount),
+      walletId,
+      paymentChannel,
+    } as AddFundScreenFormSubmitValueProps
+    mutate(data)
   }
 
   const onPressBack = useCallback(() => {
@@ -83,39 +116,57 @@ export default function AddFundBankXOF() {
 
   return (
     <Layout.Screen testID="add fund" style={[t.atoms.bg]}>
-      <View
-        style={[
-          a.px_lg,
-          a.flex_row,
-          a.justify_between,
-          a.align_center,
-          a.pb_lg,
-          a.border_b,
-          t.atoms.border_contrast_low,
-        ]}>
-        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-          <View style={[a.flex_row, a.align_center]}>
-            <Button
-              label={_(msg`Go back`)}
-              size="small"
-              variant="ghost"
-              color="secondary"
-              shape="square"
-              onPress={onPressBack}
-              hitSlop={HITSLOP_30}
-              style={[
-                {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-                a.bg_transparent,
-              ]}>
-              <ButtonIcon icon={ArrowLeft_Stroke2_Corner0_Rounded} size="lg" />
-            </Button>
+      <View style={[a.px_lg, a.justify_between, a.align_center, a.flex_row]}>
+        <View
+          style={[
+            a.flex_row,
+            a.justify_between,
+            a.align_center,
+            a.pb_lg,
+            a.border_b,
+            t.atoms.border_contrast_low,
+          ]}>
+          <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+            <View style={[a.flex_row, a.align_center]}>
+              <Button
+                label={_(msg`Go back`)}
+                size="small"
+                color="secondary"
+                shape="square"
+                onPress={onPressBack}
+                hitSlop={HITSLOP_30}
+                style={[
+                  {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
+                  a.bg_transparent,
+                ]}>
+                <ButtonIcon
+                  icon={ArrowLeft_Stroke2_Corner0_Rounded}
+                  size="lg"
+                />
+              </Button>
 
-            <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-              <Trans>Transactions</Trans>
-            </Text>
+              <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
+                <Trans>Transactions</Trans>
+              </Text>
+            </View>
           </View>
+          {switchPage && (
+            <Button
+              label="biometrics"
+              color="secondary"
+              style={[
+                a.justify_center,
+                a.align_center,
+                a.rounded_full,
+                {width: 40, height: 40},
+              ]}
+              onPress={() => setSwitchPage(false)}>
+              <ButtonIcon icon={CloseIcon} size="md" />
+            </Button>
+          )}
         </View>
       </View>
+
       <Layout.Content keyboardShouldPersistTaps="handled">
         <LayoutAnimationConfig skipEntering skipExiting>
           <View style={[a.px_lg, a.pb_2xl, a.mt_2xl]}>
@@ -164,7 +215,9 @@ export default function AddFundBankXOF() {
                       </TextField.Root>
                     </View>
                     <View>
-                      <Text style={[a.font_bold, a.text_lg]}>XOF</Text>
+                      <Text style={[a.font_bold, a.text_lg]}>
+                        {currencyName}
+                      </Text>
                     </View>
                   </View>
                   {errors?.amount?.ref?.name === 'amount' && (
@@ -188,12 +241,12 @@ export default function AddFundBankXOF() {
                     label="Login"
                     color="primary"
                     size="large"
-                    disabled={false}
+                    disabled={isSubmittingValues}
                     onPress={handleSubmit(onSubmit)}>
                     <ButtonText>
                       <Trans>Submit</Trans>
                     </ButtonText>
-                    {false && <ButtonIcon icon={Loader} />}
+                    {isSubmittingValues && <ButtonIcon icon={Loader} />}
                   </Button>
                 </View>
               </ScreenTransition>
@@ -201,121 +254,19 @@ export default function AddFundBankXOF() {
             {switchPage && (
               <ScreenTransition>
                 <>
-                  <View style={[a.mt_lg]}>
-                    <View
-                      style={[
-                        a.border,
-                        a.rounded_xs,
-                        a.px_xs,
-                        a.py_md,
-                        {
-                          borderColor: t.palette.contrast_25,
-                          borderWidth: 1.5,
-                        },
-                      ]}>
-                      <Text
-                        style={[
-                          a.font_bold,
-                          a.text_md,
-                          a.text_center,
-                          a.rounded_xs,
-                          {backgroundColor: t.palette.warning_200, width: 50},
-                        ]}>
-                        <Trans>Note</Trans>
-                      </Text>
-                      <UserNote containerStyle={a.mt_xs}>
-                        <Text>
-                          <Trans>
-                            Please pay through one of the following means.
-                          </Trans>
-                        </Text>
-                      </UserNote>
-                      <UserNote containerStyle={a.mt_xs}>
-                        <Text>
-                          <Trans>You'll pay an amount of</Trans>{' '}
-                          <Text
-                            style={[
-                              a.font_bold,
-                              {color: t.palette.primary_600},
-                            ]}>
-                            {addCommas(Number(1000))} {'XOF'}
-                          </Text>{' '}
-                          <Trans>as specified in the input.</Trans>
-                        </Text>
-                      </UserNote>
-                      <UserNote containerStyle={a.mt_xs}>
-                        <Text>
-                          <Trans>
-                            Pay the exact amount so as to ensure succesful
-                            deposit.
-                          </Trans>
-                        </Text>
-                      </UserNote>
-
-                      <UserNote containerStyle={a.mt_xs}>
-                        <Text>
-                          <Trans>
-                            You can copy the item by pressing on the numbers.
-                          </Trans>
-                        </Text>
-                      </UserNote>
-                      <UserNote containerStyle={a.mt_xs}>
-                        <Trans>Please click the</Trans>{' '}
-                        <Text
-                          style={[a.font_bold, {color: t.palette.primary_600}]}>
-                          <Trans>I have paid</Trans>
-                        </Text>{' '}
-                        <Trans>button after making payment.</Trans>
-                      </UserNote>
-                    </View>
-                    <View>
-                      <View
-                        style={[
-                          a.border,
-                          a.rounded_xs,
-                          a.px_xs,
-                          a.mt_5xl,
-                          a.pb_xl,
-                          {
-                            borderColor: t.palette.contrast_25,
-                            borderWidth: 1.5,
-                          },
-                        ]}>
-                        <TransactionHistoryTextInfo
-                          title={_(msg`Account Name`)}
-                          text={'Miracle Michael'}
-                          canCopyText={false}
+                  {data &&
+                    data?.collection &&
+                    data?.collection?.map((singleData: newDataProps) => {
+                      return (
+                        <AddFundBankXOFData
+                          key={singleData?._id}
+                          singleData={singleData}
+                          amount={variables?.amount}
+                          currency={currencyName}
+                          walletId={walletId}
                         />
-
-                        <TransactionHistoryTextInfo
-                          title={_(msg`Account Number`)}
-                          text={2900202020}
-                          isTruncate={true}
-                          canCopyText={true}
-                        />
-
-                        <TransactionHistoryTextInfo
-                          title={_(msg`IBAN`)}
-                          text={'ujjjjj'}
-                          isTruncate={true}
-                          canCopyText={true}
-                        />
-                        <TransactionHistoryTextInfo
-                          title={_(msg`Bank Name`)}
-                          text={'Access Bank'}
-                          canCopyText={false}
-                        />
-
-                        <TransactionHistoryTextInfo
-                          title={_(msg`Amount`)}
-                          text={addCommas(Number(4000))}
-                          canCopyText={false}
-                          withCurrency={true}
-                          currency={'XOF'}
-                        />
-                      </View>
-                    </View>
-                  </View>
+                      )
+                    })}
                 </>
               </ScreenTransition>
             )}

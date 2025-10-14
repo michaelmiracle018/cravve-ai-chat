@@ -1,9 +1,7 @@
 import {TouchableOpacity, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
 
-import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import FormattedDate from '#/components/FormattedDate'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
@@ -13,7 +11,7 @@ import {addCommas} from '#/utils/addCommas'
 import TransactionHistoryTextInfo from './TransactionHistoryTextInfo'
 
 export default function RenderTransaction() {
-  const navigation = useNavigation<NavigationProp>()
+  // const navigation = useNavigation<NavigationProp>()
 
   const t = useTheme()
   const {_} = useLingui()
@@ -21,7 +19,7 @@ export default function RenderTransaction() {
   const status = 'PROCESSING'
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('SingleTransactionScreen')}
+      onPress={() => {}}
       accessibilityRole="button"
       style={[a.px_lg, a.mt_sm]}
       activeOpacity={1}>

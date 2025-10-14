@@ -4,10 +4,15 @@ import {LayoutAnimation, View} from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {type NativeStackScreenProps} from '@react-navigation/native-stack'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useFormState, useWatch} from 'react-hook-form'
 
+import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import * as Dialog from '#/components/Dialog'
+import AddFundXOFMobileMoneyDialog from '#/components/dialogs/AddFundXOFMobileMoneyDialog'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
@@ -18,6 +23,9 @@ import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
+import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
+import {serviceCreditWallet} from '#/services/accounts.balance.services'
+import {type AddFundScreenFormSubmitValueProps} from '#/types'
 import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
 import {
   collectionXOFMobileMoneyFormSteps,
@@ -31,11 +39,19 @@ interface FormProps {
   countryCode?: string
   bankCode: string
 }
-export default function AddFundXOFMobileMoneyPage() {
+export default function AddFundXOFMobileMoneyPage({
+  route,
+}: NativeStackScreenProps<
+  CommonNavigatorParams,
+  'AddFundXOFMobileMoneyPageScreen'
+>) {
   const t = useTheme()
   const {_} = useLingui()
   const [activeStep, setActiveStep] = useState(0)
   const closeRefModal = useRef<DropdownSelectHandle | null>(null)
+  const queryClient = useQueryClient()
+  const addFundXOFMobileMoneyDialogControl = Dialog.useDialogControl()
+  const {currencyName, walletId, paymentChannel} = route.params
 
   const [countryBankCode, setCountryBankCode] = useState<
     | {
@@ -49,7 +65,7 @@ export default function AddFundXOFMobileMoneyPage() {
   const {
     control,
     setError,
-    // reset,
+    reset,
     handleSubmit,
     trigger,
     resetField,
@@ -69,6 +85,24 @@ export default function AddFundXOFMobileMoneyPage() {
   })
 
   const {errors: errorsState} = useFormState({control})
+
+  const {
+    mutate,
+    isPending: isSubmittingValues,
+    data: response,
+  } = useMutation({
+    mutationFn: (value: AddFundScreenFormSubmitValueProps) =>
+      serviceCreditWallet(value),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [ACCOUNT_BALANCES],
+      })
+      addFundXOFMobileMoneyDialogControl.open()
+      reset()
+      setActiveStep(0)
+    },
+    onError: () => {},
+  })
 
   // NEXT STEP FUNCTION
   const nextPaymentStep = async () => {
@@ -109,319 +143,79 @@ export default function AddFundXOFMobileMoneyPage() {
     [countryBankCode],
   )
 
-  const onSubmit = (value: FormProps) => {
-    console.log(value)
+  const onSubmit = async (value: FormProps) => {
+    const validAmount = validateAndFixNumbers(value.amount)
+    if (Number(validAmount) === 0) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Enter an amount greater than zero to proceed`),
+      })
+      return
+    }
+    const bankInfo = value.bankCode.split('-')
+    let bankCode
+    if (bankInfo.length === 2) {
+      bankCode = bankInfo[0]
+    }
+    const data = {
+      amount: Number(validAmount),
+      walletId,
+      paymentChannel,
+      bankCode,
+      accountNumber: value.accountNumber,
+      countryCode: value.countryCode,
+    } as AddFundScreenFormSubmitValueProps
+    mutate(data)
   }
 
   return (
-    <Layout.Screen testID="HomeScreen" style={[t.atoms.bg, a.mt_0]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Add Funds</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
-      <Layout.Content keyboardShouldPersistTaps="handled">
-        <LayoutAnimationConfig skipEntering skipExiting>
-          <View style={[a.px_lg, a.pb_2xl, a.mt_2xl]}>
-            <Text
-              style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
-              Step {activeStep + 1} of {3}
-            </Text>
-            {activeStep === collectionXOFMobileMoneyFormSteps.length - 3 && (
-              <ScreenTransition>
-                <View style={[a.mt_lg]}>
-                  <TextField.LabelText nativeID="add fund">
-                    <Trans>Amount</Trans>
-                  </TextField.LabelText>
-                  <View
-                    style={[
-                      a.flex_row,
-                      a.align_center,
-                      a.rounded_sm,
-                      a.pr_md,
-                      {backgroundColor: t.palette.contrast_25},
-                    ]}>
-                    <View style={[a.flex_1]}>
-                      <TextField.Root>
-                        <Controller
-                          control={control}
-                          name="amount"
-                          rules={{
-                            required: 'This field is required.',
-                          }}
-                          render={({field: {onChange, onBlur, value}}) => (
-                            <>
-                              <TextField.Input
-                                testID="amount"
-                                style={[a.text_lg, a.px_0, a.mx_0]}
-                                placeholder={_(msg`Enter amount`)}
-                                label={_(msg`Enter amount`)}
-                                autoCapitalize="none"
-                                // autoComplete="cc-number"
-                                keyboardType="numeric"
-                                returnKeyType="default"
-                                onBlur={onBlur}
-                                onChangeText={text => {
-                                  onChange(text.trim())
-                                }}
-                                value={value}
-                              />
-                            </>
-                          )}
-                        />
-                      </TextField.Root>
-                    </View>
-                    <View>
-                      <Text style={[a.font_bold, a.text_lg]}>XOF</Text>
-                    </View>
-                  </View>
-                  <InputErrorMessage name="amount" errors={errors} />
-                </View>
-                <View style={[a.mt_3xl, a.flex_row, a.align_center, a.gap_2xl]}>
-                  <Button
-                    style={[
-                      a.mt_2xl,
-                      a.flex_1,
-                      {backgroundColor: t.palette.primary_600},
-                    ]}
-                    label="Login"
-                    color="primary"
-                    size="large"
-                    disabled={false}
-                    onPress={nextPaymentStep}>
-                    <ButtonText>
-                      <Trans>Next</Trans>
-                    </ButtonText>
-                  </Button>
-                </View>
-              </ScreenTransition>
-            )}
-
-            {activeStep === collectionXOFMobileMoneyFormSteps.length - 2 && (
-              <ScreenTransition>
-                <>
-                  <View style={[a.mt_4xl]}>
-                    <Controller
-                      control={control}
-                      rules={{
-                        required: _(msg`This field is required.`),
-                      }}
-                      render={({field: {onChange, value}}: any) => {
-                        return (
-                          <DropdownSelect
-                            label={_(msg`Country`)}
-                            selectedValue={value}
-                            onValueChange={(value: string) => {
-                              handleSelectXOFBankCode(value)
-                              resetField('accountNumber', {
-                                keepError: true,
-                              })
-                              resetField('bankCode', {
-                                keepError: true,
-                              })
-                              onChange(value)
-                            }}
-                            placeholder={_(msg`Select an option`)}
-                            canUnSelect={true}
-                            options={countriesXOFCurrency}
-                            dropdownStyle={{
-                              minWidth: 100,
-                              paddingLeft: 7,
-                            }}
-                            labelStyle={[
-                              a.text_sm,
-                              a.font_bold,
-                              t.atoms.text_contrast_medium,
-                              {
-                                paddingBottom: 7,
-                              },
-                            ]}
-                            dropdownIconStyle={{top: 15, right: 8}}
-                            primaryColor={t.palette.positive_300}
-                            // isSearchable
-                            placeholderStyle={[
-                              {
-                                color: t.palette.contrast_500,
-                              },
-                              a.text_lg,
-                            ]}
-                            ref={closeRefModal}
-                            modalOptionsContainerStyle={{maxHeight: '88%'}}
-                            listHeaderComponent={
-                              <DropDownHeader>
-                                <View style={[a.justify_end, a.align_end]}>
-                                  <Button
-                                    label={_(msg`Close`)}
-                                    onPress={() =>
-                                      closeRefModal.current?.close()
-                                    }
-                                    size="small"
-                                    color="secondary"
-                                    shape="round">
-                                    <ButtonIcon icon={CloseIcon} />
-                                  </Button>
-                                </View>
-                              </DropDownHeader>
-                            }
-                          />
-                        )
-                      }}
-                      name="countryCode"
-                    />
-                    {errorsState?.countryCode?.ref?.name === 'countryCode' && (
-                      <Text
-                        style={[
-                          a.text_sm,
-                          a.mt_xs,
-                          {color: t.palette.negative_500},
-                        ]}>
-                        {errorsState?.countryCode?.message}
-                      </Text>
-                    )}
-                  </View>
-
-                  <View
-                    style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
-                    <Button
-                      style={[
-                        a.mt_2xl,
-                        a.flex_1,
-                        {backgroundColor: t.palette.primary_600},
-                      ]}
-                      label="add fund"
-                      color="primary"
-                      size="large"
-                      disabled={false}
-                      onPress={prevPaymentStep}>
-                      <ButtonText>
-                        <Trans>Prev</Trans>
-                      </ButtonText>
-                    </Button>
-                    <Button
-                      style={[
-                        a.mt_2xl,
-                        a.flex_1,
-                        {backgroundColor: t.palette.primary_600},
-                      ]}
-                      label="add fund"
-                      color="primary"
-                      size="large"
-                      disabled={false}
-                      onPress={nextPaymentStep}>
-                      <ButtonText>
-                        <Trans>Next</Trans>
-                      </ButtonText>
-                    </Button>
-                  </View>
-                </>
-              </ScreenTransition>
-            )}
-            {activeStep === collectionXOFMobileMoneyFormSteps.length - 1 && (
-              <ScreenTransition>
-                <>
-                  <View style={[a.mt_4xl]}>
-                    <Controller
-                      control={control}
-                      rules={{
-                        required: _(msg`This field is required.`),
-                      }}
-                      render={({field: {onChange, value}}: any) => {
-                        return (
-                          <DropdownSelect
-                            label={_(msg`Mobile Network`)}
-                            selectedValue={value}
-                            onValueChange={(value: any) => {
-                              onChange(value)
-                            }}
-                            placeholder={_(msg`Select an option`)}
-                            canUnSelect={true}
-                            options={countryBankCode}
-                            dropdownStyle={{
-                              minWidth: 100,
-                              paddingLeft: 7,
-                            }}
-                            labelStyle={[
-                              a.text_sm,
-                              a.font_bold,
-                              t.atoms.text_contrast_medium,
-                              {
-                                paddingBottom: 7,
-                              },
-                            ]}
-                            dropdownIconStyle={{top: 15, right: 8}}
-                            primaryColor={t.palette.positive_300}
-                            // isSearchable
-                            placeholderStyle={[
-                              {
-                                color: t.palette.contrast_500,
-                              },
-                              a.text_lg,
-                            ]}
-                            ref={closeRefModal}
-                            modalOptionsContainerStyle={{maxHeight: '88%'}}
-                            listHeaderComponent={
-                              <DropDownHeader>
-                                <View style={[a.justify_end, a.align_end]}>
-                                  <Button
-                                    label={_(msg`Close`)}
-                                    onPress={() =>
-                                      closeRefModal.current?.close()
-                                    }
-                                    size="small"
-                                    color="secondary"
-                                    shape="round">
-                                    <ButtonIcon icon={CloseIcon} />
-                                  </Button>
-                                </View>
-                              </DropDownHeader>
-                            }
-                          />
-                        )
-                      }}
-                      name="bankCode"
-                    />
-                    {errorsState?.bankCode?.ref?.name === 'bankCode' && (
-                      <Text
-                        style={[
-                          a.text_sm,
-                          a.mt_xs,
-                          {color: t.palette.negative_500},
-                        ]}>
-                        {errorsState?.bankCode?.message}
-                      </Text>
-                    )}
-                  </View>
-
-                  <View style={[a.mt_xl]}>
+    <>
+      <Layout.Screen testID="HomeScreen" style={[t.atoms.bg, a.mt_0]}>
+        <Layout.Header.Outer>
+          <Layout.Header.BackButton />
+          <Layout.Header.Content>
+            <Layout.Header.TitleText>
+              <Trans>Add Funds</Trans>
+            </Layout.Header.TitleText>
+          </Layout.Header.Content>
+          <Layout.Header.Slot />
+        </Layout.Header.Outer>
+        <Layout.Content keyboardShouldPersistTaps="handled">
+          <LayoutAnimationConfig skipEntering skipExiting>
+            <View style={[a.px_lg, a.pb_2xl, a.mt_2xl]}>
+              <Text
+                style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
+                Step {activeStep + 1} of {3}
+              </Text>
+              {activeStep === collectionXOFMobileMoneyFormSteps.length - 3 && (
+                <ScreenTransition>
+                  <View style={[a.mt_lg]}>
                     <TextField.LabelText nativeID="add fund">
-                      <Trans>Account Number</Trans>
+                      <Trans>Amount</Trans>
                     </TextField.LabelText>
                     <View
                       style={[
+                        a.flex_row,
+                        a.align_center,
                         a.rounded_sm,
+                        a.pr_md,
                         {backgroundColor: t.palette.contrast_25},
                       ]}>
                       <View style={[a.flex_1]}>
                         <TextField.Root>
                           <Controller
                             control={control}
-                            name="accountNumber"
+                            name="amount"
                             rules={{
                               required: 'This field is required.',
                             }}
                             render={({field: {onChange, onBlur, value}}) => (
                               <>
                                 <TextField.Input
-                                  testID="accountNumber"
+                                  testID="amount"
                                   style={[a.text_lg, a.px_0, a.mx_0]}
-                                  placeholder={_(
-                                    msg`Enter your account number`,
-                                  )}
-                                  label={_(msg`Enter your account number`)}
+                                  placeholder={_(msg`Enter amount`)}
+                                  label={_(msg`Enter amount`)}
                                   autoCapitalize="none"
                                   // autoComplete="cc-number"
                                   keyboardType="numeric"
@@ -437,61 +231,337 @@ export default function AddFundXOFMobileMoneyPage() {
                           />
                         </TextField.Root>
                       </View>
+                      <View>
+                        <Text style={[a.font_bold, a.text_lg]}>
+                          {currencyName}
+                        </Text>
+                      </View>
                     </View>
-                    {errorsState?.accountNumber?.ref?.name ===
-                      'accountNumber' && (
-                      <Text
-                        style={[
-                          a.text_sm,
-                          a.mt_xs,
-                          {color: t.palette.negative_500},
-                        ]}>
-                        {errorsState?.accountNumber?.message}
-                      </Text>
-                    )}
+                    <InputErrorMessage name="amount" errors={errors} />
                   </View>
-
                   <View
-                    style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+                    style={[a.mt_3xl, a.flex_row, a.align_center, a.gap_2xl]}>
                     <Button
                       style={[
                         a.mt_2xl,
                         a.flex_1,
                         {backgroundColor: t.palette.primary_600},
                       ]}
-                      label="add fund"
+                      label="Login"
                       color="primary"
                       size="large"
                       disabled={false}
-                      onPress={prevPaymentStep}>
+                      onPress={nextPaymentStep}>
                       <ButtonText>
-                        <Trans>Prev</Trans>
-                      </ButtonText>
-                    </Button>
-                    <Button
-                      style={[
-                        a.mt_2xl,
-                        a.flex_1,
-                        {backgroundColor: t.palette.primary_600},
-                      ]}
-                      label="add fund"
-                      color="primary"
-                      size="large"
-                      disabled={false}
-                      onPress={handleSubmit(onSubmit)}>
-                      {false && <ButtonIcon icon={Loader} />}
-
-                      <ButtonText>
-                        <Trans>Submit</Trans>
+                        <Trans>Next</Trans>
                       </ButtonText>
                     </Button>
                   </View>
-                </>
-              </ScreenTransition>
-            )}
-          </View>
-        </LayoutAnimationConfig>
-      </Layout.Content>
-    </Layout.Screen>
+                </ScreenTransition>
+              )}
+
+              {activeStep === collectionXOFMobileMoneyFormSteps.length - 2 && (
+                <ScreenTransition>
+                  <>
+                    <View style={[a.mt_4xl]}>
+                      <Controller
+                        control={control}
+                        rules={{
+                          required: _(msg`This field is required.`),
+                        }}
+                        render={({field: {onChange, value}}: any) => {
+                          return (
+                            <DropdownSelect
+                              label={_(msg`Country`)}
+                              selectedValue={value}
+                              onValueChange={(value: string) => {
+                                handleSelectXOFBankCode(value)
+                                resetField('accountNumber', {
+                                  keepError: true,
+                                })
+                                resetField('bankCode', {
+                                  keepError: true,
+                                })
+                                onChange(value)
+                              }}
+                              placeholder={_(msg`Select an option`)}
+                              canUnSelect={true}
+                              options={countriesXOFCurrency}
+                              dropdownStyle={{
+                                minWidth: 100,
+                                paddingLeft: 7,
+                              }}
+                              labelStyle={[
+                                a.text_sm,
+                                a.font_bold,
+                                t.atoms.text_contrast_medium,
+                                {
+                                  paddingBottom: 7,
+                                },
+                              ]}
+                              dropdownIconStyle={{top: 15, right: 8}}
+                              primaryColor={t.palette.positive_300}
+                              // isSearchable
+                              placeholderStyle={[
+                                {
+                                  color: t.palette.contrast_500,
+                                },
+                                a.text_lg,
+                              ]}
+                              ref={closeRefModal}
+                              modalOptionsContainerStyle={{maxHeight: '88%'}}
+                              listHeaderComponent={
+                                <DropDownHeader>
+                                  <View style={[a.justify_end, a.align_end]}>
+                                    <Button
+                                      label={_(msg`Close`)}
+                                      onPress={() =>
+                                        closeRefModal.current?.close()
+                                      }
+                                      size="small"
+                                      color="secondary"
+                                      shape="round">
+                                      <ButtonIcon icon={CloseIcon} />
+                                    </Button>
+                                  </View>
+                                </DropDownHeader>
+                              }
+                            />
+                          )
+                        }}
+                        name="countryCode"
+                      />
+                      {errorsState?.countryCode?.ref?.name ===
+                        'countryCode' && (
+                        <Text
+                          style={[
+                            a.text_sm,
+                            a.mt_xs,
+                            {color: t.palette.negative_500},
+                          ]}>
+                          {errorsState?.countryCode?.message}
+                        </Text>
+                      )}
+                    </View>
+
+                    <View
+                      style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+                      <Button
+                        style={[
+                          a.mt_2xl,
+                          a.flex_1,
+                          {backgroundColor: t.palette.primary_600},
+                        ]}
+                        label="add fund"
+                        color="primary"
+                        size="large"
+                        disabled={false}
+                        onPress={prevPaymentStep}>
+                        <ButtonText>
+                          <Trans>Prev</Trans>
+                        </ButtonText>
+                      </Button>
+                      <Button
+                        style={[
+                          a.mt_2xl,
+                          a.flex_1,
+                          {backgroundColor: t.palette.primary_600},
+                        ]}
+                        label="add fund"
+                        color="primary"
+                        size="large"
+                        disabled={false}
+                        onPress={nextPaymentStep}>
+                        <ButtonText>
+                          <Trans>Next</Trans>
+                        </ButtonText>
+                      </Button>
+                    </View>
+                  </>
+                </ScreenTransition>
+              )}
+              {activeStep === collectionXOFMobileMoneyFormSteps.length - 1 && (
+                <ScreenTransition>
+                  <>
+                    <View style={[a.mt_4xl]}>
+                      <Controller
+                        control={control}
+                        rules={{
+                          required: _(msg`This field is required.`),
+                        }}
+                        render={({field: {onChange, value}}: any) => {
+                          return (
+                            <DropdownSelect
+                              label={_(msg`Mobile Network`)}
+                              selectedValue={value}
+                              onValueChange={(value: any) => {
+                                onChange(value)
+                              }}
+                              placeholder={_(msg`Select an option`)}
+                              canUnSelect={true}
+                              options={countryBankCode}
+                              dropdownStyle={{
+                                minWidth: 100,
+                                paddingLeft: 7,
+                              }}
+                              labelStyle={[
+                                a.text_sm,
+                                a.font_bold,
+                                t.atoms.text_contrast_medium,
+                                {
+                                  paddingBottom: 7,
+                                },
+                              ]}
+                              dropdownIconStyle={{top: 15, right: 8}}
+                              primaryColor={t.palette.positive_300}
+                              // isSearchable
+                              placeholderStyle={[
+                                {
+                                  color: t.palette.contrast_500,
+                                },
+                                a.text_lg,
+                              ]}
+                              ref={closeRefModal}
+                              modalOptionsContainerStyle={{maxHeight: '88%'}}
+                              listHeaderComponent={
+                                <DropDownHeader>
+                                  <View style={[a.justify_end, a.align_end]}>
+                                    <Button
+                                      label={_(msg`Close`)}
+                                      onPress={() =>
+                                        closeRefModal.current?.close()
+                                      }
+                                      size="small"
+                                      color="secondary"
+                                      shape="round">
+                                      <ButtonIcon icon={CloseIcon} />
+                                    </Button>
+                                  </View>
+                                </DropDownHeader>
+                              }
+                            />
+                          )
+                        }}
+                        name="bankCode"
+                      />
+                      {errorsState?.bankCode?.ref?.name === 'bankCode' && (
+                        <Text
+                          style={[
+                            a.text_sm,
+                            a.mt_xs,
+                            {color: t.palette.negative_500},
+                          ]}>
+                          {errorsState?.bankCode?.message}
+                        </Text>
+                      )}
+                    </View>
+
+                    <View style={[a.mt_xl]}>
+                      <TextField.LabelText nativeID="add fund">
+                        <Trans>Account Number</Trans>
+                      </TextField.LabelText>
+                      <View
+                        style={[
+                          a.rounded_sm,
+                          {backgroundColor: t.palette.contrast_25},
+                        ]}>
+                        <View style={[a.flex_1]}>
+                          <TextField.Root>
+                            <Controller
+                              control={control}
+                              name="accountNumber"
+                              rules={{
+                                required: 'This field is required.',
+                              }}
+                              render={({field: {onChange, onBlur, value}}) => (
+                                <>
+                                  <TextField.Input
+                                    testID="accountNumber"
+                                    style={[a.text_lg, a.px_0, a.mx_0]}
+                                    placeholder={_(
+                                      msg`Enter your account number`,
+                                    )}
+                                    label={_(msg`Enter your account number`)}
+                                    autoCapitalize="none"
+                                    // autoComplete="cc-number"
+                                    keyboardType="numeric"
+                                    returnKeyType="default"
+                                    onBlur={onBlur}
+                                    onChangeText={text => {
+                                      onChange(text.trim())
+                                    }}
+                                    value={value}
+                                  />
+                                </>
+                              )}
+                            />
+                          </TextField.Root>
+                        </View>
+                      </View>
+                      {errorsState?.accountNumber?.ref?.name ===
+                        'accountNumber' && (
+                        <Text
+                          style={[
+                            a.text_sm,
+                            a.mt_xs,
+                            {color: t.palette.negative_500},
+                          ]}>
+                          {errorsState?.accountNumber?.message}
+                        </Text>
+                      )}
+                    </View>
+
+                    <View
+                      style={[a.mt_5xl, a.flex_row, a.align_center, a.gap_2xl]}>
+                      {!isSubmittingValues && (
+                        <Button
+                          style={[
+                            a.mt_2xl,
+                            a.flex_1,
+                            {backgroundColor: t.palette.primary_600},
+                          ]}
+                          label="add fund"
+                          color="primary"
+                          size="large"
+                          disabled={isSubmittingValues}
+                          onPress={prevPaymentStep}>
+                          <ButtonText>
+                            <Trans>Prev</Trans>
+                          </ButtonText>
+                        </Button>
+                      )}
+                      <Button
+                        style={[
+                          a.mt_2xl,
+                          a.flex_1,
+                          {backgroundColor: t.palette.primary_600},
+                        ]}
+                        label="add fund"
+                        color="primary"
+                        size="large"
+                        disabled={isSubmittingValues}
+                        onPress={handleSubmit(onSubmit)}>
+                        {isSubmittingValues && <ButtonIcon icon={Loader} />}
+
+                        <ButtonText>
+                          <Trans>Submit</Trans>
+                        </ButtonText>
+                      </Button>
+                    </View>
+                  </>
+                </ScreenTransition>
+              )}
+            </View>
+          </LayoutAnimationConfig>
+        </Layout.Content>
+      </Layout.Screen>
+      <AddFundXOFMobileMoneyDialog
+        dialogControl={addFundXOFMobileMoneyDialogControl}
+        link={response?.collection?.paymentUrl}
+        charges={response?.collection?.fee}
+        amount={response?.collection?.amount}
+        currency={response?.collection?.currency}
+      />
+    </>
   )
 }

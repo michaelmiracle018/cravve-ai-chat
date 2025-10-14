@@ -1,22 +1,50 @@
-import {useRef} from 'react'
+import {useCallback, useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
+import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
-import {Controller, useForm} from 'react-hook-form'
+import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
+import {Controller, useForm, useWatch} from 'react-hook-form'
 
-import {type CommonNavigatorParams} from '#/lib/routes/types'
+import {HITSLOP_30} from '#/lib/constants'
+import {
+  type CommonNavigatorParams,
+  type NavigationProp,
+} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
+import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import {PlusLarge_Stroke2_Corner0_Rounded} from '#/components/icons/Plus'
+import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
+import {magicModal} from '#/components/magicModal'
+import BackAddFundBankMagicModal from '#/components/magicModal/BackAddFundBankMagicModal'
+import {usePinLock} from '#/components/pin/usePinLock'
+import {ScreenTransition} from '#/components/ScreenTransition'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {
+  FETCH_ALL_TRANSACTION_HISTORY,
+  WITHDRAWAL_PAYMENT_DETAILS,
+} from '#/query-data/querykeys'
+import {
+  serviceCalculateCharges,
+  serviceWithdrawal,
+} from '#/services/accounts.balance.services'
+import {serviceExactMatchFilterPaymentDetails} from '#/services/payment.services'
+import {type withdrawalInfoProps} from '#/types'
+import {addCommas} from '#/utils/addCommas'
+import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
+import OrderTextInfo from '../Orders/features/OrderTextInfo'
 
 interface WithdrawalProps {
   amount?: string
@@ -25,19 +53,31 @@ interface WithdrawalProps {
 export default function WithdrawalScreen({
   route,
 }: NativeStackScreenProps<CommonNavigatorParams, 'WithdrawalScreen'>) {
-  const {name, currencyName} = route.params
-  console.log(currencyName)
-
+  const {currencyName, amount, walletId, name} = route.params
+  const navigation = useNavigation<NavigationProp>()
+  const [switchPage, setSwitchPage] = useState(false)
+  const queryClient = useQueryClient()
   const t = useTheme()
   const {_} = useLingui()
   const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
+  const {showPinLock} = usePinLock()
+
+  const showBackAddFundBankMagicModal = async () => {
+    magicModal.show(() => <BackAddFundBankMagicModal />, {
+      onBackButtonPress: () => {},
+      onBackdropPress: () => {},
+      swipeDirection: undefined,
+      style: {
+        padding: 8,
+      },
+    })
+  }
 
   const {
     control,
-    // reset,
+    reset,
     handleSubmit,
-    // watch,
-    // setError,
+    setError,
     formState: {errors},
   } = useForm<WithdrawalProps>({
     defaultValues: {
@@ -46,188 +86,556 @@ export default function WithdrawalScreen({
     },
   })
 
+  const watchAmount = useWatch({
+    control,
+    name: 'amount',
+  })
+
+  const watchPaymentMethod = useWatch({
+    control,
+    name: 'paymentMethod',
+  })
+
+  const onPressBack = useCallback(() => {
+    if (switchPage) {
+      showBackAddFundBankMagicModal()
+    } else {
+      navigation.goBack()
+    }
+  }, [navigation, switchPage])
+
+  // * SUBMIT FORM VALUES
+  const {mutate, isPending: isSubmittingValues} = useMutation({
+    mutationFn: (value: withdrawalInfoProps) => serviceWithdrawal(value),
+    onSuccess: response => {
+      queryClient.invalidateQueries({
+        queryKey: [FETCH_ALL_TRANSACTION_HISTORY],
+      })
+      reset()
+      navigation.navigate('SingleTransactionScreen', {
+        id: response?._id,
+      })
+    },
+    onError: () => {
+      setSwitchPage(false)
+    },
+  })
+
+  const {
+    mutate: mutateCalculatedCharges,
+    isPending: isCalculatingCharges,
+    data: newCalculatedCharges,
+  } = useMutation({
+    mutationFn: value => serviceCalculateCharges(value as any),
+    onSuccess: async () => {
+      setSwitchPage(true)
+    },
+
+    onError: () => {},
+  })
+
+  const {
+    isLoading: isFetchingPayment,
+    data: getPaymentDetails,
+    refetch: refetchPayment,
+  } = useQuery({
+    queryKey: [WITHDRAWAL_PAYMENT_DETAILS, currencyName],
+    queryFn: () => serviceExactMatchFilterPaymentDetails(currencyName),
+    enabled: !!currencyName,
+  })
+
+  // * SET PAYMENT DETAILS DATA
+  const newPaymentFilteredData = useMemo(() => {
+    if (Array.isArray(getPaymentDetails)) {
+      return getPaymentDetails.map(item => ({
+        label: `${item?.bankName} (${item?.accountNumber})`,
+        value: item?._id,
+      }))
+    }
+    return []
+  }, [getPaymentDetails])
+
   const onSubmit = async (value: WithdrawalProps) => {
-    console.log(value)
+    const validAmount = validateAndFixNumbers(value.amount)
+    if (!validAmount) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Invalid parameter`),
+      })
+      return
+    }
+
+    if (Number(amount) <= 0) {
+      toast.show(_(msg`Your wallet is empty`), {type: 'error'})
+      return
+    }
+
+    if (!watchPaymentMethod && !newPaymentFilteredData.length) {
+      setError('paymentMethod', {
+        type: 'manual',
+        message: _(msg`Create a payment method`),
+      })
+      return
+    }
+
+    if (currencyName === 'NGN') {
+      if (Number(validAmount) < 1000) {
+        setError('amount', {
+          type: 'manual',
+          message: _(
+            msg`Enter an amount greater than or equal to 1000 NGN to proceed`,
+          ),
+        })
+        return
+      }
+    }
+    if (currencyName === 'XOF') {
+      if (Number(validAmount) < 500) {
+        setError('amount', {
+          type: 'manual',
+          message: _(
+            msg`Enter an amount greater than or equal to 500 XOF to proceed`,
+          ),
+        })
+        return
+      }
+    }
+    if (currencyName === 'GHS') {
+      if (Number(validAmount) < 10) {
+        setError('amount', {
+          type: 'manual',
+          message: _(
+            msg`Enter an amount greater than or equal to 10 GHS to proceed`,
+          ),
+        })
+        return
+      }
+    }
+
+    if (Number(validAmount) === Number(amount)) {
+      const toastMsg = _(msg`Enter an amount less than`)
+      toast.show(
+        _(msg`can not withdraw all amount as charges will be applied.`),
+        {type: 'warning'},
+      )
+      setError('amount', {
+        type: 'manual',
+        message: `${toastMsg} ${amount}`,
+      })
+      return
+    }
+    console.log(Number(validAmount) > Number(amount), 'kkk')
+
+    if (Number(validAmount) > Number(amount)) {
+      const toastMsg = _(msg`Can not withdraw an amount greater than`)
+      toast.show(`${toastMsg} ${amount}`, {type: 'warning'})
+      setError('amount', {
+        type: 'manual',
+        message: `${toastMsg} ${amount}`,
+      })
+      return
+    }
+
+    const data = {
+      amount: Number(validAmount),
+      paymentId: value.paymentMethod,
+    } as any
+    mutateCalculatedCharges(data)
   }
+
+  async function handleSendMoney() {
+    if (Number(newCalculatedCharges?.totalAmount) > Number(amount)) {
+      toast.show(_(msg`Total amount exceeds your wallet amount.`), {
+        type: 'error',
+      })
+      return
+    }
+    const pin = await showPinLock()
+    if (pin) {
+      const data = {
+        pins: pin,
+        walletId,
+        amount: Number(watchAmount),
+        paymentId: watchPaymentMethod,
+      } as withdrawalInfoProps
+      mutate(data)
+    } else {
+      return
+    }
+  }
+
+  const handleCreatePayment = () => {
+    paymentRefModal.current?.close()
+    navigation.navigate('CreatBeneficiaryAccountScreen', {
+      currencyName: currencyName,
+      routeFrom: 'Wallet',
+    })
+  }
+
+  useRefreshOnFocus(refetchPayment)
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>{name}</Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
-      <Layout.Content keyboardShouldPersistTaps="handled">
-        <View style={[a.mt_5xl, a.px_lg]}>
-          <View>
-            <TextField.LabelText nativeID="secondAmountRange">
-              <Trans>Amount</Trans>
-            </TextField.LabelText>
-            <View
-              style={[
-                a.flex_row,
-                a.align_center,
-                a.rounded_sm,
-                a.pr_md,
-                {backgroundColor: t.palette.contrast_25},
-              ]}>
-              <View style={[a.flex_1]}>
-                <TextField.Root>
-                  <Controller
-                    control={control}
-                    name="amount"
-                    rules={{
-                      required: 'Amount is required',
-                    }}
-                    render={({field: {onChange, onBlur, value}}) => (
-                      <>
-                        <TextField.Input
-                          testID="amount"
-                          style={[a.text_lg, a.px_0, a.mx_0]}
-                          placeholder={_(msg`Enter amount`)}
-                          label={_(msg`Enter amount`)}
-                          autoCapitalize="none"
-                          autoComplete="cc-number"
-                          keyboardType="numeric"
-                          returnKeyType="default"
-                          onBlur={onBlur}
-                          onChangeText={text => {
-                            onChange(text.trim())
-                          }}
-                          value={value}
-                        />
-                      </>
-                    )}
-                  />
-                </TextField.Root>
-              </View>
-              <View>
-                <Text style={[a.font_bold, a.text_lg]}>{currencyName}</Text>
-              </View>
-            </View>
-            {errors?.amount?.ref?.name === 'amount' && (
-              <Text
+      <View style={[a.pb_md, a.border_b, t.atoms.border_contrast_low]}>
+        <View style={[a.px_lg, a.flex_row, a.justify_between, a.align_center]}>
+          <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+            <View style={[a.flex_row, a.align_center]}>
+              <Button
+                label={_(msg`Go back`)}
+                size="small"
+                color="secondary"
+                shape="square"
+                onPress={onPressBack}
+                hitSlop={HITSLOP_30}
                 style={[
-                  a.text_sm,
-                  a.mt_xs,
-                  a.text_left,
-                  {color: t.palette.negative_500},
+                  {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
+                  a.bg_transparent,
                 ]}>
-                {errors?.amount?.message}
-              </Text>
-            )}
-          </View>
-
-          <View style={[a.mt_4xl]}>
-            <Controller
-              control={control}
-              rules={{
-                required: _(msg`This field is required.`),
-                maxLength: 12,
-              }}
-              render={({field: {onChange, value}}: any) => (
-                <DropdownSelect
-                  selectedValue={value}
-                  onValueChange={(value: string) => {
-                    onChange(value)
-                  }}
-                  listEmptyComponent={
-                    <View style={[a.justify_center, a.align_center]}>
-                      <Text style={[a.text_md]}>
-                        <Trans>No options available</Trans>
-                      </Text>
-                      <View>
-                        <Button
-                          style={[
-                            a.mt_2xl,
-                            a.mb_md,
-                            {backgroundColor: t.palette.primary_600},
-                          ]}
-                          label="Login"
-                          color="primary"
-                          size="small"
-                          disabled={false}
-                          onPress={() => {}}>
-                          <ButtonText>
-                            <Trans>Add receipient account</Trans>
-                          </ButtonText>
-                          <ButtonIcon
-                            icon={PlusLarge_Stroke2_Corner0_Rounded}
-                            size="sm"
-                          />
-                        </Button>
-                      </View>
-                      {false && <ButtonIcon size="lg" icon={Loader} />}
-                    </View>
-                  }
-                  placeholder={_(msg`Select an option`)}
-                  canUnSelect={true}
-                  label={_(msg`Receipient Account`)}
-                  options={[]}
-                  labelStyle={[
-                    a.text_sm,
-                    a.font_bold,
-                    t.atoms.text_contrast_medium,
-                    {
-                      paddingBottom: 7,
-                    },
-                  ]}
-                  dropdownIconStyle={{top: 17, right: 8}}
-                  primaryColor={t.palette.positive_300}
-                  // isSearchable
-                  placeholderStyle={[
-                    {
-                      color: t.palette.contrast_500,
-                    },
-                    a.text_lg,
-                  ]}
-                  ref={paymentRefModal}
-                  modalOptionsContainerStyle={{maxHeight: '88%'}}
-                  listHeaderComponent={
-                    <DropDownHeader>
-                      <View style={[a.justify_end, a.align_end]}>
-                        <Button
-                          label={_(msg`Close`)}
-                          onPress={() => paymentRefModal.current?.close()}
-                          size="small"
-                          color="secondary"
-                          shape="round">
-                          <ButtonIcon icon={CloseIcon} />
-                        </Button>
-                      </View>
-                    </DropDownHeader>
-                  }
+                <ButtonIcon
+                  icon={ArrowLeft_Stroke2_Corner0_Rounded}
+                  size="lg"
                 />
-              )}
-              name="paymentMethod"
-            />
-            {errors?.paymentMethod?.ref?.name === 'paymentMethod' && (
-              <Text
-                style={[
-                  a.text_sm,
-                  a.mt_xs,
-                  a.text_right,
-                  {color: t.palette.negative_500},
-                ]}>
-                {errors?.paymentMethod?.message}
-              </Text>
-            )}
-          </View>
+              </Button>
 
-          <View style={[a.mt_5xl]}>
-            <Button
-              style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
-              label="Login"
-              color="primary"
-              size="large"
-              disabled={false}
-              onPress={handleSubmit(onSubmit)}>
-              <ButtonText>{name}</ButtonText>
-              {false && <ButtonIcon icon={Loader} />}
-            </Button>
+              <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
+                <Trans>Transactions</Trans>
+              </Text>
+            </View>
+          </View>
+          <View>
+            {switchPage && (
+              <Button
+                label="biometrics"
+                color="secondary"
+                style={[a.rounded_full, {width: 40, height: 40}]}
+                onPress={() => setSwitchPage(false)}>
+                <ButtonIcon icon={CloseIcon} size="md" />
+              </Button>
+            )}
           </View>
         </View>
+      </View>
+      <Layout.Content keyboardShouldPersistTaps="handled">
+        <LayoutAnimationConfig skipEntering skipExiting>
+          <View style={[a.mt_5xl, a.px_lg]}>
+            {!switchPage && (
+              <ScreenTransition>
+                <View>
+                  <TextField.LabelText nativeID="secondAmountRange">
+                    <Trans>Amount</Trans>
+                  </TextField.LabelText>
+                  <View
+                    style={[
+                      a.flex_row,
+                      a.align_center,
+                      a.rounded_sm,
+                      a.pr_md,
+                      {backgroundColor: t.palette.contrast_25},
+                    ]}>
+                    <View style={[a.flex_1]}>
+                      <TextField.Root>
+                        <Controller
+                          control={control}
+                          name="amount"
+                          rules={{
+                            required: 'Amount is required',
+                          }}
+                          render={({field: {onChange, onBlur, value}}) => (
+                            <>
+                              <TextField.Input
+                                testID="amount"
+                                style={[a.text_lg, a.px_0, a.mx_0]}
+                                placeholder={_(msg`Enter amount`)}
+                                label={_(msg`Enter amount`)}
+                                autoCapitalize="none"
+                                autoComplete="cc-number"
+                                keyboardType="numeric"
+                                returnKeyType="default"
+                                onBlur={onBlur}
+                                onChangeText={text => {
+                                  onChange(text.trim())
+                                }}
+                                value={value}
+                              />
+                            </>
+                          )}
+                        />
+                      </TextField.Root>
+                    </View>
+                    <View>
+                      <Text style={[a.font_bold, a.text_lg]}>
+                        {currencyName}
+                      </Text>
+                    </View>
+                  </View>
+                  {errors?.amount?.ref?.name === 'amount' && (
+                    <Text
+                      style={[
+                        a.text_sm,
+                        a.mt_xs,
+                        a.text_left,
+                        {color: t.palette.negative_500},
+                      ]}>
+                      {errors?.amount?.message}
+                    </Text>
+                  )}
+                </View>
+
+                <View style={[a.mt_4xl]}>
+                  <Controller
+                    control={control}
+                    rules={{
+                      required: _(msg`This field is required.`),
+                    }}
+                    render={({field: {onChange, value}}: any) => (
+                      <DropdownSelect
+                        selectedValue={value}
+                        onValueChange={(value: string) => {
+                          onChange(value)
+                        }}
+                        placeholder={_(msg`Select an option`)}
+                        canUnSelect={true}
+                        label={_(msg`Receipient Account`)}
+                        options={newPaymentFilteredData}
+                        labelStyle={[
+                          a.text_sm,
+                          a.font_bold,
+                          t.atoms.text_contrast_medium,
+                          {
+                            paddingBottom: 7,
+                          },
+                        ]}
+                        dropdownIconStyle={{top: 17, right: 8}}
+                        primaryColor={t.palette.positive_300}
+                        isSearchable={newPaymentFilteredData?.length > 10}
+                        placeholderStyle={[
+                          {
+                            color: t.palette.contrast_500,
+                          },
+                          a.text_lg,
+                        ]}
+                        ref={paymentRefModal}
+                        modalOptionsContainerStyle={{maxHeight: '88%'}}
+                        listEmptyComponent={
+                          <View style={[a.justify_center, a.align_center]}>
+                            <View style={[a.mt_2xl]}>
+                              {isFetchingPayment ? (
+                                <Loader
+                                  size="xl"
+                                  style={[{color: t.palette.primary_600}]}
+                                />
+                              ) : (
+                                <View>
+                                  <Text style={[a.text_md, a.mb_md]}>
+                                    <Trans>No options available</Trans>
+                                  </Text>
+                                  <Button
+                                    style={[
+                                      {backgroundColor: t.palette.primary_600},
+                                    ]}
+                                    label="Login"
+                                    color="primary"
+                                    size="small"
+                                    disabled={isFetchingPayment}
+                                    onPress={handleCreatePayment}>
+                                    <ButtonText>
+                                      <Trans>Add account</Trans>
+                                    </ButtonText>
+                                    <ButtonIcon
+                                      icon={PlusLarge_Stroke2_Corner0_Rounded}
+                                      size="sm"
+                                    />
+                                  </Button>
+                                </View>
+                              )}
+                            </View>
+                          </View>
+                        }
+                        listHeaderComponent={
+                          <DropDownHeader>
+                            <View
+                              style={[
+                                a.flex_row,
+                                a.justify_between,
+                                a.align_center,
+                              ]}>
+                              <Button
+                                label={_(msg`Close`)}
+                                onPress={() => paymentRefModal.current?.close()}
+                                size="small"
+                                color="secondary"
+                                shape="round">
+                                <ButtonIcon icon={CloseIcon} />
+                              </Button>
+                              <Button
+                                label={_(msg`Close`)}
+                                onPress={handleCreatePayment}
+                                size="small"
+                                color="secondary"
+                                shape="round">
+                                <ButtonIcon icon={Plus} size="md" />
+                              </Button>
+                            </View>
+                          </DropDownHeader>
+                        }
+                      />
+                    )}
+                    name="paymentMethod"
+                  />
+                  {errors?.paymentMethod?.ref?.name === 'paymentMethod' && (
+                    <Text
+                      style={[
+                        a.text_sm,
+                        a.mt_xs,
+                        a.text_left,
+                        {color: t.palette.negative_500},
+                      ]}>
+                      {errors?.paymentMethod?.message}
+                    </Text>
+                  )}
+                </View>
+
+                <View style={[a.mt_5xl]}>
+                  <Button
+                    style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
+                    label="Login"
+                    color="primary"
+                    size="large"
+                    disabled={isCalculatingCharges}
+                    onPress={handleSubmit(onSubmit)}>
+                    <ButtonText>
+                      <Trans>Submit</Trans>
+                    </ButtonText>
+                    {isCalculatingCharges && <ButtonIcon icon={Loader} />}
+                  </Button>
+                </View>
+              </ScreenTransition>
+            )}
+
+            {switchPage && (
+              <ScreenTransition>
+                <>
+                  <Text style={[a.text_lg, a.font_bold]}>
+                    <Trans>Transaction Information</Trans>
+                  </Text>
+
+                  <View>
+                    <OrderTextInfo
+                      title={_(msg`Account Number`)}
+                      text={newCalculatedCharges?.payment?.accountNumber}
+                      withCurrency={false}
+                    />
+                    <OrderTextInfo
+                      title={_(msg`Account Name`)}
+                      text={newCalculatedCharges?.payment?.accountName}
+                      withCurrency={false}
+                    />
+                    <OrderTextInfo
+                      title={_(msg`Bank Name`)}
+                      text={newCalculatedCharges?.payment?.bankName}
+                      withCurrency={false}
+                    />
+                    <OrderTextInfo
+                      title={_(msg`Account Number`)}
+                      text={newCalculatedCharges?.payment?.accountNumber}
+                      withCurrency={false}
+                    />
+                    <View
+                      style={[
+                        a.border_b,
+                        a.rounded_xs,
+                        a.flex_1,
+                        a.mt_4xl,
+                        {borderColor: t.palette.contrast_100, borderWidth: 1},
+                      ]}
+                    />
+                    <OrderTextInfo
+                      title={_(msg`Amount`)}
+                      text={addCommas(
+                        Number(
+                          newCalculatedCharges?.calculatedCharges
+                            ?.amountToTransact,
+                        ),
+                      )}
+                      withCurrency={true}
+                      currency={newCalculatedCharges?.payment?.currency}
+                    />
+                    <OrderTextInfo
+                      title={_(msg`Charges`)}
+                      text={addCommas(
+                        Number(
+                          newCalculatedCharges?.calculatedCharges?.totalCharges,
+                        ),
+                      )}
+                      withCurrency={true}
+                      currency={newCalculatedCharges?.payment?.currency}
+                    />
+                    <View
+                      style={[
+                        a.rounded_xs,
+                        a.flex_1,
+                        a.mt_4xl,
+                        {
+                          borderColor:
+                            Number(newCalculatedCharges?.totalAmount) >
+                            Number(amount)
+                              ? t.palette.negative_600
+                              : t.palette.contrast_100,
+                          borderWidth: 1,
+                        },
+                      ]}
+                    />
+                    <OrderTextInfo
+                      title={_(msg`Total Amount`)}
+                      text={addCommas(
+                        Number(newCalculatedCharges?.totalAmount),
+                      )}
+                      withCurrency={true}
+                      currency={newCalculatedCharges?.payment?.currency}
+                    />
+
+                    <View
+                      style={[
+                        a.rounded_xs,
+                        a.flex_1,
+                        a.mt_xl,
+                        {
+                          borderColor:
+                            Number(newCalculatedCharges?.totalAmount) >
+                            Number(amount)
+                              ? t.palette.negative_600
+                              : t.palette.contrast_100,
+                          borderWidth: 1,
+                        },
+                      ]}
+                    />
+
+                    {Number(newCalculatedCharges?.totalAmount) >
+                      Number(amount) && (
+                      <Text style={[{color: t.palette.negative_600}]}>
+                        <Trans>Total amount exceeds your wallet amount</Trans>
+                      </Text>
+                    )}
+                    <View style={[a.mt_5xl]}>
+                      <Button
+                        style={[
+                          a.mt_2xl,
+                          {backgroundColor: t.palette.primary_600},
+                        ]}
+                        label="Login"
+                        color="primary"
+                        size="large"
+                        disabled={isSubmittingValues}
+                        onPress={handleSendMoney}>
+                        <ButtonText>{name}</ButtonText>
+                        {isSubmittingValues && <ButtonIcon icon={Loader} />}
+                      </Button>
+                    </View>
+                  </View>
+                </>
+              </ScreenTransition>
+            )}
+          </View>
+        </LayoutAnimationConfig>
       </Layout.Content>
     </Layout.Screen>
   )

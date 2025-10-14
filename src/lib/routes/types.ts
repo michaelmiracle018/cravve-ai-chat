@@ -9,6 +9,7 @@ import {
   type NumberDecimal,
   type Orederprops,
   type SchedulerProps,
+  type WithdrawalChargesProps,
 } from '#/types'
 
 export type {NativeStackScreenProps} from '@react-navigation/native-stack'
@@ -103,13 +104,30 @@ export type CommonNavigatorParams = {
     walletId: string
     paymentChannel?: string
   }
+  WithdrawalInfornationScreen: {
+    newCalculatedCharges: WithdrawalChargesProps
+    watchAmount: string | undefined
+    walletId: string
+    amount: string | undefined | any
+    reset: () => void
+    watchPaymentMethod: string
+  }
   AddFundBankXOFScreen: {
     currencyName: string
     amount: string | number
     walletId: string
     paymentChannel?: string
   }
-  AddFundGHSOtpScreen: undefined
+  AddFundGHSOtpScreen: {
+    data?: null
+    message?: string
+    otp?: boolean
+    transactionId?: string
+    amount?: number
+    bankCode?: string
+    accountNumber?: string
+    walletId?: string
+  }
   AddFundNGNInformationScreen: {
     walletId: string
   }
@@ -181,6 +199,7 @@ export type AllNavigatorParams = CommonNavigatorParams & {
   MyProfileTab: undefined
   MessagesTab: undefined
   Messages: {animation?: 'push' | 'pop'}
+  HomeScreen: undefined
 }
 export type TabsParamList = {
   Beneficiary: undefined

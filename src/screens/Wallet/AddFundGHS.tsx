@@ -1,30 +1,47 @@
-import {useRef} from 'react'
+import {useMemo, useRef} from 'react'
 import {View} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {Controller, useForm} from 'react-hook-form'
+import {useMutation, useQuery} from '@tanstack/react-query'
+import {phone as validatePhone} from 'phone'
+import {Controller, useForm, useWatch} from 'react-hook-form'
 
-import {type NavigationProp} from '#/lib/routes/types'
+import {
+  type CommonNavigatorParams,
+  type NativeStackScreenProps,
+  type NavigationProp,
+} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
+import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded} from '#/components/icons/Plus'
+import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {BANK_DATA} from '#/query-data/querykeys'
+import {serviceCreditWallet} from '#/services/accounts.balance.services'
+import {getAllBankData} from '#/services/payment.services'
+import {type AddFundScreenFormSubmitValueProps} from '#/types'
+import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
 
 export interface AddFundGHSNewProps {
   amount: string
   accountNumber: string
   network: string
 }
-export default function AddFundGHS() {
+export default function AddFundGHS({
+  route,
+}: NativeStackScreenProps<CommonNavigatorParams, 'AddFundGHSScreen'>) {
+  const {currencyName, walletId} = route.params
   const t = useTheme()
   const {_} = useLingui()
   const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
@@ -33,7 +50,7 @@ export default function AddFundGHS() {
   const {
     control,
     handleSubmit,
-    // setError,
+    setError,
     // watch,
     formState: {errors},
   } = useForm<AddFundGHSNewProps>({
@@ -44,9 +61,123 @@ export default function AddFundGHS() {
     },
   })
 
+  const watchAccountNumber = useWatch({
+    control,
+    name: 'accountNumber',
+  })
+
+  // * SUBMIT FORM VALUES
+  const {
+    mutate,
+    isPending: isSubmittingValues,
+    variables,
+  } = useMutation({
+    mutationFn: (value: AddFundScreenFormSubmitValueProps) =>
+      serviceCreditWallet(value),
+    onSuccess: response => {
+      const {data, transactionId, message, otp} = response?.collection
+
+      const {amount, bankCode, accountNumber, walletId} =
+        variables as AddFundScreenFormSubmitValueProps
+      if (otp === true) {
+        toast.show(_(msg`Please check your sms for an otp.`), {type: 'success'})
+        navigation.navigate('AddFundGHSOtpScreen', {
+          data,
+          message,
+          otp,
+          transactionId,
+          amount,
+          bankCode,
+          accountNumber,
+          walletId,
+        })
+      }
+    },
+    onError: () => {},
+  })
+
+  // ? FETCH BANK DETAILS FOR USERS TO SELECT
+  const {
+    isLoading: isLoadingBankData,
+    data: bankDataInfo,
+    refetch,
+  } = useQuery({
+    queryKey: [BANK_DATA, currencyName],
+    refetchOnMount: true,
+    queryFn: () => getAllBankData({currency: currencyName}),
+    enabled: !!currencyName,
+    staleTime: 1000 * 60 * 30,
+  })
+
+  const sortedBankInfo = useMemo(() => {
+    if (bankDataInfo) {
+      const newData = bankDataInfo.filter(
+        (item: any) => item.channel === 'MOMO',
+      )
+      const modifideData = newData.map((p: any) =>
+        p.name === 'Vodafone' ? {...p, name: 'Telecel'} : p,
+      )
+      return modifideData
+    }
+    return []
+  }, [bankDataInfo])
+
+  const selectedBankData = useMemo(() => {
+    if (sortedBankInfo) {
+      let transformedData = sortedBankInfo.map((bank: any) => ({
+        label: bank.name,
+        value: bank.code,
+      }))
+
+      return transformedData
+    }
+  }, [sortedBankInfo])
+
+  const {isValid} = validatePhone(`+233${watchAccountNumber}`)
+
   const onSubmit = async (value: AddFundGHSNewProps) => {
-    console.log(value)
+    const validAmount = validateAndFixNumbers(value.amount)
+
+    if (!validAmount) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Invalid parameter`),
+      })
+      return
+    }
+    if (Number(validAmount) === 0) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Enter an amount greater than zero to proceed`),
+      })
+      return
+    }
+
+    if (!isValid) {
+      setError('accountNumber', {
+        type: 'manual',
+        message: _(msg`Enter a valid number`),
+      })
+      return
+    }
+    const data = {
+      amount: Number(value.amount),
+      bankCode: value.network,
+      accountNumber: value.accountNumber,
+      walletId,
+    } as any
+    mutate(data)
   }
+
+  const handleCreatePayment = () => {
+    paymentRefModal.current?.close()
+    navigation.navigate('CreatBeneficiaryAccountScreen', {
+      currencyName: currencyName,
+      routeFrom: 'Wallet',
+    })
+  }
+
+  useRefreshOnFocus(refetch)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
@@ -187,31 +318,37 @@ export default function AddFundGHS() {
                     }}
                     listEmptyComponent={
                       <View style={[a.justify_center, a.align_center]}>
-                        <Text style={[a.text_md]}>
-                          <Trans>No options available</Trans>
-                        </Text>
-                        <View>
-                          <Button
-                            style={[
-                              a.mt_2xl,
-                              a.mb_md,
-                              {backgroundColor: t.palette.primary_600},
-                            ]}
-                            label="Add Fund"
-                            color="primary"
-                            size="small"
-                            disabled={false}
-                            onPress={() => {}}>
-                            <ButtonText>
-                              <Trans>Add receipient account</Trans>
-                            </ButtonText>
-                            <ButtonIcon
-                              icon={PlusLarge_Stroke2_Corner0_Rounded}
-                              size="sm"
+                        <View style={[a.mt_2xl]}>
+                          {isLoadingBankData ? (
+                            <Loader
+                              size="xl"
+                              style={[{color: t.palette.primary_600}]}
                             />
-                          </Button>
+                          ) : (
+                            <View>
+                              <Text style={[a.text_md, a.mb_md]}>
+                                <Trans>No options available</Trans>
+                              </Text>
+                              <Button
+                                style={[
+                                  {backgroundColor: t.palette.primary_600},
+                                ]}
+                                label="Login"
+                                color="primary"
+                                size="small"
+                                disabled={isLoadingBankData}
+                                onPress={handleCreatePayment}>
+                                <ButtonText>
+                                  <Trans>Add account</Trans>
+                                </ButtonText>
+                                <ButtonIcon
+                                  icon={PlusLarge_Stroke2_Corner0_Rounded}
+                                  size="sm"
+                                />
+                              </Button>
+                            </View>
+                          )}
                         </View>
-                        {false && <ButtonIcon size="lg" icon={Loader} />}
                       </View>
                     }
                     // placeholder={_(msg`Select an option`)}
@@ -228,7 +365,7 @@ export default function AddFundGHS() {
                     ]}
                     dropdownIconStyle={{top: 17, right: 8}}
                     primaryColor={t.palette.positive_300}
-                    // isSearchable
+                    isSearchable={selectedBankData?.length > 10}
                     placeholderStyle={[
                       {
                         color: t.palette.contrast_500,
@@ -239,7 +376,12 @@ export default function AddFundGHS() {
                     modalOptionsContainerStyle={{maxHeight: '88%'}}
                     listHeaderComponent={
                       <DropDownHeader>
-                        <View style={[a.justify_end, a.align_end]}>
+                        <View
+                          style={[
+                            a.flex_row,
+                            a.justify_between,
+                            a.align_center,
+                          ]}>
                           <Button
                             label={_(msg`Close`)}
                             onPress={() => paymentRefModal.current?.close()}
@@ -247,6 +389,14 @@ export default function AddFundGHS() {
                             color="secondary"
                             shape="round">
                             <ButtonIcon icon={CloseIcon} />
+                          </Button>
+                          <Button
+                            label={_(msg`Close`)}
+                            onPress={handleCreatePayment}
+                            size="small"
+                            color="secondary"
+                            shape="round">
+                            <ButtonIcon icon={Plus} size="md" />
                           </Button>
                         </View>
                       </DropDownHeader>
@@ -269,13 +419,12 @@ export default function AddFundGHS() {
                 label="Add Fund"
                 color="primary"
                 size="large"
-                disabled={false}
+                disabled={isSubmittingValues}
                 onPress={() => {
-                  navigation.navigate('AddFundGHSOtpScreen')
                   handleSubmit(onSubmit)
                 }}>
                 <ButtonText>Add Fund</ButtonText>
-                {false && <ButtonIcon icon={Loader} />}
+                {isSubmittingValues && <ButtonIcon icon={Loader} />}
               </Button>
             </View>
           </View>

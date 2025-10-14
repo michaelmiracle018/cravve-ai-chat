@@ -33,6 +33,16 @@ export type CreateNGNAccountFormProps = {
   }
 }
 
+export interface newDataProps {
+  _id: string
+  accountNumber: string
+  IBAN: string
+  accountName: string
+  bankName: string
+  currency: string
+  paymentType: string
+}
+
 export type MarketOrderInputProps = {
   amount: ''
   firstCurrency: null | {

@@ -7,7 +7,6 @@ import {useLingui} from '@lingui/react'
 import {useFocusEffect} from '@react-navigation/native'
 import {Controller, useForm} from 'react-hook-form'
 
-// import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Admonition} from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -25,7 +24,6 @@ import {addCommas} from '#/utils/addCommas'
 import {formatAmount} from '#/utils/formatAmount'
 import countriesJson from '../../../assets/countries/countries.json'
 import MarketOrderPaymentInfo from '../MarketOrder/features/MarketOrderPaymentInfo'
-// import useDebounce from '#/lib/hooks/useDebounce'
 
 export type MarketOrderInputProps = {
   amount: string
@@ -43,7 +41,6 @@ export type MarketOrderInputProps = {
 }
 
 export default function QuickTrade() {
-  //   const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
   const t = useTheme()
   const refModal = useRef<DropdownSelectHandle | null>(null)
@@ -62,10 +59,6 @@ export default function QuickTrade() {
       secondCurrency: null,
     },
   })
-  //    const watchSecondCurrency = watch('secondCurrency')
-  //   const watchFirstCurrency = watch('firstCurrency')
-  //   const watchAmount = watch('amount')
-  //   const debouncedAmount = useDebounce(watchAmount, 800)
 
   const onSubmit = async (value: MarketOrderInputProps) => {
     console.log(value, 'JJJ')

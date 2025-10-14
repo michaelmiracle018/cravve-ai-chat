@@ -115,9 +115,13 @@ export default function CreateBeneficiaryAccountDialog({
         <View>
           {modalType === 'verifyUserInfo' && (
             <View>
-              <Text style={[a.text_lg, a.font_bold]}>Verify User Details</Text>
+              <Text style={[a.text_lg, a.font_bold]}>
+                <Trans>Verify User Details</Trans>
+              </Text>
               <Text style={[a.text_sm, a.mt_md]}>
-                Please ensure you've provided the right information.
+                <Trans>
+                  Please ensure you've provided the right information.
+                </Trans>
               </Text>
             </View>
           )}
@@ -126,7 +130,7 @@ export default function CreateBeneficiaryAccountDialog({
             <View style={[a.justify_center, a.align_center]}>
               <SuccessSign />
               <Text style={[a.text_lg, a.font_bold, a.mt_md]}>
-                Account name is
+                <Trans>Account name is</Trans>
               </Text>
               <Text
                 style={[
@@ -138,12 +142,14 @@ export default function CreateBeneficiaryAccountDialog({
                 {accountName}
               </Text>
 
-              <Text style={[a.text_sm, a.mt_md]}>Click create to continue</Text>
+              <Text style={[a.text_sm, a.mt_md]}>
+                <Trans>Click create to continue</Trans>
+              </Text>
             </View>
           )}
           <View style={[a.mt_2xl, a.align_center, a.gap_md]}>
             <Button
-              style={[a.w_full]}
+              style={[a.w_full, {backgroundColor: t.palette.primary_600}]}
               label="Login"
               color="primary"
               size="large"

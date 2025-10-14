@@ -90,7 +90,9 @@ export default function RenderTransactionNew(
             ) : null}
             <View>
               {paymentDetails ? (
-                <Text>{paymentDetails?.accountName}</Text>
+                <Text style={[a.text_sm, a.font_bold]}>
+                  {paymentDetails?.accountName}
+                </Text>
               ) : (
                 <Text
                   style={[
