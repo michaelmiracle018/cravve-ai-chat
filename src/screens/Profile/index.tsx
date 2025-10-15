@@ -1,16 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback} from 'react'
+import {useCallback, useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useQueryClient} from '@tanstack/react-query'
 
+import {useAppVersion} from '#/lib/hooks/useAppVersion'
 import {useBiometrics} from '#/lib/hooks/useBiometricAuth'
 import {useCheckAvailableBiometrics} from '#/lib/hooks/useCheckAvailableBiometrics'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, platform, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
+import * as Dialog from '#/components/Dialog'
+import LinkDialog from '#/components/dialogs/LinksDialog'
 import * as Toggle from '#/components/forms/Toggle'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
@@ -24,10 +27,11 @@ import {Text} from '#/components/Typography'
 import VerifyAccountWrap from '#/components/VerifyAccountWrap'
 import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
-import {Feather, MaterialIcons} from '#/constants/icons'
+import {AntDesign, Entypo, Feather, MaterialIcons} from '#/constants/icons'
 import {useAuthSelectorControls} from '#/context/AuthProvider'
 import {useGetProfileData} from '#/query-data/queries'
 import {useAuthStore} from '#/stores/authStore'
+import {useOpenLink} from '#/utils/inAppBrowser'
 import {
   useProfileSelector,
   useProfileSelectorControls,
@@ -49,12 +53,16 @@ export default function ProfileScreen() {
   const {checked} = useProfileSelector()
   const signOutPromptControl = Prompt.usePromptControl()
   const clearCachePromptControl = Prompt.usePromptControl()
+  const linkDialogControl = Dialog.useDialogControl()
   const secure = getSecureStorage()
   const {checkBiometrics} = useAuthSelectorControls()
   const {enableBiometricAuth} = useBiometrics()
   const {checkAvailableBiometrics} = useCheckAvailableBiometrics()
   const {logUserOut} = useAuthStore()
   const queryClient = useQueryClient()
+  const openLink = useOpenLink()
+  const [link, setLink] = useState('')
+  const {version} = useAppVersion()
 
   // ?  FETCH USER INFORmATION
   const {data: profileData, isLoading, refetch} = useGetProfileData()
@@ -355,7 +363,6 @@ export default function ProfileScreen() {
                     <Trans>Logout</Trans>
                   </Text>
                 </View>
-                {/* <Feather name="x" size={24} style={[{color: t.palette.negative_500}]} /> */}
               </Button>
 
               <Button
@@ -383,7 +390,12 @@ export default function ProfileScreen() {
                 ]}
                 testID="Privacy & Policy"
                 label={_(msg`Privacy & Policy`)}
-                onPress={() => {}}>
+                onPress={() =>
+                  openLink({
+                    url: 'https://web.sendafrika.net/terms/privacy',
+                    urlType: 'in_app_browser',
+                  })
+                }>
                 <Text style={[a.font_medium, a.text_md]}>
                   <Trans>Privacy & Policy</Trans>
                 </Text>
@@ -398,13 +410,63 @@ export default function ProfileScreen() {
                 ]}
                 testID="Terms & Conditions"
                 label={_(msg`Terms & Conditions`)}
-                onPress={() => {}}>
+                onPress={() =>
+                  openLink({
+                    url: 'https://web.sendafrika.net/terms/termAndConditions',
+                    urlType: 'in_app_browser',
+                  })
+                }>
                 <Text style={[a.font_medium, a.text_md]}>
                   <Trans>Terms & Conditions</Trans>
                 </Text>
                 <ButtonIcon icon={ChevronRightIcon} size="md" />
               </Button>
-              <Text style={[a.text_lg, a.font_bold]}>Version 1.15</Text>
+
+              <Text style={[a.text_lg, a.font_bold, a.mb_lg]}>
+                <Trans>Follow Us</Trans>
+              </Text>
+
+              <View>
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
+                    <Entypo
+                      name="facebook-with-circle"
+                      size={24}
+                      style={[{color: t.palette.contrast_300}]}
+                    />
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Follow us on Facebook`)}
+                  onPress={() => {
+                    setLink(
+                      'https://x.com/sendafrika?t=_n64gG67V-K0sVlVyhLFXg&s=09',
+                    )
+                    linkDialogControl.open()
+                  }}
+                />
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
+                    <AntDesign
+                      name="x"
+                      size={20}
+                      style={[{color: t.palette.contrast_300}]}
+                    />
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Follow us on X`)}
+                  onPress={() => {
+                    setLink('https://www.facebook.com/share/1TDRoyjnBa/')
+                    linkDialogControl.open()
+                  }}
+                />
+              </View>
+              <Text style={[a.text_lg, a.font_bold]}>Version {version}</Text>
             </View>
           )}
         </Layout.Content>
@@ -427,6 +489,7 @@ export default function ProfileScreen() {
         cancelButtonCta={_(msg`Cancel`)}
         confirmButtonColor="negative"
       />
+      <LinkDialog dialogControl={linkDialogControl} link={link} />
     </>
   )
 }

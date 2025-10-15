@@ -49,7 +49,6 @@ interface Props {
 }
 
 export default function AccountBalanceCurrencyWalletHeader({
-  flagEmoji,
   walletType,
   fromWalletId,
   toWalletId,
@@ -84,8 +83,8 @@ export default function AccountBalanceCurrencyWalletHeader({
                     a.align_center,
                     a.mt_md,
                     {
-                      width: 45,
-                      height: 40,
+                      width: 44,
+                      height: 45,
                       backgroundColor: t.palette.positive_700,
                     },
                   ]}>
@@ -93,14 +92,58 @@ export default function AccountBalanceCurrencyWalletHeader({
                     accessibilityIgnoresInvertColors
                     source={Assets_Images.xof_img}
                     style={{
-                      width: 30,
-                      height: 30,
+                      width: 35,
+                      height: 35,
                     }}
                   />
                 </View>
-              ) : (
-                <Text style={[a.text_4xl, a.rounded_lg]}>{flagEmoji}</Text>
-              )}
+              ) : currencyShortHand === 'NGN' ? (
+                <View
+                  style={[
+                    a.justify_center,
+                    a.align_center,
+                    a.mt_md,
+                    {
+                      width: 40,
+                      height: 35,
+                    },
+                  ]}>
+                  <Image
+                    accessibilityIgnoresInvertColors
+                    source={Assets_Images.NG_img}
+                    style={[
+                      a.rounded_sm,
+                      {
+                        width: 45,
+                        height: 45,
+                      },
+                    ]}
+                  />
+                </View>
+              ) : currencyShortHand === 'GHS' ? (
+                <View
+                  style={[
+                    a.justify_center,
+                    a.align_center,
+                    a.mt_md,
+                    {
+                      width: 40,
+                      height: 35,
+                    },
+                  ]}>
+                  <Image
+                    accessibilityIgnoresInvertColors
+                    source={Assets_Images.GH_img}
+                    style={[
+                      a.rounded_sm,
+                      {
+                        width: 45,
+                        height: 45,
+                      },
+                    ]}
+                  />
+                </View>
+              ) : null}
             </View>
             <View
               style={[

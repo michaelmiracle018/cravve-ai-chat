@@ -1,0 +1,2955 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2025-10-15 07:42+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr\n"
+
+#: src/screens/Market/features/MarketLeftCurrencySelector.tsx:66
+#: src/screens/Market/features/MarketRIghtCurrencySelector.tsx:66
+#: src/screens/QuickTrade/index.tsx:199
+#: src/screens/QuickTrade/index.tsx:371
+#: src/screens/Quotes/features/QuoteLeftCurrencySelector.tsx:66
+#: src/screens/Quotes/features/QuoteRIghtCurrencySelector.tsx:67
+#: src/screens/Wallet/SimpleTrade.tsx:413
+#: src/screens/Wallet/SimpleTrade.tsx:598
+msgid "-----"
+msgstr ""
+
+#: src/lib/hooks/useTimeAgo.ts:169
+msgid "{0, plural, one {# day} other {# days}}"
+msgstr ""
+
+#: src/lib/hooks/useTimeAgo.ts:159
+msgid "{0, plural, one {# hour} other {# hours}}"
+msgstr ""
+
+#: src/lib/hooks/useTimeAgo.ts:149
+msgid "{0, plural, one {# minute} other {# minutes}}"
+msgstr ""
+
+#: src/lib/hooks/useTimeAgo.ts:180
+msgid "{0, plural, one {# month} other {# months}}"
+msgstr ""
+
+#: src/lib/hooks/useTimeAgo.ts:139
+msgid "{0, plural, one {# second} other {# seconds}}"
+msgstr ""
+
+#. How many months have passed, displayed in a narrow form
+#: src/lib/hooks/useTimeAgo.ts:182
+msgid "{0, plural, one {#mo} other {#mo}}"
+msgstr ""
+
+#. How many days have passed, displayed in a narrow form
+#: src/lib/hooks/useTimeAgo.ts:171
+msgid "{0}d"
+msgstr ""
+
+#. How many hours have passed, displayed in a narrow form
+#: src/lib/hooks/useTimeAgo.ts:161
+msgid "{0}h"
+msgstr ""
+
+#. How many minutes have passed, displayed in a narrow form
+#: src/lib/hooks/useTimeAgo.ts:151
+msgid "{0}m"
+msgstr ""
+
+#. How many seconds have passed, displayed in a narrow form
+#: src/lib/hooks/useTimeAgo.ts:141
+msgid "{0}s"
+msgstr ""
+
+#: src/components/dialogs/AccountBalanceXOFDialog.tsx:139
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:315
+msgid "{label}"
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:115
+#: src/screens/Wallet/features/TransactionHistoryTab.tsx:74
+msgid "{transSelect}"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:204
+#: src/screens/Orders/SingleOrders.tsx:743
+msgid "10 minutes"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGNInformation.tsx:109
+msgid "A fee of 0.75% is charged on every deposit, with a minimum charge of ₦50 and a maximum charge of ₦1,000."
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/index.tsx:143
+msgid "Account"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:149
+msgid "Account Balance"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:189
+msgid "Account creation pending, please wait a little while'"
+msgstr ""
+
+#: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:38
+msgid "Account Information"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:755
+#: src/screens/Orders/OfflinePayment.tsx:240
+#: src/screens/Orders/SingleOrders.tsx:669
+#: src/screens/Quotes/SpecificQuote.tsx:309
+#: src/screens/Wallet/AddFundNGNInformation.tsx:132
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:137
+#: src/screens/Wallet/SingleTransaction.tsx:204
+#: src/screens/Wallet/WithdrawalScreen.tsx:531
+msgid "Account Name"
+msgstr ""
+
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:133
+msgid "Account name is"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:811
+#: src/screens/Orders/OfflinePayment.tsx:245
+#: src/screens/Orders/SingleOrders.tsx:678
+#: src/screens/Orders/SingleOrders.tsx:979
+#: src/screens/Orders/SingleOrders.tsx:988
+#: src/screens/Quotes/SpecificQuote.tsx:324
+#: src/screens/Wallet/AddFundNGNInformation.tsx:142
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:461
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:143
+#: src/screens/Wallet/SingleTransaction.tsx:209
+#: src/screens/Wallet/WithdrawalScreen.tsx:526
+#: src/screens/Wallet/WithdrawalScreen.tsx:541
+msgid "Account Number"
+msgstr ""
+
+#: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:108
+#: src/components/dialogs/TransactionTypeDialog.tsx:87
+#: src/screens/Auth/SignUp/features/SelectAccount.tsx:68
+msgid "account selection"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/index.tsx:126
+msgid "Accounts"
+msgstr ""
+
+#: src/screens/Quotes/SpecificQuote.tsx:357
+msgid "Actions"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:107
+#: src/view/com/composer/labels/LabelsBtn.tsx:112
+msgid "Add a content warning"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:802
+#: src/screens/Quotes/EditQuote.tsx:773
+#: src/screens/Wallet/AddFundGHS.tsx:342
+#: src/screens/Wallet/WithdrawalScreen.tsx:444
+msgid "Add account"
+msgstr ""
+
+#: src/view/com/composer/GifAltText.tsx:76
+#: src/view/com/composer/GifAltText.tsx:144
+#: src/view/com/composer/GifAltText.tsx:210
+msgid "Add alt text"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:141
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:143
+msgid "Add Fund"
+msgstr ""
+
+#: src/screens/Wallet/AddFundBankXOF.tsx:142
+#: src/screens/Wallet/AddFundGHS.tsx:188
+#: src/screens/Wallet/AddFundNGN.tsx:229
+#: src/screens/Wallet/AddFundNGNInformation.tsx:59
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:178
+msgid "Add Funds"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHSOtp.tsx:28
+msgid "Add Funds Otp"
+msgstr ""
+
+#. Accessibility label for button in composer to add photos or a video to a post
+#: src/view/com/composer/SelectMediaButton.tsx:482
+msgid "Add media to post"
+msgstr ""
+
+#: src/screens/Wallet/SingleTransaction.tsx:163
+msgid "Additional Charges"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:706
+msgid "Address"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:159
+msgid "Adult"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:127
+msgid "Adult Content"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:138
+#: src/view/com/composer/labels/LabelsBtn.tsx:196
+msgid "Adult Content labels"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGNInformation.tsx:100
+msgid "After successful payment, your account will be credited."
+msgstr ""
+
+#: src/screens/Profile/index.tsx:194
+msgid "Agent"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/SelectAccount.tsx:39
+msgid "Agent Account"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:493
+msgid "Agent Name"
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:26
+msgid "All"
+msgstr ""
+
+#: src/screens/Home/HomeScreen.tsx:136
+msgid "Already have an account?"
+msgstr ""
+
+#: src/view/com/composer/GifAltText.tsx:100
+msgid "ALT"
+msgstr ""
+
+#: src/view/com/composer/GifAltText.tsx:154
+msgid "Alt text"
+msgstr ""
+
+#: src/view/com/composer/GifAltText.tsx:179
+msgid "Alt text will be truncated. {MAX_ALT_TEXT, plural, other {Limit: {0} characters.}}"
+msgstr ""
+
+#: src/screens/Quotes/features/RenderQuotesList.tsx:140
+#: src/screens/Quotes/SpecificQuote.tsx:261
+msgid "Alternate Limit"
+msgstr ""
+
+#: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:41
+#: src/screens/Wallet/AddFundBankXOF.tsx:170
+#: src/screens/Wallet/AddFundGHS.tsx:201
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:194
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:162
+#: src/screens/Wallet/features/RenderTransaction.tsx:80
+#: src/screens/Wallet/MoveFunds.tsx:142
+#: src/screens/Wallet/SingleTransaction.tsx:156
+#: src/screens/Wallet/WithdrawalScreen.tsx:327
+#: src/screens/Wallet/WithdrawalScreen.tsx:555
+msgid "Amount"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:692
+#: src/screens/Quotes/EditQuote.tsx:663
+msgid "Amount Range End"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:284
+#: src/screens/Quotes/CreateQuote.tsx:288
+#: src/screens/Quotes/EditQuote.tsx:256
+#: src/screens/Quotes/EditQuote.tsx:260
+msgid "Amount range end should be greater than amount range start"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:626
+#: src/screens/Quotes/EditQuote.tsx:594
+msgid "Amount Range Start"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:271
+#: src/screens/Quotes/EditQuote.tsx:243
+msgid "Amount should be 10 or more (GHS)"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:261
+#: src/screens/Quotes/EditQuote.tsx:233
+msgid "Amount should be 1000 or more (NGN)"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:524
+#: src/screens/Orders/SingleOrders.tsx:846
+msgid "Amount We'll Convert"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:610
+#: src/screens/QuickTrade/index.tsx:455
+#: src/screens/Wallet/SimpleTrade.tsx:717
+msgid "Amount We'll Send"
+msgstr ""
+
+#: src/lib/hooks/useCheckAvailableBiometrics.tsx:38
+msgid "An error occurred while checking biometrics."
+msgstr ""
+
+#: src/lib/hooks/useBiometricAuth.ts:40
+#: src/lib/hooks/useBiometrics.tsx:39
+msgid "An error occurred while enabling biometric authentication."
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/Badge.tsx:32
+msgid "Announcement"
+msgstr ""
+
+#: src/screens/Profile/Languagues.tsx:44
+msgid "App Language"
+msgstr ""
+
+#: src/screens/Profile/Appearance.tsx:99
+#: src/screens/Profile/index.tsx:270
+msgid "Appearance"
+msgstr ""
+
+#: src/screens/Profile/PrivacyAndPolicy.tsx:70
+msgid "Apply to become a SendAfrika merchant or customer"
+msgstr ""
+
+#: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:80
+msgid "Approve"
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderButtonMerchant.tsx:56
+msgid "Approve Order"
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:44
+msgid "Approved"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:94
+msgid "APPROVED"
+msgstr ""
+
+#: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:64
+msgid "Approved Order"
+msgstr ""
+
+#: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:67
+msgid "Are you sure you want to approve this particular order?"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/CancelAutomatedQuoteDialog.tsx:84
+msgid "Are you sure you want to cancel this automatic quote?"
+msgstr ""
+
+#: src/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal.tsx:66
+msgid "Are you sure you want to cancel this particular order?"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:171
+msgid "Artistic or non-erotic nudity."
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:99
+msgid "as specified in the input."
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:171
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:197
+msgid "Auth mode"
+msgstr ""
+
+#: src/lib/hooks/useBiometricAuth.ts:34
+#: src/lib/hooks/useBiometrics.tsx:33
+msgid "Authentication cancelled."
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:119
+msgid "Automated Quote"
+msgstr ""
+
+#: src/screens/Market/features/RenderMarketTrades.tsx:81
+#: src/screens/MarketOrder/index.tsx:344
+#: src/screens/Quotes/features/RenderQuotesList.tsx:50
+#: src/screens/Quotes/SpecificQuote.tsx:145
+#: src/screens/Wallet/SimpleTrade.tsx:308
+msgid "Automated Trade"
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:74
+msgid "Automated trade has been set for"
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:128
+msgid "Automated Until"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/CancelAutomatedQuoteDialog.tsx:35
+msgid "Automatic trade cancelled successfully"
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:282
+msgid "Automatic trade has been set for"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:143
+msgid "Back to email"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:142
+msgid "Back to Phone"
+msgstr ""
+
+#: src/components/dialogs/AccountBalanceXOFDialog.tsx:76
+msgid "Bank"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:142
+msgid "Bank Account creation in progress, we will let you know when your account is ready"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:634
+#: src/screens/Orders/OfflinePayment.tsx:258
+#: src/screens/Orders/SingleOrders.tsx:696
+#: src/screens/Orders/SingleOrders.tsx:1006
+#: src/screens/Quotes/SpecificQuote.tsx:339
+#: src/screens/Wallet/AddFundNGNInformation.tsx:137
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:156
+#: src/screens/Wallet/SingleTransaction.tsx:219
+#: src/screens/Wallet/WithdrawalScreen.tsx:536
+msgid "Bank Name"
+msgstr ""
+
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:65
+msgid "Beneficiary account created successfully"
+msgstr ""
+
+#: src/components/dialogs/DeletePaymentAccount.tsx:41
+msgid "Beneficiary account deleted successfully"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:315
+msgid "Biometrics"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:68
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:409
+msgid "Business Information"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:140
+msgid "Business Name"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:147
+msgid "business name is required"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:98
+msgid "Business Type"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:666
+msgid "button"
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:120
+msgid "button after making payment."
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:230
+msgid "button."
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:381
+msgid "BVN Number"
+msgstr ""
+
+#: src/components/magicModal/SingleOrderHistoryCustomerReleaseFundMagicModal.tsx:90
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:156
+msgid "By clicking"
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:97
+msgid "By clicking \"Continue\" you acknowledge that you understand and agree to these updates."
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:902
+#: src/screens/Quotes/EditQuote.tsx:869
+msgid "By clicking submit, you agree you have provided the right information."
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:662
+msgid "By clicking the"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:160
+msgid "By signing up. I agree to SendAfrika's"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:218
+msgid "can not withdraw all amount as charges will be applied."
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:230
+msgid "Can not withdraw an amount greater than"
+msgstr ""
+
+#: src/components/ResendCodeTimer.tsx:38
+msgid "can resend code after"
+msgstr ""
+
+#: src/components/dialogs/DeletePaymentAccount.tsx:114
+#: src/components/dialogs/InAppBrowserConsent.tsx:98
+#: src/components/dialogs/InAppBrowserConsent.tsx:104
+#: src/components/dialogs/MarketWarningInfoDialog.tsx:48
+#: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:93
+#: src/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal.tsx:92
+#: src/components/dialogs/Orders/TimerModal.tsx:53
+#: src/components/dialogs/QuoteDialog/CancelAutomatedQuoteDialog.tsx:96
+#: src/components/dialogs/WarnUserAuthInformationDialog.tsx:43
+#: src/components/magicModal/SingleOrderHistoryCustomerReleaseFundMagicModal.tsx:120
+#: src/components/Menu/index.tsx:345
+#: src/components/Prompt.tsx:144
+#: src/components/Prompt.tsx:146
+#: src/screens/Profile/index.tsx:418
+#: src/screens/Profile/index.tsx:427
+msgid "Cancel"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/CancelAutomatedQuoteDialog.tsx:81
+msgid "Cancel Automated Quote"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:242
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:266
+msgid "Cancel automatic quote"
+msgstr ""
+
+#: src/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal.tsx:63
+#: src/screens/Orders/features/SingleOrderButtonCustomer.tsx:48
+#: src/screens/Orders/features/SingleOrderButtonMerchant.tsx:66
+msgid "Cancel Order"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:95
+msgid "CANCELLED"
+msgstr ""
+
+#: src/components/dialogs/AccountBalanceXOFDialog.tsx:61
+msgid "Cannot add fund through the bank at the moment. Please select the  mobile money option."
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:345
+#: src/screens/Quotes/EditQuote.tsx:317
+msgid "Cannot use the same currency, please ensure currency selected are not the same."
+msgstr ""
+
+#: src/components/AppLanguageDropdown.tsx:35
+msgid "Change app language"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:93
+#: src/screens/Profile/index.tsx:225
+msgid "Change Password"
+msgstr ""
+
+#: src/components/forms/HostingProvider.tsx:49
+#: src/components/forms/HostingProvider.tsx:69
+msgid "Changes hosting provider"
+msgstr ""
+
+#: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:49
+#: src/screens/Wallet/WithdrawalScreen.tsx:566
+msgid "Charges"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:286
+msgid "Check Update"
+msgstr ""
+
+#: src/screens/Home/HomeScreen.tsx:152
+msgid "Choose a languge"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/SelectAccount.tsx:49
+msgid "Choose an account type"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:777
+msgid "City"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:426
+msgid "Clear"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:370
+#: src/screens/Profile/index.tsx:373
+msgid "Clear Cache"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:423
+msgid "Clear cache?"
+msgstr ""
+
+#: src/components/forms/SearchInput.tsx:70
+msgid "Clear search query"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:168
+msgid "Click"
+msgstr ""
+
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:146
+msgid "Click create to continue"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGNInformation.tsx:106
+msgid "Click on the account number to copy."
+msgstr ""
+
+#: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:80
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:172
+#: src/components/dialogs/DeletePaymentAccount.tsx:67
+#: src/components/dialogs/QuoteDialog/CancelAutomatedQuoteDialog.tsx:71
+#: src/components/dialogs/QuoteDialog/CancelAutomatedQuoteDialog.tsx:109
+#: src/components/dialogs/QuoteDialog/DeleteSpecificQuoteDialog.tsx:63
+#: src/components/dialogs/QuoteDialog/DeleteSpecificQuoteDialog.tsx:102
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:101
+#: src/components/dialogs/TransactionTypeDialog.tsx:61
+#: src/components/magicModal/MarketAdWarningMagicModal.tsx:38
+#: src/components/magicModal/PersonalInformationMagicModal.tsx:44
+#: src/components/magicModal/QuoteSuccessMagicModal.tsx:45
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:115
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:207
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:269
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:157
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:359
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:466
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:549
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:674
+#: src/screens/Market/features/MarketLeftCurrencySelector.tsx:97
+#: src/screens/Market/features/MarketRIghtCurrencySelector.tsx:98
+#: src/screens/QuickTrade/index.tsx:233
+#: src/screens/QuickTrade/index.tsx:405
+#: src/screens/Quotes/CreateQuote.tsx:846
+#: src/screens/Quotes/CreateQuote.tsx:854
+#: src/screens/Quotes/EditQuote.tsx:813
+#: src/screens/Quotes/EditQuote.tsx:821
+#: src/screens/Quotes/features/QuoteLeftCurrencySelector.tsx:97
+#: src/screens/Quotes/features/QuoteRIghtCurrencySelector.tsx:99
+#: src/screens/Wallet/AddFundGHS.tsx:386
+#: src/screens/Wallet/AddFundGHS.tsx:394
+#: src/screens/Wallet/AddFundNGN.tsx:349
+#: src/screens/Wallet/AddFundNGN.tsx:522
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:317
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:430
+#: src/screens/Wallet/SimpleTrade.tsx:449
+#: src/screens/Wallet/SimpleTrade.tsx:634
+#: src/screens/Wallet/WithdrawalScreen.tsx:465
+#: src/screens/Wallet/WithdrawalScreen.tsx:473
+msgid "Close"
+msgstr ""
+
+#: src/view/com/util/BottomSheetCustomBackdrop.tsx:36
+msgid "Close bottom drawer"
+msgstr ""
+
+#: src/components/Menu/index.tsx:339
+msgid "Close this dialog"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:53
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordOtpCode.tsx:48
+#: src/screens/Auth/SignUp/features/EmailValidate.tsx:63
+msgid "code has been sent to your email"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:90
+msgid "code has been sent to your phone number"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:67
+msgid "code has expired, please click resend to get a new one"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:65
+msgid "code has expired, please try again."
+msgstr ""
+
+#: src/screens/Profile/Appearance.tsx:110
+msgid "Color mode"
+msgstr ""
+
+#: src/components/VerifyAccountWrap.tsx:62
+#: src/screens/QuickTrade/index.tsx:127
+msgid "Complete identity verification to access all services."
+msgstr ""
+
+#: src/components/Prompt.tsx:187
+#: src/components/Prompt.tsx:190
+msgid "Confirm"
+msgstr ""
+
+#: src/view/com/modals/lang-settings/ConfirmLanguagesButton.tsx:34
+msgid "Confirm content language settings"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:145
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:125
+#: src/screens/Profile/ChangePassword.tsx:252
+msgid "confirm password does not match"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:142
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:122
+#: src/screens/Profile/ChangePassword.tsx:249
+msgid "Confirm Password is required"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:258
+msgid "confirmPassword"
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:256
+msgid "Consent to automatic trading?"
+msgstr ""
+
+#: src/components/dialogs/BecomeAnAgentDialog.tsx:36
+msgid "Contact us"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:60
+msgid "Content warnings"
+msgstr ""
+
+#: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:70
+#: src/components/magicModal/ChangePasswordMagicModal.tsx:49
+#: src/components/magicModal/ForgetPasswordMagicModal.tsx:47
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:78
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:86
+msgid "Continue"
+msgstr ""
+
+#: src/components/magicModal/ChangePasswordMagicModal.tsx:38
+msgid "Continue to login with your new password"
+msgstr ""
+
+#: src/components/magicModal/ForgetPasswordMagicModal.tsx:31
+msgid "Continue to login with your newly created password."
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:695
+#: src/screens/QuickTrade/index.tsx:516
+#: src/screens/Wallet/SimpleTrade.tsx:785
+msgid "Convert"
+msgstr ""
+
+#: src/lib/sharing.ts:25
+#: src/lib/sharing.ts:41
+msgid "Copied to clipboard"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:134
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:114
+#: src/screens/Profile/ChangePassword.tsx:241
+msgid "Cornfirm Password"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:132
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:504
+#: src/screens/Wallet/AddFundNGN.tsx:308
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:275
+msgid "Country"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:334
+#: src/screens/Quotes/EditQuote.tsx:306
+#: src/screens/Wallet/WithdrawalScreen.tsx:176
+msgid "Create a payment method"
+msgstr ""
+
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:159
+#: src/screens/Auth/SignUp/features/SelectAccount.tsx:34
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:287
+msgid "Create Account"
+msgstr ""
+
+#: src/screens/Home/HomeScreen.tsx:121
+#: src/screens/Home/HomeScreen.tsx:123
+msgid "Create an account"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/SelectAccount.tsx:40
+msgid "Create fx quotes and trade with users."
+msgstr ""
+
+#: src/components/DoMoreCard.tsx:20
+#: src/screens/Wallet/features/MoreWrap.tsx:21
+msgid "Create naira account"
+msgstr ""
+
+#: src/screens/Security/SetAppPin.tsx:182
+msgid "Create Pin"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:425
+msgid "Create Quote"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:509
+msgid "create quote tabs"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:146
+#: src/screens/Quotes/features/RenderQuotesList.tsx:158
+#: src/screens/Quotes/SpecificQuote.tsx:296
+msgid "Created At"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:315
+#: src/screens/Orders/OfflinePayment.tsx:253
+#: src/screens/Orders/SingleOrders.tsx:687
+#: src/screens/Orders/SingleOrders.tsx:997
+#: src/screens/Wallet/SingleTransaction.tsx:214
+msgid "Currency"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:388
+#: src/screens/Quotes/EditQuote.tsx:356
+msgid "Currency is not available at the moment."
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:396
+msgid "customer care"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:383
+#: src/screens/Auth/Login/LoginScreen.tsx:388
+msgid "Customer Service"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:566
+#: src/screens/Orders/SingleOrders.tsx:888
+#: src/screens/Wallet/features/RenderTransaction.tsx:89
+#: src/screens/Wallet/SingleTransaction.tsx:186
+msgid "Date"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:604
+msgid "Date of birth"
+msgstr ""
+
+#: src/screens/Profile/Appearance.tsx:50
+msgid "Default"
+msgstr ""
+
+#: src/components/dialogs/DeletePaymentAccount.tsx:101
+#: src/components/dialogs/QuoteDialog/DeleteSpecificQuoteDialog.tsx:89
+msgid "Delete"
+msgstr ""
+
+#: src/components/dialogs/DeletePaymentAccount.tsx:78
+msgid "Delete Account"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:281
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:305
+#: src/screens/BeneficiaryAccount/features/RenderAccounts.tsx:55
+msgid "Delete fx quote"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/DeleteSpecificQuoteDialog.tsx:72
+msgid "Delete Quote Details"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/DeleteSpecificQuoteDialog.tsx:75
+msgid "Deleting this quote will remove it from the fx market?"
+msgstr ""
+
+#: src/view/com/composer/GifAltText.tsx:150
+msgid "Descriptive alt text"
+msgstr ""
+
+#: src/components/ResendCodeTimer.tsx:71
+msgid "Didn't receive a code?"
+msgstr ""
+
+#: src/screens/Quotes/features/RenderQuotesList.tsx:96
+#: src/screens/Quotes/SpecificQuote.tsx:213
+msgid "Disabled"
+msgstr ""
+
+#: src/components/Dialog/index.tsx:370
+msgid "Dismiss"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:424
+msgid "Do you want to clear cache?"
+msgstr ""
+
+#: src/components/magicModal/BackAddFundBankMagicModal.tsx:23
+msgid "Do you want to go back?"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:358
+msgid "Don't have an account?"
+msgstr ""
+
+#: src/components/forms/DateField/index.tsx:103
+#: src/components/forms/DateField/index.tsx:109
+#: src/components/Select/index.tsx:185
+#: src/components/Select/index.tsx:192
+#: src/view/com/composer/labels/LabelsBtn.tsx:223
+#: src/view/com/composer/labels/LabelsBtn.tsx:230
+msgid "Done"
+msgstr ""
+
+#: src/view/com/modals/lang-settings/ConfirmLanguagesButton.tsx:42
+msgid "Done{extraText}"
+msgstr ""
+
+#: src/components/Dialog/index.tsx:371
+msgid "Double tap to close the dialog"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:483
+msgid "Drivers License"
+msgstr ""
+
+#: src/components/dialogs/AccountBalanceXOFDialog.tsx:55
+#: src/components/dialogs/AccountBalanceXOFDialog.tsx:84
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:165
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:189
+msgid "Edit fx quote"
+msgstr ""
+
+#: src/screens/Quotes/EditQuote.tsx:383
+msgid "Edit Quote"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:88
+#: src/screens/Auth/Login/LoginScreen.tsx:181
+#: src/screens/Auth/Login/LoginScreen.tsx:183
+#: src/screens/Auth/Login/LoginScreen.tsx:199
+#: src/screens/Auth/SignUp/features/EmailValidate.tsx:82
+msgid "Email"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:57
+msgid "Email verified successfully"
+msgstr ""
+
+#: src/components/dialogs/EmbedConsent.tsx:100
+msgid "Enable {0} only"
+msgstr ""
+
+#: src/components/dialogs/EmbedConsent.tsx:81
+#: src/components/dialogs/EmbedConsent.tsx:88
+msgid "Enable external media"
+msgstr ""
+
+#: src/components/dialogs/EmbedConsent.tsx:93
+msgid "Enable this source only"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:136
+#: src/screens/Quotes/features/RenderQuotesList.tsx:94
+#: src/screens/Quotes/SpecificQuote.tsx:211
+msgid "Enabled"
+msgstr ""
+
+#: src/screens/Profile/PrivacyAndPolicy.tsx:68
+msgid "Engage with SendAfrika on social media"
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:229
+#: src/screens/Security/SetAppPin.tsx:163
+msgid "Ensure no one is looking when entering your pin."
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:216
+#: src/screens/Security/SetAppPin.tsx:150
+msgid "Ensure pin cannot be in simple/reverse order (eg 123456, 987654) and the same number cannot appear more than 2 times."
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:64
+msgid "Ensure that the names provided match the name on your ID card."
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:224
+#: src/screens/Security/SetAppPin.tsx:158
+msgid "Ensure you do not share the pin with anyone."
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:291
+msgid "Ensure your details are correct and matches the ID type you picked."
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:106
+#: src/screens/Wallet/AddFundGHS.tsx:159
+msgid "Enter a valid number"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:442
+#: src/screens/Quotes/CreateQuote.tsx:465
+#: src/screens/Quotes/CreateQuote.tsx:466
+#: src/screens/Quotes/CreateQuote.tsx:543
+#: src/screens/Quotes/CreateQuote.tsx:544
+#: src/screens/Quotes/CreateQuote.tsx:649
+#: src/screens/Quotes/CreateQuote.tsx:650
+#: src/screens/Quotes/CreateQuote.tsx:715
+#: src/screens/Quotes/CreateQuote.tsx:716
+#: src/screens/Quotes/EditQuote.tsx:442
+#: src/screens/Quotes/EditQuote.tsx:443
+#: src/screens/Quotes/EditQuote.tsx:513
+#: src/screens/Quotes/EditQuote.tsx:514
+#: src/screens/Quotes/EditQuote.tsx:622
+#: src/screens/Quotes/EditQuote.tsx:623
+#: src/screens/Quotes/EditQuote.tsx:691
+#: src/screens/Quotes/EditQuote.tsx:692
+#: src/screens/Wallet/AddFundBankXOF.tsx:193
+#: src/screens/Wallet/AddFundBankXOF.tsx:194
+#: src/screens/Wallet/AddFundGHS.tsx:224
+#: src/screens/Wallet/AddFundGHS.tsx:225
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:217
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:218
+#: src/screens/Wallet/MoveFunds.tsx:165
+#: src/screens/Wallet/MoveFunds.tsx:166
+#: src/screens/Wallet/WithdrawalScreen.tsx:350
+#: src/screens/Wallet/WithdrawalScreen.tsx:351
+msgid "Enter amount"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:208
+msgid "Enter an amount greater than or equal to 10 GHS to proceed"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:186
+msgid "Enter an amount greater than or equal to 1000 NGN to proceed"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:197
+msgid "Enter an amount greater than or equal to 500 XOF to proceed"
+msgstr ""
+
+#: src/screens/Wallet/AddFundBankXOF.tsx:90
+#: src/screens/Wallet/AddFundGHS.tsx:151
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:151
+#: src/screens/Wallet/MoveFunds.tsx:87
+msgid "Enter an amount greater than zero to proceed"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:216
+msgid "Enter an amount less than"
+msgstr ""
+
+#: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:89
+msgid "Enter sender's name"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:774
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:776
+msgid "Enter your account name"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:829
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:831
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:482
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:484
+msgid "Enter your account number"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:724
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:725
+msgid "Enter your address"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:154
+msgid "Enter your business name"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:404
+#: src/screens/Wallet/AddFundNGN.tsx:406
+msgid "Enter your BVN number"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:797
+#: src/screens/Wallet/AddFundNGN.tsx:798
+msgid "Enter your city"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:106
+#: src/screens/Auth/SignUp/features/EmailValidate.tsx:99
+msgid "Enter your email address"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:85
+msgid "Enter your first name"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:573
+#: src/screens/Wallet/AddFundNGN.tsx:574
+msgid "Enter your id number"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:120
+msgid "Enter your last name"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:169
+#: src/screens/Profile/ChangePassword.tsx:183
+msgid "Enter your new password"
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:166
+msgid "Enter your new pin"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:121
+#: src/screens/Profile/ChangePassword.tsx:135
+msgid "Enter your old password"
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:146
+msgid "Enter your old pin"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:155
+msgid "Enter your other names"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordOtpCode.tsx:83
+msgid "Enter your Otp Code"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:74
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:87
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:152
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:165
+#: src/screens/Auth/Login/LoginScreen.tsx:315
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:53
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:67
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:132
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:145
+msgid "Enter your password"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:192
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:200
+msgid "Enter your phone number"
+msgstr ""
+
+#: src/components/pin/usePinLock.tsx:103
+#: src/components/PinLock/VerifyPinUserInactivity.tsx:89
+#: src/screens/Security/SetAppPin.tsx:102
+#: src/screens/Security/VerifyPin.tsx:180
+msgid "Enter your pin"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHSOtp.tsx:124
+msgid "Enter your PIN to continue."
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:905
+#: src/screens/Wallet/AddFundNGN.tsx:906
+msgid "Enter your postal code"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:315
+msgid "Enter your registration number"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:850
+#: src/screens/Wallet/AddFundNGN.tsx:853
+msgid "Enter your state/ province / region"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:745
+#: src/screens/Wallet/AddFundNGN.tsx:746
+msgid "Enter your street name"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:356
+msgid "Enter your website"
+msgstr ""
+
+#: src/view/com/util/error/ErrorScreen.tsx:42
+msgid "Error"
+msgstr ""
+
+#: src/screens/QuickTrade/index.tsx:183
+#: src/screens/Wallet/SimpleTrade.tsx:397
+msgid "Exchange From"
+msgstr ""
+
+#: src/screens/Wallet/SimpleTrade.tsx:293
+msgid "Exchange Market"
+msgstr ""
+
+#: src/screens/QuickTrade/index.tsx:355
+#: src/screens/Wallet/SimpleTrade.tsx:582
+msgid "Exchange To"
+msgstr ""
+
+#: src/components/dialogs/EmbedConsent.tsx:54
+#: src/components/dialogs/EmbedConsent.tsx:58
+msgid "External Media"
+msgstr ""
+
+#: src/components/dialogs/EmbedConsent.tsx:70
+msgid "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:65
+#: src/screens/Wallet/features/TransactionHistoryTab.tsx:35
+msgid "Failed"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:88
+#: src/screens/Wallet/features/RenderTransaction.tsx:50
+#: src/screens/Wallet/SingleTransaction.tsx:120
+msgid "FAILED"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:303
+#: src/screens/Quotes/CreateQuote.tsx:310
+#: src/screens/Quotes/CreateQuote.tsx:318
+#: src/screens/Quotes/CreateQuote.tsx:326
+#: src/screens/Quotes/EditQuote.tsx:275
+#: src/screens/Quotes/EditQuote.tsx:282
+#: src/screens/Quotes/EditQuote.tsx:290
+#: src/screens/Quotes/EditQuote.tsx:298
+msgid "Field should be a number"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:71
+msgid "First Name"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:78
+msgid "first name is required"
+msgstr ""
+
+#: src/screens/Profile/Appearance.tsx:143
+msgid "Font size"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/index.tsx:125
+#: src/screens/Auth/Login/LoginScreen.tsx:374
+msgid "Forgot Password"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:378
+msgid "Forgot Password?"
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:124
+msgid "from the customer before proceeding."
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/DeleteSpecificQuoteDialog.tsx:40
+msgid "Fx quote deleted successfully"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:83
+msgid "Fx quote has now been removed from fx markets"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:77
+msgid "Fx quote is visible on fx markets"
+msgstr ""
+
+#: src/screens/Wallet/features/MoreWrap.tsx:33
+msgid "Generate a payment link"
+msgstr ""
+
+#: src/screens/Wallet/features/ReceiptScreen.tsx:212
+msgid "Generating..."
+msgstr ""
+
+#: src/components/Layout/Header/index.tsx:128
+#: src/screens/BeneficiaryAccount/index.tsx:111
+#: src/screens/Orders/SingleOrders.tsx:166
+#: src/screens/Wallet/AddFundBankXOF.tsx:125
+#: src/screens/Wallet/AddFundNGN.tsx:212
+#: src/screens/Wallet/TransactionHistory.tsx:157
+#: src/screens/Wallet/WithdrawalScreen.tsx:283
+#: src/view/screens/NotFound.tsx:57
+msgid "Go back"
+msgstr ""
+
+#: src/components/Error.tsx:78
+#: src/view/screens/NotFound.tsx:56
+msgid "Go Back"
+msgstr ""
+
+#: src/view/screens/NotFound.tsx:57
+msgid "Go home"
+msgstr ""
+
+#: src/view/screens/NotFound.tsx:56
+msgid "Go Home"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:201
+#: src/view/com/composer/labels/LabelsBtn.tsx:204
+msgid "Graphic Media"
+msgstr ""
+
+#: src/components/ResendCodeTimer.tsx:78
+msgid "handle Resend"
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:114
+msgid "has been deposited into"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:937
+msgid "has been deposited into your"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:611
+msgid "has been deposited into your wallet"
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:38
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:63
+msgid "Hey there 👋"
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:73
+msgid "hour"
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:73
+msgid "hours"
+msgstr ""
+
+#: src/components/dialogs/InAppBrowserConsent.tsx:62
+#: src/components/dialogs/InAppBrowserConsent.tsx:66
+msgid "How should we open this link?"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:175
+#: src/screens/Orders/OfflinePayment.tsx:286
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:118
+msgid "I have paid"
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:184
+msgid "I have Paid"
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:150
+msgid "IBAN"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:553
+msgid "ID Number"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:473
+msgid "ID Type"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHSOtp.tsx:57
+msgid "If you did not get the propmt, please go to your approvals or visit the network app for your approvals."
+msgstr ""
+
+#: src/components/magicModal/BackAddFundBankMagicModal.tsx:26
+msgid "If you go back, you will lose the data."
+msgstr ""
+
+#: src/screens/QuickTrade/index.tsx:499
+#: src/screens/Wallet/SimpleTrade.tsx:768
+msgid "in your app wallet to complete this trade."
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:251
+msgid "Incorporation Country"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:189
+msgid "Incorporation Type"
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:75
+msgid "Incorrect old pin"
+msgstr ""
+
+#: src/components/dialogs/WarnUserAuthInformationDialog.tsx:30
+#: src/components/magicModal/PersonalInformationMagicModal.tsx:28
+msgid "Information provided will be verified against your KYC/KYB (Know Your Customer/Know Your Business) verification."
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:117
+msgid "Instructions On How To Pay"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:251
+#: src/screens/Wallet/AddFundBankXOF.tsx:98
+#: src/screens/Wallet/AddFundGHS.tsx:144
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:116
+#: src/screens/Wallet/MoveFunds.tsx:94
+#: src/screens/Wallet/SimpleTrade.tsx:172
+#: src/screens/Wallet/WithdrawalScreen.tsx:163
+msgid "Invalid parameter"
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:99
+msgid "Kindly confirm that a payment of"
+msgstr ""
+
+#: src/screens/Security/VerifyPin.tsx:97
+msgid "Kindly login to continue"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:75
+msgid "Labels"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:73
+msgid "Labels added"
+msgstr ""
+
+#: src/view/com/composer/select-language/SelectLangBtn.tsx:107
+msgid "Language selection"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:240
+#: src/screens/Profile/Languagues.tsx:36
+msgid "Languages"
+msgstr ""
+
+#: src/screens/Profile/Appearance.tsx:51
+msgid "Larger"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:106
+msgid "Last Name"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:308
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:113
+msgid "last name is required"
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:68
+msgid "Learn more about these changes and how to share your thoughts with us by"
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:54
+msgid "Learn more about these changes and how to share your thoughts with us by reading our blog post."
+msgstr ""
+
+#: src/screens/Quotes/features/RenderQuotesList.tsx:121
+#: src/screens/Quotes/SpecificQuote.tsx:228
+msgid "Limit"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:148
+msgid "limit is between"
+msgstr ""
+
+#: src/screens/Market/features/RenderMarketTrades.tsx:141
+#: src/screens/Market/features/RenderMarketTrades.tsx:154
+#: src/screens/MarketOrder/index.tsx:412
+msgid "Limit:"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/index.tsx:204
+#: src/screens/Market/index.tsx:190
+#: src/screens/Orders/index.tsx:166
+#: src/screens/Quotes/index.tsx:192
+#: src/screens/Wallet/AccountBalanceCurrency.tsx:215
+#: src/screens/Wallet/TransactionHistory.tsx:226
+#: src/view/com/util/ScrollableList.tsx:149
+msgid "Load new posts"
+msgstr ""
+
+#: src/components/PinLock/VerifyPinUserInactivity.tsx:175
+#: src/screens/Home/HomeScreen.tsx:140
+#: src/screens/Home/HomeScreen.tsx:143
+#: src/screens/Home/HomeScreen.tsx:149
+#: src/screens/Profile/UpdatePinScreen.tsx:241
+#: src/screens/Security/SetAppPin.tsx:174
+#: src/screens/Security/VerifyPin.tsx:260
+msgid "Log In"
+msgstr ""
+
+#: src/components/PinLock/VerifyPinUserInactivity.tsx:183
+#: src/screens/Security/VerifyPin.tsx:269
+msgid "Login with password!"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:355
+msgid "Logout"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:211
+#: src/screens/Wallet/MoveFunds.tsx:69
+#: src/screens/Wallet/MoveFunds.tsx:136
+msgid "Main Account"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:209
+msgid "MAIN_WALLET"
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderButtonCustomer.tsx:38
+msgid "Make Payment"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:182
+msgid "Make sure the senders account holder matches the name"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:1151
+msgid "Make sure to verify the exact amount before release of funds."
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:129
+msgid "Make sure to verify the exact amount before the release of funds."
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:1159
+msgid "Make sure to verify the sender's name"
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:138
+msgid "Make sure to verify the sender's or customer's name"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:516
+#: src/screens/QuickTrade/index.tsx:321
+#: src/screens/Wallet/SimpleTrade.tsx:540
+msgid "market order"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:210
+msgid "Media that may be disturbing or inappropriate for some audiences."
+msgstr ""
+
+#: src/components/Menu/index.tsx:111
+msgid "Menu"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:236
+msgid "Merchant Account Information"
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:153
+msgid "Minus"
+msgstr ""
+
+#: src/components/dialogs/AccountBalanceXOFDialog.tsx:96
+msgid "Mobile Money"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHS.tsx:280
+#: src/screens/Wallet/AddFundGHS.tsx:281
+msgid "Mobile money number"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHS.tsx:260
+msgid "Mobile Money Number"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:633
+#: src/screens/Wallet/AddFundGHS.tsx:356
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:395
+msgid "Mobile Network"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:809
+msgid "Mobile Number"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/index.tsx:132
+#: src/screens/Quotes/index.tsx:130
+msgid "More options"
+msgstr ""
+
+#: src/screens/Wallet/features/MoreWrap.tsx:43
+msgid "More with sendAfrika"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:233
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:235
+#: src/screens/Wallet/MoveFunds.tsx:207
+msgid "Move Fund"
+msgstr ""
+
+#: src/screens/Wallet/MoveFunds.tsx:124
+msgid "Move Funds"
+msgstr ""
+
+#: src/screens/Wallet/MoveFunds.tsx:132
+msgid "Move funds to"
+msgstr ""
+
+#: src/screens/Wallet/MoveFunds.tsx:70
+msgid "move to"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:487
+msgid "National Id"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:154
+msgid "New Password"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:168
+msgid "newPassword"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:134
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordOtpCode.tsx:122
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:400
+#: src/screens/Auth/SignUp/features/EmailValidate.tsx:149
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:196
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:244
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:408
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:611
+#: src/screens/Wallet/AddFundNGN.tsx:455
+#: src/screens/Wallet/AddFundNGN.tsx:715
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:256
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:376
+msgid "Next"
+msgstr ""
+
+#: src/components/magicModal/BackAddFundBankMagicModal.tsx:57
+msgid "No"
+msgstr ""
+
+#: src/screens/BeneficiaryAccount/index.tsx:184
+msgid "No Account Found"
+msgstr ""
+
+#: src/lib/hooks/useCheckAvailableBiometrics.tsx:29
+msgid "No biometric records found. Please enable Face ID or Fingerprint in your phone settings."
+msgstr ""
+
+#: src/screens/Quotes/SpecificQuote.tsx:110
+msgid "No data found"
+msgstr ""
+
+#: src/screens/Wallet/SingleTransaction.tsx:86
+msgid "No Data Found"
+msgstr ""
+
+#: src/screens/Wallet/SimpleTrade.tsx:153
+msgid "No fx quote found for this amount, please try again"
+msgstr ""
+
+#: src/screens/Market/index.tsx:166
+msgid "No market Found"
+msgstr ""
+
+#: src/components/RenderFooter.tsx:30
+msgid "No more data"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:788
+#: src/screens/Quotes/EditQuote.tsx:754
+#: src/screens/Wallet/AddFundGHS.tsx:330
+#: src/screens/Wallet/WithdrawalScreen.tsx:432
+msgid "No options available"
+msgstr ""
+
+#: src/screens/Orders/index.tsx:149
+msgid "No Order Found"
+msgstr ""
+
+#: src/screens/Quotes/index.tsx:168
+msgid "No Quote Found"
+msgstr ""
+
+#: src/components/Lists.tsx:190
+msgid "No results found"
+msgstr ""
+
+#: src/components/dialogs/EmbedConsent.tsx:104
+#: src/components/dialogs/EmbedConsent.tsx:111
+msgid "No thanks"
+msgstr ""
+
+#: src/screens/Wallet/AccountBalanceCurrency.tsx:159
+#: src/screens/Wallet/index.tsx:108
+#: src/screens/Wallet/TransactionHistory.tsx:200
+msgid "No Transaction Found"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:171
+msgid "Not Verified"
+msgstr ""
+
+#: src/components/dialogs/BecomeAnAgentDialog.tsx:32
+#: src/screens/MarketOrder/index.tsx:650
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:94
+#: src/screens/Orders/OfflinePayment.tsx:139
+#: src/screens/Orders/SingleOrders.tsx:735
+#: src/screens/Orders/SingleOrders.tsx:780
+#: src/screens/Orders/SingleOrders.tsx:1046
+#: src/screens/Orders/SingleOrders.tsx:1095
+#: src/screens/Orders/SingleOrders.tsx:1147
+#: src/screens/Profile/UpdatePinScreen.tsx:212
+#: src/screens/QuickTrade/index.tsx:493
+#: src/screens/Quotes/AutomaticQuote.tsx:278
+#: src/screens/Quotes/CreateQuote.tsx:898
+#: src/screens/Quotes/EditQuote.tsx:865
+#: src/screens/Security/SetAppPin.tsx:146
+#: src/screens/Wallet/AddFundGHSOtp.tsx:53
+#: src/screens/Wallet/AddFundGHSOtp.tsx:112
+#: src/screens/Wallet/AddFundNGN.tsx:272
+#: src/screens/Wallet/AddFundNGNInformation.tsx:91
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:86
+#: src/screens/Wallet/SimpleTrade.tsx:758
+msgid "Note"
+msgstr ""
+
+#: src/lib/hooks/useTimeAgo.ts:135
+msgid "now"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:150
+#: src/view/com/composer/labels/LabelsBtn.tsx:153
+msgid "Nudity"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:206
+#: src/screens/Orders/SingleOrders.tsx:745
+msgid "of placing an order"
+msgstr ""
+
+#: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:69
+msgid "Offline"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:102
+msgid "Offline Payment"
+msgstr ""
+
+#: src/view/com/util/ErrorBoundary.tsx:54
+msgid "Oh no!"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:106
+msgid "Old Password"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:120
+msgid "oldPassword"
+msgstr ""
+
+#: src/view/com/composer/SelectMediaButton.tsx:390
+msgid "One or more of your selected files are not supported."
+msgstr ""
+
+#: src/view/com/composer/SelectMediaButton.tsx:413
+msgid "One or more of your selected files is too large. Maximum size is 100 MB."
+msgstr ""
+
+#: src/components/Lists.tsx:95
+msgid "Oops, something went wrong!"
+msgstr ""
+
+#: src/components/Lists.tsx:174
+msgid "Oops!"
+msgstr ""
+
+#: src/components/Layout/Header/index.tsx:160
+msgid "Open drawer menu"
+msgstr ""
+
+#: src/view/com/util/forms/DropdownButton.tsx:167
+msgid "Opens {numItems} options"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:62
+msgid "Opens a dialog to add a content warning to your post"
+msgstr ""
+
+#. Accessibility hint on web for button in composer to add images, a video, or a GIF to a post. Maximum number of images that can be selected is currently 4 but may change.
+#: src/view/com/composer/SelectMediaButton.tsx:501
+msgid "Opens device gallery to select up to {MAX_IMAGES, plural, other {# images}}, or a single video or GIF."
+msgstr ""
+
+#. Accessibility hint on native for button in composer to add images or a video to a post. Maximum number of images that can be selected is currently 4 but may change.
+#: src/view/com/composer/SelectMediaButton.tsx:490
+msgid "Opens device gallery to select up to {MAX_IMAGES, plural, other {# images}}, or a single video."
+msgstr ""
+
+#: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:46
+msgid "Order approved successfully"
+msgstr ""
+
+#: src/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal.tsx:46
+msgid "Order cancelled successfully"
+msgstr ""
+
+#: src/screens/Wallet/SimpleTrade.tsx:100
+msgid "Order created successfully"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:184
+msgid "Order Details"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:1099
+msgid "Order is to be approved within 5 minutes"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:153
+#: src/screens/Orders/SingleOrders.tsx:501
+#: src/screens/Orders/SingleOrders.tsx:823
+msgid "Order Number"
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:58
+msgid "Order to approve"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:185
+msgid "Other"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:141
+msgid "Other Names"
+msgstr ""
+
+#: src/view/com/composer/select-language/SelectLangBtn.tsx:93
+msgid "Other..."
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordOtpCode.tsx:69
+msgid "OTP Code"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordOtpCode.tsx:76
+msgid "otp code is required"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHSOtp.tsx:36
+msgid "OTP Verification"
+msgstr ""
+
+#: src/components/Lists.tsx:191
+#: src/view/screens/NotFound.tsx:47
+msgid "Page not found"
+msgstr ""
+
+#: src/view/screens/NotFound.tsx:44
+msgid "Page Not Found"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:481
+msgid "Passport"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:59
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:73
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:151
+#: src/screens/Auth/Login/LoginScreen.tsx:288
+#: src/screens/Auth/Login/LoginScreen.tsx:302
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:38
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:52
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:131
+msgid "Password"
+msgstr ""
+
+#: src/components/magicModal/ChangePasswordMagicModal.tsx:35
+msgid "Password changed successfully"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:67
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:46
+#: src/screens/Profile/ChangePassword.tsx:162
+msgid "password is required"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:114
+msgid "Password is required"
+msgstr ""
+
+#: src/components/magicModal/ForgetPasswordMagicModal.tsx:28
+msgid "Password Reset Successfully"
+msgstr ""
+
+#: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:78
+msgid "Pay from the app wallet"
+msgstr ""
+
+#: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:71
+msgid "Pay from your preferred source of fund"
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:104
+msgid "Pay the exact amount so as to ensure succesful deposit."
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:202
+#: src/screens/Orders/SingleOrders.tsx:739
+msgid "Payment is to be completed within"
+msgstr ""
+
+#: src/components/dialogs/Orders/TimerModal.tsx:25
+msgid "Payment Timer Limit"
+msgstr ""
+
+#: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:88
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:427
+msgid "Payment Type"
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:38
+msgid "Pending"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:92
+msgid "PENDING"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:48
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:205
+msgid "Personal Information"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:186
+msgid "Phone"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:188
+#: src/screens/Auth/Login/LoginScreen.tsx:244
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:179
+msgid "Phone Number"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:56
+msgid "Phone number verified successfully"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:169
+msgid "Pictures meant for adults."
+msgstr ""
+
+#: src/screens/Wallet/SimpleTrade.tsx:140
+msgid "Pin cancelled"
+msgstr ""
+
+#: src/screens/Security/SetAppPin.tsx:56
+msgid "Pin created successfully"
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:65
+msgid "Pin updated successfully"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:115
+msgid "Please add any content warning labels that are applicable for the media you are posting."
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:92
+msgid "Please check the box to consent."
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHS.tsx:83
+msgid "Please check your sms for an otp."
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:116
+msgid "Please click the"
+msgstr ""
+
+#: src/components/dialogs/WarnUserAuthInformationDialog.tsx:24
+#: src/components/magicModal/PersonalInformationMagicModal.tsx:22
+msgid "Please ensure that the provided information should correspond to your [Passport or ID Card] information."
+msgstr ""
+
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:122
+msgid "Please ensure you've provided the right information."
+msgstr ""
+
+#: src/screens/Quotes/EditQuote.tsx:366
+msgid "Please enter a number"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:75
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:98
+#: src/screens/Auth/SignUp/features/EmailValidate.tsx:92
+msgid "Please enter a valid email"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:219
+msgid "Please enter a valid number"
+msgstr ""
+
+#: src/screens/Wallet/SimpleTrade.tsx:148
+msgid "Please enter an amount"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:88
+#: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:87
+msgid "Please enter the 6-digits sent to"
+msgstr ""
+
+#: src/screens/Auth/VerifyNewDeviceLogin.tsx:126
+msgid "Please enter the 6-digits sent to your email"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHSOtp.tsx:39
+msgid "Please enter the 6-digits sent to your mobile money number."
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:284
+msgid "Please fill in the following details to proceed."
+msgstr ""
+
+#: src/components/FocusScope/index.tsx:91
+#: src/components/FocusScope/index.tsx:115
+msgid "Please go back, or activate this element to return to the start of the active content."
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:161
+msgid "Please pay the exact amount as to ensure successful exchange."
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:90
+msgid "Please pay through one of the following means."
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGNInformation.tsx:115
+msgid "Please pay to the account details below."
+msgstr ""
+
+#: src/screens/Home/HomeScreen.tsx:83
+msgid "Please wait a moment..."
+msgstr ""
+
+#: src/components/VerifyAccountWrap.tsx:82
+msgid "Please wait for verification confirmation."
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:217
+msgid "Plus"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:156
+msgid "Porn"
+msgstr ""
+
+#: src/view/com/composer/select-language/SelectLangBtn.tsx:89
+msgid "Post language"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:885
+msgid "Postal Code"
+msgstr ""
+
+#: src/components/Error.tsx:60
+#: src/components/Lists.tsx:100
+msgid "Press to retry"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordOtpCode.tsx:111
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:192
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:385
+#: src/screens/Auth/SignUp/features/EmailValidate.tsx:133
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:181
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:228
+#: src/screens/Auth/SignUp/index.tsx:299
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:594
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:878
+#: src/screens/Wallet/AddFundNGN.tsx:698
+#: src/screens/Wallet/AddFundNGN.tsx:950
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:361
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:529
+msgid "Prev"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:579
+#: src/screens/Quotes/EditQuote.tsx:547
+msgid "Price range:"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:249
+#: src/screens/Quotes/EditQuote.tsx:221
+msgid "Price should be between"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:385
+#: src/screens/Profile/index.tsx:388
+#: src/screens/Profile/PrivacyAndPolicy.tsx:35
+msgid "Privacy & Policy"
+msgstr ""
+
+#: src/screens/Profile/PrivacyAndPolicy.tsx:45
+msgid "Privacy Notice"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:179
+msgid "Privacy Policy"
+msgstr ""
+
+#: src/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal.tsx:79
+#: src/components/magicModal/SingleOrderHistoryCustomerReleaseFundMagicModal.tsx:92
+#: src/components/magicModal/SingleOrderHistoryCustomerReleaseFundMagicModal.tsx:107
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:158
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:174
+msgid "Proceed"
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:51
+#: src/screens/Wallet/features/TransactionHistoryTab.tsx:29
+msgid "Processing"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:86
+#: src/screens/Wallet/features/RenderTransaction.tsx:48
+#: src/screens/Wallet/SingleTransaction.tsx:118
+msgid "PROCESSING"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:293
+#: src/screens/Profile/index.tsx:341
+msgid "profile"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:104
+msgid "Profile"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:1057
+#: src/screens/Orders/SingleOrders.tsx:1106
+msgid "Pull down to refresh the page when you receive a notification."
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:792
+msgid "Pull down to refresh the page when you receive approval notification."
+msgstr ""
+
+#: src/screens/Quotes/index.tsx:142
+msgid "Quote"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:78
+msgid "Quote created successfully"
+msgstr ""
+
+#: src/screens/Quotes/SpecificQuote.tsx:96
+msgid "Quote Details"
+msgstr ""
+
+#: src/screens/Quotes/EditQuote.tsx:130
+msgid "Quote edited successfully"
+msgstr ""
+
+#: src/screens/Quotes/features/QuoteTabs.tsx:34
+msgid "quote tabs"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:442
+#: src/screens/Quotes/EditQuote.tsx:414
+msgid "Rate"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:365
+#: src/screens/QuickTrade/index.tsx:156
+#: src/screens/Wallet/SimpleTrade.tsx:349
+msgid "Rate:"
+msgstr ""
+
+#: src/screens/Profile/UpdatePinScreen.tsx:185
+#: src/screens/Security/SetAppPin.tsx:120
+msgid "Re-enter your pin"
+msgstr ""
+
+#: src/screens/Quotes/CreateQuote.tsx:816
+#: src/screens/Quotes/EditQuote.tsx:783
+#: src/screens/Wallet/WithdrawalScreen.tsx:400
+msgid "Receipient Account"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:301
+msgid "Registration Number"
+msgstr ""
+
+#: src/components/magicModal/SingleOrderHistoryCustomerReleaseFundMagicModal.tsx:85
+#: src/screens/Orders/features/SingleOrderButtonMerchant.tsx:35
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:69
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:78
+msgid "Release Funds"
+msgstr ""
+
+#: src/view/com/composer/ExternalEmbedRemoveBtn.tsx:19
+msgid "Remove attachment"
+msgstr ""
+
+#: src/components/ResendCodeTimer.tsx:81
+msgid "Resend"
+msgstr ""
+
+#: src/view/com/util/error/ErrorMessage.tsx:62
+#: src/view/com/util/error/ErrorScreen.tsx:99
+msgid "Retries the last action, which errored out"
+msgstr ""
+
+#: src/components/Error.tsx:65
+#: src/components/Lists.tsx:111
+#: src/screens/Wallet/AddFundNGNInformation.tsx:174
+#: src/view/com/util/error/ErrorMessage.tsx:60
+#: src/view/com/util/error/ErrorScreen.tsx:97
+msgid "Retry"
+msgstr ""
+
+#: src/components/Error.tsx:73
+msgid "Return to previous page"
+msgstr ""
+
+#: src/view/screens/NotFound.tsx:61
+msgid "Returns to home page"
+msgstr ""
+
+#: src/view/screens/NotFound.tsx:60
+msgid "Returns to previous page"
+msgstr ""
+
+#: src/screens/Profile/ChangePassword.tsx:259
+#: src/screens/Profile/ChangePassword.tsx:273
+msgid "Retype your new password"
+msgstr ""
+
+#: src/view/com/composer/GifAltText.tsx:193
+#: src/view/com/composer/GifAltText.tsx:202
+msgid "Save"
+msgstr ""
+
+#: src/screens/Home/HomeScreen.tsx:111
+msgid ""
+"Seamlessly P2P trading across \n"
+" Africa."
+msgstr ""
+
+#: src/components/forms/SearchInput.tsx:34
+#: src/components/forms/SearchInput.tsx:36
+msgid "Search"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalance.tsx:44
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:270
+msgid "See all"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:76
+msgid "Seems you are signing in with a new device, Please verify this device"
+msgstr ""
+
+#: src/components/AppLanguageDropdown.tsx:55
+msgid "Select an app language"
+msgstr ""
+
+#: src/components/dropDownSelect/components/Dropdown/DropdownSelectedItemsView.tsx:99
+#: src/components/Select/index.tsx:206
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:130
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:329
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:433
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:519
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:640
+#: src/screens/Quotes/CreateQuote.tsx:814
+#: src/screens/Quotes/EditQuote.tsx:781
+#: src/screens/Wallet/AddFundNGN.tsx:318
+#: src/screens/Wallet/AddFundNGN.tsx:478
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:287
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:400
+#: src/screens/Wallet/WithdrawalScreen.tsx:398
+msgid "Select an option"
+msgstr ""
+
+#: src/screens/Profile/Languagues.tsx:56
+msgid "Select app language"
+msgstr ""
+
+#: src/components/LanguageSelect.tsx:35
+#: src/components/LanguageSelect.tsx:36
+msgid "Select language"
+msgstr ""
+
+#: src/screens/Profile/Languagues.tsx:49
+msgid "Select which language to use for your app's user interface."
+msgstr ""
+
+#: src/view/com/composer/SelectMediaButton.tsx:393
+msgid "Selecting multiple media types is not supported."
+msgstr ""
+
+#: src/view/com/util/forms/DropdownButton.tsx:302
+msgid "Selects option {0} of {numItems}"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:208
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:210
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:216
+#: src/screens/Wallet/WithdrawalScreen.tsx:300
+msgid "Send Money"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:211
+msgid "Send the money to the account details you see below."
+msgstr ""
+
+#: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:47
+msgid "Sender Name Updates Successfully"
+msgstr ""
+
+#: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:75
+msgid "Sender's Name"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:617
+#: src/screens/Orders/SingleOrders.tsx:536
+#: src/screens/Orders/SingleOrders.tsx:858
+#: src/screens/QuickTrade/index.tsx:462
+#: src/screens/Wallet/SimpleTrade.tsx:725
+msgid "Service Charge"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:203
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:227
+msgid "Set automatic quote"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:633
+msgid "Set date of birth"
+msgstr ""
+
+#: src/screens/Security/SetAppPin.tsx:101
+#: src/screens/Security/SetAppPin.tsx:119
+msgid "Set Pin To Continue"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:173
+msgid "Sexual activity or erotic nudity."
+msgstr ""
+
+#: src/screens/Wallet/features/ReceiptScreen.tsx:214
+msgid "Share Receipt"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:117
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:97
+#: src/screens/Profile/ChangePassword.tsx:221
+msgid "Should contain at least one lowercase letter"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:121
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:101
+#: src/screens/Profile/ChangePassword.tsx:226
+msgid "Should contain at least one numeric"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:125
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:105
+#: src/screens/Profile/ChangePassword.tsx:231
+msgid "Should contain at least one special character"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:113
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:93
+#: src/screens/Profile/ChangePassword.tsx:215
+msgid "Should contain at least one uppercase letter"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:109
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:89
+#: src/screens/Profile/ChangePassword.tsx:210
+msgid "Should contain more than 8 characters"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:343
+msgid "Sign In"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:164
+msgid "Sign in with your email or phone number to continue."
+msgstr ""
+
+#: src/screens/Profile/index.tsx:417
+msgid "Sign out"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:414
+msgid "Sign out?"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:362
+#: src/screens/Auth/Login/LoginScreen.tsx:366
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:73
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:166
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:175
+#: src/screens/Auth/SignUp/features/PersonalInformation.tsx:53
+#: src/screens/Auth/SignUp/index.tsx:216
+#: src/screens/Market/features/MarketTabs.tsx:34
+msgid "Sign Up"
+msgstr ""
+
+#: src/screens/Auth/SignUp/index.tsx:147
+msgid "Sign Up Successful"
+msgstr ""
+
+#: src/screens/Profile/Appearance.tsx:49
+msgid "Smaller"
+msgstr ""
+
+#: src/components/Lists.tsx:175
+msgid "Something went wrong!"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:829
+msgid "State / Region / Province"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:725
+msgid "Street"
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:204
+#: src/screens/Auth/SignUp/index.tsx:315
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:894
+#: src/screens/Profile/ChangePassword.tsx:302
+#: src/screens/Quotes/AutomaticQuote.tsx:304
+#: src/screens/Quotes/CreateQuote.tsx:919
+#: src/screens/Quotes/EditQuote.tsx:886
+#: src/screens/Wallet/AddFundBankXOF.tsx:240
+#: src/screens/Wallet/AddFundNGN.tsx:968
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:547
+#: src/screens/Wallet/WithdrawalScreen.tsx:509
+msgid "Submit"
+msgstr ""
+
+#: src/screens/Orders/features/OrderTabs.tsx:32
+#: src/screens/Wallet/features/TransactionHistoryTab.tsx:23
+msgid "Success"
+msgstr ""
+
+#: src/screens/Orders/features/RenderOrderLists.tsx:90
+#: src/screens/Wallet/features/RenderTransaction.tsx:52
+#: src/screens/Wallet/SingleTransaction.tsx:122
+msgid "SUCCESS"
+msgstr ""
+
+#: src/screens/Wallet/MoveFunds.tsx:71
+msgid "successfully"
+msgstr ""
+
+#: src/view/com/composer/labels/LabelsBtn.tsx:144
+#: src/view/com/composer/labels/LabelsBtn.tsx:147
+msgid "Suggestive"
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:80
+msgid "Tap to acknowledge that you understand and agree to these updates and continue using Bluesky"
+msgstr ""
+
+#: src/components/ProgressGuide/Toast.tsx:156
+msgid "Tap to dismiss"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/PasswordInformation.tsx:170
+#: src/screens/Profile/index.tsx:400
+#: src/screens/Profile/index.tsx:403
+msgid "Terms & Conditions"
+msgstr ""
+
+#: src/screens/Wallet/features/TransactionHistoryTextInfo.tsx:36
+msgid "Text copied to clipboard"
+msgstr ""
+
+#: src/lib/hooks/useCleanError.ts:40
+#: src/lib/strings/errors.ts:18
+msgid "The server appears to be experiencing issues. Please try again in a few moments."
+msgstr ""
+
+#: src/view/com/util/ErrorBoundary.tsx:56
+msgid "There was an unexpected issue in the application. Please let us know if this happened to you!"
+msgstr ""
+
+#: src/components/dialogs/EmbedConsent.tsx:63
+msgid "This content is hosted by {0}. Do you want to enable external media?"
+msgstr ""
+
+#: src/lib/hooks/useCleanError.ts:49
+msgid "This feature is not available while using an app password. Please sign in with your main password."
+msgstr ""
+
+#: src/lib/strings/errors.ts:21
+msgid "This feature is not available while using an App Password. Please sign in with your main password."
+msgstr ""
+
+#: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:66
+msgid "This field is required"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:88
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:179
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:241
+#: src/screens/Auth/SignUp/features/PhoneValidate.tsx:121
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:310
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:422
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:499
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:625
+#: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:82
+#: src/screens/Quotes/CreateQuote.tsx:769
+#: src/screens/Quotes/EditQuote.tsx:743
+#: src/screens/Wallet/AddFundGHS.tsx:310
+#: src/screens/Wallet/AddFundNGN.tsx:303
+#: src/screens/Wallet/AddFundNGN.tsx:468
+#: src/screens/Wallet/AddFundNGN.tsx:640
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:270
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:390
+#: src/screens/Wallet/WithdrawalScreen.tsx:390
+msgid "This field is required."
+msgstr ""
+
+#: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:82
+msgid "This is an offline payment"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:309
+msgid "This order will soon be approved by the merchant"
+msgstr ""
+
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:114
+msgid "This quote is"
+msgstr ""
+
+#: src/components/dialogs/Orders/TimerModal.tsx:37
+msgid "Timely approval is required—kindly approve the order within 5 minutes in accordance with the app’s terms."
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:695
+#: src/screens/Quotes/CreateQuote.tsx:687
+#: src/screens/Quotes/EditQuote.tsx:658
+#: src/screens/Wallet/SimpleTrade.tsx:786
+msgid "to"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:276
+msgid "To deposite funds, you must create a naira account."
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:156
+msgid "to the details below"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:218
+msgid "To update sender's name so as to match the actual account name you use when sending the money click"
+msgstr ""
+
+#: src/view/com/util/forms/DropdownButton.tsx:263
+msgid "Toggle dropdown"
+msgstr ""
+
+#: src/screens/Wallet/SingleTransaction.tsx:170
+#: src/screens/Wallet/WithdrawalScreen.tsx:591
+msgid "Total Amount"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:618
+msgid "Total amount exceeds your wallet amount"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:248
+msgid "Total amount exceeds your wallet amount."
+msgstr ""
+
+#: src/screens/Market/features/RenderMarketTrades.tsx:176
+msgid "Trade"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/SelectAccount.tsx:35
+msgid "Trade fx quotes with verified merchants."
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:204
+#: src/screens/Wallet/MoveFunds.tsx:68
+#: src/screens/Wallet/MoveFunds.tsx:135
+msgid "Trading Account"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:202
+msgid "TRADING_WALLET"
+msgstr ""
+
+#: src/screens/Wallet/SingleTransaction.tsx:72
+msgid "Transaction Details"
+msgstr ""
+
+#: src/screens/Wallet/features/RenderTransaction.tsx:74
+#: src/screens/Wallet/SingleTransaction.tsx:142
+msgid "Transaction ID"
+msgstr ""
+
+#: src/screens/Wallet/WithdrawalScreen.tsx:521
+msgid "Transaction Information"
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:51
+msgid "Transaction initiated"
+msgstr ""
+
+#: src/components/dialogs/TransactionTypeDialog.tsx:58
+msgid "Transaction type"
+msgstr ""
+
+#: src/screens/Wallet/SingleTransaction.tsx:150
+msgid "Transaction Type"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalance.tsx:34
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:255
+#: src/screens/Wallet/TransactionHistory.tsx:177
+msgid "Transactions"
+msgstr ""
+
+#: src/view/com/util/error/ErrorScreen.tsx:103
+msgctxt "action"
+msgid "Try again"
+msgstr ""
+
+#: src/lib/hooks/useCleanError.ts:27
+#: src/lib/strings/errors.ts:11
+msgid "Unable to connect. Please check your internet connection and try again."
+msgstr ""
+
+#: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:63
+#: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:121
+msgid "Update Name"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:256
+#: src/screens/Profile/UpdatePinScreen.tsx:134
+#: src/screens/Profile/UpdatePinScreen.tsx:249
+msgid "Update Pin"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:228
+#: src/screens/Orders/OfflinePayment.tsx:274
+msgid "Update sender's name"
+msgstr ""
+
+#: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:71
+msgid "Update Sender's Name"
+msgstr ""
+
+#: src/components/dialogs/InAppBrowserConsent.tsx:77
+#: src/components/dialogs/InAppBrowserConsent.tsx:83
+msgid "Use in-app browser"
+msgstr ""
+
+#: src/components/dialogs/InAppBrowserConsent.tsx:87
+#: src/components/dialogs/InAppBrowserConsent.tsx:93
+msgid "Use my default browser"
+msgstr ""
+
+#: src/screens/Profile/PrivacyAndPolicy.tsx:65
+msgid "Use SendAfrika's services through our mobile applications or website"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:196
+msgid "User"
+msgstr ""
+
+#: src/components/dialogs/AccountBalanceXOFDialog.tsx:49
+#: src/components/dialogs/BecomeAnAgentDialog.tsx:21
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:114
+#: src/components/dialogs/DeletePaymentAccount.tsx:63
+#: src/components/dialogs/MarketWarningInfoDialog.tsx:21
+#: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:61
+#: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:85
+#: src/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal.tsx:60
+#: src/components/dialogs/Orders/TimerModal.tsx:22
+#: src/components/dialogs/QuoteDialog/SpecificQuoteDialog.tsx:97
+#: src/components/dialogs/TransactionTypeDialog.tsx:53
+#: src/components/dialogs/WarnUserAuthInformationDialog.tsx:21
+msgid "user infor"
+msgstr ""
+
+#: src/components/VerifyAccountWrap.tsx:79
+msgid "Verification Pending"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:169
+msgid "Verified"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:155
+#: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:154
+msgid "Verify"
+msgstr ""
+
+#: src/screens/Auth/VerifyNewDeviceLogin.tsx:111
+#: src/screens/Auth/VerifyNewDeviceLogin.tsx:165
+msgid "Verify Device"
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHSOtp.tsx:145
+msgid "Verify OTP"
+msgstr ""
+
+#: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:119
+msgid "Verify User Details"
+msgstr ""
+
+#: src/lib/hooks/useBiometricAuth.ts:25
+#: src/lib/hooks/useBiometrics.tsx:24
+msgid "Verify your biometrics"
+msgstr ""
+
+#: src/screens/Auth/VerifyNewDeviceLogin.tsx:123
+msgid "Verify your device"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:85
+msgid "Verify your email"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:84
+msgid "Verify your phone number"
+msgstr ""
+
+#: src/view/com/composer/SelectMediaButton.tsx:407
+msgid "Videos must be less than 3 minutes long."
+msgstr ""
+
+#: src/screens/Quotes/features/RenderQuotesList.tsx:171
+msgid "View"
+msgstr ""
+
+#: src/screens/Wallet/features/AccountBalance.tsx:38
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:261
+msgid "View More"
+msgstr ""
+
+#: src/screens/Wallet/features/MoreWrap.tsx:27
+msgid "Visit Fx Market"
+msgstr ""
+
+#: src/screens/Wallet/AddFundNGN.tsx:491
+msgid "Voters Card"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:1050
+msgid "Wait for customer to complete payment."
+msgstr ""
+
+#: src/screens/Market/features/MarketHeader.tsx:79
+#: src/screens/Orders/SingleOrders.tsx:949
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:164
+msgid "wallet"
+msgstr ""
+
+#: src/screens/Wallet/AccountBalanceCurrency.tsx:122
+msgid "Wallet"
+msgstr ""
+
+#: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:76
+msgid "Wallet Funds"
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:784
+msgid "We'll notify you when this order is approved by the merchant."
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:47
+msgid "We're also updating our Community Guidelines, and we want your input! These new guidelines will take effect on October 15th, 2025."
+msgstr ""
+
+#: src/components/Lists.tsx:195
+#: src/view/screens/NotFound.tsx:50
+msgid "We're sorry! We can't find the page you were looking for."
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:28
+msgid "We're updating our policies"
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:41
+msgid "We’re updating our Terms of Service, Privacy Policy, and Copyright Policy, effective September 15th, 2025."
+msgstr ""
+
+#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:26
+msgid "We’re updating our Terms of Service, Privacy Policy, and Copyright Policy, effective September 15th, 2025. We're also updating our Community Guidelines, and we want your input! These new guidelines will take effect on October 15th, 2025. Learn more about these changes and how to share your thoughts with us by reading our blog post."
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/BusinessInformation.tsx:342
+msgid "Website Url"
+msgstr ""
+
+#: src/screens/Auth/Login/LoginScreen.tsx:161
+msgid "Welcome"
+msgstr ""
+
+#: src/screens/Profile/PrivacyAndPolicy.tsx:48
+msgid "Welcome to SendAfrika, We respect your privacy and are committed to protecting your personal data. This privacy Notice applies when you interact with SendAfrika and outlines how we collect, use, share, and protect personal information and the third parties with whom we may share it and the measures we take to protect the security of the data. Our goal is to provide transparency and build trust with our users. This notice applies when you:"
+msgstr ""
+
+#: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:70
+#: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:72
+msgid "Wrong code. Attempts Remaining is"
+msgstr ""
+
+#: src/components/magicModal/BackAddFundBankMagicModal.tsx:41
+msgid "Yes"
+msgstr ""
+
+#: src/components/forms/HostingProvider.tsx:45
+msgid "You are creating an account on"
+msgstr ""
+
+#: src/screens/Orders/OfflinePayment.tsx:143
+msgid "You are to pay"
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:112
+msgid "You can copy the item by pressing on the numbers."
+msgstr ""
+
+#: src/components/dialogs/MarketWarningInfoDialog.tsx:37
+#: src/components/magicModal/MarketAdWarningMagicModal.tsx:25
+msgid "You can not make an order for an advert you created."
+msgstr ""
+
+#: src/view/com/composer/SelectMediaButton.tsx:410
+msgid "You can only select one GIF at a time."
+msgstr ""
+
+#: src/view/com/composer/SelectMediaButton.tsx:404
+msgid "You can only select one video at a time."
+msgstr ""
+
+#. Error message for maximum number of images that can be selected to add to a post, currently 4 but may change.
+#: src/view/com/composer/SelectMediaButton.tsx:396
+msgid "You can select up to {MAX_IMAGES, plural, other {# images}} in total."
+msgstr ""
+
+#: src/components/dialogs/MarketWarningInfoDialog.tsx:31
+#: src/components/dialogs/MarketWarningInfoDialog.tsx:34
+#: src/components/magicModal/MarketAdWarningMagicModal.tsx:22
+msgid "You created this Ad"
+msgstr ""
+
+#: src/screens/Wallet/MoveFunds.tsx:110
+#: src/screens/Wallet/MoveFunds.tsx:112
+msgid "You don't have enough funds"
+msgstr ""
+
+#: src/components/dialogs/Orders/TimerModal.tsx:30
+msgid "You have 10 minutes to make the payment before the order is canceled."
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:630
+msgid "You have paid"
+msgstr ""
+
+#: src/components/Lists.tsx:58
+msgid "You have reached the end"
+msgstr ""
+
+#: src/screens/QuickTrade/index.tsx:497
+#: src/screens/Wallet/SimpleTrade.tsx:762
+msgid "You must have"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:654
+msgid "You must have enough funds in your app wallet to complete this order."
+msgstr ""
+
+#: src/view/com/composer/SelectMediaButton.tsx:439
+msgid "You need to allow access to your media library."
+msgstr ""
+
+#: src/screens/Profile/index.tsx:415
+msgid "You will be signed out of your account."
+msgstr ""
+
+#: src/components/dialogs/DeletePaymentAccount.tsx:81
+msgid "You will have to add it again as recipient to use it."
+msgstr ""
+
+#: src/screens/Wallet/AddFundGHSOtp.tsx:116
+msgid "You’ll get a prompt from your mobile money network after entering the OTP."
+msgstr ""
+
+#: src/screens/Orders/SingleOrders.tsx:628
+msgid "You'll pay"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:603
+#: src/screens/Orders/SingleOrders.tsx:509
+#: src/screens/Orders/SingleOrders.tsx:831
+#: src/screens/QuickTrade/index.tsx:448
+#: src/screens/Wallet/SimpleTrade.tsx:709
+msgid "You'll Pay"
+msgstr ""
+
+#: src/screens/Wallet/features/AddFundBankXOFData.tsx:95
+msgid "You'll pay an amount of"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:624
+#: src/screens/Orders/SingleOrders.tsx:546
+#: src/screens/Orders/SingleOrders.tsx:868
+#: src/screens/QuickTrade/index.tsx:469
+#: src/screens/Wallet/SimpleTrade.tsx:734
+msgid "You'll Receive"
+msgstr ""
+
+#: src/screens/MarketOrder/index.tsx:669
+msgid "you've agreed to transfer fund from your app wallet."
+msgstr ""
+
+#: src/components/FocusScope/index.tsx:112
+msgid "You've reached the end of the active content."
+msgstr ""
+
+#: src/lib/hooks/useCleanError.ts:58
+msgid "You've reached the maximum number of requests allowed. Please try again later."
+msgstr ""
+
+#: src/components/FocusScope/index.tsx:88
+msgid "You've reached the start of the active content."
+msgstr ""
+
+#: src/components/dialogs/InAppBrowserConsent.tsx:69
+msgid "Your choice will be remembered for future links. You can change it at any time in settings."
+msgstr ""
+
+#: src/screens/Quotes/AutomaticQuote.tsx:288
+msgid "Your consent is needed to proceed with the automatic trade."
+msgstr ""
+
+#: src/lib/hooks/useBiometricAuth.ts:18
+#: src/lib/hooks/useBiometrics.tsx:18
+#: src/lib/hooks/useCheckAvailableBiometrics.tsx:16
+msgid "Your device does not support biometric authentication."
+msgstr ""
+
+#: src/components/magicModal/QuoteSuccessMagicModal.tsx:31
+msgid "Your quote is now live on the market."
+msgstr ""
+
+#: src/screens/Wallet/MoveFunds.tsx:101
+#: src/screens/Wallet/MoveFunds.tsx:103
+#: src/screens/Wallet/WithdrawalScreen.tsx:169
+msgid "Your wallet is empty"
+msgstr ""

@@ -1,8 +1,10 @@
 import balance_market_trade from '../../assets/images/balance.png'
 import card_link from '../../assets/images/Cards_Link.png'
+import GH_img from '../../assets/images/GH.png'
 import link from '../../assets/images/Link.png'
 import market_exchange_img from '../../assets/images/market-exchange.png'
 import naira_sign from '../../assets/images/naira-sign.png'
+import NG_img from '../../assets/images/NG.png'
 import page_img from '../../assets/images/page.png'
 import processing from '../../assets/images/processing.png'
 import quick_trade from '../../assets/images/quick-trade.png'
@@ -24,4 +26,6 @@ export const Assets_Images = {
   page_img,
   xof_img,
   sendAfrika_dark_img,
+  NG_img,
+  GH_img,
 }

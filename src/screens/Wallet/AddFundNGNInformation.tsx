@@ -130,17 +130,17 @@ export default function AddFundNGNInformation({
                 ]}>
                 <TransactionHistoryTextInfo
                   title={_(msg`Account Name`)}
-                  text={'Miracle Michael'}
+                  text={data?.collection?.accountName}
                   canCopyText={false}
                 />
                 <TransactionHistoryTextInfo
                   title={_(msg`Bank Name`)}
-                  text={'Access Bank'}
+                  text={data?.collection?.bankName}
                   canCopyText={false}
                 />
                 <TransactionHistoryTextInfo
                   title={_(msg`Account Number`)}
-                  text={92002020020}
+                  text={data?.collection?.accountNumber}
                   canCopyText={true}
                 />
               </View>

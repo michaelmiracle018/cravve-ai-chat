@@ -280,8 +280,8 @@ export default function AccountBalanceWallet() {
                                 a.align_center,
                                 a.mt_md,
                                 {
-                                  width: 40,
-                                  height: 35,
+                                  width: 37,
+                                  height: 38,
                                   backgroundColor: t.palette.positive_700,
                                 },
                               ]}>
@@ -294,9 +294,53 @@ export default function AccountBalanceWallet() {
                                 }}
                               />
                             </View>
-                          ) : (
-                            <Text style={[a.text_4xl]}>{flagEmoji}</Text>
-                          )}
+                          ) : currencyShortHand === 'NGN' ? (
+                            <View
+                              style={[
+                                a.justify_center,
+                                a.align_center,
+                                a.mt_md,
+                                {
+                                  width: 40,
+                                  height: 35,
+                                },
+                              ]}>
+                              <Image
+                                accessibilityIgnoresInvertColors
+                                source={Assets_Images.NG_img}
+                                style={[
+                                  a.rounded_sm,
+                                  {
+                                    width: 35,
+                                    height: 35,
+                                  },
+                                ]}
+                              />
+                            </View>
+                          ) : currencyShortHand === 'GHS' ? (
+                            <View
+                              style={[
+                                a.justify_center,
+                                a.align_center,
+                                a.mt_md,
+                                {
+                                  width: 40,
+                                  height: 35,
+                                },
+                              ]}>
+                              <Image
+                                accessibilityIgnoresInvertColors
+                                source={Assets_Images.GH_img}
+                                style={[
+                                  a.rounded_sm,
+                                  {
+                                    width: 35,
+                                    height: 35,
+                                  },
+                                ]}
+                              />
+                            </View>
+                          ) : null}
                           <ButtonText
                             style={[
                               a.font_bold,
@@ -385,8 +429,8 @@ export default function AccountBalanceWallet() {
                               a.align_center,
                               a.mt_md,
                               {
-                                width: 40,
-                                height: 35,
+                                width: 37,
+                                height: 38,
                                 backgroundColor: t.palette.positive_700,
                               },
                             ]}>
@@ -399,9 +443,53 @@ export default function AccountBalanceWallet() {
                               }}
                             />
                           </View>
-                        ) : (
-                          <Text style={[a.text_4xl]}>{flagEmoji}</Text>
-                        )}
+                        ) : currencyShortHand === 'NGN' ? (
+                          <View
+                            style={[
+                              a.justify_center,
+                              a.align_center,
+                              a.mt_md,
+                              {
+                                width: 40,
+                                height: 35,
+                              },
+                            ]}>
+                            <Image
+                              accessibilityIgnoresInvertColors
+                              source={Assets_Images.NG_img}
+                              style={[
+                                a.rounded_sm,
+                                {
+                                  width: 35,
+                                  height: 35,
+                                },
+                              ]}
+                            />
+                          </View>
+                        ) : currencyShortHand === 'GHS' ? (
+                          <View
+                            style={[
+                              a.justify_center,
+                              a.align_center,
+                              a.mt_md,
+                              {
+                                width: 40,
+                                height: 35,
+                              },
+                            ]}>
+                            <Image
+                              accessibilityIgnoresInvertColors
+                              source={Assets_Images.GH_img}
+                              style={[
+                                a.rounded_sm,
+                                {
+                                  width: 35,
+                                  height: 35,
+                                },
+                              ]}
+                            />
+                          </View>
+                        ) : null}
                         <ButtonText
                           style={[
                             a.font_bold,
