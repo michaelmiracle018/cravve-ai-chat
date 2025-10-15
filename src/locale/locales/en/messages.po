@@ -70,7 +70,7 @@ msgid "{0}s"
 msgstr ""
 
 #: src/components/dialogs/AccountBalanceXOFDialog.tsx:139
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:315
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:358
 msgid "{label}"
 msgstr ""
 
@@ -96,7 +96,7 @@ msgstr ""
 msgid "Account Balance"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:189
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:232
 msgid "Account creation pending, please wait a little while'"
 msgstr ""
 
@@ -166,8 +166,8 @@ msgstr ""
 msgid "Add alt text"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:141
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:143
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:184
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:186
 msgid "Add Fund"
 msgstr ""
 
@@ -213,7 +213,7 @@ msgstr ""
 msgid "After successful payment, your account will be credited."
 msgstr ""
 
-#: src/screens/Profile/index.tsx:194
+#: src/screens/Profile/index.tsx:202
 msgid "Agent"
 msgstr ""
 
@@ -319,12 +319,8 @@ msgid "App Language"
 msgstr ""
 
 #: src/screens/Profile/Appearance.tsx:99
-#: src/screens/Profile/index.tsx:270
+#: src/screens/Profile/index.tsx:278
 msgid "Appearance"
-msgstr ""
-
-#: src/screens/Profile/PrivacyAndPolicy.tsx:70
-msgid "Apply to become a SendAfrika merchant or customer"
 msgstr ""
 
 #: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:80
@@ -441,7 +437,7 @@ msgstr ""
 msgid "Beneficiary account deleted successfully"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:315
+#: src/screens/Profile/index.tsx:323
 msgid "Biometrics"
 msgstr ""
 
@@ -525,8 +521,8 @@ msgstr ""
 #: src/components/Menu/index.tsx:345
 #: src/components/Prompt.tsx:144
 #: src/components/Prompt.tsx:146
-#: src/screens/Profile/index.tsx:418
-#: src/screens/Profile/index.tsx:427
+#: src/screens/Profile/index.tsx:480
+#: src/screens/Profile/index.tsx:489
 msgid "Cancel"
 msgstr ""
 
@@ -563,7 +559,7 @@ msgid "Change app language"
 msgstr ""
 
 #: src/screens/Profile/ChangePassword.tsx:93
-#: src/screens/Profile/index.tsx:225
+#: src/screens/Profile/index.tsx:233
 msgid "Change Password"
 msgstr ""
 
@@ -577,7 +573,7 @@ msgstr ""
 msgid "Charges"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:286
+#: src/screens/Profile/index.tsx:294
 msgid "Check Update"
 msgstr ""
 
@@ -593,16 +589,16 @@ msgstr ""
 msgid "City"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:426
+#: src/screens/Profile/index.tsx:488
 msgid "Clear"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:370
-#: src/screens/Profile/index.tsx:373
+#: src/screens/Profile/index.tsx:377
+#: src/screens/Profile/index.tsx:380
 msgid "Clear Cache"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:423
+#: src/screens/Profile/index.tsx:485
 msgid "Clear cache?"
 msgstr ""
 
@@ -764,6 +760,10 @@ msgstr ""
 msgid "Copied to clipboard"
 msgstr ""
 
+#: src/components/dialogs/LinksDialog.tsx:91
+msgid "Copy link"
+msgstr ""
+
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:134
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:114
 #: src/screens/Profile/ChangePassword.tsx:241
@@ -898,7 +898,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:424
+#: src/screens/Profile/index.tsx:486
 msgid "Do you want to clear cache?"
 msgstr ""
 
@@ -971,10 +971,6 @@ msgstr ""
 #: src/screens/Quotes/features/RenderQuotesList.tsx:94
 #: src/screens/Quotes/SpecificQuote.tsx:211
 msgid "Enabled"
-msgstr ""
-
-#: src/screens/Profile/PrivacyAndPolicy.tsx:68
-msgid "Engage with SendAfrika on social media"
 msgstr ""
 
 #: src/screens/Profile/UpdatePinScreen.tsx:229
@@ -1245,6 +1241,18 @@ msgstr ""
 msgid "first name is required"
 msgstr ""
 
+#: src/screens/Profile/index.tsx:426
+msgid "Follow Us"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:442
+msgid "Follow us on Facebook"
+msgstr ""
+
+#: src/screens/Profile/index.tsx:462
+msgid "Follow us on X"
+msgstr ""
+
 #: src/screens/Profile/Appearance.tsx:143
 msgid "Font size"
 msgstr ""
@@ -1431,7 +1439,7 @@ msgstr ""
 msgid "Language selection"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:240
+#: src/screens/Profile/index.tsx:248
 #: src/screens/Profile/Languagues.tsx:36
 msgid "Languages"
 msgstr ""
@@ -1497,7 +1505,7 @@ msgstr ""
 msgid "Login with password!"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:355
+#: src/screens/Profile/index.tsx:363
 msgid "Logout"
 msgstr ""
 
@@ -1589,8 +1597,8 @@ msgstr ""
 msgid "More with sendAfrika"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:233
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:235
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:276
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:278
 #: src/screens/Wallet/MoveFunds.tsx:207
 msgid "Move Fund"
 msgstr ""
@@ -1696,7 +1704,7 @@ msgstr ""
 msgid "No Transaction Found"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:171
+#: src/screens/Profile/index.tsx:179
 msgid "Not Verified"
 msgstr ""
 
@@ -1776,6 +1784,10 @@ msgstr ""
 
 #: src/components/Layout/Header/index.tsx:160
 msgid "Open drawer menu"
+msgstr ""
+
+#: src/components/dialogs/LinksDialog.tsx:104
+msgid "Open link"
 msgstr ""
 
 #: src/view/com/util/forms/DropdownButton.tsx:167
@@ -2093,14 +2105,9 @@ msgstr ""
 msgid "Price should be between"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:385
-#: src/screens/Profile/index.tsx:388
-#: src/screens/Profile/PrivacyAndPolicy.tsx:35
+#: src/screens/Profile/index.tsx:392
+#: src/screens/Profile/index.tsx:400
 msgid "Privacy & Policy"
-msgstr ""
-
-#: src/screens/Profile/PrivacyAndPolicy.tsx:45
-msgid "Privacy Notice"
 msgstr ""
 
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:179
@@ -2126,12 +2133,12 @@ msgstr ""
 msgid "PROCESSING"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:293
-#: src/screens/Profile/index.tsx:341
+#: src/screens/Profile/index.tsx:301
+#: src/screens/Profile/index.tsx:349
 msgid "profile"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:104
+#: src/screens/Profile/index.tsx:112
 msgid "Profile"
 msgstr ""
 
@@ -2252,7 +2259,7 @@ msgid "Search"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalance.tsx:44
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:270
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:313
 msgid "See all"
 msgstr ""
 
@@ -2302,9 +2309,9 @@ msgstr ""
 msgid "Selects option {0} of {numItems}"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:208
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:210
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:216
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:251
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:253
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:259
 #: src/screens/Wallet/WithdrawalScreen.tsx:300
 msgid "Send Money"
 msgstr ""
@@ -2351,6 +2358,10 @@ msgstr ""
 msgid "Share Receipt"
 msgstr ""
 
+#: src/components/dialogs/LinksDialog.tsx:79
+msgid "Share with friends"
+msgstr ""
+
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:117
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:97
 #: src/screens/Profile/ChangePassword.tsx:221
@@ -2389,11 +2400,11 @@ msgstr ""
 msgid "Sign in with your email or phone number to continue."
 msgstr ""
 
-#: src/screens/Profile/index.tsx:417
+#: src/screens/Profile/index.tsx:479
 msgid "Sign out"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:414
+#: src/screens/Profile/index.tsx:476
 msgid "Sign out?"
 msgstr ""
 
@@ -2471,8 +2482,8 @@ msgid "Tap to dismiss"
 msgstr ""
 
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:170
-#: src/screens/Profile/index.tsx:400
-#: src/screens/Profile/index.tsx:403
+#: src/screens/Profile/index.tsx:412
+#: src/screens/Profile/index.tsx:420
 msgid "Terms & Conditions"
 msgstr ""
 
@@ -2622,7 +2633,7 @@ msgid "Transaction Type"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalance.tsx:34
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:255
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:298
 #: src/screens/Wallet/TransactionHistory.tsx:177
 msgid "Transactions"
 msgstr ""
@@ -2642,7 +2653,7 @@ msgstr ""
 msgid "Update Name"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:256
+#: src/screens/Profile/index.tsx:264
 #: src/screens/Profile/UpdatePinScreen.tsx:134
 #: src/screens/Profile/UpdatePinScreen.tsx:249
 msgid "Update Pin"
@@ -2667,11 +2678,7 @@ msgstr ""
 msgid "Use my default browser"
 msgstr ""
 
-#: src/screens/Profile/PrivacyAndPolicy.tsx:65
-msgid "Use SendAfrika's services through our mobile applications or website"
-msgstr ""
-
-#: src/screens/Profile/index.tsx:196
+#: src/screens/Profile/index.tsx:204
 msgid "User"
 msgstr ""
 
@@ -2679,6 +2686,7 @@ msgstr ""
 #: src/components/dialogs/BecomeAnAgentDialog.tsx:21
 #: src/components/dialogs/CreateBeneficiaryAccountDialog.tsx:114
 #: src/components/dialogs/DeletePaymentAccount.tsx:63
+#: src/components/dialogs/LinksDialog.tsx:75
 #: src/components/dialogs/MarketWarningInfoDialog.tsx:21
 #: src/components/dialogs/Orders/ApprovedCustomerOrderModal.tsx:61
 #: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:85
@@ -2694,7 +2702,7 @@ msgstr ""
 msgid "Verification Pending"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:169
+#: src/screens/Profile/index.tsx:177
 msgid "Verified"
 msgstr ""
 
@@ -2742,7 +2750,7 @@ msgid "View"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalance.tsx:38
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:261
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:304
 msgid "View More"
 msgstr ""
 
@@ -2803,10 +2811,6 @@ msgstr ""
 
 #: src/screens/Auth/Login/LoginScreen.tsx:161
 msgid "Welcome"
-msgstr ""
-
-#: src/screens/Profile/PrivacyAndPolicy.tsx:48
-msgid "Welcome to SendAfrika, We respect your privacy and are committed to protecting your personal data. This privacy Notice applies when you interact with SendAfrika and outlines how we collect, use, share, and protect personal information and the third parties with whom we may share it and the measures we take to protect the security of the data. Our goal is to provide transparency and build trust with our users. This notice applies when you:"
 msgstr ""
 
 #: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:70
@@ -2884,7 +2888,7 @@ msgstr ""
 msgid "You need to allow access to your media library."
 msgstr ""
 
-#: src/screens/Profile/index.tsx:415
+#: src/screens/Profile/index.tsx:477
 msgid "You will be signed out of your account."
 msgstr ""
 

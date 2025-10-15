@@ -1,5 +1,5 @@
 import {ScrollView, View} from 'react-native'
-import {msg, Trans} from '@lingui/macro'
+import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
 import {atoms as a, useTheme} from '#/alf'
@@ -71,7 +71,7 @@ export default function TransactionHistoryTab() {
                         : t.palette.contrast_900,
                   },
                 ]}>
-                <Trans>{transSelect}</Trans>
+                {transSelect}
               </ButtonText>
             </Button>
           ))}

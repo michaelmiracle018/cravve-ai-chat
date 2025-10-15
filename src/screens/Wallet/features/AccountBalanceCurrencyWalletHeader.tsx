@@ -229,7 +229,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                           if (status === 'PENDING') {
                             toast.show(
                               _(
-                                msg`Account creation pending, please wait a little while'`,
+                                msg`Account creation pending, please wait a little while`,
                               ),
                               {type: 'warning'},
                             )
@@ -354,9 +354,7 @@ export const ActionButton = ({
             ]}>
             {icon}
           </View>
-          <Text style={[a.font_medium, a.text_sm]}>
-            <Trans>{label}</Trans>
-          </Text>
+          <Text style={[a.font_medium, a.text_sm]}>{label}</Text>
         </View>
       </Button>
     </View>

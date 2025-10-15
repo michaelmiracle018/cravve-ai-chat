@@ -135,9 +135,7 @@ export const ActionButton = ({
             ]}>
             {icon}
           </View>
-          <Text style={[a.font_medium, a.text_lg]}>
-            <Trans>{label}</Trans>
-          </Text>
+          <Text style={[a.font_medium, a.text_lg]}>{label}</Text>
         </View>
       </Button>
     </View>

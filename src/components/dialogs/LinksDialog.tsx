@@ -35,6 +35,7 @@ export default function LinkDialog({dialogControl, link}: Props) {
     await Clipboard.setStringAsync(data)
     const copied = await Clipboard.getStringAsync()
     if (copied) {
+      dialogControl.close()
       toast.show('Text copied to clipboard', {
         type: 'success',
       })
