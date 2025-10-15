@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useMemo} from 'react'
-import {RefreshControl, ScrollView, TouchableOpacity, View} from 'react-native'
+import {ScrollView, TouchableOpacity, View} from 'react-native'
 import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
@@ -52,7 +52,6 @@ export default function AccountBalanceWallet() {
     isLoading,
     data: balanceData,
     refetch,
-    isRefetching,
   } = useQuery({
     queryKey: [ACCOUNT_BALANCES],
     queryFn: () => serviceGetAccountBalances(),
@@ -134,23 +133,6 @@ export default function AccountBalanceWallet() {
     })
   }
 
-  // ? REFRESH TO GET UPDATED BALANCES
-  async function onRefresh() {
-    await refetch()
-  }
-
-  // Optional refresh control
-  const refreshControl =
-    isRefetching !== undefined || onRefresh ? (
-      <RefreshControl
-        key={t.atoms.text.color}
-        refreshing={isRefetching ?? false}
-        onRefresh={onRefresh}
-        tintColor={t.atoms.text.color}
-        titleColor={t.atoms.text.color}
-        progressViewOffset={10}
-      />
-    ) : undefined
   useRefreshOnFocus(refetch)
   return (
     <View>
@@ -232,10 +214,7 @@ export default function AccountBalanceWallet() {
               </ToggleButton.Group>
             </View>
 
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              refreshControl={refreshControl}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               {newBusinessAccountData?.map(
                 ({
                   accountReference,
@@ -345,10 +324,7 @@ export default function AccountBalanceWallet() {
         </View>
       ) : getUserAccountType?.accountType === 'INDIVIDUAL' ? (
         <View style={[a.px_lg, a.mb_md]}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            refreshControl={refreshControl}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {newAccountBalanceData?.map(
               ({
                 accountReference,

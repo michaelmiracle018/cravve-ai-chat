@@ -7,6 +7,7 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {Text} from '#/components/Typography'
+import VerifyAccountWrap from '#/components/VerifyAccountWrap'
 import {useAuthStore} from '#/stores/authStore'
 import Trade from '../SimpleTrade'
 import AccountBalanceWallet from './AccountBalanceWallet'
@@ -18,6 +19,9 @@ export default function AccountBalance() {
 
   return (
     <View style={[a.mt_sm]}>
+      <View style={[a.px_lg]}>
+        <VerifyAccountWrap />
+      </View>
       <AccountBalanceWallet />
       {getUserAccountType?.accountType === 'INDIVIDUAL' && (
         <View>

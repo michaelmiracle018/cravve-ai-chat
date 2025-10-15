@@ -57,12 +57,6 @@ export default function Trade() {
   const {getUserAccountType} = useAuthStore()
   const {showPinLock} = usePinLock()
 
-  // function removeCommas(value: any): any {
-  //   const strValue = String(value)
-  //   const cleanValue = strValue.replace(/,/g, '')
-  //   return Number(cleanValue)
-  // }
-
   const {
     control,
     handleSubmit,
@@ -92,7 +86,7 @@ export default function Trade() {
     control,
     name: 'amount',
   })
-  const debouncedAmount = useDebounce(watchAmount, 1000)
+  const debouncedAmount = useDebounce(watchAmount, 600)
 
   // ? FUNCTION TO MAKE ORDER
   const {mutate: submitToMakeOrder, isPending: isMakingOrder} = useMutation({
@@ -164,7 +158,6 @@ export default function Trade() {
     verifyUser()
   }
   function calculateQuickTradeAmount() {
-    console.log(debouncedAmount)
     const checkNumber = checkIsNumber(debouncedAmount)
 
     if (checkNumber === 0) {

@@ -15,7 +15,7 @@ import {atoms as a, useTheme} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {magicModal} from '#/components/magicModal'
 import ForgetPasswordMagicModal from '#/components/magicModal/ForgetPasswordMagicModal'
-import * as toast from '#/components/Toast'
+// import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {serviceResetPassword} from '#/services/auth.service'
 import {forgetFormSteps} from './data'
@@ -87,7 +87,7 @@ export default function ForgotPasswordScreen() {
       showForgetPasswordMagicModal()
     },
     onError: (error: any) => {
-      toast.api.dismiss()
+      // toast.api.dismiss()
       const errorMessage = error?.response?.data?.message
       if (errorMessage === 'Invalid token') {
         prevFormStep()

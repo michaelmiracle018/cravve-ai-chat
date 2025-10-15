@@ -147,9 +147,7 @@ export default function CreatBeneficiaryAccount({
         (item: any) => item.channel === paymentInfo,
       )
       const modifideData = newData.map((p: any) =>
-        p.name === 'Vodafone'
-          ? {...p, name: 'Telecel'} // you can also change code here if needed
-          : p,
+        p.name === 'Vodafone' ? {...p, name: 'Telecel'} : p,
       )
       return modifideData
     }

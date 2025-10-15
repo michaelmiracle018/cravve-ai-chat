@@ -28,3 +28,5 @@ export const FETCH_ALL_TRANSACTION_HISTORY_SPECIFIC_CURRENCY =
 export const FETCH_SPECIFIC_TRANSACTION_HISTORY =
   'fetch_specific_transaction_history'
 export const UPDATE_CURRENCY_PAIR = 'update_currency_pair'
+
+export const GET_ORDER_CALCULATED_VALUE = 'GET_ORDER_CALCULATED_VALUE'

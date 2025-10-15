@@ -297,7 +297,7 @@ export default function WithdrawalScreen({
               </Button>
 
               <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-                <Trans>Transactions</Trans>
+                <Trans>Send Money</Trans>
               </Text>
             </View>
           </View>
@@ -307,7 +307,10 @@ export default function WithdrawalScreen({
                 label="biometrics"
                 color="secondary"
                 style={[a.rounded_full, {width: 40, height: 40}]}
-                onPress={() => setSwitchPage(false)}>
+                onPress={() => {
+                  setSwitchPage(false)
+                  reset()
+                }}>
                 <ButtonIcon icon={CloseIcon} size="md" />
               </Button>
             )}

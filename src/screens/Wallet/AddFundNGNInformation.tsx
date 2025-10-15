@@ -147,10 +147,26 @@ export default function AddFundNGNInformation({
             </View>
           </View>
         ) : (
-          <View>
-            <Text style={[a.mb_md]}>An error occured</Text>
+          <View
+            style={[
+              a.flex_1,
+              a.mt_5xl,
+              a.justify_center,
+              a.align_center,
+              a.px_lg,
+            ]}>
+            <Text style={[a.mb_md, a.text_md, a.font_bold]}>
+              An error occured
+            </Text>
             <Button
+              style={[
+                a.w_full,
+                a.mt_2xl,
+                {backgroundColor: t.palette.primary_600},
+              ]}
               label="refetch"
+              size="large"
+              color="primary"
               onPress={() => {
                 mutate(walletId)
               }}>

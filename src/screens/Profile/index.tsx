@@ -21,6 +21,7 @@ import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'
 import {Text} from '#/components/Typography'
+import VerifyAccountWrap from '#/components/VerifyAccountWrap'
 import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 import {Feather, MaterialIcons} from '#/constants/icons'
@@ -106,6 +107,9 @@ export default function ProfileScreen() {
           <Layout.Header.Slot />
         </Layout.Header.Outer>
         <Layout.Content keyboardShouldPersistTaps="handled">
+          <View style={[a.px_lg, a.mt_xl]}>
+            <VerifyAccountWrap />
+          </View>
           {isLoading ? (
             <Layout.Center
               style={[a.flex_1, a.justify_center, a.align_center, a.mt_5xl]}>

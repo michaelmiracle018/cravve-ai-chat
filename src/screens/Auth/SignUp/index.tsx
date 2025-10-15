@@ -130,7 +130,7 @@ export default function SignUpScreen() {
   const {mutate, isPending} = useMutation({
     mutationFn: (value: any) => serviceAuthSignUP(value),
     onSuccess: async response => {
-      toast.api.dismiss()
+      // toast.api.dismiss()
       const {result} = response.data
       await setAuthTokens({
         accessToken: result?.accessToken,

@@ -18,7 +18,10 @@ export const useModal = ({
 
   const openModal = () => {
     if (disabled) return
-    setIsVisible(true)
+    setTimeout(() => {
+      setIsVisible(true)
+    }, 50)
+
     resetOptionsRelatedState()
   }
 

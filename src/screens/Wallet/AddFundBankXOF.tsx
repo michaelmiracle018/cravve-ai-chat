@@ -46,6 +46,7 @@ export default function AddFundBankXOF({
     control,
     handleSubmit,
     setError,
+    reset,
     formState: {errors},
   } = useForm<{amount: string}>({
     defaultValues: {
@@ -116,16 +117,8 @@ export default function AddFundBankXOF({
 
   return (
     <Layout.Screen testID="add fund" style={[t.atoms.bg]}>
-      <View style={[a.px_lg, a.justify_between, a.align_center, a.flex_row]}>
-        <View
-          style={[
-            a.flex_row,
-            a.justify_between,
-            a.align_center,
-            a.pb_lg,
-            a.border_b,
-            t.atoms.border_contrast_low,
-          ]}>
+      <View style={[a.pb_md, a.border_b, t.atoms.border_contrast_low]}>
+        <View style={[a.px_lg, a.flex_row, a.justify_between, a.align_center]}>
           <View style={[a.flex_row, a.align_center, a.gap_sm]}>
             <View style={[a.flex_row, a.align_center]}>
               <Button
@@ -146,24 +139,24 @@ export default function AddFundBankXOF({
               </Button>
 
               <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-                <Trans>Transactions</Trans>
+                <Trans>Add Funds</Trans>
               </Text>
             </View>
           </View>
-          {switchPage && (
-            <Button
-              label="biometrics"
-              color="secondary"
-              style={[
-                a.justify_center,
-                a.align_center,
-                a.rounded_full,
-                {width: 40, height: 40},
-              ]}
-              onPress={() => setSwitchPage(false)}>
-              <ButtonIcon icon={CloseIcon} size="md" />
-            </Button>
-          )}
+          <View>
+            {switchPage && (
+              <Button
+                label="biometrics"
+                color="secondary"
+                style={[a.rounded_full, {width: 40, height: 40}]}
+                onPress={() => {
+                  setSwitchPage(false)
+                  reset()
+                }}>
+                <ButtonIcon icon={CloseIcon} size="md" />
+              </Button>
+            )}
+          </View>
         </View>
       </View>
 

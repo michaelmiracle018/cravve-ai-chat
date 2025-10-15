@@ -27,7 +27,11 @@ import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
 import {Feather, FontAwesome5} from '#/constants/icons'
-import {FETCH_ALL_ORDERS, MARKETORDER} from '#/query-data/querykeys'
+import {
+  FETCH_ALL_ORDERS,
+  GET_ORDER_CALCULATED_VALUE,
+  MARKETORDER,
+} from '#/query-data/querykeys'
 import {getSingleMarketId} from '#/services/currencyPair.services'
 import {calculateOrderAmount, createOrder} from '#/services/order.services'
 import {useAuthStore} from '#/stores/authStore'
@@ -108,8 +112,11 @@ export default function MarketOrder({
     reset,
   } = useMutation({
     mutationFn: (value: any) => calculateOrderAmount(value),
-    onSuccess: () => {
-      // setCalculatedAmountInfo(response)
+    mutationKey: [GET_ORDER_CALCULATED_VALUE],
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: [GET_ORDER_CALCULATED_VALUE],
+      })
     },
     onError: () => {},
   })
@@ -291,8 +298,6 @@ export default function MarketOrder({
     })
   }
 
-  useRefreshOnFocus(refetchSingleMarket)
-
   const handleSwapCurrency = () => {
     const firstCurrency = watch('firstCurrency')
     const secondCurrency = watch('secondCurrency')
@@ -300,6 +305,7 @@ export default function MarketOrder({
     setValue('firstCurrency', secondCurrency, {shouldValidate: true})
     setValue('secondCurrency', firstCurrency, {shouldValidate: true})
   }
+  useRefreshOnFocus(refetchSingleMarket)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
