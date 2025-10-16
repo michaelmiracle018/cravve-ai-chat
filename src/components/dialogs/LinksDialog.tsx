@@ -4,13 +4,14 @@ import * as Clipboard from 'expo-clipboard'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
+import {shareUrl} from '#/lib/sharing'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
-import {FontAwesome6, MaterialIcons} from '#/constants/icons'
+import {Feather, FontAwesome6, MaterialIcons} from '#/constants/icons'
 import {useOpenLink} from '#/utils/inAppBrowser'
 
 interface Props {
@@ -41,34 +42,6 @@ export default function LinkDialog({dialogControl, link}: Props) {
       })
     }
   }
-
-  //   const handleShare = async () => {
-  //     try {
-  //         const shareMsg = _(msg`Share SendAfrika with friends`)
-  //       const result = await Share.share({
-  //         message: link,
-  //         url: link,
-  //         title: 'SendAfrika',
-  //       })
-
-  //       if (result.action === Share.sharedAction) {
-  //         if (result.activityType) {
-  //           // Shared with activity type of result.activityType
-  //           console.log(result.activityType)
-  //         } else {
-  //           // Shared
-  //           console.log('success')
-  //         }
-  //       } else if (result.action === Share.dismissedAction) {
-  //         // Dismissed
-  //         console.log('Share dismissed')
-  //       }
-  //     } catch (error: any) {
-  //       toast.show(error.message, {
-  //         type: 'success',
-  //       })
-  //     }
-  //   }
 
   return (
     <Dialog.Outer control={dialogControl}>
@@ -111,20 +84,22 @@ export default function LinkDialog({dialogControl, link}: Props) {
                 dialogControl.close()
               }}
             />
-            {/* <LinkButton
+            <LinkButton
               testID="profile"
               leadingIcon={
-                <Feather name="share-2" size={24}
+                <Feather
+                  name="share-2"
+                  size={24}
                   style={[{color: t.palette.contrast_300}]}
                 />
               }
               trailingIcon={<ButtonIcon icon={ChevronRightIcon} size="md" />}
               label={_(msg`Share link`)}
               onPress={() => {
-               handleShare()
+                shareUrl(link)
                 dialogControl.close()
               }}
-            /> */}
+            />
           </View>
           <Dialog.Close />
         </LayoutAnimationConfig>

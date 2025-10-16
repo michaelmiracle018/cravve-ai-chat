@@ -27,7 +27,13 @@ import {Text} from '#/components/Typography'
 import VerifyAccountWrap from '#/components/VerifyAccountWrap'
 import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
-import {AntDesign, Entypo, Feather, MaterialIcons} from '#/constants/icons'
+import {
+  AntDesign,
+  Entypo,
+  Feather,
+  FontAwesome6,
+  MaterialIcons,
+} from '#/constants/icons'
 import {useAuthSelectorControls} from '#/context/AuthProvider'
 import {useGetProfileData} from '#/query-data/queries'
 import {useAuthStore} from '#/stores/authStore'
@@ -441,9 +447,7 @@ export default function ProfileScreen() {
                   }
                   label={_(msg`Follow us on Facebook`)}
                   onPress={() => {
-                    setLink(
-                      'https://x.com/sendafrika?t=_n64gG67V-K0sVlVyhLFXg&s=09',
-                    )
+                    setLink('https://www.facebook.com/share/1TDRoyjnBa/')
                     linkDialogControl.open()
                   }}
                 />
@@ -461,7 +465,47 @@ export default function ProfileScreen() {
                   }
                   label={_(msg`Follow us on X`)}
                   onPress={() => {
-                    setLink('https://www.facebook.com/share/1TDRoyjnBa/')
+                    setLink(
+                      'https://x.com/sendafrika?t=_n64gG67V-K0sVlVyhLFXg&s=09',
+                    )
+                    linkDialogControl.open()
+                  }}
+                />
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
+                    <FontAwesome6
+                      name="square-threads"
+                      size={24}
+                      style={[{color: t.palette.contrast_300}]}
+                    />
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Follow us on Threads`)}
+                  onPress={() => {
+                    setLink('https://www.threads.com/@send_afrika')
+                    linkDialogControl.open()
+                  }}
+                />
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
+                    <Entypo
+                      name="instagram-with-circle"
+                      size={24}
+                      style={[{color: t.palette.contrast_300}]}
+                    />
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Follow us on Instagram`)}
+                  onPress={() => {
+                    setLink(
+                      'https://www.instagram.com/send_afrika?igsh=cDFkcHdneW9zZzRk',
+                    )
                     linkDialogControl.open()
                   }}
                 />

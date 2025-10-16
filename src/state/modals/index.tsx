@@ -2,57 +2,11 @@ import React from 'react'
 
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 
-export interface UserAddRemoveListsModal {
-  name: 'user-add-remove-lists'
-  subject: string
-  handle: string
-  displayName: string
-  onAdd?: (listUri: string) => void
-  onRemove?: (listUri: string) => void
-}
-
-export interface DeleteAccountModal {
-  name: 'delete-account'
-}
-
-export interface WaitlistModal {
-  name: 'waitlist'
-}
-
-export interface InviteCodesModal {
-  name: 'invite-codes'
-}
-
-export interface ContentLanguagesSettingsModal {
-  name: 'content-languages-settings'
-}
-
-export interface PostLanguagesSettingsModal {
-  name: 'post-languages-settings'
-}
-
-export interface ChangePasswordModal {
-  name: 'change-password'
-}
-
 /**
  * @deprecated DO NOT ADD NEW MODALS
  */
-export type Modal =
-  // Account
-  | DeleteAccountModal
-  | ChangePasswordModal
-
-  // Curation
-  | ContentLanguagesSettingsModal
-  | PostLanguagesSettingsModal
-
-  // Lists
-  | UserAddRemoveListsModal
-
-  // Bluesky access
-  | WaitlistModal
-  | InviteCodesModal
+export type Modal = null
+// Account
 
 const ModalContext = React.createContext<{
   isModalActive: boolean

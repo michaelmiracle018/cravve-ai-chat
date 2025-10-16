@@ -2,7 +2,6 @@ import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
-import {useGoBack} from '#/lib/hooks/useGoBack'
 import {CenteredView} from '#/view/com/util/Views'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
@@ -12,8 +11,6 @@ export function Error({
   title,
   message,
   onRetry,
-  onGoBack,
-  hideBackButton,
   sideBorders = true,
 }: {
   title?: string
@@ -26,7 +23,6 @@ export function Error({
   const {_} = useLingui()
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
-  const goBack = useGoBack(onGoBack)
 
   return (
     <CenteredView
@@ -66,7 +62,7 @@ export function Error({
             </ButtonText>
           </Button>
         )}
-        {!hideBackButton && (
+        {/* {!hideBackButton && (
           <Button
             variant="solid"
             color={onRetry ? 'secondary' : 'primary'}
@@ -78,7 +74,7 @@ export function Error({
               <Trans>Go Back</Trans>
             </ButtonText>
           </Button>
-        )}
+        )} */}
       </View>
     </CenteredView>
   )

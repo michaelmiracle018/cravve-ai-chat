@@ -186,19 +186,6 @@ msgstr "Frais supplémentaires"
 msgid "Address"
 msgstr "Adresse"
 
-#: src/view/com/composer/labels/LabelsBtn.tsx:159
-msgid "Adult"
-msgstr ""
-
-#: src/view/com/composer/labels/LabelsBtn.tsx:127
-msgid "Adult Content"
-msgstr ""
-
-#: src/view/com/composer/labels/LabelsBtn.tsx:138
-#: src/view/com/composer/labels/LabelsBtn.tsx:196
-msgid "Adult Content labels"
-msgstr ""
-
 #: src/screens/Wallet/AddFundNGNInformation.tsx:100
 msgid "After successful payment, your account will be credited."
 msgstr "Après paiement réussi, votre compte sera crédité."
@@ -633,11 +620,11 @@ msgstr "Fermer"
 
 #: src/view/com/util/BottomSheetCustomBackdrop.tsx:36
 msgid "Close bottom drawer"
-msgstr ""
+msgstr "Fermer le tiroir du bas"
 
 #: src/components/Menu/index.tsx:339
 msgid "Close this dialog"
-msgstr ""
+msgstr "Fermer cette boîte de dialogue"
 
 #: src/screens/Auth/ForgotPassword/features/ForgotPasswordEmail.tsx:53
 #: src/screens/Auth/ForgotPassword/features/ForgotPasswordOtpCode.tsx:48
@@ -685,7 +672,7 @@ msgstr "confirmer que le mot de passe ne correspond pas"
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:122
 #: src/screens/Profile/ChangePassword.tsx:249
 msgid "Confirm Password is required"
-msgstr ""
+msgstr "Confirmer le mot de passe est requis"
 
 #: src/screens/Profile/ChangePassword.tsx:258
 msgid "confirmPassword"
@@ -783,7 +770,7 @@ msgstr "Créer un devis"
 
 #: src/screens/Quotes/CreateQuote.tsx:509
 msgid "create quote tabs"
-msgstr ""
+msgstr "créer des onglets de devis"
 
 #: src/screens/Orders/features/RenderOrderLists.tsx:146
 #: src/screens/Quotes/features/RenderQuotesList.tsx:158
@@ -1241,7 +1228,7 @@ msgstr "Générateur..."
 #: src/screens/Wallet/WithdrawalScreen.tsx:283
 #: src/view/screens/NotFound.tsx:57
 msgid "Go back"
-msgstr ""
+msgstr "Retour"
 
 #: src/components/Error.tsx:78
 #: src/view/screens/NotFound.tsx:56
@@ -1404,7 +1391,7 @@ msgstr "Limite"
 
 #: src/screens/MarketOrder/index.tsx:148
 msgid "limit is between"
-msgstr ""
+msgstr "la limite est entre"
 
 #: src/screens/Market/features/RenderMarketTrades.tsx:141
 #: src/screens/Market/features/RenderMarketTrades.tsx:154
@@ -2134,7 +2121,7 @@ msgstr "Retapez votre nouveau mot de passe"
 msgid ""
 "Seamlessly P2P trading across \n"
 " Africa."
-msgstr "Échanges P2P fluides sur"
+msgstr "Échanges P2P fluides sur Afrique.."
 
 #: src/components/forms/SearchInput.tsx:34
 #: src/components/forms/SearchInput.tsx:36
@@ -2588,174 +2575,142 @@ msgstr "Vérifiez votre appareil"
 
 #: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:85
 msgid "Verify your email"
-msgstr ""
+msgstr "Vérifiez votre email"
 
 #: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:84
 msgid "Verify your phone number"
-msgstr ""
-
-#: src/view/com/composer/SelectMediaButton.tsx:407
-msgid "Videos must be less than 3 minutes long."
-msgstr ""
+msgstr "Vérifiez votre numéro de téléphone"
 
 #: src/screens/Quotes/features/RenderQuotesList.tsx:171
 msgid "View"
-msgstr ""
+msgstr "Voir"
 
 #: src/screens/Wallet/features/AccountBalance.tsx:38
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:304
 msgid "View More"
-msgstr ""
+msgstr "Voir plus"
 
 #: src/screens/Wallet/features/MoreWrap.tsx:27
 msgid "Visit Fx Market"
-msgstr ""
+msgstr "Visitez le marché des changes"
 
 #: src/screens/Wallet/AddFundNGN.tsx:491
 msgid "Voters Card"
-msgstr ""
+msgstr "Carte d'électeur"
 
 #: src/screens/Orders/SingleOrders.tsx:1050
 msgid "Wait for customer to complete payment."
-msgstr ""
+msgstr "Attendez que le client termine le paiement."
 
 #: src/screens/Market/features/MarketHeader.tsx:79
 #: src/screens/Orders/SingleOrders.tsx:949
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:164
 msgid "wallet"
-msgstr ""
+msgstr "portefeuille"
 
 #: src/screens/Wallet/AccountBalanceCurrency.tsx:122
 msgid "Wallet"
-msgstr ""
+msgstr "Portefeuille"
 
 #: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:76
 msgid "Wallet Funds"
-msgstr ""
+msgstr "Fonds du portefeuille"
 
 #: src/screens/Orders/SingleOrders.tsx:784
 msgid "We'll notify you when this order is approved by the merchant."
-msgstr ""
-
-#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:47
-msgid "We're also updating our Community Guidelines, and we want your input! These new guidelines will take effect on October 15th, 2025."
-msgstr ""
+msgstr "Nous vous informerons lorsque cette commande sera approuvée par le commerçant."
 
 #: src/components/Lists.tsx:195
 #: src/view/screens/NotFound.tsx:50
 msgid "We're sorry! We can't find the page you were looking for."
-msgstr ""
+msgstr "Désolé ! Nous ne trouvons pas la page que vous cherchiez."
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:28
 msgid "We're updating our policies"
-msgstr ""
-
-#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:41
-msgid "We’re updating our Terms of Service, Privacy Policy, and Copyright Policy, effective September 15th, 2025."
-msgstr ""
-
-#: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:26
-msgid "We’re updating our Terms of Service, Privacy Policy, and Copyright Policy, effective September 15th, 2025. We're also updating our Community Guidelines, and we want your input! These new guidelines will take effect on October 15th, 2025. Learn more about these changes and how to share your thoughts with us by reading our blog post."
-msgstr ""
+msgstr "Nous mettons à jour nos politiques"
 
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:342
 msgid "Website Url"
-msgstr ""
+msgstr "URL du site Web"
 
 #: src/screens/Auth/Login/LoginScreen.tsx:161
 msgid "Welcome"
-msgstr ""
+msgstr "Bienvenu"
 
 #: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:70
 #: src/screens/Auth/SignUp/features/OtpPhoneCode.tsx:72
 msgid "Wrong code. Attempts Remaining is"
-msgstr ""
+msgstr "Code erroné. Le nombre de tentatives restantes est"
 
 #: src/components/magicModal/BackAddFundBankMagicModal.tsx:41
 msgid "Yes"
-msgstr ""
+msgstr "Oui"
 
 #: src/components/forms/HostingProvider.tsx:45
 msgid "You are creating an account on"
-msgstr ""
+msgstr "Oui"
 
 #: src/screens/Orders/OfflinePayment.tsx:143
 msgid "You are to pay"
-msgstr ""
+msgstr "Vous devez payer"
 
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:112
 msgid "You can copy the item by pressing on the numbers."
-msgstr ""
+msgstr "Vous pouvez copier l'élément en appuyant sur les numéros."
 
 #: src/components/dialogs/MarketWarningInfoDialog.tsx:37
 #: src/components/magicModal/MarketAdWarningMagicModal.tsx:25
 msgid "You can not make an order for an advert you created."
-msgstr ""
-
-#: src/view/com/composer/SelectMediaButton.tsx:410
-msgid "You can only select one GIF at a time."
-msgstr ""
-
-#: src/view/com/composer/SelectMediaButton.tsx:404
-msgid "You can only select one video at a time."
-msgstr ""
-
-#. Error message for maximum number of images that can be selected to add to a post, currently 4 but may change.
-#: src/view/com/composer/SelectMediaButton.tsx:396
-msgid "You can select up to {MAX_IMAGES, plural, other {# images}} in total."
-msgstr ""
+msgstr "Vous ne pouvez pas passer de commande pour une annonce que vous avez créée."
 
 #: src/components/dialogs/MarketWarningInfoDialog.tsx:31
 #: src/components/dialogs/MarketWarningInfoDialog.tsx:34
 #: src/components/magicModal/MarketAdWarningMagicModal.tsx:22
 msgid "You created this Ad"
-msgstr ""
+msgstr "Vous avez créé cette annonce"
 
 #: src/screens/Wallet/MoveFunds.tsx:110
 #: src/screens/Wallet/MoveFunds.tsx:112
 msgid "You don't have enough funds"
-msgstr ""
+msgstr "Vous n'avez pas assez de fonds"
 
 #: src/components/dialogs/Orders/TimerModal.tsx:30
 msgid "You have 10 minutes to make the payment before the order is canceled."
-msgstr ""
+msgstr "Vous disposez de 10 minutes pour effectuer le paiement avant que la commande ne soit annulée."
 
 #: src/screens/Orders/SingleOrders.tsx:630
 msgid "You have paid"
-msgstr ""
+msgstr "Vous avez payé"
 
 #: src/components/Lists.tsx:58
 msgid "You have reached the end"
-msgstr ""
+msgstr "Vous avez atteint la fin"
 
 #: src/screens/QuickTrade/index.tsx:497
 #: src/screens/Wallet/SimpleTrade.tsx:762
 msgid "You must have"
-msgstr ""
+msgstr "Vous devez avoir"
 
 #: src/screens/MarketOrder/index.tsx:654
 msgid "You must have enough funds in your app wallet to complete this order."
-msgstr ""
+msgstr "Vous devez disposer de suffisamment de fonds dans votre portefeuille d'application pour terminer cette commande."
 
-#: src/view/com/composer/SelectMediaButton.tsx:439
-msgid "You need to allow access to your media library."
-msgstr ""
 
 #: src/screens/Profile/index.tsx:477
 msgid "You will be signed out of your account."
-msgstr ""
+msgstr "Vous serez déconnecté de votre compte."
 
 #: src/components/dialogs/DeletePaymentAccount.tsx:81
 msgid "You will have to add it again as recipient to use it."
-msgstr ""
+msgstr "Vous devrez l'ajouter à nouveau en tant que destinataire pour l'utiliser."
 
 #: src/screens/Wallet/AddFundGHSOtp.tsx:116
 msgid "You’ll get a prompt from your mobile money network after entering the OTP."
-msgstr ""
+msgstr "Vous recevrez une invite de votre réseau de paiement mobile après avoir saisi l’OTP."
 
 #: src/screens/Orders/SingleOrders.tsx:628
 msgid "You'll pay"
-msgstr ""
+msgstr "Tu paieras"
 
 #: src/screens/MarketOrder/index.tsx:603
 #: src/screens/Orders/SingleOrders.tsx:509
@@ -2763,11 +2718,11 @@ msgstr ""
 #: src/screens/QuickTrade/index.tsx:448
 #: src/screens/Wallet/SimpleTrade.tsx:709
 msgid "You'll Pay"
-msgstr ""
+msgstr "Tu paieras"
 
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:95
 msgid "You'll pay an amount of"
-msgstr ""
+msgstr "Vous paierez un montant de"
 
 #: src/screens/MarketOrder/index.tsx:624
 #: src/screens/Orders/SingleOrders.tsx:546
@@ -2775,44 +2730,44 @@ msgstr ""
 #: src/screens/QuickTrade/index.tsx:469
 #: src/screens/Wallet/SimpleTrade.tsx:734
 msgid "You'll Receive"
-msgstr ""
+msgstr "Vous recevrez"
 
 #: src/screens/MarketOrder/index.tsx:669
 msgid "you've agreed to transfer fund from your app wallet."
-msgstr ""
+msgstr "vous avez accepté de transférer des fonds depuis votre portefeuille d'application."
 
 #: src/components/FocusScope/index.tsx:112
 msgid "You've reached the end of the active content."
-msgstr ""
+msgstr "Vous avez atteint la fin du contenu actif."
 
 #: src/lib/hooks/useCleanError.ts:58
 msgid "You've reached the maximum number of requests allowed. Please try again later."
-msgstr ""
+msgstr "Vous avez atteint le nombre maximal de demandes autorisées. Veuillez réessayer ultérieurement."
 
 #: src/components/FocusScope/index.tsx:88
 msgid "You've reached the start of the active content."
-msgstr ""
+msgstr "Vous avez atteint le début du contenu actif."
 
 #: src/components/dialogs/InAppBrowserConsent.tsx:69
 msgid "Your choice will be remembered for future links. You can change it at any time in settings."
-msgstr ""
+msgstr "Votre choix sera mémorisé pour les liens futurs. Vous pouvez le modifier à tout moment dans les paramètres."
 
 #: src/screens/Quotes/AutomaticQuote.tsx:288
 msgid "Your consent is needed to proceed with the automatic trade."
-msgstr ""
+msgstr "Votre consentement est nécessaire pour procéder à la transaction automatique."
 
 #: src/lib/hooks/useBiometricAuth.ts:18
 #: src/lib/hooks/useBiometrics.tsx:18
 #: src/lib/hooks/useCheckAvailableBiometrics.tsx:16
 msgid "Your device does not support biometric authentication."
-msgstr ""
+msgstr "Votre appareil ne prend pas en charge l'authentification biométrique."
 
 #: src/components/magicModal/QuoteSuccessMagicModal.tsx:31
 msgid "Your quote is now live on the market."
-msgstr ""
+msgstr "Votre devis est désormais en ligne sur le marché."
 
 #: src/screens/Wallet/MoveFunds.tsx:101
 #: src/screens/Wallet/MoveFunds.tsx:103
 #: src/screens/Wallet/WithdrawalScreen.tsx:169
 msgid "Your wallet is empty"
-msgstr ""
+msgstr "Votre portefeuille est vide"
