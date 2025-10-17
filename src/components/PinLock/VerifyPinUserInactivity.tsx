@@ -5,16 +5,20 @@ import Animated, {
   LinearTransition,
   useAnimatedStyle,
   useSharedValue,
-  ZoomIn,
-  ZoomOut,
+  withRepeat,
+  withSequence,
+  withTiming,
 } from 'react-native-reanimated'
+import * as Haptics from 'expo-haptics'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-// import {useCloseAllActiveElements} from '#/state/util'
-import {useNavigation} from '@react-navigation/native'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
 
-import {type NavigationProp} from '#/lib/routes/types'
+import {useBiometrics} from '#/lib/hooks/useBiometricAuth'
+import {useCheckAvailableBiometrics} from '#/lib/hooks/useCheckAvailableBiometrics'
+import {useHaptics} from '#/lib/hooks/useHaptics'
 import {isIOS} from '#/platform/detection'
+import {useCloseAllActiveElements} from '#/state/util'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
@@ -22,32 +26,126 @@ import {Loader} from '#/components/Loader'
 import {ANIMATION_VALUES} from '#/components/PinLock/animationConfig'
 import {Key} from '#/components/PinLock/Key'
 import PinCount from '#/components/PinLock/PinCount'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {STORAGE_KEY} from '#/api/common/secretKeys'
+import {getSecureStorage} from '#/App.native'
 import {AntDesign, Entypo} from '#/constants/icons'
+import {useAuthSelector} from '#/context/AuthProvider'
+import {serviceVerifiedPin} from '#/services/pin.services'
+import {useAuthStore} from '#/stores/authStore'
+import {responseToBooleanForObject} from '#/utils/checkValueForStorage'
 
-export default function VerifyPinUserInactivity() {
+interface Props {
+  setOpenLockModal: (value: boolean) => void
+  setActive: (value: boolean) => void
+}
+export default function VerifyPinUserInactivity({
+  setOpenLockModal,
+  setActive,
+}: Props) {
   const t = useTheme()
   const {_} = useLingui()
   const [keys, setKeys] = useState<string[]>([])
-  const [isLoadingPage] = useState(false)
-  //   const closeAllModalsActivity = useCloseAllActiveElements()
+  const queryClient = useQueryClient()
+  const closeAllModalsActivity = useCloseAllActiveElements()
+
+  const OFFSET = 20
+  const TIME = 80
+  const {enableBiometricAuth} = useBiometrics()
+  const {checkAvailableBiometrics} = useCheckAvailableBiometrics()
+  const [isLoadingPage, setIsLoadingPage] = useState(false)
+  const {canUseBiometric} = useAuthSelector()
+
+  const {notification} = useHaptics()
+  const {userAccountType, authenticateUser, removeUserAccountType, logUserOut} =
+    useAuthStore()
   const codeLength = Array(6).fill(0)
   const offset = useSharedValue(0)
 
-  const isPending = false
-  const biometics = true
-  const navigation = useNavigation<NavigationProp>()
   const height = 15
 
   const style = useAnimatedStyle(() => ({
     transform: [{translateX: offset.value}],
   }))
+  const secure = getSecureStorage()
+
+  const {mutate, isPending} = useMutation({
+    mutationFn: (value: string) => serviceVerifiedPin(value),
+    onSuccess: async () => {
+      setIsLoadingPage(true)
+      notification(Haptics.NotificationFeedbackType.Success)
+      await userAccountType()
+      await authenticateUser()
+      setTimeout(() => {
+        setIsLoadingPage(false)
+        setKeys([])
+        setActive(true)
+        setOpenLockModal(false)
+      }, 200)
+    },
+    onError: async (error: any) => {
+      const errorMessage = error?.response?.data?.message
+
+      setKeys([])
+      offset.value = withSequence(
+        withTiming(-OFFSET, {duration: TIME / 2}),
+        withRepeat(withTiming(OFFSET, {duration: TIME}), 4, true),
+        withTiming(0, {duration: TIME / 2}),
+      )
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      if (error?.response?.data?.name === 'UnauthorizedException') {
+        secure.delete('VerifyNewDeviceLogin')
+        await logUserOut()
+        await removeUserAccountType()
+        toast.show(_(msg`Kindly login to continue`), {type: 'error'})
+      } else {
+        toast.show(errorMessage, {type: 'error'})
+      }
+    },
+  })
+
+  const onBiometricPress = async () => {
+    const availableBiometrics = await checkAvailableBiometrics()
+    const success = await enableBiometricAuth()
+
+    const storageKeyRes = await secure.get(STORAGE_KEY)
+    const requiredKeys = ['refreshToken', 'accessToken']
+    const isAuthenticated = responseToBooleanForObject(
+      storageKeyRes,
+      requiredKeys,
+    )
+    if (!availableBiometrics) {
+      return
+    }
+    if (success) {
+      if (isAuthenticated) {
+        setIsLoadingPage(true)
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+        await userAccountType()
+        await authenticateUser()
+      } else {
+        await logUserOut()
+        secure.delete('VerifyNewDeviceLogin')
+        await removeUserAccountType()
+      }
+    } else {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+    }
+  }
+
+  const handleLogUserOut = async () => {
+    queryClient.clear()
+    secure.delete('VerifyNewDeviceLogin')
+    await logUserOut()
+    await removeUserAccountType()
+    closeAllModalsActivity()
+  }
 
   function handleSetPinLock() {
     const newData = keys.join('')
-    console.log(newData)
 
-    // mutate(newData)
+    mutate(newData)
   }
   const handleKeyPress = useCallback((val: string) => {
     setKeys(prev => [...prev, val])
@@ -92,15 +190,9 @@ export default function VerifyPinUserInactivity() {
           <PinCount keys={keys} codeLength={codeLength} style={style} />
 
           {(isPending || isLoadingPage) && (
-            <Animated.View
-              layout={LinearTransition.springify().damping(
-                ANIMATION_VALUES.damping,
-              )}
-              entering={ZoomIn}
-              exiting={ZoomOut}
-              style={[a.justify_center, a.align_center, a.mt_xl]}>
+            <View style={[a.justify_center, a.align_center, a.mt_xl]}>
               <ButtonIcon icon={Loader} size="lg" />
-            </Animated.View>
+            </View>
           )}
         </View>
       </View>
@@ -125,9 +217,9 @@ export default function VerifyPinUserInactivity() {
           ))}
 
           <View style={[a.gap_4xl, a.flex_row, {marginTop: height}]}>
-            {!biometics && <View style={{flex: 1}} />}
+            {!canUseBiometric && <View style={{flex: 1}} />}
 
-            {biometics && (
+            {canUseBiometric && (
               <View style={[a.justify_center, a.align_center, a.flex_1]}>
                 <Button
                   label="biometrics"
@@ -138,7 +230,7 @@ export default function VerifyPinUserInactivity() {
                     a.rounded_full,
                     {width: 70, height: 70},
                   ]}
-                  onPress={() => {}}
+                  onPress={onBiometricPress}
                   disabled={isDisabled()}>
                   {isIOS ? (
                     <AntDesign
@@ -173,7 +265,8 @@ export default function VerifyPinUserInactivity() {
           <View style={[a.mt_2xl]}>
             <Button
               label={_(msg`Log In`)}
-              onPress={() => navigation.navigate('Examples')}>
+              onPress={handleLogUserOut}
+              disabled={isLoadingPage || isPending}>
               <ButtonText
                 style={[
                   a.text_md,
@@ -181,7 +274,6 @@ export default function VerifyPinUserInactivity() {
                   {color: t.palette.primary_600},
                 ]}>
                 <Trans>Login with password!</Trans>
-                <ButtonIcon icon={Loader} size="lg" />
               </ButtonText>
             </Button>
           </View>

@@ -88,8 +88,6 @@ export default function SpecificQuoteDialog({
       },
     })
 
-  // console.log(isChecked);
-
   return (
     <>
       <Dialog.Outer control={dialogControl}>

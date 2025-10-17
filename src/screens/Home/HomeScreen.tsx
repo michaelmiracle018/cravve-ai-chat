@@ -94,19 +94,30 @@ export default function HomeScreen() {
       ) : (
         <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
           <View style={[a.flex_1, a.justify_center, a.align_center]}>
-            <Image
-              source={Assets_Images.sendAfrika_img}
-              style={{width: 250, height: 100, zIndex: 99}}
-              accessibilityLabel="SendAfrika Logo"
-              accessibilityHint="Tap to learn more about our company"
-              accessibilityIgnoresInvertColors={true}
-            />
+            {isLightImage ? (
+              <Image
+                source={Assets_Images.sendAfrika_icon}
+                style={{width: 250, height: 100, zIndex: 99}}
+                accessibilityIgnoresInvertColors
+                accessibilityLabel="SendAfrika Logo"
+                accessibilityHint="Tap to learn more about our company"
+              />
+            ) : (
+              <Image
+                source={Assets_Images.sendAfrika_dark_img}
+                style={{width: 100, height: 100, zIndex: 99}}
+                accessibilityIgnoresInvertColors
+                accessibilityLabel="SendAfrika Logo"
+                accessibilityHint="Tap to learn more about our company"
+              />
+            )}
             <Text
               style={[
                 a.text_lg,
                 a.font_normal,
                 a.text_center,
                 t.atoms.text_contrast_low,
+                a.mt_lg,
               ]}>
               <Trans>Seamlessly P2P trading across {'\n'} Africa.</Trans>
             </Text>

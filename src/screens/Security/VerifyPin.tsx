@@ -90,9 +90,9 @@ export default function VerifyPin({setSwitchToPin}: Props) {
       )
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       if (error?.response?.data?.name === 'UnauthorizedException') {
-        secure.clearAll()
-
+        secure.delete('VerifyNewDeviceLogin')
         await logUserOut()
+        await removeUserAccountType()
         closeAllModalsActivity()
         toast.show(_(msg`Kindly login to continue`), {type: 'success'})
       }
@@ -145,6 +145,7 @@ export default function VerifyPin({setSwitchToPin}: Props) {
         setIsLoadingPage(true)
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
         closeAllModalsActivity()
+        secure.delete('VerifyNewDeviceLogin')
         await userAccountType()
         await authenticateUser()
       } else {
@@ -157,7 +158,7 @@ export default function VerifyPin({setSwitchToPin}: Props) {
   }
   const handleLogUserOut = async () => {
     setSwitchToPin(false)
-    secure.clearAll()
+    secure.delete('VerifyNewDeviceLogin')
     await logUserOut()
     await removeUserAccountType()
     closeAllModalsActivity()

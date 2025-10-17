@@ -26,7 +26,6 @@ export function useCustomMutation<TData = unknown, TVariables = void>(
       options?.onError?.(error, undefined as any, undefined as any)
     },
     onSuccess: (data, variables, context) => {
-      console.log('Mutation successful:', data)
       options?.onSuccess?.(data, variables, context)
     },
     ...options,

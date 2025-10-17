@@ -1,3 +1,4 @@
+import {useEffect} from 'react'
 import {TouchableOpacity, View} from 'react-native'
 import {Trans} from '@lingui/macro'
 
@@ -6,6 +7,7 @@ import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/compon
 import {VERIFICATION_IDENTITY} from '#/api/common/secretKeys'
 import {useGetProfileData} from '#/query-data/queries'
 import {useAuthStore} from '#/stores/authStore'
+import {useProfileStore} from '#/stores/profileStore'
 import {useOpenLink} from '#/utils/inAppBrowser'
 import {Admonition} from './Admonition'
 import {useRefreshOnFocus} from './hooks/useRefreshOnFocus'
@@ -20,6 +22,19 @@ export default function VerifyAccountWrap() {
   } = useGetProfileData()
   const openLink = useOpenLink()
   const {getUserAccountType} = useAuthStore()
+
+  const setProfileData = useProfileStore(state => state.setProfileData)
+  const setIsLoadingProfileData = useProfileStore(
+    state => state.setIsLoadingProfileData,
+  )
+
+  useEffect(() => {
+    setProfileData(profileData ?? null)
+  }, [profileData, setProfileData])
+
+  useEffect(() => {
+    setIsLoadingProfileData(isLoadingProfileData)
+  }, [isLoadingProfileData, setIsLoadingProfileData])
 
   const handleVerifyIdentity = async () => {
     const queryParams = new URLSearchParams({

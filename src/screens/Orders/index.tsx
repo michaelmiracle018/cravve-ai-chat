@@ -30,7 +30,6 @@ export default function Orders() {
   const initialNumToRender = useInitialNumToRender()
   const headerOffset = useHeaderOffset()
   const setMinimalShellMode = useSetMinimalShellMode()
-  console.log(headerOffset, 'll')
 
   const scrollElRef = useRef<ListMethods>(null)
 

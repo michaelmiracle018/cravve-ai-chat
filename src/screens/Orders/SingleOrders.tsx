@@ -96,14 +96,14 @@ export default function SingleTransaction({
     Number(singleOrderData?.traderAmountToTransact?.$numberDecimal)
 
   const statusConfig: Record<string, {color: string; label: string}> = {
-    PENDING: {color: Colors.warning, label: 'PENDING'},
-    FAILED: {color: Colors.danger, label: 'FAILED'},
-    APPROVED: {color: Colors.primary, label: 'APPROVED'},
-    SUCCESS: {color: Colors.light_green, label: 'SUCCESS'},
-    PROCESSING: {color: Colors.pink_clr, label: 'PROCESSING'},
-    CANCELLED: {color: Colors.danger, label: 'This order was cancelled'},
+    PENDING: {color: Colors.warning, label: _(msg`PENDING`)},
+    FAILED: {color: Colors.danger, label: _(msg`FAILED`)},
+    APPROVED: {color: Colors.primary, label: _(msg`APPROVED`)},
+    SUCCESS: {color: Colors.light_green, label: _(msg`SUCCESS`)},
+    PROCESSING: {color: Colors.pink_clr, label: _(msg`PROCESSING`)},
+    CANCELLED: {color: Colors.danger, label: _(msg`This order was cancelled`)},
   }
-  const currentStatus = singleOrderData?.status ?? 'PENDING'
+  const currentStatus = singleOrderData?.status ?? _(msg`PENDING`)
   const {color, label} = statusConfig[currentStatus] ?? statusConfig.PENDING
   // ? REFRESH TO GET UPDATED BALANCES
   async function onRefresh() {
@@ -234,7 +234,7 @@ export default function SingleTransaction({
                               a.font_medium,
                               a.text_md,
                             ]}>
-                            APPROVED
+                            <Trans>APPROVED</Trans>
                           </Text>
                         ) : approvedOrder === 'CANCELLED' ? (
                           <Text
@@ -243,7 +243,7 @@ export default function SingleTransaction({
                               a.font_medium,
                               a.text_md,
                             ]}>
-                            This order is cancelled
+                            <Trans>This order is cancelled</Trans>
                           </Text>
                         ) : (
                           <Text style={[{color}, a.font_medium, a.text_md]}>
@@ -663,7 +663,7 @@ export default function SingleTransaction({
                           {singleOrderData?.status === 'PROCESSING' && (
                             <>
                               <Text style={[a.font_bold]}>
-                                Merchant Account Information
+                                <Trans>Merchant Account Information</Trans>
                               </Text>
                               <OrderTextInfo
                                 title={_(msg`Account Name`)}
@@ -951,7 +951,9 @@ export default function SingleTransaction({
                                                     ?.paymentDetails?.bankName}
                                             </Text>
                                           </Text>{' '}
-                                          <Text>account</Text>
+                                          <Text>
+                                            <Trans>account</Trans>
+                                          </Text>
                                         </Text>
                                       </View>
                                     )}
@@ -1046,14 +1048,14 @@ export default function SingleTransaction({
                                     <Trans>Note</Trans>
                                   </Text>
                                   <UserNote containerStyle={a.mt_xs}>
-                                    <Text style={[]}>
+                                    <Text>
                                       <Trans>
                                         Wait for customer to complete payment.
                                       </Trans>
                                     </Text>
                                   </UserNote>
                                   <UserNote containerStyle={a.mt_xs}>
-                                    <Text style={[]}>
+                                    <Text>
                                       <Trans>
                                         Pull down to refresh the page when you
                                         receive a notification.
@@ -1102,7 +1104,7 @@ export default function SingleTransaction({
                                     </Text>
                                   </UserNote>
                                   <UserNote containerStyle={a.mt_xs}>
-                                    <Text style={[]}>
+                                    <Text>
                                       <Trans>
                                         Pull down to refresh the page when you
                                         receive a notification.
@@ -1147,7 +1149,7 @@ export default function SingleTransaction({
                                       <Trans>Note</Trans>
                                     </Text>
                                     <UserNote containerStyle={a.mt_xs}>
-                                      <Text style={[]}>
+                                      <Text>
                                         <Trans>
                                           Make sure to verify the exact amount
                                           before release of funds.
@@ -1155,7 +1157,7 @@ export default function SingleTransaction({
                                       </Text>
                                     </UserNote>
                                     <UserNote containerStyle={a.mt_xs}>
-                                      <Text style={[]}>
+                                      <Text>
                                         <Trans>
                                           Make sure to verify the sender's name
                                         </Trans>{' '}

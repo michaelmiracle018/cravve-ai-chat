@@ -74,10 +74,7 @@ export default function AddFundGHSOtp() {
               type="numeric"
               secureTextEntry={true}
               focusStickBlinkingDuration={500}
-              onFocus={() => console.log('Focused')}
-              onBlur={() => console.log('Blurred')}
               onTextChange={text => setPin(text)}
-              onFilled={text => console.log(`OTP is ${text}`)}
               textInputProps={{
                 accessibilityLabel: 'One-Time Password',
               }}
@@ -138,7 +135,6 @@ export default function AddFundGHSOtp() {
               size="large"
               disabled={pin.length < 6}
               onPress={() => {
-                console.log('jeee')
                 navigation.navigate('TransactionHistoryScreen')
               }}>
               <ButtonText>

@@ -33,7 +33,7 @@ const decryptData = (data: any) => {
   return bytes.toString(CryptoJS.enc.Utf8)
 }
 
-focusManager.setEventListener(onFocus => {
+focusManager.setEventListener(() => {
   if (isNative) {
     const subscription = AppState.addEventListener(
       'change',
@@ -43,19 +43,6 @@ focusManager.setEventListener(onFocus => {
     )
 
     return () => subscription.remove()
-  } else if (typeof window !== 'undefined' && window.addEventListener) {
-    // these handlers are a bit redundant but focus catches when the browser window
-    // is blurred/focused while visibilitychange seems to only handle when the
-    // window minimizes (both of them catch tab changes)
-    // there's no harm to redundant fires because refetchOnWindowFocus is only
-    // used with queries that employ stale data times
-    const handler = () => onFocus()
-    window.addEventListener('focus', handler, false)
-    window.addEventListener('visibilitychange', handler, false)
-    return () => {
-      window.removeEventListener('visibilitychange', handler)
-      window.removeEventListener('focus', handler)
-    }
   }
 })
 
@@ -78,7 +65,6 @@ const createQueryClient = () =>
         // exceptions, and those can be made on a per-query basis. For others, we
         // should give users controls to retry.
         retry: false,
-        staleTime: 1000 * 60 * 60 * 0.5,
         networkMode: 'offlineFirst',
         gcTime: 1000 * 60 * 60,
       },

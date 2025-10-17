@@ -148,7 +148,7 @@ export default function WithdrawalScreen({
   const newPaymentFilteredData = useMemo(() => {
     if (Array.isArray(getPaymentDetails)) {
       return getPaymentDetails.map(item => ({
-        label: `${item?.bankName} (${item?.accountNumber})`,
+        label: `${item?.accountName} (${item?.accountNumber})`,
         value: item?._id,
       }))
     }
@@ -224,7 +224,6 @@ export default function WithdrawalScreen({
       })
       return
     }
-    console.log(Number(validAmount) > Number(amount), 'kkk')
 
     if (Number(validAmount) > Number(amount)) {
       const toastMsg = _(msg`Can not withdraw an amount greater than`)

@@ -7,13 +7,35 @@ import {useNavigation} from '@react-navigation/native'
 
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {Skeleton} from '#/components/Skeleton'
+import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {Assets_Images} from '#/constants/images'
+import {useProfileStore} from '#/stores/profileStore'
 
 export default function MoreWrap() {
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
+  const {profileData, isLoadingProfileData} = useProfileStore()
+
+  if (isLoadingProfileData) {
+    return (
+      <View style={[a.flex_row]}>
+        {[1, 2, 3].map(item => (
+          <View key={item} style={[a.px_lg, a.mb_md]}>
+            <Skeleton
+              style={{
+                width: 150,
+                height: 130,
+                borderRadius: 20,
+              }}
+            />
+          </View>
+        ))}
+      </View>
+    )
+  }
 
   const dataInfo = [
     {
@@ -48,7 +70,35 @@ export default function MoreWrap() {
             accessibilityRole="button"
             key={id}
             onPress={() => {
-              navigation.navigate({name: route as any, params: undefined})
+              if (route === 'PaymentLinkScreen') {
+                toast.show(_(msg`Cooming soon!!`), {type: 'info'})
+                return
+              }
+              if (route === 'AddFundNGNScreen') {
+                if (
+                  profileData?.userProfile?.usegraphAccountStatus === 'ACTIVE'
+                ) {
+                  toast.show(_(msg`Naira account created already`), {
+                    type: 'info',
+                  })
+                  return
+                } else if (
+                  profileData?.userProfile?.usegraphAccountStatus === 'PENDING'
+                ) {
+                  toast.show(
+                    _(
+                      msg`Account creation pending, please wait a little while`,
+                    ),
+                    {type: 'info'},
+                  )
+                  return
+                } else {
+                  navigation.navigate({name: route as any, params: undefined})
+                }
+              }
+              if (route === 'Market') {
+                navigation.navigate({name: route as any, params: undefined})
+              }
             }}
             activeOpacity={1}>
             <LinearGradient

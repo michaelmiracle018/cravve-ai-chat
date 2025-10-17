@@ -372,7 +372,6 @@ export default function EditQuote({
 
   useRefreshOnFocus(refetchNewRate)
   useRefreshOnFocus(refetchPaymentDetails)
-  // console.log(isRefetchingNewRate, isLoadingNewRate, isFetchingPayment, isRefetchingNewRate, newCurrencyRate, "IIIijjjjjjj");
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>

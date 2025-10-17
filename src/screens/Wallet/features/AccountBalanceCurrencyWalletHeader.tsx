@@ -231,7 +231,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                               _(
                                 msg`Account creation pending, please wait a little while`,
                               ),
-                              {type: 'warning'},
+                              {type: 'info'},
                             )
                             return
                           }

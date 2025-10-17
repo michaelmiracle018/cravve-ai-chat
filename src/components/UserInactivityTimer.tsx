@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react'
 import {View} from 'react-native'
 import UserInactivity from 'react-native-user-inactivity'
 
+import useAppState from '#/lib/hooks/useAppState'
 import ModalDisplay from './ModalDisplay/ModalDisplay'
 import VerifyPinUserInactivity from './PinLock/VerifyPinUserInactivity'
 
@@ -13,13 +14,17 @@ export default function UserInactivityTimer({
   const [active, setActive] = useState(true)
 
   const [openLockModal, setOpenLockModal] = useState(false)
+  const {appState} = useAppState()
 
-  //   const {canUseBiometric} = useAuthSelector()
   useEffect(() => {
-    if (!active) {
+    if (openLockModal) return
+    if (!active || appState === 'background') {
       setOpenLockModal(true)
+    } else {
+      return
     }
-  }, [active])
+  }, [active, appState, openLockModal])
+
   return (
     <>
       <View style={{flex: 1}}>
@@ -33,7 +38,10 @@ export default function UserInactivityTimer({
           {children}
         </UserInactivity>
         <ModalDisplay fullscreen isVisible={openLockModal}>
-          <VerifyPinUserInactivity />
+          <VerifyPinUserInactivity
+            setOpenLockModal={setOpenLockModal}
+            setActive={setActive}
+          />
         </ModalDisplay>
       </View>
     </>

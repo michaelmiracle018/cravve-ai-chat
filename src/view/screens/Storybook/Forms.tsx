@@ -109,7 +109,6 @@ export function Forms() {
             testID="date"
             value={date}
             onChangeDate={date => {
-              console.log(date)
               setDate(date)
             }}
             label="Input"

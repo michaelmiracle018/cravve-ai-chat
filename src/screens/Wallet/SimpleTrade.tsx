@@ -135,7 +135,6 @@ export default function Trade() {
       } as any
 
       submitToMakeOrder(data)
-      console.log(pin)
     } else {
       toast.show(_(msg`Pin cancelled`), {type: 'warning'})
     }

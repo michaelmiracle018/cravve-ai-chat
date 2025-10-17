@@ -274,7 +274,6 @@ export default function MarketOrder({
     mutationFn: (value: MakeOrderProps) => createOrder(value),
     onSuccess: async (response: any) => {
       const {result} = response.data
-      console.log(result)
 
       await queryClient.invalidateQueries({
         queryKey: [FETCH_ALL_ORDERS],
@@ -393,9 +392,11 @@ export default function MarketOrder({
                       style={[{backgroundColor: t.palette.contrast_50}]}
                       size="small"
                       color="secondary"
-                      label={_(msg`customer care`)}
+                      label={`customer care`}
                       shape="square"
-                      onPress={() => refetchSingleMarket()}>
+                      onPress={() => {
+                        refetchSingleMarket()
+                      }}>
                       <Feather
                         name="refresh-cw"
                         size={15}
@@ -474,7 +475,6 @@ export default function MarketOrder({
                                 returnKeyType="default"
                                 onBlur={onBlur}
                                 onChangeText={text => {
-                                  //   console.log(text, 'amt')
                                   onChange(text.trim())
                                 }}
                                 value={value}

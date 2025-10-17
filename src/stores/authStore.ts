@@ -76,7 +76,6 @@ export const useAuthStore = create<AuthState>(set => ({
       const newRes = responseToBooleanForObject(res, requiredKeys)
       set({isUserAuthenticated: newRes})
     } catch (error) {
-      console.error(error)
     } finally {
       set({isLoadingAuth: false})
     }

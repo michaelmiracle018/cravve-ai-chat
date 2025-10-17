@@ -32,6 +32,7 @@ import MoveFunds from '#/screens/Wallet/MoveFunds'
 import SingleTransaction from '#/screens/Wallet/SingleTransaction'
 import TransactionHistory from '#/screens/Wallet/TransactionHistory'
 import WithdrawalScreen from '#/screens/Wallet/WithdrawalScreen'
+import UserInactivityTimer from '#/components/UserInactivityTimer'
 import TabsNavigator from '#/TabsNavigator'
 import CreateNativeStackNavigator from './CreateNativeStackNavigator'
 
@@ -41,255 +42,257 @@ const Stack = createMyNavigator()
 export default function MainNavigation() {
   return (
     <>
-      <Stack.Navigator initialRouteName={'HomeScreen'}>
-        <Stack.Screen
-          name={'HomeScreen'}
-          getComponent={() => TabsNavigator}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="Examples"
-          getComponent={() => Examples}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="profileScreen"
-          getComponent={() => ProfileScreen}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="MarketOrderScreen"
-          getComponent={() => MarketOrder}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="ChangePasswordScreen"
-          getComponent={() => ChangePassword}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="AppearanceScreen"
-          getComponent={() => Appearance}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="LanguaguesScreen"
-          getComponent={() => Languagues}
-          options={{
-            headerShown: false,
-          }}
-        />
+      <UserInactivityTimer>
+        <Stack.Navigator initialRouteName={'HomeScreen'}>
+          <Stack.Screen
+            name={'HomeScreen'}
+            getComponent={() => TabsNavigator}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="Examples"
+            getComponent={() => Examples}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="profileScreen"
+            getComponent={() => ProfileScreen}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="MarketOrderScreen"
+            getComponent={() => MarketOrder}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="ChangePasswordScreen"
+            getComponent={() => ChangePassword}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="AppearanceScreen"
+            getComponent={() => Appearance}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="LanguaguesScreen"
+            getComponent={() => Languagues}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="CreateQuoteScreen"
-          getComponent={() => CreateQuote}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="CreateQuoteScreen"
+            getComponent={() => CreateQuote}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="EditQuoteScreen"
-          getComponent={() => EditQuote}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="EditQuoteScreen"
+            getComponent={() => EditQuote}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="SpecificQuoteScreen"
-          getComponent={() => SpecificQuote}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="SpecificQuoteScreen"
+            getComponent={() => SpecificQuote}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="AutomaticQuoteScreen"
-          getComponent={() => AutomaticQuote}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="AutomaticQuoteScreen"
+            getComponent={() => AutomaticQuote}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="TransactionHistoryScreen"
-          getComponent={() => TransactionHistory}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="TransactionHistoryScreen"
+            getComponent={() => TransactionHistory}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="SingleTransactionScreen"
-          getComponent={() => SingleTransaction}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="SingleTransactionScreen"
+            getComponent={() => SingleTransaction}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="MoveFundScreen"
-          getComponent={() => MoveFunds}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="MoveFundScreen"
+            getComponent={() => MoveFunds}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="WithdrawalScreen"
-          getComponent={() => WithdrawalScreen}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="WithdrawalScreen"
+            getComponent={() => WithdrawalScreen}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="AddFundGHSScreen"
-          getComponent={() => AddFundGHS}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="AddFundGHSScreen"
+            getComponent={() => AddFundGHS}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="AddFundNGNScreen"
-          getComponent={() => AddFundNGN}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="AddFundNGNScreen"
+            getComponent={() => AddFundNGN}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="AddFundXOFMobileMoneyPageScreen"
-          getComponent={() => AddFundXOFMobileMoneyPage}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="AddFundXOFMobileMoneyPageScreen"
+            getComponent={() => AddFundXOFMobileMoneyPage}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="AddFundBankXOFScreen"
-          getComponent={() => AddFundBankXOF}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="AddFundGHSOtpScreen"
-          getComponent={() => AddFundGHSOtp}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="AddFundBankXOFScreen"
+            getComponent={() => AddFundBankXOF}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="AddFundGHSOtpScreen"
+            getComponent={() => AddFundGHSOtp}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="AddFundNGNInformationScreen"
-          getComponent={() => AddFundNGNInformation}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="AddFundNGNInformationScreen"
+            getComponent={() => AddFundNGNInformation}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="BeneficiaryAccountScreen"
-          getComponent={() => BeneficiaryAccount}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="BeneficiaryAccountScreen"
+            getComponent={() => BeneficiaryAccount}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="CreatBeneficiaryAccountScreen"
-          getComponent={() => CreatBeneficiaryAccount}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="OrdersScreen"
-          getComponent={() => Orders}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="CreatBeneficiaryAccountScreen"
+            getComponent={() => CreatBeneficiaryAccount}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="OrdersScreen"
+            getComponent={() => Orders}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="SingleOrdersScreen"
-          getComponent={() => SingleOrders}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="AccountBalanceCurrencyScreen"
-          getComponent={() => AccountBalanceCurrency}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="PinLockScreen"
-          getComponent={() => PinLockScreen}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="UpdatePinScreen"
-          getComponent={() => UpdatePinScreen}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="OfflinePaymentScreen"
-          getComponent={() => OfflinePayment}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="PaymentLinkScreen"
-          getComponent={() => PaymentLink}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="SingleOrdersScreen"
+            getComponent={() => SingleOrders}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="AccountBalanceCurrencyScreen"
+            getComponent={() => AccountBalanceCurrency}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="PinLockScreen"
+            getComponent={() => PinLockScreen}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="UpdatePinScreen"
+            getComponent={() => UpdatePinScreen}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="OfflinePaymentScreen"
+            getComponent={() => OfflinePayment}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="PaymentLinkScreen"
+            getComponent={() => PaymentLink}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="OfflineUpdateSenderNameOrderScreen"
-          getComponent={() => OfflineUpdateSenderNameOrder}
-          options={{
-            headerShown: false,
-          }}
-        />
+          <Stack.Screen
+            name="OfflineUpdateSenderNameOrderScreen"
+            getComponent={() => OfflineUpdateSenderNameOrder}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-        <Stack.Screen
-          name="SingleOrderHistoryMerchantReleaseFundScreen"
-          getComponent={() => SingleOrderHistoryMerchantReleaseFund}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="NoConnection"
-          component={NoConnectionScreen}
-          options={{headerShown: false, presentation: 'modal'}}
-        />
-      </Stack.Navigator>
+          <Stack.Screen
+            name="SingleOrderHistoryMerchantReleaseFundScreen"
+            getComponent={() => SingleOrderHistoryMerchantReleaseFund}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="NoConnection"
+            component={NoConnectionScreen}
+            options={{headerShown: false, presentation: 'modal'}}
+          />
+        </Stack.Navigator>
+      </UserInactivityTimer>
     </>
   )
 }

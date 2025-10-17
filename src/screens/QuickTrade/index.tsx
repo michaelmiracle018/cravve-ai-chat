@@ -60,9 +60,7 @@ export default function QuickTrade() {
     },
   })
 
-  const onSubmit = async (value: MarketOrderInputProps) => {
-    console.log(value, 'JJJ')
-  }
+  const onSubmit = async () => {}
 
   const handleSwapCurrency = () => {
     const firstCurrency = watch('firstCurrency')
@@ -271,7 +269,6 @@ export default function QuickTrade() {
                                     returnKeyType="default"
                                     onBlur={onBlur}
                                     onChangeText={text => {
-                                      //   console.log(text, 'amt')
                                       onChange(text.trim())
                                     }}
                                     value={formatAmount(value)}

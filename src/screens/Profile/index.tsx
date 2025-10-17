@@ -10,6 +10,7 @@ import {useAppVersion} from '#/lib/hooks/useAppVersion'
 import {useBiometrics} from '#/lib/hooks/useBiometricAuth'
 import {useCheckAvailableBiometrics} from '#/lib/hooks/useCheckAvailableBiometrics'
 import {type NavigationProp} from '#/lib/routes/types'
+import {useCloseAllActiveElements} from '#/state/util'
 import {atoms as a, platform, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
@@ -64,11 +65,12 @@ export default function ProfileScreen() {
   const {checkBiometrics} = useAuthSelectorControls()
   const {enableBiometricAuth} = useBiometrics()
   const {checkAvailableBiometrics} = useCheckAvailableBiometrics()
-  const {logUserOut} = useAuthStore()
+  const {logUserOut, removeUserAccountType} = useAuthStore()
   const queryClient = useQueryClient()
   const openLink = useOpenLink()
   const [link, setLink] = useState('')
   const {version} = useAppVersion()
+  const closeAllModalsActivity = useCloseAllActiveElements()
 
   // ?  FETCH USER INFORmATION
   const {data: profileData, isLoading, refetch} = useGetProfileData()
@@ -101,9 +103,12 @@ export default function ProfileScreen() {
   }
 
   const handleLogUserOut = async () => {
+    secure.delete('VerifyNewDeviceLogin')
     await logUserOut()
+    await removeUserAccountType()
+    closeAllModalsActivity()
     queryClient.clear()
-    secure.clearAll()
+
     navigation.navigate('LoginScreen')
   }
 
@@ -216,6 +221,7 @@ export default function ProfileScreen() {
               </View>
               <View
                 style={[
+                  a.border_b,
                   a.rounded_xs,
                   a.flex_1,
                   a.mt_2xl,

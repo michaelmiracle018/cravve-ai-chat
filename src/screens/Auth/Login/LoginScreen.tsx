@@ -21,11 +21,12 @@ import {ScreenTransition} from '#/components/ScreenTransition'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {setAuthTokens} from '#/api/apiStorage'
-import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
+import {ACCOUNT_TYPE, TALK_ID, TALK_TOKEN} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 import {serviceAuthLogin} from '#/services/auth.service'
 import {useAuthStore} from '#/stores/authStore'
 import {type LoginProps} from '#/types'
+import {useOpenLink} from '#/utils/inAppBrowser'
 import {oneSignalNotify} from '#/utils/oneSignalNotification'
 
 type FormValues = {
@@ -44,6 +45,7 @@ export default function LoginScreen() {
   const queryClient = useQueryClient()
   const closeAnyActiveElement = useCloseAnyActiveElement()
   const {userAccountType, authenticateUser} = useAuthStore()
+  const openLink = useOpenLink()
 
   const {
     control,
@@ -384,6 +386,12 @@ export default function LoginScreen() {
                 onPress={() => navigation.navigate('LoginScreen')}>
                 <ButtonText
                   disabled={isPending}
+                  onPress={() =>
+                    openLink({
+                      url: `https://tawk.to/chat/${TALK_TOKEN}/${TALK_ID}`,
+                      urlType: 'in_app_browser',
+                    })
+                  }
                   style={[{color: t.palette.primary_600}]}>
                   <Trans>Customer Service</Trans>
                 </ButtonText>

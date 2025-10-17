@@ -138,7 +138,6 @@ export default function VerifyNewDeviceLogin({
                 secureTextEntry={true}
                 focusStickBlinkingDuration={500}
                 onTextChange={text => setPin(text)}
-                // onFilled={text => console.log(`OTP is ${text}`)}
                 textInputProps={{
                   accessibilityLabel: 'One-Time Password',
                 }}

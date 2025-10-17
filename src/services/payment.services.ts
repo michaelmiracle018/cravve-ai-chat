@@ -14,7 +14,6 @@ export async function serviceGetAllPaymentDetails(search: string) {
       }
       urlParams = new URLSearchParams(query).toString()
     }
-    console.log(urlParams, 'URLPARAMS')
 
     const response = await axiosInstance.get(
       `/payment-details/filter/any-matched?${urlParams || ''}`,
