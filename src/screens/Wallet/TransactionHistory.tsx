@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Dimensions, View} from 'react-native'
+import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
@@ -99,7 +99,7 @@ export default function TransactionHistory() {
     const merged = data.pages.flatMap(page => page?.data || [])
 
     return merged.filter(txn => allowedTypes.has(txn.transactionType))
-  }, [data, filterTransactionsHistory])
+  }, [data?.pages, filterTransactionsHistory])
 
   const renderItemList = useCallback(
     ({item}: {item: TransactionsHistoryFlashListProps | any}) => (
@@ -136,7 +136,12 @@ export default function TransactionHistory() {
         itemLenght={transactionHistoryData?.length}
       />
     )
-  }, [isLoading, isFetchingNextPage, hasNextPage, isRefetching])
+  }, [
+    isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    transactionHistoryData?.length,
+  ])
 
   useRefreshOnFocus(refetch)
 
@@ -196,7 +201,7 @@ export default function TransactionHistory() {
             ListFooterComponent={MarketFooter}
             ListEmptyComponent={
               <View>
-                {!isLoading && (
+                {!isFetchingNextPage && !isLoading && (
                   <NoItemFound text={_(msg`No Transaction Found`)} />
                 )}
               </View>
@@ -206,8 +211,8 @@ export default function TransactionHistory() {
             showsVerticalScrollIndicator={false}
             contentContainerStyle={[
               {
-                // paddingBottom: 190,
-                minHeight: Dimensions.get('window').height * 1,
+                paddingBottom: 190,
+                // minHeight: Dimensions.get('window').height * 1,
               },
             ]}
             onEndReached={LoadMoreTransaction}

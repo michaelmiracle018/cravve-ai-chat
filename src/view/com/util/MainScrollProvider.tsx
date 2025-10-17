@@ -1,10 +1,9 @@
-import React, {useCallback, useEffect} from 'react'
-import {NativeScrollEvent} from 'react-native'
+import React, {useCallback} from 'react'
+import {type NativeScrollEvent} from 'react-native'
 import {interpolate, useSharedValue, withSpring} from 'react-native-reanimated'
-import EventEmitter from 'eventemitter3'
 
 import {ScrollProvider} from '#/lib/ScrollContext'
-import {isNative, isWeb} from '#/platform/detection'
+import {isNative} from '#/platform/detection'
 import {useMinimalShellMode} from '#/state/shell'
 import {useShellLayout} from '#/state/shell/shell-layout'
 
@@ -33,16 +32,6 @@ export function MainScrollProvider({children}: {children: React.ReactNode}) {
     },
     [headerMode],
   )
-
-  useEffect(() => {
-    if (isWeb) {
-      return listenToForcedWindowScroll(() => {
-        startDragOffset.set(null)
-        startMode.set(null)
-        didJustRestoreScroll.set(true)
-      })
-    }
-  })
 
   const snapToClosestState = useCallback(
     (e: NativeScrollEvent) => {
@@ -173,27 +162,4 @@ export function MainScrollProvider({children}: {children: React.ReactNode}) {
       {children}
     </ScrollProvider>
   )
-}
-
-const emitter = new EventEmitter()
-
-if (isWeb) {
-  const originalScroll = window.scroll
-  window.scroll = function () {
-    emitter.emit('forced-scroll')
-    return originalScroll.apply(this, arguments as any)
-  }
-
-  const originalScrollTo = window.scrollTo
-  window.scrollTo = function () {
-    emitter.emit('forced-scroll')
-    return originalScrollTo.apply(this, arguments as any)
-  }
-}
-
-function listenToForcedWindowScroll(listener: () => void) {
-  emitter.addListener('forced-scroll', listener)
-  return () => {
-    emitter.removeListener('forced-scroll', listener)
-  }
 }

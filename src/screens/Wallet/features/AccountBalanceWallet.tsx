@@ -515,9 +515,10 @@ export default function AccountBalanceWallet() {
           </ScrollView>
         </View>
       ) : (
-        // ⚪ Fallback (no account type or unknown)
         <View>
-          <Text>No account data available.</Text>
+          <Text>
+            <Trans>An Error occurred.</Trans>
+          </Text>
         </View>
       )}
     </View>

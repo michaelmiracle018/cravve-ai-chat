@@ -21,6 +21,23 @@ export async function calculateOrderAmount(data: any) {
 }
 
 export async function getAllOrderHistory({status, pageParam}: any) {
+  console.log(status, pageParam, 'Hejjj')
+
+  try {
+    const response = await axiosInstance.get(
+      `/orders?status=${status}&page=${pageParam}&limit=${15}`,
+    )
+    const {result} = response.data
+
+    return result
+  } catch (error) {
+    throw error
+  }
+}
+
+export async function getPendingOrderHistory({status, pageParam}: any) {
+  console.log(status, pageParam, 'Hejjj')
+
   try {
     const response = await axiosInstance.get(
       `/orders?status=${status}&page=${pageParam}&limit=${15}`,

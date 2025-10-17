@@ -4,6 +4,7 @@ import BeneficiaryAccount from '#/screens/BeneficiaryAccount'
 import CreatBeneficiaryAccount from '#/screens/BeneficiaryAccount/CreatBeneficiaryAccount'
 import Examples from '#/screens/Examples'
 import MarketOrder from '#/screens/MarketOrder'
+import NoConnectionScreen from '#/screens/NoConnectionScreen'
 import Orders from '#/screens/Orders'
 import SingleOrderHistoryMerchantReleaseFund from '#/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund'
 import OfflinePayment from '#/screens/Orders/OfflinePayment'
@@ -282,6 +283,11 @@ export default function MainNavigation() {
           options={{
             headerShown: false,
           }}
+        />
+        <Stack.Screen
+          name="NoConnection"
+          component={NoConnectionScreen}
+          options={{headerShown: false, presentation: 'modal'}}
         />
       </Stack.Navigator>
     </>

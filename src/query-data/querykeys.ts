@@ -30,3 +30,10 @@ export const FETCH_SPECIFIC_TRANSACTION_HISTORY =
 export const UPDATE_CURRENCY_PAIR = 'update_currency_pair'
 
 export const GET_ORDER_CALCULATED_VALUE = 'GET_ORDER_CALCULATED_VALUE'
+
+export const FETCH_FAILED_ORDERS = 'fetchAllOrders_FAILED'
+export const FETCH_SUCCESS_ORDERS = 'fetchAllOrders_Success'
+export const FETCH_PENDING_ORDERS = 'fetchAllOrders_FETCH_PENDING_ORDERS'
+export const FETCH_PROCESSING_ORDERS = 'fetchAllOrders_PROCESSING'
+export const FETCH_APPROVED_ORDERS = 'fetchAllOrders_APPROVED'
+export const FETCH_ORDER_TO_APPROVE_ORDERS = 'FETCH_ORDER_TO_APPROVE_ORDERS'

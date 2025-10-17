@@ -16,6 +16,7 @@ export async function getAllTransactionHistory({
       `/transactions?status=${status}&page=${pageParam}&limit=${limit}&transactionType=${transactionType}`,
     )
     const {result} = response.data
+    if (!result) return null
 
     return result
   } catch (error) {

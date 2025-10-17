@@ -509,6 +509,24 @@ export default function ProfileScreen() {
                     linkDialogControl.open()
                   }}
                 />
+                <ProfileButton
+                  testID="profile"
+                  leadingIcon={
+                    <Entypo
+                      name="linkedin-with-circle"
+                      size={24}
+                      style={[{color: t.palette.contrast_300}]}
+                    />
+                  }
+                  trailingIcon={
+                    <ButtonIcon icon={ChevronRightIcon} size="md" />
+                  }
+                  label={_(msg`Follow us on LinkedIn`)}
+                  onPress={() => {
+                    setLink('https://www.linkedin.com/company/sendafrika-ltd/')
+                    linkDialogControl.open()
+                  }}
+                />
               </View>
               <Text style={[a.text_lg, a.font_bold]}>Version {version}</Text>
             </View>

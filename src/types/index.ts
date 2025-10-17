@@ -10,6 +10,9 @@ export type CurrecncySelector = {
   label: string
   value: string
 }
+export interface SectionRef {
+  scrollToTop: () => void
+}
 
 export type ProfileFootercardProps = {
   verified: boolean

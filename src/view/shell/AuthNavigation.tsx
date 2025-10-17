@@ -6,6 +6,7 @@ import SignUpScreen from '#/screens/Auth/SignUp'
 import VerifyNewDeviceLogin from '#/screens/Auth/VerifyNewDeviceLogin'
 import Examples from '#/screens/Examples'
 import HomeScreen from '#/screens/Home/HomeScreen'
+import NoConnectionScreen from '#/screens/NoConnectionScreen'
 import PinLockScreen from '#/screens/PinLockScreen'
 import Languagues from '#/screens/Profile/Languagues'
 import SetAppPin from '#/screens/Security/SetAppPin'
@@ -82,6 +83,11 @@ export default function AuthNavigation() {
           options={{
             headerShown: false,
           }}
+        />
+        <Stack.Screen
+          name="NoConnection"
+          component={NoConnectionScreen}
+          options={{headerShown: false, presentation: 'modal'}}
         />
       </Stack.Navigator>
     </>

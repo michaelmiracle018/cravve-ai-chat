@@ -178,6 +178,7 @@ export type CommonNavigatorParams = {
     singleOrderData: Orederprops
   }
   SpecificQuoteScreen: {id: string}
+  NoConnection: undefined
 }
 
 export type BottomTabNavigatorParams = CommonNavigatorParams & {
@@ -209,6 +210,7 @@ export type TabsParamList = {
   'Quick Trade': undefined
   Home: undefined
   Market: undefined
+  Text: undefined
 }
 // NOTE
 // this isn't strictly correct but it should be close enough

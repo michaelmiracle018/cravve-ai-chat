@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Dimensions, View} from 'react-native'
+import {View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
@@ -30,6 +30,7 @@ export default function Orders() {
   const initialNumToRender = useInitialNumToRender()
   const headerOffset = useHeaderOffset()
   const setMinimalShellMode = useSetMinimalShellMode()
+  console.log(headerOffset, 'll')
 
   const scrollElRef = useRef<ListMethods>(null)
 
@@ -56,7 +57,7 @@ export default function Orders() {
     isRefetching,
     refetch,
   } = useInfiniteQuery({
-    queryKey: [FETCH_ALL_ORDERS, {selectedFilter}],
+    queryKey: [FETCH_ALL_ORDERS, selectedFilter],
     refetchOnMount: true,
     queryFn: ({pageParam = 1}) =>
       getAllOrderHistory({
@@ -124,51 +125,50 @@ export default function Orders() {
         <OrderTab />
       </View>
       <View>
-        <View>
-          <List
-            keyboardShouldPersistTaps="handled"
-            testID={true ? `${'orders'}-flatlist` : undefined}
-            ref={scrollElRef}
-            data={orderData}
-            keyExtractor={item => (item as unknown as Orederprops)._id}
-            renderItem={renderItemList}
-            ListFooterComponent={MarketFooter}
-            refreshing={isRefetching}
-            onRefresh={onRefresh}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={[
-              {
-                paddingBottom: 170,
-                minHeight: Dimensions.get('window').height * 2,
-              },
-            ]}
-            ListEmptyComponent={
-              <View>
-                {((!isFetchingNextPage && !isLoading) ||
-                  orderData?.length === 0) && (
-                  <NoItemFound text={_(msg`No Order Found`)} />
-                )}
-              </View>
-            }
-            onScrolledDownChange={setIsScrolledDown}
-            onEndReached={LoadMoreOrders}
-            onEndReachedThreshold={2} // number of posts left to trigger load more
-            removeClippedSubviews={true}
-            initialNumToRender={initialNumToRender}
-            windowSize={9}
-            maxToRenderPerBatch={isIOS ? 5 : 1}
-            updateCellsBatchingPeriod={40}
-            scrollEnabled={!isFetchingNextPage}
+        <List
+          keyboardShouldPersistTaps="handled"
+          testID={true ? `${'orders'}-flatlist` : undefined}
+          ref={scrollElRef}
+          data={orderData}
+          keyExtractor={item => (item as unknown as Orederprops)._id}
+          renderItem={renderItemList}
+          ListFooterComponent={MarketFooter}
+          refreshing={isRefetching}
+          onRefresh={onRefresh}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[
+            {
+              paddingBottom: 170,
+              // minHeight: Dimensions.get('window').height * 1,
+            },
+          ]}
+          ListEmptyComponent={
+            <View>
+              {((!isFetchingNextPage && !isLoading) ||
+                orderData?.length === 0) && (
+                <NoItemFound text={_(msg`No Order Found`)} />
+              )}
+            </View>
+          }
+          onScrolledDownChange={setIsScrolledDown}
+          onEndReached={LoadMoreOrders}
+          onEndReachedThreshold={2} // number of posts left to trigger load more
+          removeClippedSubviews={true}
+          initialNumToRender={initialNumToRender}
+          windowSize={9}
+          // headerOffset={headerOffset}
+          maxToRenderPerBatch={isIOS ? 5 : 1}
+          updateCellsBatchingPeriod={40}
+          scrollEnabled={!isFetchingNextPage}
+        />
+        {isScrolledDown && (
+          <LoadLatestBtn
+            onPress={onPressLoadLatest}
+            label={_(msg`Load new posts`)}
+            showIndicator={true}
+            additionalBottomInset={170}
           />
-          {isScrolledDown && (
-            <LoadLatestBtn
-              onPress={onPressLoadLatest}
-              label={_(msg`Load new posts`)}
-              showIndicator={true}
-              additionalBottomInset={170}
-            />
-          )}
-        </View>
+        )}
       </View>
     </Layout.Screen>
   )

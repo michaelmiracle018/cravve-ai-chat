@@ -1,3 +1,4 @@
+import NoInternetWrapper from '#/components/NoInternetWrapper'
 import {useAuthStore} from '#/stores/authStore'
 import AuthNavigation from './AuthNavigation'
 import MainNavigation from './MainNavigation'
@@ -23,7 +24,9 @@ const AuthorizedNavigation = () => {
 export default function Navigation() {
   return (
     <>
-      <AuthorizedNavigation />
+      <NoInternetWrapper>
+        <AuthorizedNavigation />
+      </NoInternetWrapper>
     </>
   )
 }

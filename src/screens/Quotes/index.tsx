@@ -80,7 +80,6 @@ export default function Quotes() {
       return mergeData
     }
   }, [data?.pages])
-  console.log(isFetchingNextPage, isLoadingAdvert, isRefetching, 'All_QUOTES')
 
   const onEndReached = useCallback(async () => {
     if (isFetchingNextPage || !hasNextPage || isError) return
@@ -112,7 +111,7 @@ export default function Quotes() {
 
   const renderItemList = useCallback(
     ({item}: {item: QuoteProps | any}) => <RenderQuotesList {...item} />,
-    [],
+    [currencyPair],
   )
   async function onRefresh() {
     await refetch()
