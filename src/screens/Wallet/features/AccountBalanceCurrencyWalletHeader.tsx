@@ -181,7 +181,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                   <View>
                     <ActionButton
                       icon={<Plus style={[{color: t.palette.contrast_900}]} />}
-                      label={_(msg`Add Fund`)}
+                      label={_(msg`Add`)}
                       palette={t.palette}
                       testID={_(msg`Add Fund`)}
                       onPress={() => {
@@ -248,7 +248,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                           style={[{color: t.palette.contrast_900}]}
                         />
                       }
-                      label={_(msg`Send Money`)}
+                      label={_(msg`Send`)}
                       palette={t.palette}
                       testID={_(msg`Send Money`)}
                       onPress={() => {
@@ -273,7 +273,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                         color={t.palette.contrast_900}
                       />
                     }
-                    label={_(msg`Move Fund`)}
+                    label={_(msg`Move`)}
                     palette={t.palette}
                     testID={_(msg`Move Fund`)}
                     onPress={() => {
@@ -302,10 +302,7 @@ export default function AccountBalanceCurrencyWalletHeader({
               <Button
                 size="small"
                 label={_(msg`View More`)}
-                style={[
-                  //   {backgroundColor: t.palette.primary_25},
-                  a.rounded_full,
-                ]}
+                style={[a.rounded_full]}
                 onPress={() => {
                   navigation.navigate('TransactionHistoryScreen')
                 }}>
@@ -339,7 +336,12 @@ export const ActionButton = ({
 }: ActionButtonProps) => {
   return (
     <View>
-      <Button style={[style]} testID={testID} label={label} onPress={onPress}>
+      <Button
+        style={[style, a.rounded_md, a.py_sm, {width: 80, height: 70}]}
+        testID={testID}
+        label={label}
+        onPress={onPress}
+        color="secondary">
         <View style={[a.flex_col, a.gap_sm, a.align_center]}>
           <View
             style={[
@@ -348,8 +350,6 @@ export const ActionButton = ({
               a.rounded_full,
               {
                 backgroundColor: palette.contrast_25,
-                width: 40,
-                height: 40,
               },
             ]}>
             {icon}

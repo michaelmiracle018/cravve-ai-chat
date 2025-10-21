@@ -157,7 +157,7 @@ export default function TransactionHistory() {
             a.pb_lg,
           ]}>
           <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-            <View style={[a.flex_row, a.align_center]}>
+            <View style={[a.flex_row, a.align_center, a.gap_sm]}>
               <Button
                 label={_(msg`Go back`)}
                 size="small"

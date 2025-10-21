@@ -46,9 +46,9 @@ export default function Appearance() {
   )
 
   const fontSizes = [
-    {name: '-1', label: _(msg`Smaller`)},
-    {name: '0', label: _(msg`Default`)},
-    {name: '1', label: _(msg`Larger`)},
+    {name: '-1', label: _(msg`Smaller`), key: 'smaller'},
+    {name: '0', label: _(msg`Default`), key: 'default'},
+    {name: '1', label: _(msg`Larger`), key: 'larger'},
   ] as const
 
   const onChangeFontScale = useCallback(
@@ -147,7 +147,7 @@ export default function Appearance() {
                 const isSelected = selectedFont === size.name
                 return (
                   <Button
-                    key={size.name}
+                    key={size.key}
                     size="small"
                     label={`Set font size to ${size.label}`}
                     onPress={() => onChangeFontScale(size.name)}

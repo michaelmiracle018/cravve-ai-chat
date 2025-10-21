@@ -1,8 +1,8 @@
 import * as toast from '#/components/Toast'
 
 export function displayErrorMessage(error: any) {
+  toast.api.dismiss()
   const errorMessage = error?.response?.data?.message
-  // toast.api.dismiss()
   if (error?.response?.data?.name === 'TokenExpiredError') {
     toast.show('Session expired, please login to continue.', {type: 'error'})
     return

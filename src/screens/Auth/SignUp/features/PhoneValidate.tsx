@@ -195,8 +195,10 @@ export default function PhoneValidate({
                       keyboardType="phone-pad"
                       returnKeyType="done"
                       onBlur={onBlur}
-                      onChangeText={onChange}
-                      defaultValue={value}
+                      onChangeText={text => {
+                        onChange(text.trim())
+                      }}
+                      value={value}
                       placeholder={_(msg`Enter your phone number`)}
                       maxLength={15} // Adjust based on your needs
                     />

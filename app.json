@@ -159,72 +159,7 @@
       "./plugins/withAndroidManifestIntentQueriesPlugin.js",
       "./plugins/withAndroidStylesAccentColorPlugin.js",
       "./plugins/withAndroidDayNightThemePlugin.js",
-      "./plugins/withAndroidNoJitpackPlugin.js",
-      [
-        "@mozzius/expo-dynamic-app-icon",
-        {
-          "default_light": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "default_dark": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "next": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_aurora": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_bonfire": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_sunrise": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_sunset": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_midnight": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_flat_blue": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_flat_white": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_flat_black": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          },
-          "core_classic": {
-            "ios": "./assets/sendafrika_light_logo.png",
-            "android": "./assets/sendafrika_light_logo.png",
-            "prerendered": true
-          }
-        }
-      ]
+      "./plugins/withAndroidNoJitpackPlugin.js"
     ],
 
     "extra": {

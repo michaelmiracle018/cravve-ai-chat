@@ -448,7 +448,7 @@ export default function EditQuote({
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}
@@ -456,7 +456,9 @@ export default function EditQuote({
                   </TextField.Root>
                 </View>
                 <View>
-                  <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
+                  <Text style={[a.font_bold, a.text_lg]}>
+                    {currencyRateDisplay?.tradingRateCurrency}
+                  </Text>
                 </View>
               </View>
               {errors?.firstRate?.ref?.name === 'firstRate' && (
@@ -527,7 +529,9 @@ export default function EditQuote({
                   </TextField.Root>
                 </View>
                 <View>
-                  <Text style={[a.font_bold, a.text_lg]}>GHS</Text>
+                  <Text style={[a.font_bold, a.text_lg]}>
+                    {currencyRateDisplay?.targetRateCurrency}
+                  </Text>
                 </View>
               </View>
               {errors?.secondRate?.ref?.name === 'secondRate' && (
@@ -628,7 +632,7 @@ export default function EditQuote({
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}
@@ -636,7 +640,9 @@ export default function EditQuote({
                   </TextField.Root>
                 </View>
                 <View>
-                  <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
+                  <Text style={[a.font_bold, a.text_lg]}>
+                    {tradingCurrency}
+                  </Text>
                 </View>
               </View>
               {errors?.firstAmountRange?.ref?.name === 'firstAmountRange' && (
@@ -681,12 +687,7 @@ export default function EditQuote({
                         <>
                           <TextField.Input
                             testID="secondAmountRange"
-                            style={[
-                              a.text_lg,
-                              // a.text_right,
-                              a.px_0,
-                              a.mx_0,
-                            ]}
+                            style={[a.text_lg, a.px_0, a.mx_0]}
                             placeholder={_(msg`Enter amount`)}
                             label={_(msg`Enter amount`)}
                             autoCapitalize="none"
@@ -697,7 +698,7 @@ export default function EditQuote({
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}
@@ -705,7 +706,9 @@ export default function EditQuote({
                   </TextField.Root>
                 </View>
                 <View>
-                  <Text style={[a.font_bold, a.text_lg]}>NGN</Text>
+                  <Text style={[a.font_bold, a.text_lg]}>
+                    {tradingCurrency}
+                  </Text>
                 </View>
               </View>
               {errors?.secondAmountRange?.ref?.name === 'secondAmountRange' && (

@@ -82,8 +82,10 @@ export default function ForgotSetPassword({
                   clearButtonMode="while-editing"
                   editable={true}
                   onBlur={onBlur}
-                  onChangeText={onChange}
-                  defaultValue={value}
+                  onChangeText={text => {
+                    onChange(text.trim())
+                  }}
+                  value={value}
                   accessibilityHint={_(msg`Enter your password`)}
                 />
               </>
@@ -160,8 +162,10 @@ export default function ForgotSetPassword({
                   clearButtonMode="while-editing"
                   editable={true}
                   onBlur={onBlur}
-                  onChangeText={onChange}
-                  defaultValue={value}
+                  onChangeText={text => {
+                    onChange(text.trim())
+                  }}
+                  value={value}
                   accessibilityHint={_(msg`Enter your password`)}
                 />
               </>

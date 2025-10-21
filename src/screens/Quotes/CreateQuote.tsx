@@ -472,7 +472,7 @@ export default function CreateQuote() {
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}
@@ -550,7 +550,7 @@ export default function CreateQuote() {
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}
@@ -656,7 +656,7 @@ export default function CreateQuote() {
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}
@@ -722,7 +722,7 @@ export default function CreateQuote() {
                             onChangeText={text => {
                               onChange(text.trim())
                             }}
-                            defaultValue={value}
+                            value={value}
                           />
                         </>
                       )}
@@ -759,7 +759,7 @@ export default function CreateQuote() {
             />
             {isFetchingPayment || isLoadingNewRate ? (
               <Skeleton
-                style={[{width: '100%', height: 40, borderRadius: 4}]}
+                style={[{width: '100%', height: 45, borderRadius: 4}]}
               />
             ) : (
               <View style={[a.mb_lg]}>

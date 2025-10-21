@@ -89,8 +89,10 @@ export default function ForgotPasswordOtpCode({
                   keyboardType="email-address"
                   returnKeyType="next"
                   onBlur={onBlur}
-                  onChangeText={onChange}
-                  defaultValue={value}
+                  onChangeText={text => {
+                    onChange(text.trim())
+                  }}
+                  value={value}
                 />
               </>
             )}
