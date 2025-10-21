@@ -143,7 +143,7 @@ function RenderOrderLists(props: Orederprops) {
 
         <View style={[a.flex_row, a.justify_between, a.align_center, a.mt_lg]}>
           <Text style={[a.font_normal, a.text_md]}>
-            <Trans>Created At</Trans>
+            <Trans>Date</Trans>
           </Text>
           <FormattedDate createdAt={createdAt} />
         </View>

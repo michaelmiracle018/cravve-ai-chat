@@ -12,12 +12,14 @@ import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {Assets_Images} from '#/constants/images'
 import {useProfileStore} from '#/stores/profileStore'
+import {useWalletStore} from '#/stores/walletStore'
 
 export default function MoreWrap() {
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
   const {profileData, isLoadingProfileData} = useProfileStore()
+  const {account} = useWalletStore()
 
   if (isLoadingProfileData) {
     return (
@@ -71,12 +73,14 @@ export default function MoreWrap() {
             key={id}
             onPress={() => {
               if (route === 'PaymentLinkScreen') {
-                toast.show(_(msg`Cooming soon!!`), {type: 'info'})
+                toast.show(_(msg`Coming soon!!`), {type: 'info'})
                 return
               }
               if (route === 'AddFundNGNScreen') {
                 if (
-                  profileData?.userProfile?.usegraphAccountStatus === 'ACTIVE'
+                  profileData?.userProfile?.usegraphAccountStatus ===
+                    'ACTIVE' &&
+                  account?.accountReference
                 ) {
                   toast.show(_(msg`Naira account created already`), {
                     type: 'info',

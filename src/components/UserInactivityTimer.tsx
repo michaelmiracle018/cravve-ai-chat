@@ -3,6 +3,7 @@ import {View} from 'react-native'
 import UserInactivity from 'react-native-user-inactivity'
 
 import useAppState from '#/lib/hooks/useAppState'
+import {useAutoLockSelector} from '#/screens/Profile/context/autoLock'
 import ModalDisplay from './ModalDisplay/ModalDisplay'
 import VerifyPinUserInactivity from './PinLock/VerifyPinUserInactivity'
 
@@ -12,25 +13,39 @@ export default function UserInactivityTimer({
   children: React.ReactNode
 }) {
   const [active, setActive] = useState(true)
+  const {autoLockTime} = useAutoLockSelector()
 
   const [openLockModal, setOpenLockModal] = useState(false)
   const {appState} = useAppState()
 
   useEffect(() => {
+    if (!autoLockTime) return
+
+    const isImmediate = autoLockTime.value === 'immediately'
     if (openLockModal) return
-    if (!active || appState === 'background') {
-      setOpenLockModal(true)
-    } else {
+
+    if (isImmediate) {
+      // run effect based on app state and activity
+      if (!active || appState === 'background') {
+        setOpenLockModal(true)
+      }
       return
     }
-  }, [active, appState, openLockModal])
+    if (!active) {
+      setOpenLockModal(true)
+    }
+  }, [active, appState, autoLockTime, openLockModal])
 
   return (
     <>
       <View style={{flex: 1}}>
         <UserInactivity
           isActive={active}
-          timeForInactivity={3000 * 60}
+          timeForInactivity={
+            autoLockTime.value === 'immediately'
+              ? 3 * 60 * 1000
+              : autoLockTime.time * 60 * 1000
+          }
           onAction={isActive => {
             setActive(isActive)
           }}

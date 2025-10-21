@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect} from 'react'
-import {View} from 'react-native'
+import {useCallback, useEffect} from 'react'
+import {Keyboard, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
+import {useFocusEffect, useNavigation} from '@react-navigation/native'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 import {roundToUp} from 'round-to'
@@ -67,6 +67,7 @@ export default function MarketOrder({
     setValue,
     setError,
     clearErrors,
+    resetField,
     formState: {errors},
   } = useForm<MarketOrderInputPropss>({
     defaultValues: {
@@ -289,6 +290,7 @@ export default function MarketOrder({
 
   const onSubmit = async (value: MarketOrderInputPropss) => {
     const validAmount = validateAndFixNumbers(value.amount)
+    Keyboard.dismiss()
 
     submitToMakeOrder({
       tradeInAmount: Number(validAmount),
@@ -305,6 +307,16 @@ export default function MarketOrder({
     setValue('secondCurrency', firstCurrency, {shouldValidate: true})
   }
   useRefreshOnFocus(refetchSingleMarket)
+
+  useFocusEffect(
+    useCallback(() => {
+      const unsubscribe = () => {
+        resetField('amount')
+      }
+
+      return () => unsubscribe()
+    }, []),
+  )
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>

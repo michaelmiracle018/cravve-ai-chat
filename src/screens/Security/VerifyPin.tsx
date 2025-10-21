@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {View} from 'react-native'
+import {ScrollView, View} from 'react-native'
 import Animated, {
   LinearTransition,
   useAnimatedStyle,
@@ -168,111 +168,115 @@ export default function VerifyPin({setSwitchToPin}: Props) {
 
   return (
     <Layout.Screen testID="verifyPin" style={[t.atoms.bg]}>
-      <View style={[a.justify_center, a.align_center, a.flex_1]}>
-        <View>
-          <Text
-            style={[
-              a.font_bold,
-              a.text_lg,
-              a.mb_3xl,
-              a.text_center,
-              {color: t.palette.primary_600},
-            ]}>
-            <Trans>Enter your pin</Trans>
-          </Text>
+      <ScrollView contentContainerStyle={[a.flex_grow]}>
+        <View style={[a.justify_center, a.align_center, a.flex_1]}>
+          <View>
+            <Text
+              style={[
+                a.font_bold,
+                a.text_lg,
+                a.mb_3xl,
+                a.text_center,
+                {color: t.palette.primary_600},
+              ]}>
+              <Trans>Enter your pin</Trans>
+            </Text>
 
-          <PinCount keys={keys} codeLength={codeLength} style={style} />
+            <PinCount keys={keys} codeLength={codeLength} style={style} />
 
-          {(isPending || isLoadingPage) && (
-            <View style={[a.justify_center, a.align_center, a.mt_xl]}>
-              <Loader size="xl" style={[{color: t.palette.primary_600}]} />
-            </View>
-          )}
-        </View>
-      </View>
-
-      <Animated.View
-        layout={LinearTransition.springify().damping(ANIMATION_VALUES.damping)}
-        style={[a.justify_center, a.align_center, {paddingBottom: 70}]}>
-        <View>
-          {rows.map((row, idx) => (
-            <View
-              key={idx}
-              style={[a.gap_4xl, a.flex_row, idx > 0 && {marginTop: height}]}>
-              {row.map(num => (
-                <Key
-                  key={num}
-                  label={num}
-                  onPress={() => handleKeyPress(num)}
-                  disable={isDisabled()}
-                />
-              ))}
-            </View>
-          ))}
-
-          <View style={[a.gap_4xl, a.flex_row, {marginTop: height}]}>
-            {!canUseBiometric && <View style={{flex: 1}} />}
-
-            {canUseBiometric && (
-              <View style={[a.justify_center, a.align_center, a.flex_1]}>
-                <Button
-                  label="biometrics"
-                  color="secondary"
-                  style={[
-                    a.justify_center,
-                    a.align_center,
-                    a.rounded_full,
-                    {width: 70, height: 70},
-                  ]}
-                  onPress={onBiometricPress}
-                  disabled={isDisabled()}>
-                  {isIOS ? (
-                    <AntDesign
-                      name="scan"
-                      size={30}
-                      style={{color: t.palette.contrast_900}}
-                    />
-                  ) : (
-                    <Entypo
-                      name="fingerprint"
-                      size={30}
-                      style={{color: t.palette.contrast_900}}
-                    />
-                  )}
-                </Button>
+            {(isPending || isLoadingPage) && (
+              <View style={[a.justify_center, a.align_center, a.mt_xl]}>
+                <Loader size="xl" style={[{color: t.palette.primary_600}]} />
               </View>
             )}
-
-            <Key
-              label="0"
-              onPress={() => handleKeyPress('0')}
-              disable={isDisabled()}
-            />
-
-            <Key
-              label="<-"
-              onPress={handleBackspace}
-              disable={isDisabled(true)}
-            />
-          </View>
-
-          <View style={[a.mt_2xl]}>
-            <Button
-              label={_(msg`Log In`)}
-              onPress={handleLogUserOut}
-              disabled={isLoadingPage || isPending}>
-              <ButtonText
-                style={[
-                  a.text_md,
-                  a.font_medium,
-                  {color: t.palette.primary_600},
-                ]}>
-                <Trans>Login with password!</Trans>
-              </ButtonText>
-            </Button>
           </View>
         </View>
-      </Animated.View>
+
+        <Animated.View
+          layout={LinearTransition.springify().damping(
+            ANIMATION_VALUES.damping,
+          )}
+          style={[a.justify_center, a.align_center, {paddingBottom: 70}]}>
+          <View>
+            {rows.map((row, idx) => (
+              <View
+                key={idx}
+                style={[a.gap_4xl, a.flex_row, idx > 0 && {marginTop: height}]}>
+                {row.map(num => (
+                  <Key
+                    key={num}
+                    label={num}
+                    onPress={() => handleKeyPress(num)}
+                    disable={isDisabled()}
+                  />
+                ))}
+              </View>
+            ))}
+
+            <View style={[a.gap_4xl, a.flex_row, {marginTop: height}]}>
+              {!canUseBiometric && <View style={{flex: 1}} />}
+
+              {canUseBiometric && (
+                <View style={[a.justify_center, a.align_center, a.flex_1]}>
+                  <Button
+                    label="biometrics"
+                    color="secondary"
+                    style={[
+                      a.justify_center,
+                      a.align_center,
+                      a.rounded_full,
+                      {width: 70, height: 70},
+                    ]}
+                    onPress={onBiometricPress}
+                    disabled={isDisabled()}>
+                    {isIOS ? (
+                      <AntDesign
+                        name="scan"
+                        size={30}
+                        style={{color: t.palette.contrast_900}}
+                      />
+                    ) : (
+                      <Entypo
+                        name="fingerprint"
+                        size={30}
+                        style={{color: t.palette.contrast_900}}
+                      />
+                    )}
+                  </Button>
+                </View>
+              )}
+
+              <Key
+                label="0"
+                onPress={() => handleKeyPress('0')}
+                disable={isDisabled()}
+              />
+
+              <Key
+                label="<-"
+                onPress={handleBackspace}
+                disable={isDisabled(true)}
+              />
+            </View>
+
+            <View style={[a.mt_2xl]}>
+              <Button
+                label={_(msg`Log In`)}
+                onPress={handleLogUserOut}
+                disabled={isLoadingPage || isPending}>
+                <ButtonText
+                  style={[
+                    a.text_md,
+                    a.font_medium,
+                    {color: t.palette.primary_600},
+                  ]}>
+                  <Trans>Login with password!</Trans>
+                </ButtonText>
+              </Button>
+            </View>
+          </View>
+        </Animated.View>
+      </ScrollView>
     </Layout.Screen>
   )
 }

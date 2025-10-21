@@ -29,7 +29,7 @@ export default function MarketRIghtCurrencySelector() {
           label: `${item.name} - ${item.currencyShortHand}`,
           value: item.currencyShortHand,
           flag: item.flagEmoji,
-          id: item.phoneCode,
+          id: `${item.name} - ${item.phoneCode}`,
         })
         return acc
       },
@@ -37,7 +37,7 @@ export default function MarketRIghtCurrencySelector() {
         label: string
         value: string
         flag: string
-        id: number
+        id: string
       }[],
     )
   }, [])

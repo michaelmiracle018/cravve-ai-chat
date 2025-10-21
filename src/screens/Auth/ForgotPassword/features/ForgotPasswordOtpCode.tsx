@@ -65,6 +65,9 @@ export default function ForgotPasswordOtpCode({
   return (
     <ScreenTransition>
       <View>
+        <Text style={[a.mb_2xl, a.text_lg]}>
+          <Trans>Enter the OTP code sent to your email</Trans>
+        </Text>
         <TextField.LabelText>
           <Trans>OTP Code</Trans>
         </TextField.LabelText>

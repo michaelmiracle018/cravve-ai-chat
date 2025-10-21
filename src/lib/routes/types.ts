@@ -42,6 +42,7 @@ export type CommonNavigatorParams = {
     }
   }
   profileScreen: undefined
+  InActivityTimerScreen: undefined
   ChangePasswordScreen: undefined
   AppearanceScreen: undefined
   PrivacyAndPolicyScreen: undefined
@@ -217,6 +218,7 @@ export type TabsParamList = {
 // a TS wizard might be able to get this 100%
 // -prf
 export type NavigationProp = NativeStackNavigationProp<AllNavigatorParams>
+export type RootStackParamList = NativeStackNavigationProp<any>
 
 export type State =
   | NavigationState

@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useEffect, useMemo, useRef} from 'react'
-import {KeyboardAvoidingView, View} from 'react-native'
+import {Keyboard, KeyboardAvoidingView, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useFocusEffect, useNavigation} from '@react-navigation/native'
@@ -18,7 +18,6 @@ import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icon
 import {Loader} from '#/components/Loader'
 import MarketSelect from '#/components/MarketSelect/DropDownSelector/MarketSelect'
 import NotificationBanner from '#/components/NotificationBanner'
-import {usePinLock} from '#/components/pin/usePinLock'
 import {Skeleton} from '#/components/Skeleton'
 import CountTimer from '#/components/Timer/CountTimer'
 import * as toast from '#/components/Toast'
@@ -55,7 +54,6 @@ export default function Trade() {
   const refModal = useRef<DropdownSelectHandle | null>(null)
   const queryClient = useQueryClient()
   const {getUserAccountType} = useAuthStore()
-  const {showPinLock} = usePinLock()
 
   const {
     control,
@@ -125,21 +123,6 @@ export default function Trade() {
     onError: () => {},
   })
 
-  async function verifyUser() {
-    const pin = await showPinLock()
-    if (pin) {
-      const data = {
-        tradeInAmount: Number(watchAmount),
-        tradeInCurrency: watchFirstCurrency?.value,
-        currencyPair: calculatedAmountInfo?.currencyPair?._id,
-      } as any
-
-      submitToMakeOrder(data)
-    } else {
-      toast.show(_(msg`Pin cancelled`), {type: 'warning'})
-    }
-  }
-
   const onSubmit = async () => {
     if (!debouncedAmount) {
       setError('amount', {
@@ -154,7 +137,15 @@ export default function Trade() {
       })
       return
     }
-    verifyUser()
+    Keyboard.dismiss()
+
+    const data = {
+      tradeInAmount: Number(watchAmount),
+      tradeInCurrency: watchFirstCurrency?.value,
+      currencyPair: calculatedAmountInfo?.currencyPair?._id,
+    } as any
+
+    submitToMakeOrder(data)
   }
   function calculateQuickTradeAmount() {
     const checkNumber = checkIsNumber(debouncedAmount)
@@ -255,16 +246,6 @@ export default function Trade() {
       shouldValidate: true,
     })
   }, [])
-
-  useFocusEffect(
-    useCallback(() => {
-      const unsubscribe = () => {
-        resetField('amount')
-      }
-
-      return () => unsubscribe()
-    }, []),
-  )
 
   // useEffect(() => {
   //   if (isCalculatingAmount) {
@@ -540,7 +521,6 @@ export default function Trade() {
                     onPress={handleSwapCurrency}
                     disabled={isCalculatingAmount || isMakingOrder}
                     style={[
-                      a.border,
                       a.rounded_full,
                       a.justify_center,
                       a.align_center,
@@ -696,7 +676,7 @@ export default function Trade() {
                       a.rounded_xs,
                       a.flex_1,
                       a.mt_sm,
-                      {borderColor: t.palette.contrast_100, borderWidth: 2},
+                      {borderColor: t.palette.contrast_100, borderWidth: 1},
                     ]}
                   />
                 </View>

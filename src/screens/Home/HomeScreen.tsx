@@ -97,7 +97,7 @@ export default function HomeScreen() {
             {isLightImage ? (
               <Image
                 source={Assets_Images.sendAfrika_icon}
-                style={{width: 250, height: 100, zIndex: 99}}
+                style={{width: 100, height: 100, zIndex: 99}}
                 accessibilityIgnoresInvertColors
                 accessibilityLabel="SendAfrika Logo"
                 accessibilityHint="Tap to learn more about our company"

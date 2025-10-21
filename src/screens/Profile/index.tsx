@@ -33,12 +33,14 @@ import {
   Entypo,
   Feather,
   FontAwesome6,
+  MaterialCommunityIcons,
   MaterialIcons,
 } from '#/constants/icons'
 import {useAuthSelectorControls} from '#/context/AuthProvider'
 import {useGetProfileData} from '#/query-data/queries'
 import {useAuthStore} from '#/stores/authStore'
 import {useOpenLink} from '#/utils/inAppBrowser'
+import {useAutoLockSelector} from './context/autoLock'
 import {
   useProfileSelector,
   useProfileSelectorControls,
@@ -71,6 +73,7 @@ export default function ProfileScreen() {
   const [link, setLink] = useState('')
   const {version} = useAppVersion()
   const closeAllModalsActivity = useCloseAllActiveElements()
+  const {autoLockTime} = useAutoLockSelector()
 
   // ?  FETCH USER INFORmATION
   const {data: profileData, isLoading, refetch} = useGetProfileData()
@@ -275,6 +278,24 @@ export default function ProfileScreen() {
                     }
                     label={_(msg`Update Pin`)}
                     onPress={() => navigation.navigate('UpdatePinScreen')}
+                  />
+                  <ProfileButton
+                    testID="inactivity timer"
+                    leadingIcon={
+                      <MaterialCommunityIcons
+                        name="timer-sand"
+                        size={20}
+                        style={[{color: t.palette.contrast_900}]}
+                      />
+                    }
+                    trailingIcon={
+                      <View style={[a.flex_row, a.align_center]}>
+                        <Text style={[a.font_bold]}>{autoLockTime.label}</Text>
+                        <ButtonIcon icon={ChevronRightIcon} size="md" />
+                      </View>
+                    }
+                    label={_(msg`Auto Lock`)}
+                    onPress={() => navigation.navigate('InActivityTimerScreen')}
                   />
                   <ProfileButton
                     testID="profile"

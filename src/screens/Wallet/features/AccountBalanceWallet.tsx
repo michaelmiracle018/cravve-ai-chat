@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useMemo} from 'react'
+import {useEffect, useMemo} from 'react'
 import {ScrollView, TouchableOpacity, View} from 'react-native'
 import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
@@ -40,8 +40,13 @@ interface AccountProps {
 
 export default function AccountBalanceWallet() {
   const {getUserAccountType} = useAuthStore()
-  const {showBalance, setSelectAccountType, selectAccountType, toggleBalance} =
-    useWalletStore()
+  const {
+    showBalance,
+    setSelectAccountType,
+    selectAccountType,
+    toggleBalance,
+    setAccount,
+  } = useWalletStore()
 
   const t = useTheme()
   const {_} = useLingui()
@@ -55,7 +60,6 @@ export default function AccountBalanceWallet() {
   } = useQuery({
     queryKey: [ACCOUNT_BALANCES],
     queryFn: () => serviceGetAccountBalances(),
-    // staleTime: 1000 * 60 * 30,
   })
 
   const newAccountBalanceData = useMemo(() => {
@@ -134,6 +138,17 @@ export default function AccountBalanceWallet() {
   }
 
   useRefreshOnFocus(refetch)
+
+  useEffect(() => {
+    if (newAccountBalanceData.length > 0) {
+      const foundAccount = newAccountBalanceData.find(
+        (itm: AccountBalanceProps) =>
+          itm.currency === 'NGN' && itm.walletType === 'MAIN_WALLET',
+      )
+      if (foundAccount) setAccount(foundAccount)
+    }
+  }, [newAccountBalanceData])
+
   return (
     <View>
       <View

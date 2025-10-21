@@ -14,6 +14,12 @@ export interface SectionRef {
   scrollToTop: () => void
 }
 
+export interface TimerProps {
+  label: string
+  value: string
+  time: number
+}
+
 export type ProfileFootercardProps = {
   verified: boolean
   title: string

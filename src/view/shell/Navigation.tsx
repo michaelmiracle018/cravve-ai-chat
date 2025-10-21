@@ -1,3 +1,4 @@
+import {Provider as AutoLockProvider} from '#/screens/Profile/context/autoLock/index'
 import NoInternetWrapper from '#/components/NoInternetWrapper'
 import {useAuthStore} from '#/stores/authStore'
 import AuthNavigation from './AuthNavigation'
@@ -13,7 +14,9 @@ const AuthorizedNavigation = () => {
   ) {
     return (
       <>
-        <MainNavigation />
+        <AutoLockProvider>
+          <MainNavigation />
+        </AutoLockProvider>
       </>
     )
   } else {

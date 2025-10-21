@@ -10,7 +10,7 @@ import {roundToDown, roundToUp} from 'round-to'
 import {HITSLOP_30} from '#/lib/constants'
 import {
   type CommonNavigatorParams,
-  type NavigationProp,
+  type RootStackParamList,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
@@ -46,7 +46,7 @@ import SingleOrderButtonMerchant from './features/SingleOrderButtonMerchant'
 export default function SingleTransaction({
   route,
 }: NativeStackScreenProps<CommonNavigatorParams, 'SingleOrdersScreen'>) {
-  const {loginUserID, _id, routeFrom} = route.params
+  const {loginUserID, _id} = route.params
 
   const t = useTheme()
   const {_} = useLingui()
@@ -59,7 +59,7 @@ export default function SingleTransaction({
   const singleOrderHistoryCancelOrderModalControl = Dialog.useDialogControl()
   const timerModalControl = Dialog.useDialogControl()
 
-  const navigation = useNavigation<NavigationProp>()
+  const navigation = useNavigation<RootStackParamList>()
 
   const openApprovedTimerModal = () => {
     setUserType('INDIVIDUAL')
@@ -133,11 +133,7 @@ export default function SingleTransaction({
   }
 
   const handleNavigationback = () => {
-    if (routeFrom === 'QuickTrade' || routeFrom === 'MarketOrder') {
-      navigation.navigate('OrdersScreen')
-    } else {
-      navigation.goBack()
-    }
+    navigation.goBack()
   }
 
   // Optional refresh control
@@ -489,10 +485,16 @@ export default function SingleTransaction({
                               a.align_center,
                               a.my_lg,
                             ]}>
-                            <Text style={[a.font_bold, a.text_md]}>
+                            <Text style={[a.font_medium, a.text_md]}>
                               <Trans>Agent Name</Trans>
                             </Text>
-                            <Text style={[a.text_md]}>
+                            <Text
+                              style={[
+                                a.text_md,
+                                {maxWidth: 200, flexShrink: 1},
+                              ]}
+                              ellipsizeMode="tail"
+                              numberOfLines={8}>
                               {singleOrderData?.currencyPair?.user?.firstName}{' '}
                               {singleOrderData?.currencyPair?.user?.lastName}
                             </Text>

@@ -15,6 +15,7 @@ import PinLockScreen from '#/screens/PinLockScreen'
 import ProfileScreen from '#/screens/Profile'
 import Appearance from '#/screens/Profile/Appearance'
 import ChangePassword from '#/screens/Profile/ChangePassword'
+import InActivityTimer from '#/screens/Profile/InActivityTimer'
 import Languagues from '#/screens/Profile/Languagues'
 import UpdatePinScreen from '#/screens/Profile/UpdatePinScreen'
 import AutomaticQuote from '#/screens/Quotes/AutomaticQuote'
@@ -289,6 +290,12 @@ export default function MainNavigation() {
           <Stack.Screen
             name="NoConnection"
             component={NoConnectionScreen}
+            options={{headerShown: false, presentation: 'modal'}}
+          />
+
+          <Stack.Screen
+            name="InActivityTimerScreen"
+            component={InActivityTimer}
             options={{headerShown: false, presentation: 'modal'}}
           />
         </Stack.Navigator>

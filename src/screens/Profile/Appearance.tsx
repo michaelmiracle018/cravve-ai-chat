@@ -62,13 +62,13 @@ export default function Appearance() {
   const themes = [
     {
       key: 'system',
-      label: 'Use Device Theme',
+      label: _(msg`Use Device Theme`),
       onPress: () => setColorMode('system'),
     },
-    {key: 'light', label: 'Light', onPress: () => setColorMode('light')},
+    {key: 'light', label: _(msg`Light`), onPress: () => setColorMode('light')},
     {
       key: 'dim',
-      label: 'Dim',
+      label: _(msg`Dim`),
       onPress: () => {
         setColorMode('dark')
         setDarkTheme('dim')
@@ -76,7 +76,7 @@ export default function Appearance() {
     },
     {
       key: 'dark',
-      label: 'Dark',
+      label: _(msg`Dark`),
       onPress: () => {
         setColorMode('dark')
         setDarkTheme('dark')

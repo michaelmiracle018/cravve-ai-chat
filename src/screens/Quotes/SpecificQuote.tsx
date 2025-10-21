@@ -293,7 +293,7 @@ export default function SpecificQuote({
                       a.mt_xl,
                     ]}>
                     <Text style={[a.font_normal, a.text_md]}>
-                      <Trans>Created At</Trans>
+                      <Trans>Date</Trans>
                     </Text>
                     <FormattedDate createdAt={quoteData?.createdAt} />
                   </View>

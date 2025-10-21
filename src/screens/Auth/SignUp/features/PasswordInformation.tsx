@@ -1,16 +1,15 @@
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
 import {type Control, Controller, useFormState, useWatch} from 'react-hook-form'
 
-import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
 import PasswordValidateCheck from '#/components/PasswordValidateCheck/PasswordValidateCheck'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
+import {useOpenLink} from '#/utils/inAppBrowser'
 import {type userSignUpProps} from '..'
 
 interface ForgotPasswordEmailProps {
@@ -29,7 +28,7 @@ export default function ForgotSetPassword({
     control,
     name: 'password',
   })
-  const navigation = useNavigation<NavigationProp>()
+  const openLink = useOpenLink()
 
   return (
     <ScreenTransition>
@@ -165,7 +164,12 @@ export default function ForgotSetPassword({
               <Button
                 label={_(msg`Sign Up`)}
                 disabled={false}
-                onPress={() => navigation.navigate('TermsAndConditionScreen')}>
+                onPress={() =>
+                  openLink({
+                    url: 'https://web.sendafrika.net/terms/termAndConditions',
+                    urlType: 'in_app_browser',
+                  })
+                }>
                 <ButtonText style={[{color: t.palette.primary_600}]}>
                   <Trans>Terms & Conditions</Trans>
                 </ButtonText>
@@ -174,7 +178,12 @@ export default function ForgotSetPassword({
                 style={[a.mt_sm]}
                 label={_(msg`Sign Up`)}
                 disabled={false}
-                onPress={() => navigation.navigate('PrivacyAndPolicyScreen')}>
+                onPress={() =>
+                  openLink({
+                    url: 'https://web.sendafrika.net/terms/privacy',
+                    urlType: 'in_app_browser',
+                  })
+                }>
                 <ButtonText style={[{color: t.palette.primary_600}]}>
                   <Trans>Privacy Policy</Trans>
                 </ButtonText>
