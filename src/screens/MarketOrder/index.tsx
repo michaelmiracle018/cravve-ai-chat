@@ -115,7 +115,7 @@ export default function MarketOrder({
     mutationFn: (value: any) => calculateOrderAmount(value),
     mutationKey: [GET_ORDER_CALCULATED_VALUE],
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: [GET_ORDER_CALCULATED_VALUE],
       })
     },
@@ -276,7 +276,7 @@ export default function MarketOrder({
     onSuccess: async (response: any) => {
       const {result} = response.data
 
-      await queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: [FETCH_ALL_ORDERS],
       })
       navigation.push('SingleOrdersScreen', {

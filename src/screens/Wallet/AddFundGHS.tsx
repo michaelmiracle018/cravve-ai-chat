@@ -20,13 +20,12 @@ import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {PlusLarge_Stroke2_Corner0_Rounded} from '#/components/icons/Plus'
-import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import UserNote from '#/components/UserNote'
 import {BANK_DATA} from '#/query-data/querykeys'
 import {serviceCreditWallet} from '#/services/accounts.balance.services'
 import {getAllBankData} from '#/services/payment.services'
@@ -166,15 +165,8 @@ export default function AddFundGHS({
       accountNumber: value.accountNumber,
       walletId,
     } as any
-    mutate(data)
-  }
 
-  const handleCreatePayment = () => {
-    paymentRefModal.current?.close()
-    navigation.navigate('CreatBeneficiaryAccountScreen', {
-      currencyName: currencyName,
-      routeFrom: 'Wallet',
-    })
+    mutate(data)
   }
 
   useRefreshOnFocus(refetch)
@@ -329,23 +321,6 @@ export default function AddFundGHS({
                               <Text style={[a.text_md, a.mb_md]}>
                                 <Trans>No options available</Trans>
                               </Text>
-                              <Button
-                                style={[
-                                  {backgroundColor: t.palette.primary_600},
-                                ]}
-                                label="Login"
-                                color="primary"
-                                size="small"
-                                disabled={isLoadingBankData}
-                                onPress={handleCreatePayment}>
-                                <ButtonText>
-                                  <Trans>Add account</Trans>
-                                </ButtonText>
-                                <ButtonIcon
-                                  icon={PlusLarge_Stroke2_Corner0_Rounded}
-                                  size="sm"
-                                />
-                              </Button>
                             </View>
                           )}
                         </View>
@@ -354,7 +329,7 @@ export default function AddFundGHS({
                     // placeholder={_(msg`Select an option`)}
                     canUnSelect={true}
                     label={_(msg`Mobile Network`)}
-                    options={[]}
+                    options={selectedBankData}
                     labelStyle={[
                       a.text_sm,
                       a.font_bold,
@@ -381,11 +356,7 @@ export default function AddFundGHS({
                     listHeaderComponent={
                       <DropDownHeader>
                         <View
-                          style={[
-                            a.flex_row,
-                            a.justify_between,
-                            a.align_center,
-                          ]}>
+                          style={[a.flex_row, a.justify_end, a.align_center]}>
                           <Button
                             label={_(msg`Close`)}
                             onPress={() => paymentRefModal.current?.close()}
@@ -394,14 +365,37 @@ export default function AddFundGHS({
                             shape="round">
                             <ButtonIcon icon={CloseIcon} />
                           </Button>
-                          <Button
-                            label={_(msg`Close`)}
-                            onPress={handleCreatePayment}
-                            size="small"
-                            color="secondary"
-                            shape="round">
-                            <ButtonIcon icon={Plus} size="md" />
-                          </Button>
+                        </View>
+                        <View>
+                          <Text
+                            style={[
+                              a.font_bold,
+                              a.text_sm,
+                              a.text_center,
+                              a.rounded_xs,
+                              {
+                                backgroundColor: t.palette.warning_200,
+                                width: 40,
+                              },
+                            ]}>
+                            <Trans>Note</Trans>
+                          </Text>
+                          <UserNote containerStyle={a.mt_xs}>
+                            <Text style={[a.text_sm, a.font_medium, a.mt_xs]}>
+                              <Trans>We recommend you use</Trans>
+                              <Text
+                                style={[
+                                  {color: t.palette.primary_600},
+                                  a.font_bold,
+                                ]}>
+                                {' '}
+                                {''}
+                                <Trans>MTN</Trans>
+                              </Text>{' '}
+                              {''}
+                              <Trans>for all your deposit.</Trans>
+                            </Text>
+                          </UserNote>
                         </View>
                       </DropDownHeader>
                     }
@@ -424,9 +418,7 @@ export default function AddFundGHS({
                 color="primary"
                 size="large"
                 disabled={isSubmittingValues}
-                onPress={() => {
-                  handleSubmit(onSubmit)
-                }}>
+                onPress={handleSubmit(onSubmit)}>
                 <ButtonText>Add Fund</ButtonText>
                 {isSubmittingValues && <ButtonIcon icon={Loader} />}
               </Button>

@@ -54,7 +54,7 @@ export default function SingleOrderHistoryCustomerReleaseFundMagicModal({
     onSuccess: async () => {
       hide()
       setSelectPaymentSource('')
-      await queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: [ACCOUNT_BALANCES],
       })
       refetchSingleOrder()

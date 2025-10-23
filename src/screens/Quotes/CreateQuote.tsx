@@ -138,18 +138,20 @@ export default function CreateQuote() {
   // * SUBMIT FORM VALUES
   const {mutate, isPending} = useMutation({
     mutationFn: value => serviceCreateCurrencyPair(value),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
         queryKey: [GET_ALL_ADVERTS],
       })
-      await queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: [FETCHALLMARKETS],
       })
-      reset()
       showCreateQuoteMagicModal()
+      reset()
     },
-    // onError: () => {},
+    onError: () => {},
   })
+
+  console.log(isPending, 'LOAD')
 
   // ? FETCH CURRENCY PAIR RATE
   const {
@@ -406,15 +408,15 @@ export default function CreateQuote() {
     })
   }, [tradingCurrency, targetCurrency])
 
-  useRefreshOnFocus(refetchPayment)
-  useRefreshOnFocus(refetchCurrencyRate)
-
   const switchRatesCurrencies = useCallback(() => {
     setRateCurrencies(prev => ({
       rateTradingCurrency: prev.rateTargetCurrency,
       rateTargetCurrency: prev.rateTradingCurrency,
     }))
   }, [])
+
+  useRefreshOnFocus(refetchPayment)
+  useRefreshOnFocus(refetchCurrencyRate)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
