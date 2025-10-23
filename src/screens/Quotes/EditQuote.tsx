@@ -205,7 +205,7 @@ export default function EditQuote({
   const newPaymentFilteredData = useMemo(() => {
     if (Array.isArray(getPaymentDetails)) {
       return getPaymentDetails.map(item => ({
-        label: `${item?.bankName} (${item?.accountNumber})`,
+        label: `${item?.accountName || item?.bankName} (${item?.accountNumber})`,
         value: item?.id,
       }))
     }
@@ -801,6 +801,10 @@ export default function EditQuote({
                         },
                         a.text_lg,
                       ]}
+                      dropdownStyle={{
+                        minWidth: 100,
+                        paddingLeft: 10,
+                      }}
                       ref={paymentRefModal}
                       modalOptionsContainerStyle={{maxHeight: '88%'}}
                       listHeaderComponent={

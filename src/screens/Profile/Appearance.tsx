@@ -1,14 +1,10 @@
 import {useCallback, useState} from 'react'
 import {View} from 'react-native'
-import Animated, {
-  LayoutAnimationConfig,
-  LinearTransition,
-} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
 import {useSetThemePrefs, useThemePrefs} from '#/state/shell'
-import {atoms as a, native, useAlf, useTheme} from '#/alf'
+import {atoms as a, useAlf, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {Check_Stroke2_Corner0_Rounded} from '#/components/icons/Check'
 import {Phone_Stroke2_Corner0_Rounded as PhoneIcon} from '#/components/icons/Phone'
@@ -102,29 +98,61 @@ export default function Appearance() {
         <Layout.Header.Slot />
       </Layout.Header.Outer>
       <Layout.Content>
-        <LayoutAnimationConfig skipExiting skipEntering>
-          <View style={[a.mt_5xl, a.px_md]}>
+        <View style={[a.mt_5xl, a.px_md]}>
+          <View style={[a.flex_row, a.gap_xs, a.align_center, a.mb_xl]}>
+            <PhoneIcon />
+            <Text style={[a.font_bold, a.text_lg]}>
+              <Trans>Color mode</Trans>
+            </Text>
+          </View>
+          {themes.map((theme, index) => {
+            const isSelected = selectedTheme === theme.key
+            return (
+              <Button
+                key={`theme-${theme.key}-${index}`}
+                size="small"
+                label={`Set theme to "${theme.label}"`}
+                onPress={() => handleSelect(theme.key)}
+                style={[
+                  a.flex_row,
+                  a.justify_between,
+                  a.align_center,
+                  a.py_md,
+                ]}>
+                <ButtonText style={[a.text_md]}>{theme.label}</ButtonText>
+                {isSelected && (
+                  <Check_Stroke2_Corner0_Rounded
+                    width={16}
+                    height={16}
+                    style={[{color: Colors.light_green}]}
+                  />
+                )}
+              </Button>
+            )
+          })}
+
+          <View style={[a.mt_5xl]}>
             <View style={[a.flex_row, a.gap_xs, a.align_center, a.mb_xl]}>
-              <PhoneIcon />
+              <TextSize />
               <Text style={[a.font_bold, a.text_lg]}>
-                <Trans>Color mode</Trans>
+                <Trans>Font size</Trans>
               </Text>
             </View>
-            {themes.map(theme => {
-              const isSelected = selectedTheme === theme.key
+            {fontSizes.map((size, index) => {
+              const isSelected = selectedFont === size.name
               return (
                 <Button
-                  key={theme.key}
+                  key={`font-${size.key}-${index}`}
                   size="small"
-                  label={`Set theme to "${theme.label}"`}
-                  onPress={() => handleSelect(theme.key)}
+                  label={`Set font size to ${size.label}`}
+                  onPress={() => onChangeFontScale(size.name)}
                   style={[
                     a.flex_row,
                     a.justify_between,
                     a.align_center,
                     a.py_md,
                   ]}>
-                  <ButtonText style={[a.text_md]}>{theme.label}</ButtonText>
+                  <ButtonText>{size.label}</ButtonText>
                   {isSelected && (
                     <Check_Stroke2_Corner0_Rounded
                       width={16}
@@ -135,42 +163,8 @@ export default function Appearance() {
                 </Button>
               )
             })}
-
-            <Animated.View layout={native(LinearTransition)} style={[a.mt_5xl]}>
-              <View style={[a.flex_row, a.gap_xs, a.align_center, a.mb_xl]}>
-                <TextSize />
-                <Text style={[a.font_bold, a.text_lg]}>
-                  <Trans>Font size</Trans>
-                </Text>
-              </View>
-              {fontSizes.map(size => {
-                const isSelected = selectedFont === size.name
-                return (
-                  <Button
-                    key={size.key}
-                    size="small"
-                    label={`Set font size to ${size.label}`}
-                    onPress={() => onChangeFontScale(size.name)}
-                    style={[
-                      a.flex_row,
-                      a.justify_between,
-                      a.align_center,
-                      a.py_md,
-                    ]}>
-                    <ButtonText>{size.label}</ButtonText>
-                    {isSelected && (
-                      <Check_Stroke2_Corner0_Rounded
-                        width={16}
-                        height={16}
-                        style={[{color: Colors.light_green}]}
-                      />
-                    )}
-                  </Button>
-                )
-              })}
-            </Animated.View>
           </View>
-        </LayoutAnimationConfig>
+        </View>
       </Layout.Content>
     </Layout.Screen>
   )

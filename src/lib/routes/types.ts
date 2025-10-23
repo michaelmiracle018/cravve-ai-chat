@@ -212,6 +212,7 @@ export type TabsParamList = {
   Home: undefined
   Market: undefined
   Text: undefined
+  Examples: undefined
 }
 // NOTE
 // this isn't strictly correct but it should be close enough

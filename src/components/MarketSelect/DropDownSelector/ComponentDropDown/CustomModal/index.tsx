@@ -1,20 +1,19 @@
 import {type PropsWithChildren, type ReactElement} from 'react'
 import {
   KeyboardAvoidingView,
+  Modal,
   Platform,
   StyleSheet,
   TouchableOpacity,
   TouchableWithoutFeedback,
+  View,
 } from 'react-native'
-import Modal from 'react-native-modal'
-import {SafeAreaView} from 'react-native-safe-area-context'
+import {useSafeAreaInsets} from 'react-native-safe-area-context'
 
 import {useTheme} from '#/alf'
 import type BaseModalProps from '#/types/modalTypes'
 import {colors} from '../../styles/colors'
 import {type TCustomModalControls} from '../../types/index.types'
-// import type BaseModalProps from '~/types/modalTypes'
-// import {isIOS} from '~/lib/platform/detection'
 
 // In iOS, `SafeAreaView` does not automatically account on keyboard.
 // Therefore, for iOS we need to wrap the content in `KeyboardAvoidingView`.
@@ -34,70 +33,19 @@ const ModalContentWrapper = ({children}: PropsWithChildren): ReactElement => {
 
 const CustomModal = ({
   isVisible,
-  onBackButtonPress,
-  onModalHide,
-  onModalShow,
-  useNativeDriver = true,
-  useNativeDriverForBackdrop = true,
-  hideModalContentWhileAnimating = false,
-  backdropOpacity = 0.3,
-  // backdropColor,
-  swipeDirection,
-  swipeThreshold,
-  onSwipeComplete,
-  avoidKeyboard = false,
-  propagateSwipe = false,
-  statusBarTranslucent = true,
-  deviceHeight,
-  deviceWidth,
-  style,
-  animationInTiming = 200,
-  animationOutTiming = 200,
-  backdropTransitionInTiming = 200,
-  backdropTransitionOutTiming = 200,
-  hasBackdrop = true,
-  coverScreen = true,
-  animationIn = 'fadeIn',
-  animationOut = 'fadeOutDown',
   onRequestClose,
-  modalOptionsContainerStyle, // for backward compatibility
   modalControls,
-  //  onBackdropPress,
   children,
 }: TCustomModalControls & BaseModalProps) => {
   const t = useTheme()
+  const insets = useSafeAreaInsets()
+
   return (
     <Modal
       visible={isVisible}
       testID="react-native-input-select-modal"
       transparent={true}
       animationType="fade"
-      isVisible={isVisible}
-      onBackButtonPress={onBackButtonPress}
-      onModalHide={onModalHide}
-      onModalShow={onModalShow}
-      animationIn={animationIn}
-      animationOut={animationOut}
-      animationInTiming={animationInTiming}
-      animationOutTiming={animationOutTiming}
-      useNativeDriver={useNativeDriver}
-      useNativeDriverForBackdrop={useNativeDriverForBackdrop}
-      hideModalContentWhileAnimating={hideModalContentWhileAnimating}
-      backdropOpacity={backdropOpacity}
-      swipeDirection={swipeDirection}
-      swipeThreshold={swipeThreshold}
-      onSwipeComplete={onSwipeComplete}
-      avoidKeyboard={avoidKeyboard}
-      propagateSwipe={propagateSwipe}
-      statusBarTranslucent={statusBarTranslucent}
-      deviceHeight={deviceHeight}
-      hasBackdrop={hasBackdrop}
-      coverScreen={coverScreen}
-      deviceWidth={deviceWidth}
-      backdropTransitionInTiming={backdropTransitionInTiming}
-      backdropTransitionOutTiming={backdropTransitionOutTiming}
-      onBackdropPress={onRequestClose}
-      style={[style, {margin: 0, height: '90%'}]}
       {...modalControls?.modalProps}>
       {/*Used to fix the select with search box behavior in iOS*/}
       <ModalContentWrapper>
@@ -109,27 +57,19 @@ const CustomModal = ({
             styles.modalBackgroundStyle,
             modalControls?.modalBackgroundStyle,
           ]}
-          activeOpacity={1}
           aria-label="close modal">
           {/* Added this `TouchableWithoutFeedback` wrapper because of the closing modal on expo web */}
-          {/* t.palette.contrast_975 */}
           <TouchableWithoutFeedback accessible={false}>
-            <SafeAreaView
+            <View
               style={[
+                {paddingBottom: insets.bottom},
+                styles.modalOptionsContainer,
+                modalControls?.modalOptionsContainerStyle,
                 t.atoms.bg,
-                {
-                  maxHeight: '90%',
-                  borderTopLeftRadius: 16,
-                  borderTopRightRadius: 16,
-                  zIndex: 5,
-                  paddingBottom: 30,
-                },
-                modalControls?.modalOptionsContainerStyle ||
-                  modalOptionsContainerStyle,
               ]}
               testID="react-native-input-select-modal-body">
               {children}
-            </SafeAreaView>
+            </View>
           </TouchableWithoutFeedback>
         </TouchableOpacity>
       </ModalContentWrapper>

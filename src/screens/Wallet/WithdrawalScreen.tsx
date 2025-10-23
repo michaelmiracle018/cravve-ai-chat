@@ -406,6 +406,10 @@ export default function WithdrawalScreen({
                             paddingBottom: 7,
                           },
                         ]}
+                        dropdownStyle={{
+                          minWidth: 100,
+                          paddingLeft: 10,
+                        }}
                         dropdownIconStyle={{top: 17, right: 8}}
                         primaryColor={t.palette.positive_300}
                         isSearchable={newPaymentFilteredData?.length > 10}

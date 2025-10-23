@@ -39,7 +39,6 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
       const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
 
       const saved = secure.get<any>(`${accountInfo?.userID}-autoLockTime`)
-      console.log(saved, 'SAVED')
 
       if (saved) setAutoLockTimeState(saved as TimerProps)
     } catch (e) {

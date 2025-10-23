@@ -127,7 +127,11 @@ export default function CreatBeneficiaryAccount({
       setModalType('validateUser')
       createAccountDialogControl.open()
     },
-    onError: () => {
+    onError: error => {
+      const errorMessage = error?.response
+
+      console.log(errorMessage, 'error')
+
       createAccountDialogControl.close()
     },
   })
@@ -331,7 +335,7 @@ export default function CreatBeneficiaryAccount({
                                 options={newCurrencyData}
                                 dropdownStyle={{
                                   minWidth: 100,
-                                  paddingLeft: 7,
+                                  paddingLeft: 10,
                                 }}
                                 labelStyle={[
                                   a.text_sm,
@@ -439,7 +443,7 @@ export default function CreatBeneficiaryAccount({
                               }
                               dropdownStyle={{
                                 minWidth: 100,
-                                paddingLeft: 7,
+                                paddingLeft: 10,
                               }}
                               labelStyle={[
                                 a.text_sm,
@@ -521,7 +525,7 @@ export default function CreatBeneficiaryAccount({
                                 options={countriesXOFCurrency}
                                 dropdownStyle={{
                                   minWidth: 100,
-                                  paddingLeft: 7,
+                                  paddingLeft: 10,
                                 }}
                                 labelStyle={[
                                   a.text_sm,
@@ -646,7 +650,7 @@ export default function CreatBeneficiaryAccount({
                               }
                               dropdownStyle={{
                                 minWidth: 100,
-                                paddingLeft: 7,
+                                paddingLeft: 10,
                               }}
                               labelStyle={[
                                 a.text_sm,
@@ -666,7 +670,7 @@ export default function CreatBeneficiaryAccount({
                                 a.text_lg,
                               ]}
                               ref={closeRefModal}
-                              modalOptionsContainerStyle={{maxHeight: '88%'}}
+                              modalOptionsContainerStyle={{maxHeight: '100%'}}
                               listHeaderComponent={
                                 <DropDownHeader>
                                   <View style={[a.justify_end, a.align_end]}>

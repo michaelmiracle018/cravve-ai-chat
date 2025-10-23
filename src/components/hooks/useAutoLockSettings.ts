@@ -23,7 +23,6 @@ export function useLoadAutoLockSetting() {
         const saved = secure.get<TimerProps>(
           `${accountInfo?.userID}-autoLockTime`,
         )
-        console.log(saved, 'HJJJJ')
 
         if (saved) setAutoLockTime(saved)
       } catch (e) {

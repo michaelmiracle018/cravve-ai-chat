@@ -137,31 +137,31 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
               </Text>
             </View>
             <View style={[a.mt_xs, a.flex_row]}>
-              <Text style={[a.text_md]}>
+              <Text style={[a.text_xs]}>
                 <Trans>Limit:</Trans>
               </Text>
               <View style={[a.flex_row, a.gap_xs]}>
-                <Text>
+                <Text style={[a.text_xs]}>
                   {' '}
                   ({addCommas(tradingAmountRange?.min?.$numberDecimal)} {''} -{' '}
                   {addCommas(tradingAmountRange?.max?.$numberDecimal)}){' '}
                 </Text>
               </View>
-              <Text>{amountRangeCurrency}</Text>
+              <Text style={[a.text_xs]}>{amountRangeCurrency}</Text>
             </View>
             <View style={[a.mt_xs, a.flex_row]}>
-              <Text style={[a.text_md]}>
+              <Text style={[a.text_xs]}>
                 <Trans>Limit:</Trans>
               </Text>
               <View style={[a.flex_row, a.gap_xs]}>
-                <Text>
+                <Text style={[a.text_xs]}>
                   {' '}
                   ({addCommas(alternativeAmountRange?.min?.$numberDecimal)} {''}{' '}
                   - {addCommas(alternativeAmountRange?.max?.$numberDecimal)}
                   ){' '}
                 </Text>
               </View>
-              <Text>{alternativeAmountRangeCurrency}</Text>
+              <Text style={[a.text_xs]}>{alternativeAmountRangeCurrency}</Text>
             </View>
           </View>
           <View>

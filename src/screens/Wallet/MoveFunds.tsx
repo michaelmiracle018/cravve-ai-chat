@@ -128,9 +128,14 @@ export default function MoveFunds({
       </Layout.Header.Outer>
       <Layout.Content keyboardShouldPersistTaps="handled">
         <View style={[a.mt_5xl, a.px_lg]}>
-          <Text style={[a.text_center, a.text_md, a.font_bold]}>
+          <Text style={[a.text_center, a.text_md, a.font_medium]}>
             <Trans>Move funds to</Trans>{' '}
-            <Text style={[{color: t.palette.primary_500}]}>
+            <Text
+              style={[
+                {color: t.palette.primary_500},
+                a.text_md,
+                a.font_medium,
+              ]}>
               {walletType === 'MAIN_WALLET'
                 ? _(msg`Trading Account`)
                 : _(msg`Main Account`)}

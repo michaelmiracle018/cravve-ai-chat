@@ -494,7 +494,7 @@ export default function AddFundNGN() {
                               ]}
                               dropdownStyle={{
                                 minWidth: 100,
-                                paddingLeft: 7,
+                                paddingLeft: 10,
                               }}
                               labelStyle={[
                                 a.text_sm,

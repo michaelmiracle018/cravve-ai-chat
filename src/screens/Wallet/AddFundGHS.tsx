@@ -372,6 +372,10 @@ export default function AddFundGHS({
                       },
                       a.text_lg,
                     ]}
+                    dropdownStyle={{
+                      minWidth: 100,
+                      paddingLeft: 10,
+                    }}
                     ref={paymentRefModal}
                     modalOptionsContainerStyle={{maxHeight: '88%'}}
                     listHeaderComponent={

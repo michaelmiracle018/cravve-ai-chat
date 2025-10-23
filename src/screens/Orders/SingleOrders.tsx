@@ -485,12 +485,13 @@ export default function SingleTransaction({
                               a.align_center,
                               a.my_lg,
                             ]}>
-                            <Text style={[a.font_medium, a.text_md]}>
+                            <Text style={[a.text_md]}>
                               <Trans>Agent Name</Trans>
                             </Text>
                             <Text
                               style={[
                                 a.text_md,
+                                a.font_medium,
                                 {maxWidth: 200, flexShrink: 1},
                               ]}
                               ellipsizeMode="tail"

@@ -197,7 +197,7 @@ export default function CreateQuote() {
   const newPaymentFilteredData = useMemo(() => {
     if (Array.isArray(getPaymentDetails)) {
       return getPaymentDetails.map(item => ({
-        label: `${item?.bankName} (${item?.accountNumber})`,
+        label: `${item?.accountName || item?.bankName} (${item?.accountNumber})`,
         value: item?.id,
       }))
     }
@@ -811,6 +811,10 @@ export default function CreateQuote() {
                           </View>
                         </View>
                       }
+                      dropdownStyle={{
+                        minWidth: 100,
+                        paddingLeft: 10,
+                      }}
                       placeholder={_(msg`Select an option`)}
                       canUnSelect={true}
                       label={_(msg`Receipient Account`)}
