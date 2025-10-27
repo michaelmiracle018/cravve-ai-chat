@@ -2,7 +2,6 @@ import {useCallback} from 'react'
 
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {magicModal} from '#/components/magicModal'
-import {useModalControls} from './modals'
 import {useSetDrawerOpen} from './shell/drawer-open'
 
 /**
@@ -31,14 +30,11 @@ export function useCloseAnyActiveElement() {
  * used to clear out any modals, eg for a navigation
  */
 export function useCloseAllActiveElements() {
-  const {closeAllModals} = useModalControls()
-
   const {closeAllDialogs: closeAlfDialogs} = useDialogStateControlContext()
   const setDrawerOpen = useSetDrawerOpen()
   return useCallback(() => {
-    closeAllModals()
     closeAlfDialogs()
     setDrawerOpen(false)
     magicModal.hideAll()
-  }, [closeAllModals, closeAlfDialogs, setDrawerOpen])
+  }, [closeAlfDialogs, setDrawerOpen])
 }
