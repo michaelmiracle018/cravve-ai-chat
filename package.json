@@ -67,7 +67,6 @@
     "format": "prettier --write \"src/**/*.{tsx,ts,js,jsx}\""
   },
   "dependencies": {
-    "@discord/bottom-sheet": "bluesky-social/react-native-bottom-sheet",
     "@expo/webpack-config": "^19.0.1",
     "@formatjs/intl-locale": "^4.2.8",
     "@formatjs/intl-numberformat": "^8.15.1",

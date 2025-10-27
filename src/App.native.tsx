@@ -24,7 +24,6 @@ import {Provider as A11yProvider} from '#/state/a11y'
 import {Provider as DialogStateProvider} from '#/state/dialogs'
 import {GlobalGestureEventsProvider} from '#/state/global-gesture-events'
 import {Provider as InvitesStateProvider} from '#/state/invites'
-import {Provider as ModalStateProvider} from '#/state/modals'
 import {init as initPersistedState} from '#/state/persisted'
 import {Provider as PrefsStateProvider} from '#/state/preferences'
 import {Provider as ShellStateProvider} from '#/state/shell'
@@ -133,28 +132,26 @@ function App() {
           <I18nProvider>
             <ShellStateProvider>
               <InvitesStateProvider>
-                <ModalStateProvider>
-                  <DialogStateProvider>
-                    <PortalProvider>
-                      <BottomSheetProvider>
-                        <MarketStateProvider>
-                          <QuoteStateProvider>
-                            <TransactionsHistory>
-                              <OrderHistoryContext>
-                                <StarterPackProvider>
-                                  <SafeAreaProvider
-                                    initialMetrics={initialWindowMetrics}>
-                                    <InnerApp />
-                                  </SafeAreaProvider>
-                                </StarterPackProvider>
-                              </OrderHistoryContext>
-                            </TransactionsHistory>
-                          </QuoteStateProvider>
-                        </MarketStateProvider>
-                      </BottomSheetProvider>
-                    </PortalProvider>
-                  </DialogStateProvider>
-                </ModalStateProvider>
+                <DialogStateProvider>
+                  <PortalProvider>
+                    <BottomSheetProvider>
+                      <MarketStateProvider>
+                        <QuoteStateProvider>
+                          <TransactionsHistory>
+                            <OrderHistoryContext>
+                              <StarterPackProvider>
+                                <SafeAreaProvider
+                                  initialMetrics={initialWindowMetrics}>
+                                  <InnerApp />
+                                </SafeAreaProvider>
+                              </StarterPackProvider>
+                            </OrderHistoryContext>
+                          </TransactionsHistory>
+                        </QuoteStateProvider>
+                      </MarketStateProvider>
+                    </BottomSheetProvider>
+                  </PortalProvider>
+                </DialogStateProvider>
               </InvitesStateProvider>
             </ShellStateProvider>
           </I18nProvider>
