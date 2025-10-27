@@ -130,12 +130,10 @@ export default function Quotes() {
           hitSlop={HITSLOP_20}
           color="secondary"
           size="small"
-          onPress={async () => {
-            await Promise.all([
-              queryClient.invalidateQueries({queryKey: [CURRENCY_PAIR_RATE]}),
+          onPress={() => {
+            ;(queryClient.invalidateQueries({queryKey: [CURRENCY_PAIR_RATE]}),
               queryClient.invalidateQueries({queryKey: [FILTER_PAYMENT]}),
-            ])
-            navigation.navigate('CreateQuoteScreen')
+              navigation.navigate('CreateQuoteScreen'))
           }}>
           <ButtonText style={[a.text_md]}>
             <Trans>Quote</Trans>

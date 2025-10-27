@@ -38,6 +38,7 @@ import Colors from '#/constants/Colors'
 import {FontAwesome5} from '#/constants/icons'
 import {FETCH_SINGLE_ORDER} from '#/query-data/querykeys'
 import {getSingleOrder} from '#/services/order.services'
+import {useAuthStore} from '#/stores/authStore'
 import {addCommas} from '#/utils/addCommas'
 import OrderTextInfo from './features/OrderTextInfo'
 import SingleOrderButtonCustomer from './features/SingleOrderButtonCustomer'
@@ -46,7 +47,9 @@ import SingleOrderButtonMerchant from './features/SingleOrderButtonMerchant'
 export default function SingleTransaction({
   route,
 }: NativeStackScreenProps<CommonNavigatorParams, 'SingleOrdersScreen'>) {
-  const {loginUserID, _id} = route.params
+  const {_id, routeFrom} = route.params
+  const {getUserAccountType} = useAuthStore()
+  const loginUserID = getUserAccountType?.userID
 
   const t = useTheme()
   const {_} = useLingui()
@@ -133,7 +136,11 @@ export default function SingleTransaction({
   }
 
   const handleNavigationback = () => {
-    navigation.goBack()
+    if (routeFrom === 'DeepLink') {
+      navigation.navigate('HomeScreen')
+    } else {
+      navigation.goBack()
+    }
   }
 
   // Optional refresh control

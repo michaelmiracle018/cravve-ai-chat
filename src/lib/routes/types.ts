@@ -138,7 +138,11 @@ export type CommonNavigatorParams = {
     routeFrom: string
   }
   OrdersScreen: undefined
-  SingleOrdersScreen: {loginUserID: string; _id: string; routeFrom: string}
+  SingleOrdersScreen: {
+    loginUserID: string | undefined
+    _id: string
+    routeFrom: string
+  }
   AccountBalanceCurrencyScreen: {
     showBalance: boolean
     _id: string

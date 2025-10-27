@@ -5,6 +5,7 @@ import Animated, {FadeOut} from 'react-native-reanimated'
 import * as SplashScreen from 'expo-splash-screen'
 
 import {atoms as a, useTheme} from '#/alf'
+import SecurityWrapper from './components/SecurityWrapper'
 SplashScreen.preventAutoHideAsync()
 
 export function Splash({
@@ -32,7 +33,7 @@ export function Splash({
   }, [isAppReady, isReady])
   return (
     <View style={[a.flex_1, t.atoms.bg]}>
-      {isReady && isAppReady && children}
+      {isReady && isAppReady && <SecurityWrapper>{children}</SecurityWrapper>}
       {!isReady && !isAppReady && (
         <Animated.View
           exiting={FadeOut.duration(800)}

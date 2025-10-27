@@ -262,7 +262,7 @@ export interface QuoteProps {
 export interface UserOrderProps {
   firstName: string
   lastName: string
-  _id: string
+  _id: string | undefined
   fullName: string
 }
 

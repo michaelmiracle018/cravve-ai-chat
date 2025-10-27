@@ -137,8 +137,6 @@ export default function AccountBalanceWallet() {
     })
   }
 
-  useRefreshOnFocus(refetch)
-
   useEffect(() => {
     if (newAccountBalanceData.length > 0) {
       const foundAccount = newAccountBalanceData.find(
@@ -148,6 +146,8 @@ export default function AccountBalanceWallet() {
       if (foundAccount) setAccount(foundAccount)
     }
   }, [newAccountBalanceData])
+
+  useRefreshOnFocus(refetch)
 
   return (
     <View>

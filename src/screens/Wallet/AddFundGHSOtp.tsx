@@ -142,14 +142,21 @@ export default function AddFundGHSOtp({
               </UserNote>
               <UserNote containerStyle={[a.mt_xs]}>
                 <Text style={[a.font_medium]}>
-                  <Trans>Enter your PIN to continue.</Trans>
+                  <Trans>Enter the OTP to continue.</Trans>
                 </Text>
               </UserNote>
               <UserNote containerStyle={a.mt_xs}>
                 <Text style={[a.text_sm, a.font_medium]}>
                   <Trans>
-                    If you did not get the propmt, please go to your approvals
-                    or visit the network app for your approvals.
+                    If you did not get the propmt, kindly go to your approvals
+                    or visit your network app for your approvals.
+                  </Trans>
+                </Text>
+              </UserNote>
+              <UserNote containerStyle={a.mt_xs}>
+                <Text style={[a.text_sm, a.font_medium]}>
+                  <Trans>
+                    Charges are included, kindly ensure you have enough funds.
                   </Trans>
                 </Text>
               </UserNote>

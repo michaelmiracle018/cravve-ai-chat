@@ -1,10 +1,12 @@
 import {View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useQueryClient} from '@tanstack/react-query'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
 import {FontAwesome5} from '#/constants/icons'
+import {CURRENCY_PAIR_RATE, FILTER_PAYMENT} from '#/query-data/querykeys'
 import {
   useQuoteSelector,
   useQuoteSelectorControls,
@@ -18,9 +20,12 @@ export default function QuoteTabs() {
   const {setQuoteTradingCurrency, setQuoteTargetCurrency} =
     useQuoteSelectorControls()
   const {quoteTargetCurrency, quoteTradingCurrency} = useQuoteSelector()
+  const queryClient = useQueryClient()
 
   const handleMarketSwapCurrency = () => {
-    setQuoteTradingCurrency(quoteTargetCurrency)
+    ;(queryClient.invalidateQueries({queryKey: [CURRENCY_PAIR_RATE]}),
+      queryClient.invalidateQueries({queryKey: [FILTER_PAYMENT]}),
+      setQuoteTradingCurrency(quoteTargetCurrency))
     setQuoteTargetCurrency(quoteTradingCurrency)
   }
   return (

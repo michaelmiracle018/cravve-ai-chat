@@ -72,7 +72,7 @@ export default function AddFundNGNInformation({
               <View
                 style={[
                   a.border,
-                  a.rounded_xs,
+                  a.rounded_md,
                   a.px_xs,
                   a.py_md,
                   {

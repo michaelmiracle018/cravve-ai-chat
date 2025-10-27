@@ -61,7 +61,7 @@ function RenderOrderLists(props: Orederprops) {
     <TouchableOpacity
       onPress={() =>
         navigation.navigate('SingleOrdersScreen', {
-          loginUserID: getUserAccountType.userID,
+          loginUserID: getUserAccountType?.userID,
           _id,
           routeFrom: 'OrderScreen',
         })
@@ -118,7 +118,7 @@ function RenderOrderLists(props: Orederprops) {
             </Text>
           </View>
           <View>
-            {user === getUserAccountType?.userID ? (
+            {user?._id === getUserAccountType?.userID ? (
               <Text>
                 {addCommas(
                   roundToUp(

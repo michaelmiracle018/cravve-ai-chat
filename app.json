@@ -3,6 +3,7 @@
     "name": "SendA",
     "slug": "senda",
     "version": "1.0.15",
+    "scheme": "sendafrika",
     "orientation": "portrait",
     "icon": "./assets/sendafrika_light_logo.png",
     "userInterfaceStyle": "automatic",

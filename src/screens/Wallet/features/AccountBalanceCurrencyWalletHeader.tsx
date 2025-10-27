@@ -17,6 +17,7 @@ import {AntDesign, Feather} from '#/constants/icons'
 import {Assets_Images} from '#/constants/images'
 import {useGetProfileData} from '#/query-data/queries'
 import {useAuthStore} from '#/stores/authStore'
+import {useWalletStore} from '#/stores/walletStore'
 import {type NumberDecimal} from '#/types'
 import {addCommas} from '#/utils/addCommas'
 
@@ -53,7 +54,6 @@ export default function AccountBalanceCurrencyWalletHeader({
   fromWalletId,
   toWalletId,
   accountReference,
-  showBalance,
   _id,
   currencyShortHand,
   currency,
@@ -66,6 +66,7 @@ export default function AccountBalanceCurrencyWalletHeader({
   const accountBalanceCurrencyDialogControl = Dialog.useDialogControl()
   const {getUserAccountType} = useAuthStore()
   const {data, refetch} = useGetProfileData()
+  const {showBalance, toggleBalance} = useWalletStore()
 
   useRefreshOnFocus(refetch)
 
@@ -157,15 +158,17 @@ export default function AccountBalanceCurrencyWalletHeader({
               <Text style={[a.text_2xl, a.font_medium]}>{currency}</Text>
             </View>
           </View>
-          {!showBalance ? (
-            <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>*****</Text>
-          ) : (
-            <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>
-              {Number(currentBalance?.$numberDecimal) === 0
-                ? '0.00'
-                : addCommas(Number(currentBalance?.$numberDecimal))}
-            </Text>
-          )}
+          <Button label="balance" onPress={toggleBalance}>
+            {!showBalance ? (
+              <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>*****</Text>
+            ) : (
+              <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>
+                {Number(currentBalance?.$numberDecimal) === 0
+                  ? '0.00'
+                  : addCommas(Number(currentBalance?.$numberDecimal))}
+              </Text>
+            )}
+          </Button>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View
               style={[
@@ -190,7 +193,12 @@ export default function AccountBalanceCurrencyWalletHeader({
                           accountType === 'INDIVIDUAL'
 
                         if (isBusinessOrIndividual && currency === 'XOF') {
-                          accountBalanceCurrencyDialogControl.open()
+                          // accountBalanceCurrencyDialogControl.open()
+                          toast.show(
+                            _(
+                              msg`XOF not available at the moment, We are working hard to get this up and running.`,
+                            ),
+                          )
                           return
                         }
 
@@ -252,6 +260,15 @@ export default function AccountBalanceCurrencyWalletHeader({
                       palette={t.palette}
                       testID={_(msg`Send Money`)}
                       onPress={() => {
+                        if (currency === 'XOF') {
+                          // accountBalanceCurrencyDialogControl.open()
+                          toast.show(
+                            _(
+                              msg`XOF not available at the moment, We are working hard to get this up and running.`,
+                            ),
+                          )
+                          return
+                        }
                         navigation.navigate('WithdrawalScreen', {
                           currencyName: currency,
                           amount: currentBalance?.$numberDecimal,

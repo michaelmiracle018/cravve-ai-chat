@@ -151,8 +151,6 @@ export default function CreateQuote() {
     onError: () => {},
   })
 
-  console.log(isPending, 'LOAD')
-
   // ? FETCH CURRENCY PAIR RATE
   const {
     isLoading: isLoadingNewRate,

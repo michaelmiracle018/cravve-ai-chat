@@ -206,8 +206,8 @@ export default function AddFundNGN() {
         <View style={[a.pb_md, a.border_b, t.atoms.border_contrast_low]}>
           <View
             style={[a.px_lg, a.flex_row, a.justify_between, a.align_center]}>
-            <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-              <View style={[a.flex_row, a.align_center]}>
+            <View style={[a.flex_row, a.align_center]}>
+              <View style={[a.flex_row, a.align_center, a.gap_sm]}>
                 <Button
                   label={_(msg`Go back`)}
                   size="small"

@@ -31,7 +31,7 @@ export default function SelectAccount({
 
   const accountData = [
     {
-      title: _(msg`Create Account`),
+      title: _(msg`Personal Account`),
       description: _(msg`Trade fx quotes with verified merchants.`),
       accountName: 'INDIVIDUAL',
     },
