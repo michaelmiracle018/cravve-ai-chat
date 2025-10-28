@@ -65,6 +65,8 @@ export default function LoginScreen() {
   const {mutate, isPending, variables} = useMutation({
     mutationFn: (value: LoginProps) => serviceAuthLogin(value),
     onSuccess: async response => {
+      console.log(response, 'RESPONSE')
+
       reset()
       const {data} = response
       const deviceInfo = {
@@ -122,7 +124,11 @@ export default function LoginScreen() {
         }
       }
     },
-    onError: () => {},
+    onError: (error: any) => {
+      const errorMessage = error?.response
+
+      console.log(errorMessage, 'err')
+    },
   })
 
   const onSubmit = (value: FormValues) => {
@@ -131,6 +137,7 @@ export default function LoginScreen() {
       deviceName,
       deviceId,
     }
+
     if (value.phone) {
       const newData = {
         password: value.password,
