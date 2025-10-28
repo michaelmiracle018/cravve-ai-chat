@@ -10,7 +10,7 @@ import {
 import {EXPO_USE_FAST_SENDAFRIKA_STORE} from '@env'
 
 const SERVICE = 'com.myapp.encryptionKey'
-
+const storeName = EXPO_USE_FAST_SENDAFRIKA_STORE || 'default_sendafrika_store'
 async function getOrCreateEncryptionKey(): Promise<string> {
   const credentials = await Keychain.getGenericPassword({service: SERVICE})
   if (credentials) {
@@ -20,7 +20,7 @@ async function getOrCreateEncryptionKey(): Promise<string> {
   const randomKey =
     Math.random().toString(36).slice(2) + Date.now().toString(36)
 
-  await Keychain.setGenericPassword(EXPO_USE_FAST_SENDAFRIKA_STORE, randomKey, {
+  await Keychain.setGenericPassword(storeName, randomKey, {
     service: SERVICE,
     accessible: Keychain.ACCESSIBLE.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
   })
@@ -35,7 +35,7 @@ export async function initSecureStorage() {
   if (!secureStorage) {
     const encryptionKey = await getOrCreateEncryptionKey()
     secureStorage = new MMKV({
-      id: EXPO_USE_FAST_SENDAFRIKA_STORE,
+      id: storeName,
       encryptionKey,
     })
   }
