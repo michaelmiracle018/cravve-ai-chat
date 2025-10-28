@@ -9,21 +9,16 @@ import {useSetDrawerOpen} from './shell/drawer-open'
  * (used by the android hardware back btn)
  */
 export function useCloseAnyActiveElement() {
-  const {closeModal} = useModalControls()
-
   const {closeAllDialogs} = useDialogStateControlContext()
   const setDrawerOpen = useSetDrawerOpen()
   return useCallback(() => {
-    if (closeModal()) {
-      return true
-    }
     if (closeAllDialogs()) {
       return true
     }
 
     setDrawerOpen(false)
     return false
-  }, [closeModal, setDrawerOpen, closeAllDialogs])
+  }, [setDrawerOpen, closeAllDialogs])
 }
 
 /**
