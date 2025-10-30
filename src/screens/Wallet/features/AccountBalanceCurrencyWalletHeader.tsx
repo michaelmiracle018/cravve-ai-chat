@@ -85,7 +85,8 @@ export default function AccountBalanceCurrencyWalletHeader({
       <View style={[a.px_lg, a.mt_2xl]}>
         <View style={[a.justify_center, a.align_center]}>
           <View style={[a.flex_row, a.align_center, a.gap_lg]}>
-            <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+            <View
+              style={[a.flex_row, a.justify_center, a.align_center, a.gap_sm]}>
               {currencyShortHand === 'XOF' || currencyShortHand === 'XAF' ? (
                 <View
                   style={[

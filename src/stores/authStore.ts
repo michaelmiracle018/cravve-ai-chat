@@ -23,7 +23,7 @@ interface AuthState {
   value: number
   isLoadingAuth: boolean
   isUserAuthenticated: boolean
-  getUserAccountType: null | AccountType | undefined
+  getUserAccountType: null | AccountType | undefined | any
   isLoadingUserAccount: boolean
   showMainModal: boolean
   isUserVerified: boolean

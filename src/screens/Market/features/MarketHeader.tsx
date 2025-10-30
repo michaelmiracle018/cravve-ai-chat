@@ -88,13 +88,13 @@ export default function MarketHeader() {
           />
         </Button>
       </View>
-      <View
+      {/* <View
         style={[
           {height: 1, backgroundColor: t.palette.contrast_25},
           a.w_full,
           a.mt_sm,
         ]}
-      />
+      /> */}
     </>
   )
 }

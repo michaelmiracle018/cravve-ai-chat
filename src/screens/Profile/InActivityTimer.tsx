@@ -24,6 +24,7 @@ export default function InActivityTimer() {
     {label: _(msg`5 Minutes`), value: '5min', time: 5},
     {label: _(msg`10 Minutes`), value: '10min', time: 10},
     {label: _(msg`15 Minutes`), value: '15min', time: 15},
+    {label: _(msg`30 Minutes`), value: '30min', time: 30},
   ]
 
   const handleSelect = async (value: TimerProps) => {
