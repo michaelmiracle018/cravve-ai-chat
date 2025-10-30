@@ -31,7 +31,6 @@ export function Splash({
   useEffect(() => {
     onImageLoaded()
   }, [isAppReady, isReady])
-  console.log('hellooUUU', isAppReady)
 
   return (
     <View style={[a.flex_1, t.atoms.bg]}>

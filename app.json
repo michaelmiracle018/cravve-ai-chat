@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "SendA",
-    "slug": "senda",
+    "name": "SendAfrika",
+    "slug": "sendafrika",
     "version": "1.0.15",
     "scheme": "sendafrika",
     "orientation": "portrait",
     "icon": "./assets/sendafrika_light_logo.png",
     "userInterfaceStyle": "automatic",
-    "owner": "senda",
+    "owner": "sendafrika",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/sendafrika_light_logo.png",
@@ -19,7 +19,7 @@
 
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com",
+      "bundleIdentifier": "com.miraclemichael.sendafrikamoneyappstore",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -30,7 +30,7 @@
         "NSPhotoLibraryAddUsageDescription": "Used to save images to your library.",
         "NSPhotoLibraryUsageDescription": "This app requires you to upload file from your photo library.",
         "NSLocationWhenInUseUsageDescription": "This app requires your location.",
-        "CFBundleSpokenName": "SendA",
+        "CFBundleSpokenName": "SendAfrika",
         "CFBundleLocalizations": ["en", "fr"],
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -55,18 +55,7 @@
         "monochromeImage": "./assets/sendafrika_light_logo.png",
         "backgroundImage": "./assets/sendafrika_light_logo.png",
         "backgroundColor": "#1185FE"
-      },
-      "intentFilters": [
-        {
-          "action": "VIEW",
-          "autoVerify": true,
-          "data": [
-            { "scheme": "https", "host": "bsky.app" },
-            { "scheme": "http", "host": "localhost:19006" }
-          ],
-          "category": ["BROWSABLE", "DEFAULT"]
-        }
-      ]
+      }
     },
 
     "web": {
@@ -74,7 +63,7 @@
     },
 
     "updates": {
-      "url": "https://u.expo.dev/f26ee378",
+      "url": "https://u.expo.dev/f26ee378-e42f-4c07-9be2-f1266e504290",
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
       "fallbackToCacheTimeout": 0
@@ -161,12 +150,13 @@
       "./plugins/withAndroidStylesAccentColorPlugin.js",
       "./plugins/withAndroidDayNightThemePlugin.js",
       "./plugins/withAndroidNoJitpackPlugin.js"
+
     ],
 
     "extra": {
-      "oneSignalAppId": "a2232140-b152",
+      "oneSignalAppId": "a2232140-b152-4d62-aeb7-109f24201537",
       "eas": {
-        "projectId": "f26ee378-e42f-4c07"
+        "projectId": "f26ee378-e42f-4c07-9be2-f1266e504290"
       }
     }
   }
