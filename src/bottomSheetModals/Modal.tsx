@@ -7,6 +7,7 @@ import {usePalette} from '#/lib/hooks/usePalette'
 import {createCustomBackdrop} from '#/view/com/util/BottomSheetCustomBackdrop'
 import {FullWindowOverlay} from '#/components/FullWindowOverlay'
 import {useModalControls, useModals} from '#/context/BottomModal'
+import * as AccountBalanceXOFModal from './walletModals/AccountBalanceXOFModal'
 
 const DEFAULT_SNAPPOINTS = ['90%']
 const DEFAULT_PAN_DOWN_TO_CLOSE = true
@@ -47,6 +48,16 @@ export function BottomSheetModalsContainer() {
   let bottomInset: number = DEFAULT_BOTTOM_INSET
 
   let element
+  if (activeModal?.name === 'open-XOF-modal') {
+    snapPoints = AccountBalanceXOFModal.snapPoints
+    enablePanDownToClose = AccountBalanceXOFModal.enablePanDownToClose
+    deactivateBackDrop = AccountBalanceXOFModal.deactivateBackDrop
+    bottomInset = AccountBalanceXOFModal.bottomInset
+    enableDynamicSizing = AccountBalanceXOFModal.enableDynamicSizing
+    element = <AccountBalanceXOFModal.Component {...activeModal} />
+  } else {
+    return null
+  }
 
   if (snapPoints[0] === 'fullscreen') {
     return (

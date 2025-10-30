@@ -11,14 +11,18 @@ import {
   type Orederprops,
   type SchedulerProps,
 } from '#/types'
-// import {DeviceDetails} from '~/hooks/useDeviceDetails'
-// import {useNonReactiveCallback} from '~/hooks/useNonReactiveCallback'
-// import {NumberDecimal, Orederprops, SchedulerProps} from '~/types'
 
 export interface LanguageSettingsModal {
   name: 'language-settings-modal'
 }
-
+export interface AccountBalanceXOFModal {
+  name: 'open-XOF-modal'
+  currencyName: string
+  amount: string | number
+  walletId: string
+  paymentChannel?: string
+  accountType: string | undefined
+}
 export interface OfflineUpdateSenderNameOrderModal {
   name: 'update-sender-name-order-modal'
   setUpdatedData: (value: Orederprops) => void
@@ -91,6 +95,7 @@ export type Modal =
   | VerifyUserModal
   | SetAppPinModal
   | MessageModal
+  | AccountBalanceXOFModal
 
 const ModalContext = React.createContext<{
   isModalActive: boolean

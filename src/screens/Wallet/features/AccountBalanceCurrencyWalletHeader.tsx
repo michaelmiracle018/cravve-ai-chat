@@ -7,8 +7,6 @@ import {useNavigation} from '@react-navigation/native'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import AccountBalanceXOFDialog from '#/components/dialogs/AccountBalanceXOFDialog'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as toast from '#/components/Toast'
@@ -63,10 +61,22 @@ export default function AccountBalanceCurrencyWalletHeader({
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
-  const accountBalanceCurrencyDialogControl = Dialog.useDialogControl()
   const {getUserAccountType} = useAuthStore()
   const {data, refetch} = useGetProfileData()
   const {showBalance, toggleBalance} = useWalletStore()
+
+  // Will use this later, DON'T DELETE
+  // const {openModal} = useModalControls()
+
+  // const handleSelectXOFModal = () => {
+  //   openModal({name: "open-XOF-modal",
+  //      accountType,
+  //       currencyName:currency,
+  //       amount:currentBalance?.$numberDecimal,
+  //       walletId:_id,
+  //       paymentChannel:'BANK'
+  //   })
+  // }
 
   useRefreshOnFocus(refetch)
 
@@ -193,7 +203,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                           accountType === 'INDIVIDUAL'
 
                         if (isBusinessOrIndividual && currency === 'XOF') {
-                          // accountBalanceCurrencyDialogControl.open()
+                          // handleSelectXOFModal()
                           toast.show(
                             _(
                               msg`XOF not available at the moment, We are working hard to get this up and running.`,
@@ -261,7 +271,6 @@ export default function AccountBalanceCurrencyWalletHeader({
                       testID={_(msg`Send Money`)}
                       onPress={() => {
                         if (currency === 'XOF') {
-                          // accountBalanceCurrencyDialogControl.open()
                           toast.show(
                             _(
                               msg`XOF not available at the moment, We are working hard to get this up and running.`,
@@ -331,14 +340,6 @@ export default function AccountBalanceCurrencyWalletHeader({
           </View>
         </View>
       </View>
-      <AccountBalanceXOFDialog
-        dialogControl={accountBalanceCurrencyDialogControl}
-        accountType={accountType}
-        currencyName={currency}
-        amount={currentBalance?.$numberDecimal}
-        walletId={_id}
-        paymentChannel={'BANK'}
-      />
     </>
   )
 }
