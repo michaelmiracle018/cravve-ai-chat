@@ -42,6 +42,8 @@ import {ToastOutlet} from '#/components/Toast'
 import {BottomSheetProvider} from '../modules/bottom-sheet'
 import {ACCOUNT_TYPE, SECRET_RESET_KEY} from './api/common/secretKeys'
 import {Provider as AuthStateProvider} from './context/AuthProvider'
+import {Provider as ModalStateProvider} from './context/BottomModal'
+import {Provider as DetachModalStateProvider} from './context/DetachModal'
 import {Splash} from './Splash'
 import {createStorageWrapper, initSecureStorage} from './utils/secureStorage'
 
@@ -132,26 +134,30 @@ function App() {
           <I18nProvider>
             <ShellStateProvider>
               <InvitesStateProvider>
-                <DialogStateProvider>
-                  <PortalProvider>
-                    <BottomSheetProvider>
-                      <MarketStateProvider>
-                        <QuoteStateProvider>
-                          <TransactionsHistory>
-                            <OrderHistoryContext>
-                              <StarterPackProvider>
-                                <SafeAreaProvider
-                                  initialMetrics={initialWindowMetrics}>
-                                  <InnerApp />
-                                </SafeAreaProvider>
-                              </StarterPackProvider>
-                            </OrderHistoryContext>
-                          </TransactionsHistory>
-                        </QuoteStateProvider>
-                      </MarketStateProvider>
-                    </BottomSheetProvider>
-                  </PortalProvider>
-                </DialogStateProvider>
+                <DetachModalStateProvider>
+                  <ModalStateProvider>
+                    <DialogStateProvider>
+                      <PortalProvider>
+                        <BottomSheetProvider>
+                          <MarketStateProvider>
+                            <QuoteStateProvider>
+                              <TransactionsHistory>
+                                <OrderHistoryContext>
+                                  <StarterPackProvider>
+                                    <SafeAreaProvider
+                                      initialMetrics={initialWindowMetrics}>
+                                      <InnerApp />
+                                    </SafeAreaProvider>
+                                  </StarterPackProvider>
+                                </OrderHistoryContext>
+                              </TransactionsHistory>
+                            </QuoteStateProvider>
+                          </MarketStateProvider>
+                        </BottomSheetProvider>
+                      </PortalProvider>
+                    </DialogStateProvider>
+                  </ModalStateProvider>
+                </DetachModalStateProvider>
               </InvitesStateProvider>
             </ShellStateProvider>
           </I18nProvider>

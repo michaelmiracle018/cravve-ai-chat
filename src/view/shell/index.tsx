@@ -17,6 +17,8 @@ import {
   usePolicyUpdateContext,
 } from '#/components/PolicyUpdateOverlay'
 import {Outlet as PortalOutlet} from '#/components/Portal'
+import {BottomSheetDetachModalsContainer} from '#/bottomSheetModals/DetachModal'
+import {BottomSheetModalsContainer} from '#/bottomSheetModals/Modal'
 import {BottomSheetOutlet} from '../../../modules/bottom-sheet'
 import AllNavigation from './AllNavigation'
 import Navigation from './Navigation'
@@ -84,6 +86,8 @@ export function Shell() {
       />
       <AllNavigation>
         <ShellInner />
+        <BottomSheetDetachModalsContainer />
+        <BottomSheetModalsContainer />
         <MagicModalPortal />
       </AllNavigation>
     </View>
