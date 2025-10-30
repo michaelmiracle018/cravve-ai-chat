@@ -10,7 +10,7 @@ import {
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Toggle from '#/components/forms/Toggle'
-import {CloseQuote_Filled_Stroke2_Corner0_Rounded} from '#/components/icons/Quote'
+import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import {Skeleton} from '#/components/Skeleton'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
@@ -112,7 +112,7 @@ export function Component({
               //   variant="ghost"
               color="secondary"
               shape="round">
-              <ButtonIcon icon={CloseQuote_Filled_Stroke2_Corner0_Rounded} />
+              <ButtonIcon icon={CloseIcon} />
             </Button>
           </View>
           <View

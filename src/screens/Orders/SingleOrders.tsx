@@ -21,17 +21,17 @@ import {
   OrderMessageProcessingSign,
   OrderMessageSuccessSign,
 } from '#/components/CustomSign/orderMessageSign'
-import * as Dialog from '#/components/Dialog'
-import ApprovedCustomerOrderModal from '#/components/dialogs/Orders/ApprovedCustomerOrderModal'
-import CustomerConfirmOrderPaymentModeModal from '#/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal'
-import SingleOrderHistoryCancelOrderModal from '#/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal'
-import TimerModal from '#/components/dialogs/Orders/TimerModal'
+// import * as Dialog from '#/components/Dialog'
+// import ApprovedCustomerOrderModal from '#/components/dialogs/Orders/ApprovedCustomerOrderModal'
+// import CustomerConfirmOrderPaymentModeModal from '#/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal'
+// import SingleOrderHistoryCancelOrderModal from '#/components/dialogs/Orders/SingleOrderHistoryCancelOrderModal'
+// import TimerModal from '#/components/dialogs/Orders/TimerModal'
 import FormattedDate from '#/components/FormattedDate'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import Timer from '#/components/Timer/Timer'
+// import Timer from '#/components/Timer/Timer'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
 import Colors from '#/constants/Colors'
@@ -41,8 +41,8 @@ import {getSingleOrder} from '#/services/order.services'
 import {useAuthStore} from '#/stores/authStore'
 import {addCommas} from '#/utils/addCommas'
 import OrderTextInfo from './features/OrderTextInfo'
-import SingleOrderButtonCustomer from './features/SingleOrderButtonCustomer'
-import SingleOrderButtonMerchant from './features/SingleOrderButtonMerchant'
+// import SingleOrderButtonCustomer from './features/SingleOrderButtonCustomer'
+// import SingleOrderButtonMerchant from './features/SingleOrderButtonMerchant'
 
 export default function SingleTransaction({
   route,
@@ -53,26 +53,26 @@ export default function SingleTransaction({
 
   const t = useTheme()
   const {_} = useLingui()
-  const [userType, setUserType] = useState('INDIVIDUAL')
+  // const [userType, setUserType] = useState('INDIVIDUAL')
 
   const [isApprovedOrder] = useState('')
 
-  const customerConfirmOrderPaymentModeModalControl = Dialog.useDialogControl()
-  const approvedCustomerOrderModalControl = Dialog.useDialogControl()
-  const singleOrderHistoryCancelOrderModalControl = Dialog.useDialogControl()
-  const timerModalControl = Dialog.useDialogControl()
+  // const customerConfirmOrderPaymentModeModalControl = Dialog.useDialogControl()
+  // const approvedCustomerOrderModalControl = Dialog.useDialogControl()
+  // const singleOrderHistoryCancelOrderModalControl = Dialog.useDialogControl()
+  // const timerModalControl = Dialog.useDialogControl()
 
   const navigation = useNavigation<RootStackParamList>()
 
-  const openApprovedTimerModal = () => {
-    setUserType('INDIVIDUAL')
-    timerModalControl.open()
-  }
+  // const openApprovedTimerModal = () => {
+  //   setUserType('INDIVIDUAL')
+  //   timerModalControl.open()
+  // }
 
-  const openUserPayTimerModal = () => {
-    setUserType('INDIVIDUAL')
-    timerModalControl.open()
-  }
+  // const openUserPayTimerModal = () => {
+  //   setUserType('INDIVIDUAL')
+  //   timerModalControl.open()
+  // }
 
   // ? FUNCTION TO FETCH SINGLE ORDER
   const {
@@ -114,26 +114,26 @@ export default function SingleTransaction({
   }
 
   //  BUTTONS
-  const showSingleOrderHistoryCancelOrderMagicModal = async () => {
-    singleOrderHistoryCancelOrderModalControl.open()
-  }
+  // const showSingleOrderHistoryCancelOrderMagicModal = async () => {
+  //   singleOrderHistoryCancelOrderModalControl.open()
+  // }
 
-  const showSingleOrderHistoryMerchantReleaseFundMagicModal = async () => {
-    navigation.navigate('SingleOrderHistoryMerchantReleaseFundScreen', {
-      singleOrderData,
-      refetchSingleOrder,
-      id: _id,
-    })
-  }
-  // ? HANDLE CHOOSE PAYMENT SOURCE
-  function handleChooseOrderpaymentSourceCustomer() {
-    customerConfirmOrderPaymentModeModalControl.open()
-  }
+  // const showSingleOrderHistoryMerchantReleaseFundMagicModal = async () => {
+  //   navigation.navigate('SingleOrderHistoryMerchantReleaseFundScreen', {
+  //     singleOrderData,
+  //     refetchSingleOrder,
+  //     id: _id,
+  //   })
+  // }
+  // // ? HANDLE CHOOSE PAYMENT SOURCE
+  // function handleChooseOrderpaymentSourceCustomer() {
+  //   customerConfirmOrderPaymentModeModalControl.open()
+  // }
 
-  // ? HANDLE APPROVE ORDER FOR MERCHANT
-  async function approveCustomerOrder() {
-    approvedCustomerOrderModalControl.open()
-  }
+  // // ? HANDLE APPROVE ORDER FOR MERCHANT
+  // async function approveCustomerOrder() {
+  //   approvedCustomerOrderModalControl.open()
+  // }
 
   const handleNavigationback = () => {
     if (routeFrom === 'DeepLink') {
@@ -347,7 +347,7 @@ export default function SingleTransaction({
                         </Text>
                       </View>
                       <View>
-                        {singleOrderData?.status === 'PENDING' && (
+                        {/* {singleOrderData?.status === 'PENDING' && (
                           <View style={[a.justify_end, a.align_end]}>
                             <Timer
                               timeStamp={singleOrderData?.createdAt}
@@ -360,9 +360,9 @@ export default function SingleTransaction({
                               refetchSingleOrder={refetchSingleOrder}
                             />
                           </View>
-                        )}
+                        )} */}
                         {/* THIS IS APPROVAL TIMER */}
-                        {singleOrderData?.status === 'PENDING' && (
+                        {/* {singleOrderData?.status === 'PENDING' && (
                           <View style={[a.justify_end, a.align_end]}>
                             <Timer
                               timeStamp={singleOrderData?.approvedAt}
@@ -375,7 +375,7 @@ export default function SingleTransaction({
                               refetchSingleOrder={refetchSingleOrder}
                             />
                           </View>
-                        )}
+                        )} */}
                       </View>
                     </View>
 
@@ -1192,7 +1192,7 @@ export default function SingleTransaction({
           )}
         </Layout.Content>
 
-        {singleOrderData && (
+        {/* {singleOrderData && (
           <View style={[{backgroundColor: t.palette.contrast_25}]}>
             {singleOrderData.status !== 'CANCELLED' &&
               singleOrderData.status !== 'SUCCESS' && (
@@ -1226,10 +1226,10 @@ export default function SingleTransaction({
                 </>
               )}
           </View>
-        )}
+        )} */}
       </Layout.Screen>
 
-      <CustomerConfirmOrderPaymentModeModal
+      {/* <CustomerConfirmOrderPaymentModeModal
         dialogControl={customerConfirmOrderPaymentModeModalControl}
         refetchSingleOrder={refetchSingleOrder}
         singleOrderData={singleOrderData}
@@ -1248,7 +1248,7 @@ export default function SingleTransaction({
         id={_id}
       />
 
-      <TimerModal userType={userType} dialogControl={timerModalControl} />
+      <TimerModal userType={userType} dialogControl={timerModalControl} /> */}
     </>
   )
 }

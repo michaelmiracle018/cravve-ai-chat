@@ -64,15 +64,16 @@ export interface WithdrawalInformationModal {
 export interface CreatePaymentModal {
   name: 'create-account-payment-modal'
   modalType: string
-  accountName?: string
+  accountName?: string | any | undefined
   reset: UseFormReset<CreatePaymentTypeProps>
   watchBankName: any
-  watchAccountNumber: string
-  currencyInfo: string
-  paymentInfo: string
-  watchAddress: string
-  watchCountryCFACode: string
-  countryCode: string
+  watchAccountNumber: string | any
+  currencyInfo: string | any
+  paymentInfo: string | any
+  watchAddress: string | any
+  watchCountryCFACode: string | any
+  countryCode: string | any
+  routeFrom: string
 }
 
 export interface ApprovedCustomerOrderModal {

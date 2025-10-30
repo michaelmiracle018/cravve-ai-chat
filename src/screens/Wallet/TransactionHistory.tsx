@@ -15,8 +15,6 @@ import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import TransactionTypeDialog from '#/components/dialogs/TransactionTypeDialog'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
@@ -32,7 +30,6 @@ import RenderTransactionNew from './features/RenderTransactionNew'
 import TransactionHistoryTab from './features/TransactionHistoryTab'
 
 export default function TransactionHistory() {
-  const transactionTypeDialogControl = Dialog.useDialogControl()
   const navigation = useNavigation<NavigationProp>()
 
   const t = useTheme()
@@ -235,7 +232,6 @@ export default function TransactionHistory() {
           )}
         </View>
       </Layout.Screen>
-      <TransactionTypeDialog dialogControl={transactionTypeDialogControl} />
     </>
   )
 }

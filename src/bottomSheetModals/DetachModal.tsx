@@ -7,6 +7,8 @@ import {usePalette} from '#/lib/hooks/usePalette'
 import {createCustomBackdrop} from '#/view/com/util/BottomSheetCustomBackdrop'
 import {FullWindowOverlay} from '#/components/FullWindowOverlay'
 import {useDetachModalControls, useDetachModals} from '#/context/DetachModal'
+import * as CreateBeneficiaryAccountModal from './beneficiaryModal/CreateBeneficiaryAccountModal'
+import * as DeletePaymentAccountModal from './beneficiaryModal/DeletePaymentAccountModal'
 import * as ClearCacheModal from './profileModals/ClearCacheModal'
 import * as LinkModal from './profileModals/LinkModal'
 import * as LogoutModal from './profileModals/LogoutModal'
@@ -91,6 +93,24 @@ export function BottomSheetDetachModalsContainer() {
     marginHorizontal = DeleteSingleQuoteModal.marginHorizontal
     enableDynamicSizing = DeleteSingleQuoteModal.enableDynamicSizing
     element = <DeleteSingleQuoteModal.Component {...activeModal} />
+  } else if (activeModal?.name === 'delete-payment-account-modal') {
+    snapPoints = DeletePaymentAccountModal.snapPoints
+    enablePanDownToClose = DeletePaymentAccountModal.enablePanDownToClose
+    deactivateBackDrop = DeletePaymentAccountModal.deactivateBackDrop
+    detach = DeletePaymentAccountModal.detach
+    bottomInset = DeletePaymentAccountModal.bottomInset
+    marginHorizontal = DeletePaymentAccountModal.marginHorizontal
+    enableDynamicSizing = DeletePaymentAccountModal.enableDynamicSizing
+    element = <DeletePaymentAccountModal.Component {...activeModal} />
+  } else if (activeModal?.name === 'create-account-payment-modal') {
+    snapPoints = CreateBeneficiaryAccountModal.snapPoints
+    enablePanDownToClose = CreateBeneficiaryAccountModal.enablePanDownToClose
+    deactivateBackDrop = CreateBeneficiaryAccountModal.deactivateBackDrop
+    detach = CreateBeneficiaryAccountModal.detach
+    bottomInset = CreateBeneficiaryAccountModal.bottomInset
+    marginHorizontal = CreateBeneficiaryAccountModal.marginHorizontal
+    enableDynamicSizing = CreateBeneficiaryAccountModal.enableDynamicSizing
+    element = <CreateBeneficiaryAccountModal.Component {...activeModal} />
   } else {
     return null
   }

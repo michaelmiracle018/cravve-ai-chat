@@ -17,8 +17,6 @@ import {
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import CreateBeneficiaryAccountDialog from '#/components/dialogs/CreateBeneficiaryAccountDialog'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
@@ -29,6 +27,7 @@ import {Loader} from '#/components/Loader'
 import LoadingModal from '#/components/LoadingModal/LoadingModal'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
+import {useDetachModalControls} from '#/context/DetachModal'
 import {BANK_DATA} from '#/query-data/querykeys'
 import {
   getAllBankData,
@@ -60,14 +59,12 @@ export default function CreatBeneficiaryAccount({
   const t = useTheme()
   const {_} = useLingui()
   const {currencyName, routeFrom} = route?.params
+  const {openDetachModal, closeDetachModal} = useDetachModalControls()
 
-  const createAccountDialogControl = Dialog.useDialogControl()
-  // const navigation = useNavigation<NavigationProp>()
   const closeRefModal = useRef<DropdownSelectHandle | null>(null)
   const [paymentTypeState, setPaymentTypeState] = useState<any>(null)
   const [countryCode, setCountryCode] = useState<any>(null)
   const [countryBankCode, setCountryBankCode] = useState<any>(null)
-  const [modalType, setModalType] = useState('validateUser')
 
   const {trigger, control, reset, handleSubmit, setValue, resetField} =
     useForm<CreatePaymentTypeProps>({
@@ -113,6 +110,24 @@ export default function CreatBeneficiaryAccount({
     name: 'address',
   })
 
+  function handleOpenModal(modalType: string) {
+    closeDetachModal()
+    openDetachModal({
+      name: 'create-account-payment-modal',
+      modalType,
+      accountName: watchAccountName,
+      reset,
+      watchAccountNumber,
+      watchAddress,
+      watchBankName,
+      watchCountryCFACode,
+      countryCode,
+      currencyInfo,
+      paymentInfo,
+      routeFrom,
+    })
+  }
+
   // ? Validate PAYMENT
   const {mutate: validateDetails, isPending: isPendingValidate} = useMutation({
     mutationFn: (value: any) => validatePaymentDetails(value),
@@ -124,11 +139,10 @@ export default function CreatBeneficiaryAccount({
       setValue('accountNumber', result?.accountNumber, {
         shouldValidate: true,
       })
-      setModalType('validateUser')
-      createAccountDialogControl.open()
+      handleOpenModal('validateUser')
     },
     onError: () => {
-      createAccountDialogControl.close()
+      closeDetachModal()
     },
   })
 
@@ -253,8 +267,7 @@ export default function CreatBeneficiaryAccount({
     // setActiveStep(cur => cur + 1)
     Keyboard.dismiss()
     if (currencyInfo === 'XOF') {
-      setModalType('verifyUserInfo')
-      createAccountDialogControl.open()
+      handleOpenModal('verifyUserInfo')
       return
     } else {
       validateUserDetails()
@@ -905,20 +918,6 @@ export default function CreatBeneficiaryAccount({
         </Layout.Content>
       </Layout.Screen>
       <LoadingModal modalVisible={isLoadingBankData} />
-      <CreateBeneficiaryAccountDialog
-        dialogControl={createAccountDialogControl}
-        accountName={watchAccountName}
-        modalType={modalType}
-        reset={reset}
-        paymentInfo={paymentInfo}
-        watchAccountNumber={watchAccountNumber}
-        watchAddress={watchAddress}
-        watchBankName={watchBankName}
-        watchCountryCFACode={watchCountryCFACode}
-        countryCode={countryCode}
-        currencyInfo={currencyInfo}
-        routeFrom={routeFrom}
-      />
     </>
   )
 }

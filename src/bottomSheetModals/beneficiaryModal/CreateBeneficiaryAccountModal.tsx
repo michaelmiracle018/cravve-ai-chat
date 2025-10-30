@@ -7,18 +7,27 @@ import {type UseFormReset} from 'react-hook-form'
 
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
-import * as Dialog from '#/components/Dialog'
+import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import SuccessSign from '#/components/CustomSign/SuccessSign'
+import {Loader} from '#/components/Loader'
 import * as toast from '#/components/Toast'
+import {Text} from '#/components/Typography'
+import {useDetachModalControls} from '#/context/DetachModal'
 import {AllPAYMENTDETAILS, FILTER_PAYMENT} from '#/query-data/querykeys'
 import {servicePostPaymentDetails} from '#/services/payment.services'
 import {type CreatePaymentTypeProps} from '#/types'
-import {Button, ButtonIcon, ButtonText} from '../Button'
-import SuccessSign from '../CustomSign/SuccessSign'
-import {Loader} from '../Loader'
-import {Text} from '../Typography'
+import ModalInner from '../ModalInner'
+import {ModalSheetScrollView} from '../ModalsExport'
+
+export const snapPoints = ['45%']
+export const enablePanDownToClose = true
+export const deactivateBackDrop = false
+export const detach = false
+export const bottomInset = 0
+export const marginHorizontal = 0
+export const enableDynamicSizing = true
 
 interface Props {
-  dialogControl: Dialog.DialogControlProps
   modalType: string
   accountName?: string | any | undefined
   reset: UseFormReset<CreatePaymentTypeProps>
@@ -31,8 +40,8 @@ interface Props {
   countryCode: string | any
   routeFrom: string
 }
-export default function CreateBeneficiaryAccountDialog({
-  dialogControl,
+
+export function Component({
   modalType,
   accountName,
   reset,
@@ -44,9 +53,10 @@ export default function CreateBeneficiaryAccountDialog({
   currencyInfo,
   paymentInfo,
 }: Props) {
+  const queryClient = useQueryClient()
+  const {closeDetachModal} = useDetachModalControls()
   const {_} = useLingui()
   const t = useTheme()
-  const queryClient = useQueryClient()
   const navigation = useNavigation<NavigationProp>()
 
   // ? CREATE PAYMENT
@@ -60,7 +70,7 @@ export default function CreateBeneficiaryAccountDialog({
         queryClient.invalidateQueries({
           queryKey: [FILTER_PAYMENT],
         })
-        dialogControl.close()
+        closeDetachModal()
         reset()
         toast.show(_(msg`Beneficiary account created successfully`), {
           type: 'success',
@@ -68,7 +78,7 @@ export default function CreateBeneficiaryAccountDialog({
         navigation.goBack()
       },
       onError: () => {
-        dialogControl.close()
+        closeDetachModal()
       },
     })
 
@@ -109,9 +119,8 @@ export default function CreateBeneficiaryAccountDialog({
   }
 
   return (
-    <Dialog.Outer control={dialogControl}>
-      <Dialog.Handle />
-      <Dialog.ScrollableInner label={_(msg` user infor`)}>
+    <ModalSheetScrollView>
+      <ModalInner>
         <View>
           {modalType === 'verifyUserInfo' && (
             <View>
@@ -167,7 +176,7 @@ export default function CreateBeneficiaryAccountDialog({
                 color="secondary"
                 size="large"
                 disabled={isCreatingPayment}
-                onPress={() => dialogControl.close()}>
+                onPress={closeDetachModal}>
                 <ButtonText>
                   <Trans>Close</Trans>
                 </ButtonText>
@@ -175,8 +184,7 @@ export default function CreateBeneficiaryAccountDialog({
             )}
           </View>
         </View>
-        <Dialog.Close />
-      </Dialog.ScrollableInner>
-    </Dialog.Outer>
+      </ModalInner>
+    </ModalSheetScrollView>
   )
 }

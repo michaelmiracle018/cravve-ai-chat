@@ -5,16 +5,24 @@ import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {atoms as a} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import {Loader} from '#/components/Loader'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {useDetachModalControls} from '#/context/DetachModal'
 import {AllPAYMENTDETAILS} from '#/query-data/querykeys'
 import {serviceDeletePaymentDetails} from '#/services/payment.services'
+import ModalInner from '../ModalInner'
+import {ModalSheetScrollView} from '../ModalsExport'
+
+export const snapPoints = ['50%']
+export const enablePanDownToClose = true
+export const deactivateBackDrop = false
+export const detach = false
+export const bottomInset = 0
+export const marginHorizontal = 0
+export const enableDynamicSizing = true
 
 interface Props {
-  dialogControl: Dialog.DialogControlProps
   id: string
   accountName: string
   accountNumber: string
@@ -22,15 +30,10 @@ interface Props {
   currency: string
 }
 
-export default function DeletePaymentAccount({
-  dialogControl,
-  id,
-  accountName,
-  accountNumber,
-  currency,
-}: Props) {
-  const {_} = useLingui()
+export function Component({id, accountName, accountNumber, currency}: Props) {
   const queryClient = useQueryClient()
+  const {closeDetachModal} = useDetachModalControls()
+  const {_} = useLingui()
 
   // ? DELETE PAYMENT
   const {mutate, isPending} = useMutation({
@@ -45,10 +48,10 @@ export default function DeletePaymentAccount({
           queryKey: [AllPAYMENTDETAILS],
         })
       }
-      dialogControl.close()
+      closeDetachModal()
     },
     onError: () => {
-      dialogControl.close()
+      closeDetachModal()
     },
   })
 
@@ -58,21 +61,9 @@ export default function DeletePaymentAccount({
   }
 
   return (
-    <Dialog.Outer control={dialogControl}>
-      <Dialog.Handle />
-      <Dialog.ScrollableInner label={_(msg` user infor`)}>
+    <ModalSheetScrollView>
+      <ModalInner>
         <View>
-          <View style={[a.justify_end, a.align_end]}>
-            <Button
-              label={_(msg`Close`)}
-              onPress={() => dialogControl.close()}
-              size="small"
-              //   variant="ghost"
-              color="secondary"
-              shape="round">
-              <ButtonIcon icon={CloseIcon} />
-            </Button>
-          </View>
           <View>
             <Text style={[a.text_lg, a.font_bold]}>
               <Trans>Delete Account</Trans>
@@ -109,7 +100,7 @@ export default function DeletePaymentAccount({
                   color="secondary"
                   size="large"
                   disabled={isPending}
-                  onPress={() => dialogControl.close()}>
+                  onPress={closeDetachModal}>
                   <ButtonText>
                     <Trans>Cancel</Trans>
                   </ButtonText>
@@ -118,8 +109,7 @@ export default function DeletePaymentAccount({
             </View>
           </View>
         </View>
-        <Dialog.Close />
-      </Dialog.ScrollableInner>
-    </Dialog.Outer>
+      </ModalInner>
+    </ModalSheetScrollView>
   )
 }
