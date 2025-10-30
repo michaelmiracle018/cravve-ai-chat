@@ -7,8 +7,6 @@ import {useNavigation} from '@react-navigation/native'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import MarketWarningInfoDialog from '#/components/dialogs/MarketWarningInfoDialog'
 import {magicModal} from '#/components/magicModal'
 import MarketAdWarningMagicModal from '#/components/magicModal/MarketAdWarningMagicModal'
 import NotificationBanner from '#/components/NotificationBanner'
@@ -35,7 +33,6 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
   const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
   const t = useTheme()
-  const dialogControl = Dialog.useDialogControl()
   const {getUserAccountType} = useAuthStore()
 
   function extractName(email: string | undefined) {
@@ -190,7 +187,6 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
           {borderColor: t.palette.contrast_25, borderWidth: 1},
         ]}
       />
-      <MarketWarningInfoDialog dialogControl={dialogControl} />
     </>
   )
 }

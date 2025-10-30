@@ -7,23 +7,30 @@ import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import {Loader} from '#/components/Loader'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {useDetachModalControls} from '#/context/DetachModal'
 import {FETCHALLMARKETS, GET_ALL_ADVERTS} from '#/query-data/querykeys'
 import {serviceDeleteCurrencyPair} from '#/services/currencyPair.services'
-interface Props {
-  dialogControl: Dialog.DialogControlProps
-  id: string
-}
+import ModalInner from '../ModalInner'
+import {ModalSheetScrollView} from '../ModalsExport'
 
-export default function DeleteSpecificQuoteDialog({dialogControl, id}: Props) {
+export const snapPoints = ['45%']
+export const enablePanDownToClose = true
+export const deactivateBackDrop = false
+export const detach = false
+export const bottomInset = 0
+export const marginHorizontal = 0
+export const enableDynamicSizing = true
+
+export function Component({id}: {id: string}) {
   const t = useTheme()
   const {_} = useLingui()
   const queryClient = useQueryClient()
   const navigation = useNavigation<NavigationProp>()
+  const {closeDetachModal} = useDetachModalControls()
 
   // * DELETE QUOTE
   const {mutate: deleteAd, isPending} = useMutation({
@@ -36,15 +43,15 @@ export default function DeleteSpecificQuoteDialog({dialogControl, id}: Props) {
         queryClient.invalidateQueries({
           queryKey: [GET_ALL_ADVERTS],
         })
-        dialogControl.close()
+        closeDetachModal()
         toast.show(_(msg`Fx quote deleted successfully`), {type: 'success'})
         navigation.goBack()
       } else {
-        dialogControl.close()
+        closeDetachModal()
       }
     },
     onError: () => {
-      dialogControl.close()
+      closeDetachModal()
     },
   })
 
@@ -54,14 +61,13 @@ export default function DeleteSpecificQuoteDialog({dialogControl, id}: Props) {
   }
 
   return (
-    <Dialog.Outer control={dialogControl}>
-      <Dialog.Handle />
-      <Dialog.ScrollableInner label={'user infor'}>
+    <ModalSheetScrollView>
+      <ModalInner>
         <View>
           <View style={[a.justify_end, a.align_end]}>
             <Button
               label={_(msg`Close`)}
-              onPress={() => dialogControl.close()}
+              onPress={closeDetachModal}
               size="small"
               color="secondary"
               shape="round">
@@ -97,7 +103,7 @@ export default function DeleteSpecificQuoteDialog({dialogControl, id}: Props) {
                 color="secondary"
                 size="large"
                 disabled={isPending}
-                onPress={() => dialogControl.close()}>
+                onPress={closeDetachModal}>
                 <ButtonText>
                   <Trans>Close</Trans>
                 </ButtonText>
@@ -105,8 +111,7 @@ export default function DeleteSpecificQuoteDialog({dialogControl, id}: Props) {
             )}
           </View>
         </View>
-        <Dialog.Close />
-      </Dialog.ScrollableInner>
-    </Dialog.Outer>
+      </ModalInner>
+    </ModalSheetScrollView>
   )
 }

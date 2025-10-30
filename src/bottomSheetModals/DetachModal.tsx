@@ -10,6 +10,7 @@ import {useDetachModalControls, useDetachModals} from '#/context/DetachModal'
 import * as ClearCacheModal from './profileModals/ClearCacheModal'
 import * as LinkModal from './profileModals/LinkModal'
 import * as LogoutModal from './profileModals/LogoutModal'
+import * as DeleteSingleQuoteModal from './quotesModals/DeleteSpecificQuoteModal'
 
 const DEFAULT_SNAPPOINTS = ['90%']
 const DEFAULT_PAN_DOWN_TO_CLOSE = true
@@ -81,6 +82,15 @@ export function BottomSheetDetachModalsContainer() {
     marginHorizontal = LinkModal.marginHorizontal
     enableDynamicSizing = LinkModal.enableDynamicSizing
     element = <LinkModal.Component {...activeModal} />
+  } else if (activeModal?.name === 'delete-single-quote-modal') {
+    snapPoints = DeleteSingleQuoteModal.snapPoints
+    enablePanDownToClose = DeleteSingleQuoteModal.enablePanDownToClose
+    deactivateBackDrop = DeleteSingleQuoteModal.deactivateBackDrop
+    detach = DeleteSingleQuoteModal.detach
+    bottomInset = DeleteSingleQuoteModal.bottomInset
+    marginHorizontal = DeleteSingleQuoteModal.marginHorizontal
+    enableDynamicSizing = DeleteSingleQuoteModal.enableDynamicSizing
+    element = <DeleteSingleQuoteModal.Component {...activeModal} />
   } else {
     return null
   }

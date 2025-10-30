@@ -7,6 +7,7 @@ import {usePalette} from '#/lib/hooks/usePalette'
 import {createCustomBackdrop} from '#/view/com/util/BottomSheetCustomBackdrop'
 import {FullWindowOverlay} from '#/components/FullWindowOverlay'
 import {useModalControls, useModals} from '#/context/BottomModal'
+import * as SpecificQuoteModal from './quotesModals/SpecificQuoteModal'
 import * as AccountBalanceXOFModal from './walletModals/AccountBalanceXOFModal'
 
 const DEFAULT_SNAPPOINTS = ['90%']
@@ -55,6 +56,11 @@ export function BottomSheetModalsContainer() {
     bottomInset = AccountBalanceXOFModal.bottomInset
     enableDynamicSizing = AccountBalanceXOFModal.enableDynamicSizing
     element = <AccountBalanceXOFModal.Component {...activeModal} />
+  } else if (activeModal?.name === 'single-quote-modal') {
+    snapPoints = SpecificQuoteModal.snapPoints
+    bottomInset = SpecificQuoteModal.bottomInset
+    enableDynamicSizing = SpecificQuoteModal.enableDynamicSizing
+    element = <SpecificQuoteModal.Component {...activeModal} />
   } else {
     return null
   }
