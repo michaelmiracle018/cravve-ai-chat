@@ -77,7 +77,6 @@ function InnerApp() {
     }
     setup()
   }, [])
-  console.log(SECRET_RESET_KEY)
 
   return (
     <Alf theme={theme}>

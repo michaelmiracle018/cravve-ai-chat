@@ -127,11 +127,7 @@ export default function CreatBeneficiaryAccount({
       setModalType('validateUser')
       createAccountDialogControl.open()
     },
-    onError: error => {
-      const errorMessage = error?.response
-
-      console.log(errorMessage, 'error')
-
+    onError: () => {
       createAccountDialogControl.close()
     },
   })
