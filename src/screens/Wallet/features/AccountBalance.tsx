@@ -19,7 +19,7 @@ export default function AccountBalance() {
   const {getUserAccountType} = useAuthStore()
 
   return (
-    <View style={[a.mt_sm]}>
+    <View style={[a.mt_sm, a.flex_1]}>
       <View style={[a.px_lg]}>
         <VerifyAccountWrap />
       </View>

@@ -11,10 +11,10 @@ import {
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import WarnUserAuthInformationDialog from '#/components/dialogs/WarnUserAuthInformationDialog'
 import * as TextField from '#/components/forms/TextField'
 import {Loader} from '#/components/Loader'
+import {magicModal} from '#/components/magicModal'
+import PersonalInformationMagicModal from '#/components/magicModal/PersonalInformationMagicModal'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
 import {MaterialCommunityIcons} from '#/constants/icons'
@@ -35,9 +35,17 @@ export default function PersonalInformation({
 }: signUp) {
   const t = useTheme()
   const {_} = useLingui()
-  const basic = Dialog.useDialogControl()
 
   const {errors} = useFormState({control})
+
+  const showPersonalInformationMagicModal = async () => {
+    magicModal.show(() => <PersonalInformationMagicModal />, {
+      swipeDirection: undefined,
+      style: {
+        padding: 8,
+      },
+    })
+  }
 
   return (
     <>
@@ -51,7 +59,7 @@ export default function PersonalInformation({
               style={[a.mb_sm]}
               size="small"
               label={_(msg`Sign Up`)}
-              onPress={() => basic.open()}>
+              onPress={showPersonalInformationMagicModal}>
               <MaterialCommunityIcons
                 name="alert-circle"
                 size={24}
@@ -200,10 +208,6 @@ export default function PersonalInformation({
           </View>
         </View>
       </ScreenTransition>
-      <WarnUserAuthInformationDialog
-        basic={basic}
-        title={_(msg`Personal Information`)}
-      />
     </>
   )
 }

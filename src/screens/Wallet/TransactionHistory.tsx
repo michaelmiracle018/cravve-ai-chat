@@ -1,27 +1,22 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
-import {msg, Trans} from '@lingui/macro'
+import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useNavigation} from '@react-navigation/native'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {HITSLOP_30} from '#/lib/constants'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {type NavigationProp} from '#/lib/routes/types'
 import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon} from '#/components/Button'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
-import {Text} from '#/components/Typography'
 import {FETCH_ALL_TRANSACTION_HISTORY} from '#/query-data/querykeys'
 import {getAllTransactionHistory} from '#/services/transaction.history.services'
 import {type TransactionsHistoryFlashListProps} from '#/types'
@@ -30,8 +25,6 @@ import RenderTransactionNew from './features/RenderTransactionNew'
 import TransactionHistoryTab from './features/TransactionHistoryTab'
 
 export default function TransactionHistory() {
-  const navigation = useNavigation<NavigationProp>()
-
   const t = useTheme()
   const {_} = useLingui()
   const {filterTransactionsHistory} = useTransactionsHistorySelector()
@@ -145,42 +138,11 @@ export default function TransactionHistory() {
   return (
     <>
       <Layout.Screen testID="transaction" style={[t.atoms.bg, a.flex_1]}>
-        <View
-          style={[
-            a.px_lg,
-            a.flex_row,
-            a.justify_between,
-            a.align_center,
-            a.pb_lg,
-          ]}>
-          <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-            <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-              <Button
-                label={_(msg`Go back`)}
-                size="small"
-                variant="ghost"
-                color="secondary"
-                shape="square"
-                onPress={() => {
-                  navigation.goBack()
-                }}
-                hitSlop={HITSLOP_30}
-                style={[
-                  {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-                  a.bg_transparent,
-                ]}>
-                <ButtonIcon
-                  icon={ArrowLeft_Stroke2_Corner0_Rounded}
-                  size="lg"
-                />
-              </Button>
+        <BackButtonHeader
+          title={_(msg`Transactions`)}
+          style={[a.px_md, a.mb_lg]}
+        />
 
-              <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-                <Trans>Transactions</Trans>
-              </Text>
-            </View>
-          </View>
-        </View>
         <View>
           <TransactionHistoryTab />
         </View>

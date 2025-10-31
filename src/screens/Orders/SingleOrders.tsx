@@ -7,13 +7,12 @@ import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useQuery} from '@tanstack/react-query'
 import {roundToDown, roundToUp} from 'round-to'
 
-import {HITSLOP_30} from '#/lib/constants'
 import {
   type CommonNavigatorParams,
   type RootStackParamList,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon} from '#/components/Button'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {
   OrderMessageApprovedSign,
   OrderMessageErrorSign,
@@ -28,7 +27,6 @@ import {
 // import TimerModal from '#/components/dialogs/Orders/TimerModal'
 import FormattedDate from '#/components/FormattedDate'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 // import Timer from '#/components/Timer/Timer'
@@ -160,37 +158,11 @@ export default function SingleTransaction({
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <Layout.Header.Outer>
-          <View
-            style={[a.flex_row, a.justify_between, a.align_center, a.pb_lg]}>
-            <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-              <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                <Button
-                  label={_(msg`Go back`)}
-                  size="small"
-                  variant="ghost"
-                  color="secondary"
-                  shape="square"
-                  onPress={handleNavigationback}
-                  hitSlop={HITSLOP_30}
-                  style={[
-                    {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-                    a.bg_transparent,
-                  ]}>
-                  <ButtonIcon
-                    icon={ArrowLeft_Stroke2_Corner0_Rounded}
-                    size="lg"
-                  />
-                </Button>
-
-                <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-                  <Trans>Order Details</Trans>
-                </Text>
-              </View>
-            </View>
-          </View>
-          <Layout.Header.Slot />
-        </Layout.Header.Outer>
+        <BackButtonHeader
+          title={_(msg`Order Details`)}
+          style={[a.px_md, a.mb_md]}
+          onPressBack={handleNavigationback}
+        />
         <Layout.Content
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}

@@ -18,6 +18,7 @@ import {useDeviceDetails} from '#/lib/hooks/useDeviceDetails'
 import {type NavigationProp} from '#/lib/routes/types'
 // import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
@@ -209,15 +210,7 @@ export default function SignUpScreen() {
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Sign Up</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Sign Up`)} style={[a.px_md]} />
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView
           testID="signIn"

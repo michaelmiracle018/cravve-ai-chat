@@ -16,6 +16,7 @@ import {
 } from '#/lib/routes/types'
 import {windowWidth} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import CustomTextInput from '#/components/CustomTextInput'
 import DropDownHeader from '#/components/DropDownHeader'
@@ -186,21 +187,14 @@ export default function AddFundGHS({
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Add Funds</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Add Funds`)} style={[a.px_md]} />
+
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView
           testID="signIn"
           behavior="padding"
           style={a.flex_1}>
-          <View style={[a.mt_2xl, a.px_lg]}>
+          <View style={[a.mt_5xl, a.px_lg]}>
             <View>
               <View
                 style={[

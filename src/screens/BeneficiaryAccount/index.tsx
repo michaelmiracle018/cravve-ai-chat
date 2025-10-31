@@ -7,7 +7,7 @@ import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useQuery} from '@tanstack/react-query'
 
-import {HITSLOP_10, HITSLOP_30} from '#/lib/constants'
+import {HITSLOP_10} from '#/lib/constants'
 import useDebounce from '#/lib/hooks/useDebounce'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
@@ -16,16 +16,15 @@ import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {SearchInput} from '#/components/forms/SearchInput'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
-import {Text} from '#/components/Typography'
 import {AllPAYMENTDETAILS} from '#/query-data/querykeys'
 import {serviceGetAllPaymentDetails} from '#/services/payment.services'
 import {
@@ -76,12 +75,6 @@ export default function BeneficiaryAccount() {
     refetch()
   }
 
-  const onPressBack = useCallback(() => {
-    if (navigation.canGoBack()) {
-      navigation.goBack()
-    }
-  }, [navigation])
-
   const renderFooter = useCallback(
     () => (
       <RenderFooter
@@ -106,26 +99,8 @@ export default function BeneficiaryAccount() {
           a.align_center,
           a.mb_md,
         ]}>
-        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-          <Button
-            label={_(msg`Go back`)}
-            size="small"
-            variant="ghost"
-            color="secondary"
-            shape="square"
-            onPress={onPressBack}
-            hitSlop={HITSLOP_30}
-            style={[
-              {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-              a.bg_transparent,
-            ]}>
-            <ButtonIcon icon={ArrowLeft_Stroke2_Corner0_Rounded} size="lg" />
-          </Button>
+        <BackButtonHeader title={_(msg`Accounts`)} style={[a.px_0]} />
 
-          <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-            <Trans>Accounts</Trans>
-          </Text>
-        </View>
         <Button
           style={[{backgroundColor: t.palette.contrast_25}, a.gap_sm]}
           testID="profileHeaderDropdownBtn"

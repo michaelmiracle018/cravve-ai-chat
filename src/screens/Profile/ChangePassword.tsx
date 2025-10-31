@@ -7,6 +7,7 @@ import {useForm} from 'react-hook-form'
 import {Controller, useWatch} from 'react-hook-form'
 
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
 import * as Layout from '#/components/Layout'
@@ -86,15 +87,7 @@ export default function ChangePassword() {
   return (
     <>
       <Layout.Screen testID="Change Password" style={[t.atoms.bg]}>
-        <Layout.Header.Outer>
-          <Layout.Header.BackButton />
-          <Layout.Header.Content>
-            <Layout.Header.TitleText>
-              <Trans>Change Password</Trans>
-            </Layout.Header.TitleText>
-          </Layout.Header.Content>
-          <Layout.Header.Slot />
-        </Layout.Header.Outer>
+        <BackButtonHeader title={_(msg`Change Password`)} style={[a.px_md]} />
         <Layout.Content keyboardShouldPersistTaps="handled">
           <KeyboardAvoidingView
             testID="Change Password"

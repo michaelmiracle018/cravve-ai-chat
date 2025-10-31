@@ -27,7 +27,7 @@ export default function PersonalInformationMagicModal() {
       <Text style={[a.text_sm, a.text_center, a.mt_lg]}>
         <Trans>
           Information provided will be verified against your KYC/KYB (Know Your
-          Customer/Know Your Business) verification.
+          Customer/Know Your Business) or business document verification.
         </Trans>
       </Text>
       <View>

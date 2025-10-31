@@ -16,6 +16,7 @@ import {
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
@@ -293,15 +294,7 @@ export default function CreatBeneficiaryAccount({
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <Layout.Header.Outer>
-          <Layout.Header.BackButton />
-          <Layout.Header.Content>
-            <Layout.Header.TitleText>
-              <Trans>Create Account</Trans>
-            </Layout.Header.TitleText>
-          </Layout.Header.Content>
-          <Layout.Header.Slot />
-        </Layout.Header.Outer>
+        <BackButtonHeader title={_(msg`Create Account`)} style={[a.px_md]} />
         <Layout.Content keyboardShouldPersistTaps="handled">
           <KeyboardAvoidingView
             testID="add fund"

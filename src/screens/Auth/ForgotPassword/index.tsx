@@ -6,12 +6,13 @@ import {
   View,
 } from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
-import {Trans} from '@lingui/macro'
+import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useMutation} from '@tanstack/react-query'
 import {useForm, useWatch} from 'react-hook-form'
 
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import * as Layout from '#/components/Layout'
 import {magicModal} from '#/components/magicModal'
 import ForgetPasswordMagicModal from '#/components/magicModal/ForgetPasswordMagicModal'
@@ -118,21 +119,14 @@ export default function ForgotPasswordScreen() {
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Forgot Password</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Forgot Password`)} style={[a.px_md]} />
+
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView
           testID="signIn"
           behavior="padding"
           style={a.flex_1}>
-          <View style={[a.px_lg, a.pb_2xl, a.w_full, a.mt_2xl]}>
+          <View style={[a.px_lg, a.pb_2xl, a.w_full, a.mt_4xl]}>
             <View style={[a.mb_lg]}>
               <Text
                 style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>

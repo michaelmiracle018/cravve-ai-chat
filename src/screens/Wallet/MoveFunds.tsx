@@ -13,6 +13,7 @@ import {
 } from '#/lib/routes/types'
 import {windowWidth} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import CustomTextInput from '#/components/CustomTextInput'
 import * as TextField from '#/components/forms/TextField'
@@ -131,15 +132,7 @@ export default function MoveFunds({
   }
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Move Funds</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Move Funds`)} style={[a.px_md]} />
       <Layout.Content keyboardShouldPersistTaps="handled">
         <View style={[a.mt_5xl, a.px_lg]}>
           <Text style={[a.text_center, a.text_md, a.font_medium]}>

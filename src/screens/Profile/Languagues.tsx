@@ -1,12 +1,13 @@
 import {useCallback} from 'react'
 import {View} from 'react-native'
-import {Trans} from '@lingui/macro'
+import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
 import {sanitizeAppLanguageSetting} from '#/locale/helpers'
 import {APP_LANGUAGES} from '#/locale/languages'
 import {useLanguagePrefs, useLanguagePrefsApi} from '#/state/preferences'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonText} from '#/components/Button'
 import {Check_Stroke2_Corner0_Rounded} from '#/components/icons/Check'
 import * as Layout from '#/components/Layout'
@@ -31,15 +32,8 @@ export default function Languagues() {
 
   return (
     <Layout.Screen testID="PreferencesLanguagesScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Languages</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Languages`)} style={[a.px_md]} />
+
       <Layout.Content>
         <View style={[a.px_md]}>
           <Text style={[a.font_bold, a.text_xl, a.mt_xl]}>

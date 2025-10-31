@@ -15,6 +15,7 @@ import {
   type NavigationProp,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
@@ -375,21 +376,13 @@ export default function EditQuote({
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Edit Quote</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Edit Details`)} style={[a.px_md]} />
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView
           testID="create quote"
           behavior="padding"
           style={a.flex_1}>
-          <View style={[a.px_md, a.mt_2xl]}>
+          <View style={[a.px_md, a.mt_4xl]}>
             <View>
               <View
                 style={[

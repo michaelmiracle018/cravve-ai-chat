@@ -10,6 +10,7 @@ import {useBiometrics} from '#/lib/hooks/useBiometricAuth'
 import {useCheckAvailableBiometrics} from '#/lib/hooks/useCheckAvailableBiometrics'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, platform, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as Toggle from '#/components/forms/Toggle'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
@@ -108,15 +109,8 @@ export default function ProfileScreen() {
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <Layout.Header.Outer>
-          <Layout.Header.BackButton />
-          <Layout.Header.Content>
-            <Layout.Header.TitleText>
-              <Trans>Profile</Trans>
-            </Layout.Header.TitleText>
-          </Layout.Header.Content>
-          <Layout.Header.Slot />
-        </Layout.Header.Outer>
+        <BackButtonHeader title={_(msg`Profile`)} style={[a.px_md]} />
+
         <Layout.Content keyboardShouldPersistTaps="handled">
           <View style={[a.px_lg, a.mt_xl]}>
             <VerifyAccountWrap />

@@ -7,7 +7,7 @@ import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
 import useWait from '#/lib/hooks/useWait'
-import {List} from '#/view/com/util/List'
+import ScrollableList from '#/view/com/util/ScrollableList'
 import {atoms as a, useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
@@ -86,7 +86,8 @@ export default function Wallet() {
         </View>
 
         <View style={[a.flex_1]}>
-          <List
+          <ScrollableList
+            estimatedItemSize={100}
             keyboardShouldPersistTaps="handled"
             testID={true ? `${'accountWallet'}-flatlist` : undefined}
             key={'accountWallet-flatlist'}
