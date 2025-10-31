@@ -85,6 +85,7 @@ export default function MainNavigation() {
             getComponent={() => Appearance}
             options={{
               headerShown: false,
+              presentation: 'modal',
             }}
           />
           <Stack.Screen
@@ -92,6 +93,7 @@ export default function MainNavigation() {
             getComponent={() => Languagues}
             options={{
               headerShown: false,
+              presentation: 'modal',
             }}
           />
 
@@ -290,7 +292,7 @@ export default function MainNavigation() {
           <Stack.Screen
             name="NoConnection"
             component={NoConnectionScreen}
-            options={{headerShown: false, presentation: 'modal'}}
+            options={{headerShown: false}}
           />
 
           <Stack.Screen

@@ -82,12 +82,13 @@ export default function AuthNavigation() {
           getComponent={() => Languagues}
           options={{
             headerShown: false,
+            presentation: 'modal',
           }}
         />
         <Stack.Screen
           name="NoConnection"
           component={NoConnectionScreen}
-          options={{headerShown: false, presentation: 'modal'}}
+          options={{headerShown: false}}
         />
       </Stack.Navigator>
     </>

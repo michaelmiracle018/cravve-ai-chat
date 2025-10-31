@@ -4,23 +4,28 @@ import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
-import {Controller, useForm} from 'react-hook-form'
+import {Controller, useForm, useWatch} from 'react-hook-form'
 
+import {HITSLOP_10} from '#/lib/constants'
 import {
   type CommonNavigatorParams,
   type NavigationProp,
 } from '#/lib/routes/types'
+import {windowWidth} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import CustomTextInput from '#/components/CustomTextInput'
 import * as TextField from '#/components/forms/TextField'
+import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
+import Line from '#/components/Line'
 import {Loader} from '#/components/Loader'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
 import {serviceMoveFund} from '#/services/accounts.balance.services'
 import {addCommas} from '#/utils/addCommas'
-import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
+import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
 
 interface FormProps {
   amount: string
@@ -44,13 +49,21 @@ export default function MoveFunds({
     control,
     reset,
     handleSubmit,
+    resetField,
     setError,
+    setValue,
     formState: {errors},
   } = useForm<FormProps>({
     defaultValues: {
       amount: '',
     },
   })
+
+  const watchNumber = useWatch({
+    control,
+    name: 'amount',
+  })
+  const showClear = watchNumber && watchNumber.length > 0
 
   const {
     mutate: mutateMoveFund,
@@ -80,7 +93,8 @@ export default function MoveFunds({
   })
 
   const onSubmit = async (value: FormProps) => {
-    const validAmount = validateAndFixNumbers(value.amount)
+    const validAmount = formatNumberBeforeSubmit(String(value.amount))
+
     if (Number(value.amount) === 0) {
       setError('amount', {
         type: 'manual',
@@ -112,9 +126,9 @@ export default function MoveFunds({
       toast.show(_(msg`You don't have enough funds`), {type: 'warning'})
       return
     }
-    mutateMoveFund({amount: Number(value.amount), fromWalletId, toWalletId})
-  }
 
+    mutateMoveFund({amount: Number(validAmount), fromWalletId, toWalletId})
+  }
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <Layout.Header.Outer>
@@ -143,63 +157,115 @@ export default function MoveFunds({
           </Text>
 
           <View style={[a.mt_4xl]}>
-            <TextField.LabelText nativeID="secondAmountRange">
-              <Trans>Amount</Trans>
-            </TextField.LabelText>
             <View
               style={[
-                a.flex_row,
-                a.align_center,
-                a.rounded_sm,
-                a.pr_md,
+                a.flex_1,
+                a.rounded_lg,
+                a.justify_center,
+                a.py_md,
                 {backgroundColor: t.palette.contrast_25},
               ]}>
-              <View style={[a.flex_1]}>
-                <TextField.Root>
-                  <Controller
-                    control={control}
-                    name="amount"
-                    rules={{
-                      required: 'Amount is required',
-                    }}
-                    render={({field: {onChange, onBlur, value}}) => (
-                      <>
-                        <TextField.Input
-                          testID="amount"
-                          style={[a.text_lg, a.px_0, a.mx_0]}
-                          placeholder={_(msg`Enter amount`)}
-                          label={_(msg`Enter amount`)}
-                          autoCapitalize="none"
-                          autoComplete="cc-number"
-                          keyboardType="numeric"
-                          returnKeyType="default"
-                          onBlur={onBlur}
-                          onChangeText={text => {
-                            onChange(text.trim())
-                          }}
-                          value={value}
-                        />
-                      </>
-                    )}
-                  />
-                </TextField.Root>
-              </View>
-              <View>
-                <Text style={[a.font_bold, a.text_lg]}>{currencyName}</Text>
+              <View style={[a.px_sm]}>
+                <View>
+                  <Text style={[a.font_bold, a.text_xl, a.text_center]}>
+                    {currencyName}
+                  </Text>
+                </View>
+
+                <TextField.LabelText nativeID="secondAmountRange">
+                  <Trans>Amount</Trans>
+                </TextField.LabelText>
+                <View style={[a.flex_row, a.align_center, a.justify_between]}>
+                  <View>
+                    <Controller
+                      control={control}
+                      name="amount"
+                      rules={{
+                        required: 'Amount is required',
+                      }}
+                      render={({field: {onChange, onBlur, value}}) => (
+                        <>
+                          <CustomTextInput
+                            testID="amount"
+                            style={[
+                              a.text_4xl,
+                              a.px_0,
+                              a.pb_0,
+                              {
+                                color: t.palette.contrast_975,
+                                width: windowWidth * 0.8,
+                              },
+                            ]}
+                            placeholder={'0'}
+                            placeholderTextColor={t.palette.contrast_500}
+                            autoCapitalize="none"
+                            autoComplete="cc-number"
+                            keyboardType="numeric"
+                            returnKeyType="default"
+                            onBlur={onBlur}
+                            onChangeText={text => {
+                              onChange(handleNumberInput(value, text.trim()))
+                            }}
+                            value={value}
+                          />
+                        </>
+                      )}
+                    />
+                  </View>
+
+                  {showClear && (
+                    <View style={[a.mt_md]}>
+                      <Button
+                        testID="searchTextInputClearBtn"
+                        onPress={() => {
+                          resetField('amount')
+                        }}
+                        label={_(msg`Clear search query`)}
+                        hitSlop={HITSLOP_10}
+                        size="tiny"
+                        shape="round"
+                        color="primary_subtle">
+                        <ButtonIcon icon={X} size="xs" />
+                      </Button>
+                    </View>
+                  )}
+                </View>
+                <Line />
+                <View style={[a.flex_row, a.align_center, a.justify_between]}>
+                  <View
+                    style={[a.flex_row, a.align_center, a.gap_2xs, a.mt_xs]}>
+                    <Text>
+                      <Trans>Bal:</Trans>
+                    </Text>
+                    <Text>{addCommas(Number(amount))}</Text>
+                  </View>
+                  <Button
+                    size="small"
+                    label={_(msg`Log In`)}
+                    style={[a.px_0]}
+                    onPress={() => {
+                      setValue('amount', String(amount), {shouldValidate: true})
+                    }}>
+                    <ButtonText style={[{color: t.palette.primary_600}]}>
+                      <Trans>Max</Trans>
+                    </ButtonText>
+                  </Button>
+                </View>
+                {errors?.amount?.ref?.name === 'amount' && (
+                  <Text
+                    style={[
+                      a.text_sm,
+                      a.mt_xs,
+                      a.text_left,
+                      {color: t.palette.negative_500},
+                    ]}>
+                    {errors?.amount?.message}
+                  </Text>
+                )}
               </View>
             </View>
-            {errors?.amount?.ref?.name === 'amount' && (
-              <Text
-                style={[
-                  a.text_sm,
-                  a.mt_xs,
-                  a.text_left,
-                  {color: t.palette.negative_500},
-                ]}>
-                {errors?.amount?.message}
-              </Text>
-            )}
           </View>
+          <View />
           <View style={[a.mt_5xl]}>
             <Button
               style={[a.mt_2xl, {backgroundColor: t.palette.primary_600}]}
