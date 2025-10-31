@@ -307,7 +307,7 @@ export default function WithdrawalScreen({
                   <View
                     style={[
                       a.flex_1,
-                      a.rounded_lg,
+                      a.rounded_sm,
                       a.justify_center,
                       a.py_md,
                       {backgroundColor: t.palette.contrast_25},

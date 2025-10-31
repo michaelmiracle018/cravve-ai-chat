@@ -6,6 +6,7 @@ import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
+import {useOTAUpdates} from '#/lib/hooks/useOTAUpdates'
 import useWait from '#/lib/hooks/useWait'
 import ScrollableList from '#/view/com/util/ScrollableList'
 import {atoms as a, useTheme} from '#/alf'
@@ -77,6 +78,7 @@ export default function Wallet() {
   }, [])
 
   useRefreshOnFocus(refetch)
+  useOTAUpdates()
 
   return (
     <>

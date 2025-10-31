@@ -199,7 +199,7 @@ export default function AddFundGHS({
               <View
                 style={[
                   a.flex_1,
-                  a.rounded_lg,
+                  a.rounded_sm,
                   a.justify_center,
                   a.py_md,
                   {backgroundColor: t.palette.contrast_25},
@@ -227,9 +227,8 @@ export default function AddFundGHS({
                             <CustomTextInput
                               testID="amount"
                               style={[
-                                a.text_4xl,
-                                a.px_0,
-                                a.pb_0,
+                                a.text_5xl,
+                                // isIOS && {height: 100},
                                 {
                                   color: t.palette.contrast_975,
                                   width: windowWidth * 0.8,

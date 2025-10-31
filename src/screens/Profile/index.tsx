@@ -308,7 +308,7 @@ export default function ProfileScreen() {
                       <ButtonIcon icon={ChevronRightIcon} size="md" />
                     }
                     label={_(msg`Check Update`)}
-                    onPress={() => navigation.navigate('AppearanceScreen')}
+                    onPress={() => {}}
                   />
                   <Toggle.Item
                     disabled={false}
