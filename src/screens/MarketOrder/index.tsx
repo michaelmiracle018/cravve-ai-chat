@@ -511,7 +511,12 @@ export default function MarketOrder({
                             <>
                               <CustomTextInput
                                 testID="amount"
-                                style={[a.text_2xl, a.text_right, a.font_bold]}
+                                style={[
+                                  a.text_2xl,
+                                  a.text_right,
+                                  a.font_bold,
+                                  {color: t.palette.contrast_975},
+                                ]}
                                 placeholder="0.00"
                                 autoCapitalize="none"
                                 autoComplete="cc-number"

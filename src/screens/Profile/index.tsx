@@ -22,7 +22,6 @@ import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
 import VerifyAccountWrap from '#/components/VerifyAccountWrap'
-import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 import {
   AntDesign,
@@ -83,12 +82,11 @@ export default function ProfileScreen() {
   const toggleEnableSecurity = async (userAction: boolean) => {
     const success = await enableBiometricAuth()
     const availableBiometrics = await checkAvailableBiometrics()
-    const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
     if (!availableBiometrics) {
       return
     }
     if (success) {
-      secure.set(`${accountInfo?.userID}-userWantExtraSecurity`, userAction)
+      secure.set(`userWantExtraSecurity`, userAction)
 
       setChecked(userAction)
       checkBiometrics()

@@ -7,10 +7,12 @@ import {
   useMMKVObject,
   useMMKVString,
 } from 'react-native-mmkv'
-import {EXPO_USE_FAST_SENDAFRIKA_STORE} from '@env'
+
+export const STORAGE_KEY_SENDAFRIKA_STORE =
+  process.env.EXPO_USE_FAST_SENDAFRIKA_STORE
 
 const SERVICE = 'com.myapp.encryptionKey'
-const storeName = EXPO_USE_FAST_SENDAFRIKA_STORE || 'default_sendafrika_store'
+const storeName = STORAGE_KEY_SENDAFRIKA_STORE || 'default_sendafrika_store'
 async function getOrCreateEncryptionKey(): Promise<string> {
   const credentials = await Keychain.getGenericPassword({service: SERVICE})
   if (credentials) {

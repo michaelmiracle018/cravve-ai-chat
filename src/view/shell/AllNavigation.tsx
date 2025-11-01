@@ -58,7 +58,7 @@ export default function AllNavigation({children}: Props) {
     const handleInitialUrl = async () => {
       const initialUrl = await Linking.getInitialURL()
       if (initialUrl) {
-        console.log('Linking: App opened with URL:', initialUrl)
+        // console.log('Linking: App opened with URL:', initialUrl)
       }
     }
 

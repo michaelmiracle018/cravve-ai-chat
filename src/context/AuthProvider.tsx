@@ -5,7 +5,7 @@ import React, {useEffect, useState} from 'react'
 // import {ACCOUNT_TYPE, STORAGE_KEY} from '~/api/common/secretKeys'
 import * as LocalAuthentication from 'expo-local-authentication'
 
-import {ACCOUNT_TYPE, STORAGE_KEY} from '#/api/common/secretKeys'
+import {STORAGE_KEY} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 import {responseToBooleanForObject} from '#/utils/checkValueForStorage'
 
@@ -55,10 +55,7 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
   // check whether user has biometrics and want extra security
   async function checkBiometrics() {
     const isBiometricAvailable = await LocalAuthentication.hasHardwareAsync()
-    const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
-    const userWantExtraSecurity = await secure.get(
-      `${accountInfo?.userID}-userWantExtraSecurity`,
-    )
+    const userWantExtraSecurity = await secure.get(`userWantExtraSecurity`)
 
     if (userWantExtraSecurity && isBiometricAvailable) {
       setCanUseBiometric(true)

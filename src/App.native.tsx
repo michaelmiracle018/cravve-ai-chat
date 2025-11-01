@@ -31,6 +31,7 @@ import {Provider as StarterPackProvider} from '#/state/shell/starter-pack'
 import {Shell} from '#/view/shell'
 import {Provider as MarketStateProvider} from '#/screens/Market/context/marketContext/index'
 import {Provider as OrderHistoryContext} from '#/screens/Orders/context/orderHistoryContext/index'
+import {Provider as AutoLockProvider} from '#/screens/Profile/context/autoLock/index'
 import {Provider as ProfileStateProvider} from '#/screens/Profile/context/profileContext/index'
 import {Provider as QuoteStateProvider} from '#/screens/Quotes/context/quoteTabContext/index'
 import {Provider as TransactionsHistory} from '#/screens/Wallet/context/transactionHistoryContext/index'
@@ -84,28 +85,31 @@ function InnerApp() {
     <Alf theme={theme}>
       <ThemeProvider theme={theme}>
         <Splash isReady={ready}>
-          <RootSiblingParent>
-            <React.Fragment
-              // Resets the entire tree below when it changes:
-              key={useId ? useId : SECRET_RESET_KEY}>
-              <AuthStateProvider>
-                <ProfileStateProvider>
-                  <QueryProvider currentDid={useId ? useId : SECRET_RESET_KEY}>
-                    <PolicyUpdateOverlayProvider>
-                      <HideBottomBarBorderProvider>
-                        <GestureHandlerRootView style={s.h100pct}>
-                          <GlobalGestureEventsProvider>
-                            <Shell />
-                            <ToastOutlet />
-                          </GlobalGestureEventsProvider>
-                        </GestureHandlerRootView>
-                      </HideBottomBarBorderProvider>
-                    </PolicyUpdateOverlayProvider>
-                  </QueryProvider>
-                </ProfileStateProvider>
-              </AuthStateProvider>
-            </React.Fragment>
-          </RootSiblingParent>
+          <AuthStateProvider>
+            <AutoLockProvider>
+              <RootSiblingParent>
+                <React.Fragment
+                  // Resets the entire tree below when it changes:
+                  key={useId ? useId : SECRET_RESET_KEY}>
+                  <ProfileStateProvider>
+                    <QueryProvider
+                      currentDid={useId ? useId : SECRET_RESET_KEY}>
+                      <PolicyUpdateOverlayProvider>
+                        <HideBottomBarBorderProvider>
+                          <GestureHandlerRootView style={s.h100pct}>
+                            <GlobalGestureEventsProvider>
+                              <Shell />
+                              <ToastOutlet />
+                            </GlobalGestureEventsProvider>
+                          </GestureHandlerRootView>
+                        </HideBottomBarBorderProvider>
+                      </PolicyUpdateOverlayProvider>
+                    </QueryProvider>
+                  </ProfileStateProvider>
+                </React.Fragment>
+              </RootSiblingParent>
+            </AutoLockProvider>
+          </AuthStateProvider>
         </Splash>
       </ThemeProvider>
     </Alf>
