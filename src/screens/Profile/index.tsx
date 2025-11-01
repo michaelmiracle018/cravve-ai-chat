@@ -22,6 +22,7 @@ import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
 import VerifyAccountWrap from '#/components/VerifyAccountWrap'
+import {TALK_ID, TALK_TOKEN} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 import {
   AntDesign,
@@ -212,7 +213,7 @@ export default function ProfileScreen() {
                   {borderColor: t.palette.contrast_100, borderWidth: 1},
                 ]}
               />
-              <View style={[a.px_lg, a.mt_xl]}>
+              <View style={[a.mt_xl]}>
                 <View>
                   <ProfileButton
                     testID="change-password"
@@ -291,6 +292,27 @@ export default function ProfileScreen() {
                     }
                     label={_(msg`Appearance`)}
                     onPress={() => navigation.navigate('AppearanceScreen')}
+                  />
+
+                  <ProfileButton
+                    testID="support"
+                    leadingIcon={
+                      <AntDesign
+                        name="customer-service"
+                        size={21}
+                        style={[{color: t.palette.contrast_900}]}
+                      />
+                    }
+                    trailingIcon={
+                      <ButtonIcon icon={ChevronRightIcon} size="md" />
+                    }
+                    label={_(msg`Get Support`)}
+                    onPress={() =>
+                      openLink({
+                        url: `https://tawk.to/chat/${TALK_TOKEN}/${TALK_ID}`,
+                        urlType: 'in_app_browser',
+                      })
+                    }
                   />
 
                   <ProfileButton

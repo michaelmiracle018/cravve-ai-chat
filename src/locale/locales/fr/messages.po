@@ -86,8 +86,8 @@ msgstr "15 minutes"
 msgid "2 Minutes"
 msgstr "2 minutes"
 
-#: src/screens/Profile/context/autoLock/index.tsx:28
-#: src/screens/Profile/context/autoLock/index.tsx:42
+#: src/screens/Profile/context/autoLock/index.tsx:29
+#: src/screens/Profile/context/autoLock/index.tsx:43
 #: src/screens/Profile/InActivityTimer.tsx:24
 msgid "3 Minutes"
 msgstr "3 minutes"
@@ -208,7 +208,7 @@ msgstr "Adresse"
 msgid "After successful payment, your account will be credited."
 msgstr "Après paiement réussi, votre compte sera crédité."
 
-#: src/screens/Profile/index.tsx:197
+#: src/screens/Profile/index.tsx:198
 msgid "Agent"
 msgstr "Agente"
 
@@ -306,7 +306,7 @@ msgid "App Language"
 msgstr "Langue de l'application"
 
 #: src/screens/Profile/Appearance.tsx:92
-#: src/screens/Profile/index.tsx:292
+#: src/screens/Profile/index.tsx:293
 msgid "Appearance"
 msgstr "Apparence"
 
@@ -359,7 +359,7 @@ msgid "Authentication cancelled."
 msgstr "Authentification annulée."
 
 #: src/screens/Profile/InActivityTimer.tsx:38
-#: src/screens/Profile/index.tsx:278
+#: src/screens/Profile/index.tsx:279
 msgid "Auto Lock"
 msgstr "Verrouillage automatique"
 
@@ -433,7 +433,7 @@ msgstr "Compte bénéficiaire créé avec succès"
 msgid "Beneficiary account deleted successfully"
 msgstr "Le compte bénéficiaire a été supprimé avec succès"
 
-#: src/screens/Profile/index.tsx:337
+#: src/screens/Profile/index.tsx:359
 msgid "Biometrics"
 msgstr "Biométrie"
 
@@ -546,7 +546,7 @@ msgid "Change app language"
 msgstr "Changer la langue de l'application"
 
 #: src/screens/Profile/ChangePassword.tsx:90
-#: src/screens/Profile/index.tsx:229
+#: src/screens/Profile/index.tsx:230
 msgid "Change Password"
 msgstr "Changer le mot de passe"
 
@@ -559,7 +559,7 @@ msgstr "Frais"
 msgid "Charges are included, kindly ensure you have enough funds."
 msgstr "Les frais sont inclus, veuillez vous assurer que vous disposez de fonds suffisants."
 
-#: src/screens/Profile/index.tsx:308
+#: src/screens/Profile/index.tsx:330
 msgid "Check Update"
 msgstr "Vérifier la mise à jour"
 
@@ -579,8 +579,8 @@ msgstr "Ville"
 msgid "Clear"
 msgstr "Clair"
 
-#: src/screens/Profile/index.tsx:391
-#: src/screens/Profile/index.tsx:396
+#: src/screens/Profile/index.tsx:413
+#: src/screens/Profile/index.tsx:418
 msgid "Clear Cache"
 msgstr "Vider le cache"
 
@@ -1201,27 +1201,27 @@ msgstr "Prénom"
 msgid "first name is required"
 msgstr "le prénom est obligatoire"
 
-#: src/screens/Profile/index.tsx:442
+#: src/screens/Profile/index.tsx:464
 msgid "Follow Us"
 msgstr "Suivez-nous"
 
-#: src/screens/Profile/index.tsx:458
+#: src/screens/Profile/index.tsx:480
 msgid "Follow us on Facebook"
 msgstr "Suivez-nous sur Facebook"
 
-#: src/screens/Profile/index.tsx:514
+#: src/screens/Profile/index.tsx:536
 msgid "Follow us on Instagram"
 msgstr "Suivez-nous sur Instagram"
 
-#: src/screens/Profile/index.tsx:534
+#: src/screens/Profile/index.tsx:556
 msgid "Follow us on LinkedIn"
 msgstr "Suivez-nous sur LinkedIn"
 
-#: src/screens/Profile/index.tsx:496
+#: src/screens/Profile/index.tsx:518
 msgid "Follow us on Threads"
 msgstr "Suivez-nous sur Threads"
 
-#: src/screens/Profile/index.tsx:476
+#: src/screens/Profile/index.tsx:498
 msgid "Follow us on X"
 msgstr "Suivez-nous sur X"
 
@@ -1265,6 +1265,10 @@ msgstr "Générer un lien de paiement"
 #: src/screens/Wallet/features/ReceiptScreen.tsx:212
 msgid "Generating..."
 msgstr "Générateur..."
+
+#: src/screens/Profile/index.tsx:309
+msgid "Get Support"
+msgstr "Obtenez de l'aide"
 
 #: src/components/Layout/Header/index.tsx:128
 #: src/screens/Wallet/AddFundBankXOF.tsx:125
@@ -1398,7 +1402,7 @@ msgstr "Veuillez confirmer qu'un paiement de"
 msgid "Kindly login to continue"
 msgstr "Veuillez vous connecter pour continuer"
 
-#: src/screens/Profile/index.tsx:244
+#: src/screens/Profile/index.tsx:245
 #: src/screens/Profile/Languagues.tsx:35
 msgid "Languages"
 msgstr "Langages"
@@ -1473,7 +1477,7 @@ msgstr "Se connecter"
 msgid "Login with password!"
 msgstr "Connectez-vous avec un mot de passe!"
 
-#: src/screens/Profile/index.tsx:377
+#: src/screens/Profile/index.tsx:399
 msgid "Logout"
 msgstr "Déconnexion"
 
@@ -1679,7 +1683,7 @@ msgstr "Aucun résultat trouvé"
 msgid "No Transaction Found"
 msgstr "Aucune transaction trouvée"
 
-#: src/screens/Profile/index.tsx:174
+#: src/screens/Profile/index.tsx:175
 msgid "Not Verified"
 msgstr "Non vérifié"
 
@@ -2030,8 +2034,8 @@ msgstr "Gamme de prix:"
 msgid "Price should be between"
 msgstr "Le prix devrait être compris entre"
 
-#: src/screens/Profile/index.tsx:408
-#: src/screens/Profile/index.tsx:416
+#: src/screens/Profile/index.tsx:430
+#: src/screens/Profile/index.tsx:438
 msgid "Privacy & Policy"
 msgstr "Politique de confidentialité"
 
@@ -2063,12 +2067,12 @@ msgstr "TRAITEMENT"
 msgid "Processing transaction"
 msgstr "Traitement des transactions"
 
-#: src/screens/Profile/index.tsx:315
-#: src/screens/Profile/index.tsx:363
+#: src/screens/Profile/index.tsx:337
+#: src/screens/Profile/index.tsx:385
 msgid "profile"
 msgstr "profil"
 
-#: src/screens/Profile/index.tsx:110
+#: src/screens/Profile/index.tsx:111
 msgid "Profile"
 msgstr "Profil"
 
@@ -2393,8 +2397,8 @@ msgid "Tap to dismiss"
 msgstr "Appuyez pour ignorer"
 
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:174
-#: src/screens/Profile/index.tsx:428
-#: src/screens/Profile/index.tsx:436
+#: src/screens/Profile/index.tsx:450
+#: src/screens/Profile/index.tsx:458
 msgid "Terms & Conditions"
 msgstr "Conditions générales"
 
@@ -2568,7 +2572,7 @@ msgstr "Impossible de se connecter. Veuillez vérifier votre connexion Internet 
 msgid "Update Name"
 msgstr "Mettre à jour le nom"
 
-#: src/screens/Profile/index.tsx:260
+#: src/screens/Profile/index.tsx:261
 #: src/screens/Profile/UpdatePinScreen.tsx:131
 #: src/screens/Profile/UpdatePinScreen.tsx:241
 msgid "Update Pin"
@@ -2587,7 +2591,7 @@ msgstr "Mettre à jour le nom de l'expéditeur"
 msgid "Use Device Theme"
 msgstr "Utiliser le thème de l'appareil"
 
-#: src/screens/Profile/index.tsx:199
+#: src/screens/Profile/index.tsx:200
 msgid "User"
 msgstr "Utilisateur"
 
@@ -2605,7 +2609,7 @@ msgstr "informations utilisateur"
 msgid "Verification Pending"
 msgstr "Vérification en attente"
 
-#: src/screens/Profile/index.tsx:172
+#: src/screens/Profile/index.tsx:173
 msgid "Verified"
 msgstr "Vérifié"
 
