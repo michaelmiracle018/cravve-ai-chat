@@ -19,8 +19,8 @@ msgstr ""
 #: src/screens/QuickTrade/index.tsx:368
 #: src/screens/Quotes/features/QuoteLeftCurrencySelector.tsx:66
 #: src/screens/Quotes/features/QuoteRIghtCurrencySelector.tsx:67
-#: src/screens/Wallet/SimpleTrade.tsx:392
-#: src/screens/Wallet/SimpleTrade.tsx:564
+#: src/screens/Wallet/SimpleTrade.tsx:391
+#: src/screens/Wallet/SimpleTrade.tsx:563
 msgid "-----"
 msgstr "-----"
 
@@ -280,7 +280,7 @@ msgstr "Montant que nous convertirons"
 
 #: src/screens/MarketOrder/index.tsx:665
 #: src/screens/QuickTrade/index.tsx:452
-#: src/screens/Wallet/SimpleTrade.tsx:683
+#: src/screens/Wallet/SimpleTrade.tsx:682
 msgid "Amount We'll Send"
 msgstr "Montant que nous enverrons"
 
@@ -367,11 +367,11 @@ msgstr "Verrouillage automatique"
 msgid "Automated Quote"
 msgstr "Devis automatisé"
 
-#: src/screens/Market/features/RenderMarketTrades.tsx:78
+#: src/screens/Market/features/RenderMarketTrades.tsx:79
 #: src/screens/MarketOrder/index.tsx:376
 #: src/screens/Quotes/features/RenderQuotesList.tsx:50
 #: src/screens/Quotes/SpecificQuote.tsx:148
-#: src/screens/Wallet/SimpleTrade.tsx:288
+#: src/screens/Wallet/SimpleTrade.tsx:287
 msgid "Automated Trade"
 msgstr "Commerce automatisé"
 
@@ -390,6 +390,10 @@ msgstr "Échange automatique annulé avec succès"
 #: src/screens/Quotes/AutomaticQuote.tsx:282
 msgid "Automatic trade has been set for"
 msgstr "Le commerce automatique a été défini pour"
+
+#: src/screens/Market/features/RenderMarketTrades.tsx:176
+msgid "Available:"
+msgstr "Disponible:"
 
 #: src/screens/Auth/SignUp/features/OtpEmailCode.tsx:143
 msgid "Back to email"
@@ -559,6 +563,10 @@ msgstr "Frais"
 msgid "Charges are included, kindly ensure you have enough funds."
 msgstr "Les frais sont inclus, veuillez vous assurer que vous disposez de fonds suffisants."
 
+#: src/bottomSheetModals/CustomerSupportModal.tsx:82
+msgid "Chat us on Whatsapp"
+msgstr "Discutez avec nous sur WhatsApp"
+
 #: src/screens/Profile/index.tsx:330
 msgid "Check Update"
 msgstr "Vérifier la mise à jour"
@@ -643,8 +651,8 @@ msgstr "Cliquez sur le numéro de compte à copier."
 #: src/screens/Wallet/AddFundNGN.tsx:499
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:311
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:424
-#: src/screens/Wallet/SimpleTrade.tsx:428
-#: src/screens/Wallet/SimpleTrade.tsx:600
+#: src/screens/Wallet/SimpleTrade.tsx:427
+#: src/screens/Wallet/SimpleTrade.tsx:599
 #: src/screens/Wallet/WithdrawalScreen.tsx:500
 #: src/screens/Wallet/WithdrawalScreen.tsx:508
 msgid "Close"
@@ -741,7 +749,7 @@ msgstr "Continuez à vous connecter avec votre mot de passe nouvellement créé.
 
 #: src/screens/MarketOrder/index.tsx:750
 #: src/screens/QuickTrade/index.tsx:513
-#: src/screens/Wallet/SimpleTrade.tsx:751
+#: src/screens/Wallet/SimpleTrade.tsx:750
 msgid "Convert"
 msgstr "Convertir"
 
@@ -821,6 +829,10 @@ msgstr "La devise n'est pas disponible pour le moment."
 #: src/screens/Auth/Login/LoginScreen.tsx:397
 msgid "Customer Service"
 msgstr "Service Client"
+
+#: src/bottomSheetModals/CustomerSupportModal.tsx:56
+msgid "Customer Support"
+msgstr "Service client"
 
 #: src/screens/Profile/Appearance.tsx:76
 msgid "Dark"
@@ -1157,16 +1169,16 @@ msgid "Error"
 msgstr "Erreur"
 
 #: src/screens/QuickTrade/index.tsx:181
-#: src/screens/Wallet/SimpleTrade.tsx:376
+#: src/screens/Wallet/SimpleTrade.tsx:375
 msgid "Exchange From"
 msgstr "Échange de"
 
-#: src/screens/Wallet/SimpleTrade.tsx:273
+#: src/screens/Wallet/SimpleTrade.tsx:272
 msgid "Exchange Market"
 msgstr "Marché des changes"
 
 #: src/screens/QuickTrade/index.tsx:352
-#: src/screens/Wallet/SimpleTrade.tsx:548
+#: src/screens/Wallet/SimpleTrade.tsx:547
 msgid "Exchange To"
 msgstr "Échanger vers"
 
@@ -1356,7 +1368,7 @@ msgid "Immediately"
 msgstr "Immédiatement"
 
 #: src/screens/QuickTrade/index.tsx:496
-#: src/screens/Wallet/SimpleTrade.tsx:734
+#: src/screens/Wallet/SimpleTrade.tsx:733
 msgid "in your app wallet to complete this trade."
 msgstr "dans votre portefeuille d'application pour terminer cette transaction."
 
@@ -1441,14 +1453,14 @@ msgstr "Limite"
 msgid "limit is between"
 msgstr "la limite est entre"
 
-#: src/screens/Market/features/RenderMarketTrades.tsx:138
-#: src/screens/Market/features/RenderMarketTrades.tsx:151
+#: src/screens/Market/features/RenderMarketTrades.tsx:139
+#: src/screens/Market/features/RenderMarketTrades.tsx:156
 #: src/screens/MarketOrder/index.tsx:446
 msgid "Limit:"
 msgstr "Limite:"
 
 #: src/screens/BeneficiaryAccount/index.tsx:179
-#: src/screens/Market/index.tsx:190
+#: src/screens/Market/index.tsx:173
 #: src/screens/Orders/index.tsx:166
 #: src/screens/Quotes/index.tsx:189
 #: src/screens/Wallet/AccountBalanceCurrency.tsx:210
@@ -1481,8 +1493,11 @@ msgstr "Connectez-vous avec un mot de passe!"
 msgid "Logout"
 msgstr "Déconnexion"
 
-#: src/screens/Wallet/features/AccountBalanceWallet.tsx:226
 #: src/screens/Wallet/MoveFunds.tsx:83
+msgid "main account"
+msgstr "compte principal"
+
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:226
 #: src/screens/Wallet/MoveFunds.tsx:148
 msgid "Main Account"
 msgstr "Compte principal"
@@ -1517,7 +1532,7 @@ msgstr "Assurez-vous de vérifier le nom de l'expéditeur ou du client"
 
 #: src/screens/MarketOrder/index.tsx:571
 #: src/screens/QuickTrade/index.tsx:318
-#: src/screens/Wallet/SimpleTrade.tsx:507
+#: src/screens/Wallet/SimpleTrade.tsx:506
 msgid "market order"
 msgstr "ordre au marché"
 
@@ -1588,8 +1603,8 @@ msgid "Move funds to"
 msgstr "Transférer des fonds vers"
 
 #: src/screens/Wallet/MoveFunds.tsx:84
-msgid "move to"
-msgstr "passer à"
+msgid "moved to"
+msgstr "déplacé à"
 
 #: src/screens/Wallet/AddFundGHS.tsx:441
 msgid "MTN"
@@ -1650,7 +1665,7 @@ msgstr "Aucune donnée trouvée"
 msgid "No fx quote found for this amount, please try again"
 msgstr "Aucune cotation FX trouvée pour ce montant, veuillez réessayer"
 
-#: src/screens/Market/index.tsx:166
+#: src/screens/Market/index.tsx:149
 msgid "No market Found"
 msgstr "Aucun marché trouvé"
 
@@ -1707,7 +1722,7 @@ msgstr "Non vérifié"
 #: src/screens/Wallet/AddFundNGN.tsx:249
 #: src/screens/Wallet/AddFundNGNInformation.tsx:85
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:86
-#: src/screens/Wallet/SimpleTrade.tsx:724
+#: src/screens/Wallet/SimpleTrade.tsx:723
 msgid "Note"
 msgstr "Note"
 
@@ -2112,7 +2127,7 @@ msgstr "Taux"
 
 #: src/screens/MarketOrder/index.tsx:397
 #: src/screens/QuickTrade/index.tsx:154
-#: src/screens/Wallet/SimpleTrade.tsx:328
+#: src/screens/Wallet/SimpleTrade.tsx:327
 msgid "Rate:"
 msgstr "Taux:"
 
@@ -2188,7 +2203,7 @@ msgid "Security Alert"
 msgstr "Alerte de sécurité"
 
 #: src/screens/Wallet/features/AccountBalance.tsx:61
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:337
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:335
 msgid "See all"
 msgstr "Tout voir"
 
@@ -2256,7 +2271,7 @@ msgstr "Nom de l'expéditeur"
 #: src/screens/Orders/SingleOrders.tsx:518
 #: src/screens/Orders/SingleOrders.tsx:840
 #: src/screens/QuickTrade/index.tsx:459
-#: src/screens/Wallet/SimpleTrade.tsx:691
+#: src/screens/Wallet/SimpleTrade.tsx:690
 msgid "Service Charge"
 msgstr "Frais de service"
 
@@ -2475,7 +2490,7 @@ msgstr "Une approbation rapide est requise : veuillez approuver la commande dans
 #: src/screens/MarketOrder/index.tsx:750
 #: src/screens/Quotes/CreateQuote.tsx:680
 #: src/screens/Quotes/EditQuote.tsx:656
-#: src/screens/Wallet/SimpleTrade.tsx:752
+#: src/screens/Wallet/SimpleTrade.tsx:751
 msgid "to"
 msgstr "à"
 
@@ -2508,7 +2523,7 @@ msgstr "Le montant total dépasse le montant de votre portefeuille"
 msgid "Total amount exceeds your wallet amount."
 msgstr "Le montant total dépasse le montant de votre portefeuille."
 
-#: src/screens/Market/features/RenderMarketTrades.tsx:173
+#: src/screens/Market/features/RenderMarketTrades.tsx:201
 msgid "Trade"
 msgstr "Commerce"
 
@@ -2516,8 +2531,11 @@ msgstr "Commerce"
 msgid "Trade fx quotes with verified merchants."
 msgstr "Négociez des cotations FX avec des commerçants vérifiés."
 
-#: src/screens/Wallet/features/AccountBalanceWallet.tsx:219
 #: src/screens/Wallet/MoveFunds.tsx:82
+msgid "trading account"
+msgstr "compte de trading"
+
+#: src/screens/Wallet/features/AccountBalanceWallet.tsx:219
 #: src/screens/Wallet/MoveFunds.tsx:147
 msgid "Trading Account"
 msgstr "Compte de trading"
@@ -2653,7 +2671,7 @@ msgid "View"
 msgstr "Voir"
 
 #: src/screens/Wallet/features/AccountBalance.tsx:55
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:331
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:329
 msgid "View More"
 msgstr "Voir plus"
 
@@ -2669,7 +2687,7 @@ msgstr "Carte d'électeur"
 msgid "Wait for customer to complete payment."
 msgstr "Attendez que le client termine le paiement."
 
-#: src/screens/Market/features/MarketHeader.tsx:79
+#: src/screens/Market/features/MarketHeader.tsx:75
 #: src/screens/Orders/SingleOrders.tsx:931
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:179
 msgid "wallet"
@@ -2772,7 +2790,7 @@ msgid "You have reached the end"
 msgstr "Vous avez atteint la fin"
 
 #: src/screens/QuickTrade/index.tsx:494
-#: src/screens/Wallet/SimpleTrade.tsx:728
+#: src/screens/Wallet/SimpleTrade.tsx:727
 msgid "You must have"
 msgstr "Vous devez avoir"
 
@@ -2800,7 +2818,7 @@ msgstr "Tu paieras"
 #: src/screens/Orders/SingleOrders.tsx:491
 #: src/screens/Orders/SingleOrders.tsx:813
 #: src/screens/QuickTrade/index.tsx:445
-#: src/screens/Wallet/SimpleTrade.tsx:675
+#: src/screens/Wallet/SimpleTrade.tsx:674
 msgid "You'll Pay"
 msgstr "Tu paieras"
 
@@ -2812,7 +2830,7 @@ msgstr "Vous paierez un montant de"
 #: src/screens/Orders/SingleOrders.tsx:528
 #: src/screens/Orders/SingleOrders.tsx:850
 #: src/screens/QuickTrade/index.tsx:466
-#: src/screens/Wallet/SimpleTrade.tsx:700
+#: src/screens/Wallet/SimpleTrade.tsx:699
 msgid "You'll Receive"
 msgstr "Vous recevrez"
 

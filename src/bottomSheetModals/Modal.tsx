@@ -7,6 +7,7 @@ import {usePalette} from '#/lib/hooks/usePalette'
 import {createCustomBackdrop} from '#/view/com/util/BottomSheetCustomBackdrop'
 import {FullWindowOverlay} from '#/components/FullWindowOverlay'
 import {useModalControls, useModals} from '#/context/BottomModal'
+import * as CustomerSupportModal from './CustomerSupportModal'
 import * as SpecificQuoteModal from './quotesModals/SpecificQuoteModal'
 import * as AccountBalanceXOFModal from './walletModals/AccountBalanceXOFModal'
 
@@ -61,6 +62,13 @@ export function BottomSheetModalsContainer() {
     bottomInset = SpecificQuoteModal.bottomInset
     enableDynamicSizing = SpecificQuoteModal.enableDynamicSizing
     element = <SpecificQuoteModal.Component {...activeModal} />
+  } else if (activeModal?.name === 'customer-support-modal') {
+    snapPoints = CustomerSupportModal.snapPoints
+    enablePanDownToClose = CustomerSupportModal.enablePanDownToClose
+    deactivateBackDrop = CustomerSupportModal.deactivateBackDrop
+    bottomInset = CustomerSupportModal.bottomInset
+    enableDynamicSizing = CustomerSupportModal.enableDynamicSizing
+    element = <CustomerSupportModal.Component />
   } else {
     return null
   }

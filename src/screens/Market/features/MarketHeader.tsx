@@ -8,15 +8,14 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import {UserCircle_Stroke2_Corner0_Rounded} from '#/components/icons/UserCircle'
-import {TALK_ID, TALK_TOKEN} from '#/api/common/secretKeys'
 import {AntDesign, MaterialIcons} from '#/constants/icons'
-import {useOpenLink} from '#/utils/inAppBrowser'
+import {useModalControls} from '#/context/BottomModal'
 
 export default function MarketHeader() {
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
-  const openLink = useOpenLink()
+  const {openModal} = useModalControls()
 
   return (
     <>
@@ -51,12 +50,9 @@ export default function MarketHeader() {
             color="secondary"
             label={'customer care'}
             shape="square"
-            onPress={() =>
-              openLink({
-                url: `https://tawk.to/chat/${TALK_TOKEN}/${TALK_ID}`,
-                urlType: 'in_app_browser',
-              })
-            }>
+            onPress={() => {
+              openModal({name: 'customer-support-modal'})
+            }}>
             <AntDesign
               name="customer-service"
               size={21}

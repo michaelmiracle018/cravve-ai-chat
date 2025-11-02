@@ -319,15 +319,13 @@ export default function AccountBalanceCurrencyWalletHeader({
             </View>
           </ScrollView>
         </View>
-        <View style={[a.mt_xl]}>
+        <View style={[a.mt_5xl, a.mb_lg]}>
           <View style={[a.flex_row, a.justify_between, a.align_center]}>
             <Text style={[a.font_bold, a.text_md]}>
               <Trans>Transactions</Trans>
             </Text>
-            <View
-              style={[a.flex_row, a.justify_center, a.align_center, a.mt_lg]}>
+            <View>
               <Button
-                size="small"
                 label={_(msg`View More`)}
                 style={[a.rounded_full]}
                 onPress={() => {

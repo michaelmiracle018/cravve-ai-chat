@@ -46,6 +46,10 @@ export interface ClearCacheModal {
   name: 'clear-cache-modal'
 }
 
+export interface CustomerSupportModal {
+  name: 'customer-support-modal'
+}
+
 export interface BalanceModal {
   name: 'balance-modal'
   showBalance: boolean
@@ -96,6 +100,7 @@ export type Modal =
   | SetAppPinModal
   | MessageModal
   | AccountBalanceXOFModal
+  | CustomerSupportModal
 
 const ModalContext = React.createContext<{
   isModalActive: boolean

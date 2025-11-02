@@ -168,7 +168,6 @@ export default function Trade() {
       resetCalculateOrderValue()
       return
     }
-    console.log(debouncedAmount)
 
     if (debouncedAmount) {
       clearErrors('amount')

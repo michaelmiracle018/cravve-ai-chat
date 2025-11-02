@@ -213,6 +213,7 @@ export interface MarketGetAllCurrencypairInfoProps {
   businessInfo: {name: string}
   scheduler: SchedulerProps
   currencyRateDisplay: {targetRateCurrency: string; tradingRateCurrency: string}
+  balanceDetails: {currentBalance: NumberDecimal; symbol: string}
 }
 
 export interface RenderLoaderProps {

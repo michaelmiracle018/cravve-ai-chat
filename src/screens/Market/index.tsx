@@ -122,23 +122,6 @@ export default function MarketScreen() {
     )
   }, [isLoading, isFetchingNextPage, hasNextPage, marketData?.length])
 
-  // const MarketTabHeader = useCallback(() => {
-  //   return (
-  //     <>
-  //       <View style={[a.px_md]}>
-  //         <Admonition type="warning">
-  //           <Trans>
-  //             Complete identity verification to access all services.
-  //           </Trans>
-  //         </Admonition>
-  //         <View style={[a.mt_lg]}>
-  //           <MarketTabs />
-  //         </View>
-  //       </View>
-  //     </>
-  //   )
-  // }, [])
-
   useRefreshOnFocus(refetch)
 
   return (

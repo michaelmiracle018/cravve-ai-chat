@@ -45,7 +45,7 @@ export default function AccountBalance() {
           <Trade />
         </View>
       )}
-      <View style={[a.mt_xl, a.px_lg]}>
+      <View style={[a.mt_xl, a.px_lg, a.mb_lg]}>
         <View style={[a.flex_row, a.justify_between, a.align_center]}>
           <Text style={[a.font_bold, a.text_md]}>
             <Trans>Transactions</Trans>

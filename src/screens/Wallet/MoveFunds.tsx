@@ -79,12 +79,12 @@ export default function MoveFunds({
 
       const walletAccount =
         walletType === 'MAIN_WALLET'
-          ? _(msg`Trading Account`)
-          : _(msg`Main Account`)
-      const moveTo = _(msg`move to`)
+          ? _(msg`trading account`)
+          : _(msg`main account`)
+      const moveTo = _(msg`moved to`)
       const successText = _(msg`successfully`)
       toast.show(
-        `${addCommas(Number(variables?.amount))} ${currencyName} ${moveTo}  ${walletAccount} ${successText}`,
+        `${addCommas(Number(variables?.amount))} ${currencyName} ${moveTo} ${walletAccount} ${successText}`,
         {type: 'success'},
       )
       reset()

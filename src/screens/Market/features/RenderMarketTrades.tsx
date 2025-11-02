@@ -29,6 +29,7 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
     businessInfo,
     scheduler,
     currencyRateDisplay,
+    balanceDetails,
   } = props
   const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
@@ -123,14 +124,14 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
                 {currencyRateDisplay?.tradingRateCurrency}
               </Text>
               <Text style={[a.font_bold]}>
-                {addCommas(rate?.tradingCurrencyRate?.$numberDecimal)}
+                {addCommas(Number(rate?.tradingCurrencyRate?.$numberDecimal))}
               </Text>
               <Text style={[a.font_bold]}>=</Text>
               <Text style={[a.font_bold]}>
                 {currencyRateDisplay?.targetRateCurrency}
               </Text>
               <Text style={[a.font_bold]}>
-                {addCommas(rate?.targetCurrencyRate?.$numberDecimal)}
+                {addCommas(Number(rate?.targetCurrencyRate?.$numberDecimal))}
               </Text>
             </View>
             <View style={[a.mt_xs, a.flex_row]}>
@@ -140,8 +141,12 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
               <View style={[a.flex_row, a.gap_xs]}>
                 <Text style={[a.text_xs]}>
                   {' '}
-                  ({addCommas(tradingAmountRange?.min?.$numberDecimal)} {''} -{' '}
-                  {addCommas(tradingAmountRange?.max?.$numberDecimal)}){' '}
+                  ({addCommas(
+                    Number(tradingAmountRange?.min?.$numberDecimal),
+                  )}{' '}
+                  {''} -{' '}
+                  {addCommas(Number(tradingAmountRange?.max?.$numberDecimal))}
+                  ){' '}
                 </Text>
               </View>
               <Text style={[a.text_xs]}>{amountRangeCurrency}</Text>
@@ -153,12 +158,35 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
               <View style={[a.flex_row, a.gap_xs]}>
                 <Text style={[a.text_xs]}>
                   {' '}
-                  ({addCommas(alternativeAmountRange?.min?.$numberDecimal)} {''}{' '}
-                  - {addCommas(alternativeAmountRange?.max?.$numberDecimal)}
+                  (
+                  {addCommas(
+                    Number(alternativeAmountRange?.min?.$numberDecimal),
+                  )}{' '}
+                  {''} -{' '}
+                  {addCommas(
+                    Number(alternativeAmountRange?.max?.$numberDecimal),
+                  )}
                   ){' '}
                 </Text>
               </View>
               <Text style={[a.text_xs]}>{alternativeAmountRangeCurrency}</Text>
+            </View>
+            <View style={[a.mt_xs, a.flex_row]}>
+              <Text style={[a.text_xs, a.font_bold]}>
+                <Trans>Available:</Trans>
+              </Text>
+              <Text
+                style={[
+                  a.text_xs,
+                  a.font_bold,
+                  {color: t.palette.primary_500},
+                ]}>
+                {' '}
+                {addCommas(
+                  Number(balanceDetails?.currentBalance?.$numberDecimal),
+                )}{' '}
+                {balanceDetails?.symbol}
+              </Text>
             </View>
           </View>
           <View>
