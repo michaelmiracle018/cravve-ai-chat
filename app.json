@@ -2,7 +2,7 @@
   "expo": {
     "name": "SendAfrika",
     "slug": "sendafrika",
-    "version": "1.0.15",
+    "version": "1.0.17",
     "scheme": "sendafrika",
     "orientation": "portrait",
     "icon": "./assets/sendafrika_light_logo.png",
@@ -18,7 +18,7 @@
     "assetBundlePatterns": ["**/*"],
 
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.miraclemichael.sendafrikamoneyappstore",
       "config": {
         "usesNonExemptEncryption": false

@@ -1,6 +1,6 @@
 import {memo} from 'react'
 import {View} from 'react-native'
-import {msg, Trans} from '@lingui/macro'
+import {Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 
@@ -9,8 +9,6 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {magicModal} from '#/components/magicModal'
 import MarketAdWarningMagicModal from '#/components/magicModal/MarketAdWarningMagicModal'
-import NotificationBanner from '#/components/NotificationBanner'
-import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import {useAuthStore} from '#/stores/authStore'
 import {type MarketGetAllCurrencypairInfoProps} from '#/types'
@@ -27,7 +25,6 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
     rate,
     user,
     businessInfo,
-    scheduler,
     currencyRateDisplay,
     balanceDetails,
   } = props
@@ -73,7 +70,7 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
   return (
     <>
       <View style={[a.px_lg]}>
-        {scheduler?.setAutomatedTrade && (
+        {/* {scheduler?.setAutomatedTrade && (
           <View style={[a.flex_row, a.justify_between, a.align_center]}>
             <NotificationBanner
               text={_(msg`Automated Trade`)}
@@ -90,7 +87,7 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
               />
             </View>
           </View>
-        )}
+        )} */}
         <View style={[a.flex_row, a.justify_between, a.align_end]}>
           <View>
             <Text style={[a.text_md, a.font_bold, a.py_2xs]}>

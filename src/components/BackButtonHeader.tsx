@@ -29,7 +29,7 @@ export function BackButtonHeader({
   const navigation = useNavigation()
 
   const handleBackPress = React.useCallback(() => {
-    if (onPressBack) {
+    if (onPressBack?.()) {
       onPressBack()
     } else if (navigation.canGoBack()) {
       navigation.goBack()

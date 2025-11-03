@@ -3,7 +3,7 @@
   "version": "1.107.0",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": "22"
   },
   "packageManager": "yarn@1.22.22",
   "expo": {
@@ -29,6 +29,7 @@
     "build-web": "expo export:web && node ./scripts/post-web-build.js",
     "build-all": "yarn intl:build && yarn use-build-number-with-bump eas build --platform all",
     "build-all-prod": "NODE_ENV=production eas build --platform all --profile production",
+    "build-all-stag": "NODE_ENV=development eas build --platform all --profile staging",
     "build-ios": "yarn use-build-number-with-bump eas build -p ios",
     "build-android": "yarn use-build-number-with-bump eas build -p android",
     "build": "yarn use-build-number-with-bump eas build",
@@ -267,11 +268,7 @@
   },
   "resolutions": {
     "@react-native/babel-preset": "0.81.4",
-    "@react-native/normalize-colors": "0.81.4",
-    "**/@expo/image-utils": "0.8.7",
-    "**/expo-constants": "18.0.8",
     "**/expo-device": "7.1.4",
-    "**/zod": "3.23.8",
     "**/multiformats": "9.9.0"
   },
   "jest": {

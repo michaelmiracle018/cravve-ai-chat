@@ -563,7 +563,7 @@ msgstr ""
 msgid "Charges are included, kindly ensure you have enough funds."
 msgstr ""
 
-#: src/bottomSheetModals/CustomerSupportModal.tsx:82
+#: src/bottomSheetModals/CustomerSupportModal.tsx:81
 msgid "Chat us on Whatsapp"
 msgstr ""
 
@@ -830,7 +830,7 @@ msgstr ""
 msgid "Customer Service"
 msgstr ""
 
-#: src/bottomSheetModals/CustomerSupportModal.tsx:56
+#: src/bottomSheetModals/CustomerSupportModal.tsx:55
 msgid "Customer Support"
 msgstr ""
 

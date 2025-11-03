@@ -13,7 +13,7 @@ export async function serviceGetAllCurrencyPairMarket({
     )
     const {
       result: {data, nextPage},
-    } = res.data
+    } = res?.data
 
     return {data, nextPage}
   } catch (error) {
@@ -41,7 +41,7 @@ export async function serviceGetAllCurrencyPair({
     )
     const {
       result: {data, nextPage},
-    } = response.data
+    } = response?.data
     return {data, nextPage}
   } catch (error) {
     throw error
@@ -59,7 +59,7 @@ export async function serviceCurrencyPairRate({
       `/currency-pairs/exchange-rate?tradingCurrency=${tradingCurrency}&targetCurrency=${targetCurrency}&tradingCurrencyRate=${debouncedFirstRate}`,
     )
 
-    const {result} = response.data
+    const {result} = response?.data
     return result
   } catch (error: any) {
     throw error
@@ -94,7 +94,7 @@ export async function serviceEnableDisableCurrencyPair({
     const response = await axiosInstance.put(
       `/currency-pairs/disable-or-enable/${id}/${action}`,
     )
-    const {result} = response.data
+    const {result} = response?.data
 
     return result
   } catch (error) {
@@ -124,7 +124,7 @@ export async function serviceUpdateCurrencyPair({
 }) {
   try {
     const response = await axiosInstance.patch(`/currency-pairs/${id}`, data)
-    const {result} = response.data
+    const {result} = response?.data
     return result
   } catch (error) {
     throw error
@@ -134,7 +134,7 @@ export async function serviceUpdateCurrencyPair({
 export async function getSingleMarketId(id: string) {
   try {
     const response = await axiosInstance.get(`/currency-pairs/${id}`)
-    const {result} = response.data
+    const {result} = response?.data
     if (result) return result
     return null
   } catch (error) {

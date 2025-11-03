@@ -10,7 +10,7 @@ import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {atoms as a, useTheme} from '#/alf'
+import {atoms as a, ios, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
@@ -28,6 +28,7 @@ export default function TransactionHistory() {
   const t = useTheme()
   const {_} = useLingui()
   const {filterTransactionsHistory} = useTransactionsHistorySelector()
+  const [isPTRing, setIsPTRing] = useState(false)
 
   const setMinimalShellMode = useSetMinimalShellMode()
 
@@ -54,7 +55,6 @@ export default function TransactionHistory() {
     hasNextPage,
     isFetchingNextPage,
     isError,
-    isRefetching,
     refetch,
   } = useInfiniteQuery({
     queryKey: [FETCH_ALL_TRANSACTION_HISTORY, {filterTransactionsHistory}],
@@ -98,9 +98,11 @@ export default function TransactionHistory() {
     [filterTransactionsHistory, transactionHistoryData],
   )
 
-  async function onRefresh() {
+  const onRefresh = useCallback(async () => {
+    setIsPTRing(true)
     await refetch()
-  }
+    setIsPTRing(false)
+  }, [refetch])
 
   const LoadMoreTransaction = useCallback(async () => {
     if (isFetchingNextPage || !hasNextPage || isError) return
@@ -165,7 +167,7 @@ export default function TransactionHistory() {
                 )}
               </View>
             }
-            refreshing={isRefetching}
+            refreshing={isPTRing}
             onRefresh={onRefresh}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={[
@@ -183,6 +185,7 @@ export default function TransactionHistory() {
             windowSize={9}
             maxToRenderPerBatch={isIOS ? 5 : 1}
             updateCellsBatchingPeriod={40}
+            progressViewOffset={ios(0)}
           />
           {isScrolledDown && (
             <LoadLatestBtn

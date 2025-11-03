@@ -10,7 +10,7 @@ import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {useTheme} from '#/alf'
+import {ios, useTheme} from '#/alf'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
@@ -30,6 +30,7 @@ export default function Orders() {
   const initialNumToRender = useInitialNumToRender()
   const headerOffset = useHeaderOffset()
   const setMinimalShellMode = useSetMinimalShellMode()
+  const [isPTRing, setIsPTRing] = useState(false)
 
   const scrollElRef = useRef<ListMethods>(null)
 
@@ -53,7 +54,6 @@ export default function Orders() {
     hasNextPage,
     isFetchingNextPage,
     isError,
-    isRefetching,
     refetch,
   } = useInfiniteQuery({
     queryKey: [FETCH_ALL_ORDERS, selectedFilter],
@@ -102,9 +102,11 @@ export default function Orders() {
     [selectedFilter, orderData],
   )
 
-  async function onRefresh() {
+  const onRefresh = useCallback(async () => {
+    setIsPTRing(true)
     await refetch()
-  }
+    setIsPTRing(false)
+  }, [refetch])
   useRefreshOnFocus(refetch)
 
   const MarketFooter = useCallback(() => {
@@ -132,7 +134,7 @@ export default function Orders() {
           keyExtractor={item => (item as unknown as Orederprops)._id}
           renderItem={renderItemList}
           ListFooterComponent={MarketFooter}
-          refreshing={isRefetching}
+          refreshing={isPTRing}
           onRefresh={onRefresh}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[
@@ -159,6 +161,7 @@ export default function Orders() {
           maxToRenderPerBatch={isIOS ? 5 : 1}
           updateCellsBatchingPeriod={40}
           scrollEnabled={!isFetchingNextPage}
+          progressViewOffset={ios(0)}
         />
         {isScrolledDown && (
           <LoadLatestBtn

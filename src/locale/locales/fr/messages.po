@@ -563,7 +563,7 @@ msgstr "Frais"
 msgid "Charges are included, kindly ensure you have enough funds."
 msgstr "Les frais sont inclus, veuillez vous assurer que vous disposez de fonds suffisants."
 
-#: src/bottomSheetModals/CustomerSupportModal.tsx:82
+#: src/bottomSheetModals/CustomerSupportModal.tsx:81
 msgid "Chat us on Whatsapp"
 msgstr "Discutez avec nous sur WhatsApp"
 
@@ -830,7 +830,7 @@ msgstr "La devise n'est pas disponible pour le moment."
 msgid "Customer Service"
 msgstr "Service Client"
 
-#: src/bottomSheetModals/CustomerSupportModal.tsx:56
+#: src/bottomSheetModals/CustomerSupportModal.tsx:55
 msgid "Customer Support"
 msgstr "Service client"
 
