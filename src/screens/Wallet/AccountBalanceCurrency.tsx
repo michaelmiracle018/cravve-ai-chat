@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {Dimensions, View} from 'react-native'
-import {msg, Trans} from '@lingui/macro'
+import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useInfiniteQuery} from '@tanstack/react-query'
@@ -13,6 +13,7 @@ import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
@@ -115,15 +116,9 @@ export default function AccountBalanceCurrency({
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Wallet</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <View>
+        <BackButtonHeader title={_(msg`Wallet`)} style={[a.px_md]} />
+      </View>
 
       <View style={[a.flex_1]}>
         <List

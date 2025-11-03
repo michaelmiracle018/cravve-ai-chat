@@ -1,6 +1,9 @@
-import {createContext, useContext, useMemo, useRef} from 'react'
+/* eslint-disable bsky-internal/avoid-unwrapped-text */
+
+import {createContext, useContext, useMemo, useRef, useState} from 'react'
 import {
   type AccessibilityProps,
+  Pressable,
   StyleSheet,
   TextInput,
   type TextInputProps,
@@ -24,6 +27,7 @@ import {
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {type Props as SVGIconProps} from '#/components/icons/common'
 import {Text} from '#/components/Typography'
+import {Feather} from '#/constants/icons'
 
 const Context = createContext<{
   inputRef: React.RefObject<TextInput | null> | null
@@ -100,29 +104,15 @@ export function Root({children, isInvalid = false}: RootProps) {
 export function useSharedInputStyles() {
   const t = useTheme()
   return useMemo(() => {
-    const hover: ViewStyle[] = [
-      {
-        // borderColor: t.palette.contrast_100,
-      },
-    ]
-    const focus: ViewStyle[] = [
-      {
-        // backgroundColor: t.palette.contrast_50,
-        // borderColor: t.palette.primary_500,
-      },
-    ]
+    const hover: ViewStyle[] = [{}]
+    const focus: ViewStyle[] = [{}]
     const error: ViewStyle[] = [
       {
         backgroundColor: t.palette.negative_25,
         borderColor: t.palette.negative_300,
       },
     ]
-    const errorHover: ViewStyle[] = [
-      {
-        // backgroundColor: t.palette.negative_25,
-        // borderColor: t.palette.negative_500,
-      },
-    ]
+    const errorHover: ViewStyle[] = [{}]
 
     return {
       chromeHover: StyleSheet.flatten(hover),
@@ -135,11 +125,6 @@ export function useSharedInputStyles() {
 
 export type InputProps = Omit<TextInputProps, 'value' | 'onChangeText'> & {
   label: string
-  // /**
-  //  * @deprecated Controlled inputs are *strongly* discouraged. Use `defaultValue` instead where possible.
-  //  *
-  //  * See https://github.com/facebook/react-native-website/pull/4247
-  //  */
   value?: string | undefined
   onChangeText?: (value: string) => void
   isInvalid?: boolean
@@ -157,15 +142,16 @@ export function createInput(Component: typeof TextInput) {
     isInvalid,
     inputRef,
     style,
+    secureTextEntry,
     ...rest
   }: InputProps) {
     const t = useTheme()
     const {fonts} = useAlf()
     const ctx = useContext(Context)
     const withinRoot = Boolean(ctx.inputRef)
-
     const {chromeHover, chromeFocus, chromeError, chromeErrorHover} =
       useSharedInputStyles()
+    const [showPassword, setShowPassword] = useState(false)
 
     if (!withinRoot) {
       return (
@@ -176,6 +162,7 @@ export function createInput(Component: typeof TextInput) {
             value={value}
             onChangeText={onChangeText}
             isInvalid={isInvalid}
+            secureTextEntry={secureTextEntry}
             {...rest}
           />
         </Root>
@@ -192,17 +179,12 @@ export function createInput(Component: typeof TextInput) {
       t.atoms.text,
       a.px_xs,
       {
-        // paddingVertical doesn't work w/multiline - esb
         lineHeight: a.text_md.fontSize * 1.1875,
         textAlignVertical: rest.multiline ? 'top' : undefined,
         minHeight: rest.multiline ? 80 : 40,
         minWidth: 0,
         paddingVertical: 14,
       },
-      // ios({paddingTop: 12, paddingBottom: 12}),
-      // Needs to be sm on Paper, md on Fabric for some godforsaken reason -sfn
-      // android(a.py_md),
-      // fix for autofill styles covering border
       web({
         paddingTop: 10,
         paddingBottom: 11,
@@ -214,7 +196,7 @@ export function createInput(Component: typeof TextInput) {
 
     applyFonts(flattened, fonts.family)
 
-    // should always be defined on `typography`
+    // scale font size with multiplier
     // @ts-ignore
     if (flattened.fontSize) {
       // @ts-ignore
@@ -246,7 +228,36 @@ export function createInput(Component: typeof TextInput) {
           placeholderTextColor={t.palette.contrast_500}
           keyboardAppearance={t.name === 'light' ? 'light' : 'dark'}
           style={flattened}
+          secureTextEntry={secureTextEntry && !showPassword}
         />
+
+        {secureTextEntry ? (
+          <Pressable
+            accessibilityRole="button"
+            hitSlop={HITSLOP_20}
+            onPress={() => setShowPassword(prev => !prev)}
+            style={[
+              a.absolute,
+              a.z_30,
+              a.justify_center,
+              a.align_center,
+              {right: 8},
+            ]}>
+            {showPassword ? (
+              <Feather
+                name="eye-off"
+                size={20}
+                style={[{color: t.palette.contrast_900}]}
+              />
+            ) : (
+              <Feather
+                name="eye"
+                size={20}
+                style={[{color: t.palette.contrast_900}]}
+              />
+            )}
+          </Pressable>
+        ) : null}
 
         <View
           style={[
@@ -289,33 +300,11 @@ export function Icon({icon: Comp}: {icon: React.ComponentType<SVGIconProps>}) {
   const t = useTheme()
   const ctx = useContext(Context)
   const {hover, focus, errorHover, errorFocus} = useMemo(() => {
-    const hover: TextStyle[] = [
-      {
-        color: t.palette.contrast_800,
-      },
-    ]
-    const focus: TextStyle[] = [
-      {
-        color: t.palette.primary_500,
-      },
-    ]
-    const errorHover: TextStyle[] = [
-      {
-        color: t.palette.negative_500,
-      },
-    ]
-    const errorFocus: TextStyle[] = [
-      {
-        color: t.palette.negative_500,
-      },
-    ]
-
-    return {
-      hover,
-      focus,
-      errorHover,
-      errorFocus,
-    }
+    const hover: TextStyle[] = [{color: t.palette.contrast_800}]
+    const focus: TextStyle[] = [{color: t.palette.primary_500}]
+    const errorHover: TextStyle[] = [{color: t.palette.negative_500}]
+    const errorFocus: TextStyle[] = [{color: t.palette.negative_500}]
+    return {hover, focus, errorHover, errorFocus}
   }, [t])
 
   return (
@@ -375,7 +364,6 @@ export function GhostText({
   value: string
 }) {
   const t = useTheme()
-  // eslint-disable-next-line bsky-internal/avoid-unwrapped-text
   return (
     <View
       style={[
@@ -385,28 +373,18 @@ export function GhostText({
         {
           paddingLeft: platform({
             native:
-              // input padding
               tokens.space.md +
-              // icon
               tokens.space.xl +
-              // icon padding
               tokens.space.xs +
-              // text input padding
               tokens.space.xs,
-            web:
-              // icon
-              tokens.space.xl +
-              // icon padding
-              tokens.space.xs +
-              // text input padding
-              tokens.space.xs,
+            web: tokens.space.xl + tokens.space.xs + tokens.space.xs,
           }),
         },
         web(a.pr_md),
         a.overflow_hidden,
         a.max_w_full,
       ]}
-      aria-hidden={true}
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants">
       <Text

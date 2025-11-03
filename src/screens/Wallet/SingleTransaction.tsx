@@ -7,13 +7,12 @@ import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useQuery} from '@tanstack/react-query'
 
-import {HITSLOP_30} from '#/lib/constants'
 import {
   type CommonNavigatorParams,
   type NavigationProp,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
-import {Button, ButtonIcon} from '#/components/Button'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {
   OrderMessageErrorSign,
   OrderMessagePendingSign,
@@ -21,7 +20,6 @@ import {
 } from '#/components/CustomSign/orderMessageSign'
 import FormattedDate from '#/components/FormattedDate'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import NoItemFound from '#/components/NoItemFound'
@@ -88,35 +86,12 @@ export default function SingleTransaction({
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <View
-        style={[
-          a.px_lg,
-          a.flex_row,
-          a.justify_between,
-          a.align_center,
-          a.mb_md,
-        ]}>
-        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-          <Button
-            label={_(msg`Go back`)}
-            size="small"
-            variant="ghost"
-            color="secondary"
-            shape="square"
-            onPress={onPressBack}
-            hitSlop={HITSLOP_30}
-            style={[
-              {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-              a.bg_transparent,
-            ]}>
-            <ButtonIcon icon={ArrowLeft_Stroke2_Corner0_Rounded} size="lg" />
-          </Button>
+      <BackButtonHeader
+        title={_(msg`Transaction Details`)}
+        style={[a.px_md, a.mb_lg]}
+        onPressBack={onPressBack}
+      />
 
-          <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-            <Trans>Transaction Details</Trans>
-          </Text>
-        </View>
-      </View>
       <Layout.Content
         keyboardShouldPersistTaps="handled"
         refreshControl={refreshControl}>

@@ -17,6 +17,7 @@ import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {useHaptics} from '#/lib/hooks/useHaptics'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
@@ -127,16 +128,7 @@ export default function UpdatePinScreen() {
 
   return (
     <Layout.Screen testID="verifyPin" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Update Pin</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
-
+      <BackButtonHeader title={_(msg`Update Pin`)} style={[a.px_md]} />
       <ScrollView contentContainerStyle={[a.flex_grow]}>
         <View style={[a.flex_1]}>
           {activeStep === 0 ? (

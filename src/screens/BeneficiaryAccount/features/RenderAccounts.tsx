@@ -5,10 +5,9 @@ import {useLingui} from '@lingui/react'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import DeletePaymentAccount from '#/components/dialogs/DeletePaymentAccount'
 import {Text} from '#/components/Typography'
 import {Feather} from '#/constants/icons'
+import {useDetachModalControls} from '#/context/DetachModal'
 import {type AllPaymentDetailsProps} from '#/types'
 
 function RenderAccounts({
@@ -20,7 +19,19 @@ function RenderAccounts({
 }: AllPaymentDetailsProps) {
   const t = useTheme()
   const {_} = useLingui()
-  const deleteAccountDialogControl = Dialog.useDialogControl()
+  const {openDetachModal, closeDetachModal} = useDetachModalControls()
+
+  function openDeleteAccountModal() {
+    closeDetachModal()
+    openDetachModal({
+      name: 'delete-payment-account-modal',
+      id: _id,
+      accountName,
+      accountNumber,
+      bankName,
+      currency,
+    })
+  }
 
   return (
     <>
@@ -53,7 +64,7 @@ function RenderAccounts({
                 ]}
                 testID="Delete fx quote"
                 label={_(msg`Delete fx quote`)}
-                onPress={() => deleteAccountDialogControl.open()}>
+                onPress={openDeleteAccountModal}>
                 <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                   <View
                     style={[
@@ -78,14 +89,6 @@ function RenderAccounts({
           </View>
         </View>
       </View>
-      <DeletePaymentAccount
-        dialogControl={deleteAccountDialogControl}
-        accountName={accountName}
-        accountNumber={accountNumber}
-        bankName={bankName}
-        id={_id}
-        currency={currency}
-      />
     </>
   )
 }

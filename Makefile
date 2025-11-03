@@ -30,13 +30,8 @@ lint: ## Run style checks and verify syntax
 #fmt: ## Run syntax re-formatting
 #	yarn prettier
 
-.PHONY: deps
-deps: ## Installs dependent libs using 'yarn install'
-	yarn install --frozen-lockfile
-	cd bskyembed && yarn install --frozen-lockfile
-
 .PHONY: nvm-setup
 nvm-setup: ## Use NVM to install and activate node+yarn
-	nvm install 20
-	nvm use 20
+	nvm install 22
+	nvm use 22
 	npm install --global yarn

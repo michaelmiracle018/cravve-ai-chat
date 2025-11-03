@@ -109,7 +109,6 @@ export default function SelectAccount({
           )
         })}
       </View>
-      {/* <BecomeAnAgentDialog dialogControl={becomeAnAgentDialogControl} /> */}
     </>
   )
 }

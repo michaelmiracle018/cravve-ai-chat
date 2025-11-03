@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useState} from 'react'
 
-import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 
 const ProfileContext = React.createContext<{
@@ -30,21 +29,13 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
   const secure = getSecureStorage()
 
   const getUserSecurityData = async () => {
-    const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
-
-    const userWantExtraSecurity = secure.get<any>(
-      `${accountInfo?.userID}-userWantExtraSecurity`,
-    )
+    const userWantExtraSecurity = secure.get<any>(`userWantExtraSecurity`)
 
     setChecked(userWantExtraSecurity)
   }
 
   const getUserPinData = async () => {
-    const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
-
-    const userWantPinSecurity = await secure.get<any>(
-      `${accountInfo?.userID}-userWantPinSecurity`,
-    )
+    const userWantPinSecurity = await secure.get<any>(`userWantPinSecurity`)
 
     setUseWantPin(userWantPinSecurity)
   }

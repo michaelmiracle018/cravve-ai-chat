@@ -5,6 +5,7 @@ import {useLingui} from '@lingui/react'
 
 import {useSetThemePrefs, useThemePrefs} from '#/state/shell'
 import {atoms as a, useAlf, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonText} from '#/components/Button'
 import {Check_Stroke2_Corner0_Rounded} from '#/components/icons/Check'
 import {Phone_Stroke2_Corner0_Rounded as PhoneIcon} from '#/components/icons/Phone'
@@ -88,15 +89,8 @@ export default function Appearance() {
 
   return (
     <Layout.Screen testID="preferencesThreadsScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Appearance</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Appearance`)} style={[a.px_md]} />
+
       <Layout.Content>
         <View style={[a.mt_5xl, a.px_md]}>
           <View style={[a.flex_row, a.gap_xs, a.align_center, a.mb_xl]}>

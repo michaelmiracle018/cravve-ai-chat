@@ -37,3 +37,74 @@ export function formatAmount(input: string, allowDecimal = false): string {
 
   return cleaned.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
+
+export function formatNumberBeforeSubmit(input: string): string {
+  if (!input) return ''
+
+  // Remove commas and spaces
+  let cleaned = input.replace(/,/g, '').trim()
+
+  // Keep only digits and at most one decimal point
+  cleaned = cleaned.replace(/[^0-9.]/g, '')
+
+  // If more than one decimal point, keep only the first
+  const parts = cleaned.split('.')
+  if (parts.length > 2) {
+    cleaned = parts[0] + '.' + parts.slice(1).join('')
+  }
+
+  // If it ends with a dot (like "1222.") — remove it
+  if (/^\d+\.$/.test(cleaned)) {
+    return cleaned.slice(0, -1)
+  }
+
+  // If decimal part is 0 or all zeros (like "1222.0" or "1222.00") — remove decimals
+  if (/^\d+\.(0+)$/.test(cleaned)) {
+    return cleaned.split('.')[0]
+  }
+
+  // If it has valid decimals (e.g., "1222.32") — keep them
+  if (/^\d+\.\d+$/.test(cleaned)) {
+    // Trim trailing zeros in decimals
+    cleaned = cleaned.replace(/(\.\d*?[1-9])0+$/, '$1')
+    return cleaned
+  }
+
+  return cleaned
+}
+
+export function handleNumberInput(
+  currentValue: string,
+  newValue: string,
+): string {
+  // Remove commas before processing
+  newValue = newValue.replace(/,/g, '')
+
+  // Allow only digits and one dot
+  if (!/^[0-9]*\.?[0-9]*$/.test(newValue)) return currentValue
+
+  // Split integer and decimal parts
+  const parts = newValue.split('.')
+  if (parts.length > 2) return currentValue // only one dot allowed
+
+  // Prevent invalid leading zero (like 01, 001, etc.)
+  if (
+    parts[0].length > 1 &&
+    parts[0].startsWith('0') &&
+    !newValue.startsWith('0.')
+  ) {
+    return currentValue
+  }
+
+  // Limit to two decimal places
+  if (parts[1]?.length > 2) return currentValue
+
+  // Prevent starting with just '.'
+  if (newValue.startsWith('.')) newValue = '0' + newValue
+
+  // Add comma separators to integer part
+  const [integer, decimal] = newValue.split('.')
+  const withCommas = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+
+  return decimal !== undefined ? `${withCommas}.${decimal}` : withCommas
+}

@@ -30,6 +30,7 @@ export default function HomeScreen() {
   const [switchToPin, setSwitchToPin] = useState(false)
   const {data: profileData, isLoading: isLoadingProfileData} =
     useGetProfileData()
+
   const secure = getSecureStorage()
 
   async function checkIfUserHasToken() {

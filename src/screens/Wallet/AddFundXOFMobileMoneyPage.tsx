@@ -10,6 +10,7 @@ import {Controller, useForm, useFormState, useWatch} from 'react-hook-form'
 
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import AddFundXOFMobileMoneyDialog from '#/components/dialogs/AddFundXOFMobileMoneyDialog'
@@ -171,15 +172,8 @@ export default function AddFundXOFMobileMoneyPage({
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg, a.mt_0]}>
-        <Layout.Header.Outer>
-          <Layout.Header.BackButton />
-          <Layout.Header.Content>
-            <Layout.Header.TitleText>
-              <Trans>Add Funds</Trans>
-            </Layout.Header.TitleText>
-          </Layout.Header.Content>
-          <Layout.Header.Slot />
-        </Layout.Header.Outer>
+        <BackButtonHeader title={_(msg`Add Funds`)} style={[a.px_md]} />
+
         <Layout.Content keyboardShouldPersistTaps="handled">
           <LayoutAnimationConfig skipEntering skipExiting>
             <View style={[a.px_lg, a.pb_2xl, a.mt_2xl]}>

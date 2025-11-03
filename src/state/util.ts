@@ -2,7 +2,8 @@ import {useCallback} from 'react'
 
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {magicModal} from '#/components/magicModal'
-import {useModalControls} from './modals'
+import {useModalControls} from '#/context/BottomModal'
+import {useDetachModalControls} from '#/context/DetachModal'
 import {useSetDrawerOpen} from './shell/drawer-open'
 
 /**
@@ -10,35 +11,39 @@ import {useSetDrawerOpen} from './shell/drawer-open'
  * (used by the android hardware back btn)
  */
 export function useCloseAnyActiveElement() {
-  const {closeModal} = useModalControls()
-
   const {closeAllDialogs} = useDialogStateControlContext()
   const setDrawerOpen = useSetDrawerOpen()
+  const {closeAllModals} = useModalControls()
+  const {closeAllDetachModals} = useDetachModalControls()
   return useCallback(() => {
-    if (closeModal()) {
+    if (closeAllDialogs()) {
       return true
     }
-    if (closeAllDialogs()) {
+    if (closeAllDetachModals()) {
+      return true
+    }
+    if (closeAllModals()) {
       return true
     }
 
     setDrawerOpen(false)
     return false
-  }, [closeModal, setDrawerOpen, closeAllDialogs])
+  }, [setDrawerOpen, closeAllDialogs, closeAllDetachModals, closeAllModals])
 }
 
 /**
  * used to clear out any modals, eg for a navigation
  */
 export function useCloseAllActiveElements() {
-  const {closeAllModals} = useModalControls()
-
   const {closeAllDialogs: closeAlfDialogs} = useDialogStateControlContext()
+  const {closeAllModals} = useModalControls()
+  const {closeAllDetachModals} = useDetachModalControls()
   const setDrawerOpen = useSetDrawerOpen()
   return useCallback(() => {
-    closeAllModals()
     closeAlfDialogs()
+    closeAllDetachModals()
+    closeAllModals()
     setDrawerOpen(false)
     magicModal.hideAll()
-  }, [closeAllModals, closeAlfDialogs, setDrawerOpen])
+  }, [closeAlfDialogs, setDrawerOpen, closeAllDetachModals, closeAllModals])
 }

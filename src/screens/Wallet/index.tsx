@@ -6,13 +6,14 @@ import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
+import {useOTAUpdates} from '#/lib/hooks/useOTAUpdates'
 import useWait from '#/lib/hooks/useWait'
-import {List} from '#/view/com/util/List'
+import ScrollableList from '#/view/com/util/ScrollableList'
 import {atoms as a, useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
-import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
+// import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import {Skeleton} from '#/components/Skeleton'
 import {FETCH_ALL_TRANSACTION_HISTORY_SMALL_DATA} from '#/query-data/querykeys'
 import {getAllTransactionHistory} from '#/services/transaction.history.services'
@@ -62,7 +63,7 @@ export default function Wallet() {
     const filtered = merged.filter(txn => allowedTypes.has(txn.transactionType))
 
     // Fetch only the first 7 transactions
-    return filtered.slice(0, 5)
+    return filtered.slice(0, 7)
   }, [data])
 
   const renderItemList = useCallback(
@@ -77,6 +78,7 @@ export default function Wallet() {
   }, [])
 
   useRefreshOnFocus(refetch)
+  useOTAUpdates()
 
   return (
     <>
@@ -86,7 +88,8 @@ export default function Wallet() {
         </View>
 
         <View style={[a.flex_1]}>
-          <List
+          <ScrollableList
+            estimatedItemSize={100}
             keyboardShouldPersistTaps="handled"
             testID={true ? `${'accountWallet'}-flatlist` : undefined}
             key={'accountWallet-flatlist'}
@@ -153,7 +156,7 @@ export default function Wallet() {
           />
         </View>
       </Layout.Screen>
-      <PolicyUpdateOverlay />
+      {/* <PolicyUpdateOverlay /> */}
     </>
   )
 }

@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 
+import {isIOS} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
 import {ChevronBottom_Stroke2_Corner0_Rounded as ChevronDownIcon} from '#/components/icons/Chevron'
 import {Text} from '#/components/Typography'
@@ -109,9 +110,11 @@ const DropdownContent = ({onPress, style, label, ...rest}: any) => {
   return (
     <TouchableOpacity onPress={() => onPress()} {...rest}>
       {label?.flag ? (
-        <View style={[a.flex_row, {gap: 1}]}>
+        <View style={[a.flex_row, a.align_center, {gap: 1}]}>
           <Text style={[style, a.text_md, a.font_normal]}>{label?.flag}</Text>
-          <Text style={[style, a.text_md, a.font_normal]}>{label?.value}</Text>
+          <Text style={[style, a.text_md, a.font_normal, isIOS && a.mt_xs]}>
+            {label?.value}
+          </Text>
         </View>
       ) : label?.country ? (
         <Text style={[style, a.text_md, a.font_normal]}>{label?.country}</Text>

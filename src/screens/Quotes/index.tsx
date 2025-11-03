@@ -13,7 +13,7 @@ import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {atoms as a, useTheme} from '#/alf'
+import {atoms as a, ios, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
@@ -36,6 +36,7 @@ export default function Quotes() {
   const navigation = useNavigation<NavigationProp>()
   const setMinimalShellMode = useSetMinimalShellMode()
   const queryClient = useQueryClient()
+  const [isPTRing, setIsPTRing] = useState(false)
 
   const scrollElRef = useRef<ListMethods>(null)
   const headerOffset = useHeaderOffset()
@@ -113,9 +114,11 @@ export default function Quotes() {
     ({item}: {item: QuoteProps | any}) => <RenderQuotesList {...item} />,
     [currencyPair],
   )
-  async function onRefresh() {
+  const onRefresh = useCallback(async () => {
+    setIsPTRing(true)
     await refetch()
-  }
+    setIsPTRing(false)
+  }, [refetch])
 
   // refetch on mount
   useRefreshOnFocus(refetch)
@@ -167,7 +170,7 @@ export default function Quotes() {
             </View>
           }
           ListFooterComponent={MarketFooter}
-          refreshing={isRefetching}
+          refreshing={isPTRing}
           onRefresh={onRefresh}
           contentContainerStyle={{
             paddingBottom: 150,
@@ -182,6 +185,7 @@ export default function Quotes() {
           windowSize={9}
           maxToRenderPerBatch={isIOS ? 5 : 1}
           updateCellsBatchingPeriod={40}
+          progressViewOffset={ios(0)}
         />
         {isScrolledDown && (
           <LoadLatestBtn

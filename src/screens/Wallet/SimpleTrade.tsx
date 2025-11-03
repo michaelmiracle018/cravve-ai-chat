@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useCallback, useEffect, useMemo, useRef} from 'react'
-import {Keyboard, KeyboardAvoidingView, View} from 'react-native'
+import {Keyboard, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useFocusEffect, useNavigation} from '@react-navigation/native'
@@ -11,6 +11,7 @@ import useDebounce from '#/lib/hooks/useDebounce'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import CustomTextInput from '#/components/CustomTextInput'
 import DropDownHeader from '#/components/DropDownHeader'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
@@ -29,6 +30,7 @@ import {calculateOrderAmount, createOrder} from '#/services/order.services'
 import {useAuthStore} from '#/stores/authStore'
 import {addCommas} from '#/utils/addCommas'
 import {checkIsNumber} from '#/utils/checkIsNumber'
+import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
 import countriesJson from '../../../assets/countries/countries.json'
 import MarketOrderPaymentInfo from '../MarketOrder/features/MarketOrderPaymentInfo'
 
@@ -84,7 +86,10 @@ export default function Trade() {
     control,
     name: 'amount',
   })
-  const debouncedAmount = useDebounce(watchAmount, 600)
+  const debouncedAmountFIgure = useDebounce(watchAmount, 600)
+  const debouncedAmount = formatNumberBeforeSubmit(
+    String(debouncedAmountFIgure),
+  )
 
   // ? FUNCTION TO MAKE ORDER
   const {mutate: submitToMakeOrder, isPending: isMakingOrder} = useMutation({
@@ -116,15 +121,14 @@ export default function Trade() {
     mutationKey: [CALCULATE_ORDER_VALUE],
     onSuccess: () => {
       toast.api.dismiss()
-      queryClient.invalidateQueries({
-        queryKey: [CALCULATE_ORDER_VALUE],
-      })
     },
     onError: () => {},
   })
 
   const onSubmit = async () => {
-    if (!debouncedAmount) {
+    const validAmount = Number(debouncedAmount)
+
+    if (!validAmount) {
       setError('amount', {
         type: 'manual',
         message: _(msg`Please enter an amount`),
@@ -140,7 +144,7 @@ export default function Trade() {
     Keyboard.dismiss()
 
     const data = {
-      tradeInAmount: Number(watchAmount),
+      tradeInAmount: Number(validAmount),
       tradeInCurrency: watchFirstCurrency?.value,
       currencyPair: calculatedAmountInfo?.currencyPair?._id,
     } as any
@@ -172,6 +176,9 @@ export default function Trade() {
         watchSecondCurrency?.value &&
         debouncedAmount
       ) {
+        queryClient.invalidateQueries({
+          queryKey: [CALCULATE_ORDER_VALUE],
+        })
         calculateOrderValue({
           tradeInAmount: Number(debouncedAmount),
           tradeInCurrency: watchFirstCurrency?.value,
@@ -186,11 +193,11 @@ export default function Trade() {
     calculateQuickTradeAmount()
   }, [debouncedAmount, watchFirstCurrency?.value, watchSecondCurrency?.value])
 
-  useMemo(() => {
-    if (!debouncedAmount || !calculatedAmountInfo) {
+  useEffect(() => {
+    if (!debouncedAmount) {
       resetCalculateOrderValue()
     }
-  }, [debouncedAmount, calculatedAmountInfo])
+  }, [debouncedAmount])
 
   const handleSwapCurrency = () => {
     const firstCurrency = watch('firstCurrency')
@@ -247,14 +254,6 @@ export default function Trade() {
     })
   }, [])
 
-  // useEffect(() => {
-  //   if (isCalculatingAmount) {
-  //     Keyboard.dismiss()
-  //     return
-  //   }
-  //   return
-  // }, [isCalculatingAmount])
-
   useFocusEffect(
     useCallback(() => {
       const unsubscribe = () => {
@@ -266,511 +265,498 @@ export default function Trade() {
   )
   return (
     <View testID={'kk'} style={[a.mt_2xl]}>
-      <KeyboardAvoidingView style={[{flex: 1}]} behavior="padding">
-        <View>
-          <View style={[a.px_lg]}>
-            <Text style={[a.mb_sm, a.font_heavy, a.text_md]}>
-              <Trans>Exchange Market</Trans>
-            </Text>
-            <View
-              style={[
-                a.rounded_md,
-                {
-                  borderColor: t.palette.contrast_25,
-                  borderWidth: 1,
-                  backgroundColor: t.palette.contrast_25,
-                },
-              ]}>
-              {calculatedAmountInfo?.currencyPair?.scheduler
-                ?.setAutomatedTrade && (
-                <View style={[a.flex_row, a.justify_between, a.align_center]}>
-                  <NotificationBanner
-                    text={_(msg`Automated Trade`)}
-                    bannerContainerStyle={{
-                      borderTopLeftRadius: 12,
-                    }}
+      {/* <KeyboardAvoidingView style={[{flex: 1}]} behavior="padding"> */}
+      <View>
+        <View style={[a.px_lg]}>
+          <Text style={[a.mb_sm, a.font_heavy, a.text_md]}>
+            <Trans>Exchange Market</Trans>
+          </Text>
+          <View
+            style={[
+              a.rounded_md,
+              {
+                borderColor: t.palette.contrast_25,
+                borderWidth: 1,
+                backgroundColor: t.palette.contrast_25,
+              },
+            ]}>
+            {calculatedAmountInfo?.currencyPair?.scheduler
+              ?.setAutomatedTrade && (
+              <View style={[a.flex_row, a.justify_between, a.align_center]}>
+                <NotificationBanner
+                  text={_(msg`Automated Trade`)}
+                  bannerContainerStyle={{
+                    borderTopLeftRadius: 12,
+                  }}
+                />
+                <View>
+                  <CountTimer
+                    timeStamp={
+                      calculatedAmountInfo?.currencyPair?.scheduler
+                        ?.automatedUntil
+                    }
+                    timerContainerStyle={{borderTopRightRadius: 12}}
                   />
-                  <View>
-                    <CountTimer
-                      timeStamp={
-                        calculatedAmountInfo?.currencyPair?.scheduler
-                          ?.automatedUntil
-                      }
-                      timerContainerStyle={{borderTopRightRadius: 12}}
-                    />
-                  </View>
                 </View>
-              )}
-              <View style={[a.px_xs, a.py_xl]}>
-                {isCalculatingAmount ? (
-                  <View style={[a.mb_sm]}>
-                    <Skeleton style={[{width: 200, height: 20}, a.mb_sm]} />
-                    <Skeleton style={[{width: 200, height: 20}]} />
-                  </View>
-                ) : calculatedAmountInfo ? (
-                  <>
-                    <View
-                      style={[a.flex_row, a.align_center, a.gap_sm, a.mb_xs]}>
-                      <Text style={[a.font_bold, a.text_sm]}>Agent Name:</Text>
-                      <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                        <Text style={[a.font_bold, a.text_sm]}>
-                          {calculatedAmountInfo?.currencyPair?.user?.firstName}
-                        </Text>
-                        <Text style={[a.font_bold, a.text_sm]}>
-                          {calculatedAmountInfo?.currencyPair?.user?.lastName}
-                        </Text>
-                      </View>
+              </View>
+            )}
+            <View style={[a.px_xs, a.py_xl]}>
+              {isCalculatingAmount ? (
+                <View style={[a.mb_sm]}>
+                  <Skeleton style={[{width: 200, height: 20}, a.mb_sm]} />
+                  <Skeleton style={[{width: 200, height: 20}]} />
+                </View>
+              ) : calculatedAmountInfo ? (
+                <>
+                  <View style={[a.flex_row, a.align_center, a.gap_sm, a.mb_xs]}>
+                    <Text style={[a.font_bold, a.text_sm]}>Agent Name:</Text>
+                    <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                      <Text style={[a.font_bold, a.text_sm]}>
+                        {calculatedAmountInfo?.currencyPair?.user?.firstName}
+                      </Text>
+                      <Text style={[a.font_bold, a.text_sm]}>
+                        {calculatedAmountInfo?.currencyPair?.user?.lastName}
+                      </Text>
                     </View>
+                  </View>
 
-                    <View style={[a.mb_sm]}>
-                      <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                  <View style={[a.mb_sm]}>
+                    <View style={[a.flex_row, a.gap_sm, a.align_center]}>
+                      <View style={[a.flex_row, a.gap_sm]}>
+                        <Text style={[a.text_sm, a.font_medium]}>
+                          <Trans>Rate:</Trans>
+                        </Text>
+
                         <View style={[a.flex_row, a.gap_sm]}>
-                          <Text style={[a.text_sm, a.font_medium]}>
-                            <Trans>Rate:</Trans>
+                          <Text style={[a.text_sm]}>
+                            {
+                              calculatedAmountInfo?.currencyPair
+                                ?.currencyRateDisplay?.tradingRateCurrency
+                            }
                           </Text>
+                          <Text style={[a.text_sm]}>
+                            {addCommas(
+                              Number(
+                                calculatedAmountInfo?.currencyPair?.rate
+                                  ?.tradingCurrencyRate?.$numberDecimal,
+                              ),
+                            )}
+                          </Text>
+                        </View>
 
-                          <View style={[a.flex_row, a.gap_sm]}>
-                            <Text style={[a.text_sm]}>
-                              {
-                                calculatedAmountInfo?.currencyPair
-                                  ?.currencyRateDisplay?.tradingRateCurrency
-                              }
-                            </Text>
-                            <Text style={[a.text_sm]}>
-                              {addCommas(
-                                Number(
-                                  calculatedAmountInfo?.currencyPair?.rate
-                                    ?.tradingCurrencyRate?.$numberDecimal,
-                                ),
-                              )}
-                            </Text>
-                          </View>
+                        <Text style={[a.font_bold, a.text_sm]}>=</Text>
 
-                          <Text style={[a.font_bold, a.text_sm]}>=</Text>
-
-                          <View style={[a.flex_row, a.gap_sm]}>
-                            <Text style={[a.text_sm]}>
-                              {
-                                calculatedAmountInfo?.currencyPair
-                                  ?.currencyRateDisplay?.targetRateCurrency
-                              }
-                            </Text>
-                            <Text style={[a.text_sm]}>
-                              {addCommas(
-                                Number(
-                                  calculatedAmountInfo?.currencyPair?.rate
-                                    ?.targetCurrencyRate?.$numberDecimal,
-                                ),
-                              )}
-                            </Text>
-                          </View>
+                        <View style={[a.flex_row, a.gap_sm]}>
+                          <Text style={[a.text_sm]}>
+                            {
+                              calculatedAmountInfo?.currencyPair
+                                ?.currencyRateDisplay?.targetRateCurrency
+                            }
+                          </Text>
+                          <Text style={[a.text_sm]}>
+                            {addCommas(
+                              Number(
+                                calculatedAmountInfo?.currencyPair?.rate
+                                  ?.targetCurrencyRate?.$numberDecimal,
+                              ),
+                            )}
+                          </Text>
                         </View>
                       </View>
                     </View>
-                  </>
-                ) : null}
+                  </View>
+                </>
+              ) : null}
 
+              <View>
+                {/*         FIRST  */}
                 <View>
-                  {/*         FIRST  */}
-                  <View>
-                    <TextField.LabelText nativeID="amount">
-                      <Trans>Exchange From</Trans>
-                    </TextField.LabelText>
-                    <View style={[a.flex_row, a.align_center]}>
+                  <TextField.LabelText nativeID="amount">
+                    <Trans>Exchange From</Trans>
+                  </TextField.LabelText>
+                  <View style={[a.flex_row, a.align_center, a.justify_between]}>
+                    <View>
+                      <Controller
+                        control={control}
+                        name="firstCurrency"
+                        rules={{
+                          required: 'Amount is required',
+                        }}
+                        render={({field: {onChange, value}}) => (
+                          <MarketSelect
+                            selectedValue={value}
+                            onValueChange={(value: any) => {
+                              onChange(value)
+                            }}
+                            placeholder={_(msg`-----`)}
+                            canUnSelect={false}
+                            options={listCountries}
+                            dropdownStyle={{
+                              minWidth: 90,
+                              maxHeight: 40,
+                              paddingLeft: 4,
+                              borderColor: t.palette.contrast_200,
+                              borderWidth: 1.5,
+                              paddingTop: 6,
+                            }}
+                            labelStyle={[
+                              a.text_sm,
+                              a.font_bold,
+                              t.atoms.text_contrast_medium,
+                              {
+                                paddingBottom: 7,
+                              },
+                            ]}
+                            disabled={isCalculatingAmount || isMakingOrder}
+                            selectedItemStyle={[a.text_lg, a.font_bold]}
+                            dropdownIconStyle={{top: 10, right: 6}}
+                            primaryColor={t.palette.positive_300}
+                            //   isSearchable
+                            placeholderStyle={[
+                              {
+                                color: t.palette.contrast_500,
+                              },
+                              a.text_lg,
+                            ]}
+                            ref={refModal}
+                            modalOptionsContainerStyle={{maxHeight: '88%'}}
+                            listHeaderComponent={
+                              <DropDownHeader>
+                                <View style={[a.justify_end, a.align_end]}>
+                                  <Button
+                                    label={_(msg`Close`)}
+                                    onPress={() => refModal.current?.close()}
+                                    size="small"
+                                    color="secondary"
+                                    shape="round">
+                                    <ButtonIcon icon={CloseIcon} />
+                                  </Button>
+                                </View>
+                              </DropDownHeader>
+                            }
+                          />
+                        )}
+                      />
+                    </View>
+                    <View style={[a.flex_1]}>
                       <View>
                         <Controller
                           control={control}
-                          name="firstCurrency"
+                          name="amount"
                           rules={{
                             required: 'Amount is required',
                           }}
-                          render={({field: {onChange, value}}) => (
-                            <MarketSelect
-                              selectedValue={value}
-                              onValueChange={(value: any) => {
-                                onChange(value)
-                              }}
-                              placeholder={_(msg`-----`)}
-                              canUnSelect={false}
-                              options={listCountries}
-                              dropdownStyle={{
-                                minWidth: 90,
-                                maxHeight: 40,
-                                paddingLeft: 4,
-                                borderColor: t.palette.contrast_200,
-                                borderWidth: 1.5,
-                                paddingTop: 6,
-                              }}
-                              labelStyle={[
-                                a.text_sm,
-                                a.font_bold,
-                                t.atoms.text_contrast_medium,
-                                {
-                                  paddingBottom: 7,
-                                },
-                              ]}
-                              disabled={isCalculatingAmount || isMakingOrder}
-                              selectedItemStyle={[a.text_lg, a.font_bold]}
-                              dropdownIconStyle={{top: 10, right: 6}}
-                              primaryColor={t.palette.positive_300}
-                              //   isSearchable
-                              placeholderStyle={[
-                                {
-                                  color: t.palette.contrast_500,
-                                },
-                                a.text_lg,
-                              ]}
-                              ref={refModal}
-                              modalOptionsContainerStyle={{maxHeight: '88%'}}
-                              listHeaderComponent={
-                                <DropDownHeader>
-                                  <View style={[a.justify_end, a.align_end]}>
-                                    <Button
-                                      label={_(msg`Close`)}
-                                      onPress={() => refModal.current?.close()}
-                                      size="small"
-                                      color="secondary"
-                                      shape="round">
-                                      <ButtonIcon icon={CloseIcon} />
-                                    </Button>
-                                  </View>
-                                </DropDownHeader>
-                              }
-                            />
+                          render={({field: {onChange, onBlur, value}}) => (
+                            <>
+                              <CustomTextInput
+                                testID="amount"
+                                style={[
+                                  a.text_2xl,
+                                  a.text_right,
+                                  a.font_bold,
+                                  {color: t.palette.contrast_975},
+                                ]}
+                                placeholder="0.00"
+                                autoCapitalize="none"
+                                autoComplete="cc-number"
+                                keyboardType="decimal-pad"
+                                returnKeyType="default"
+                                onBlur={onBlur}
+                                onChangeText={text => {
+                                  onChange(
+                                    handleNumberInput(value, text.trim()),
+                                  )
+                                }}
+                                value={value}
+                              />
+                            </>
                           )}
                         />
                       </View>
-                      <View style={[a.flex_1]}>
-                        <View style={[a.w_full]}>
-                          <TextField.Root>
-                            <Controller
-                              control={control}
-                              name="amount"
-                              rules={{
-                                required: 'Amount is required',
-                              }}
-                              render={({field: {onChange, onBlur, value}}) => (
-                                <>
-                                  <TextField.Input
-                                    testID="amount"
-                                    style={[
-                                      a.text_2xl,
-                                      a.text_right,
-                                      // a.px_0,
-                                      // a.py_md,
-                                      a.font_bold,
-                                      {
-                                        marginRight: -13,
-                                        zIndex: 99,
-                                        minHeight: 50,
-                                      },
-                                    ]}
-                                    label="0.00"
-                                    placeholder="0.00"
-                                    autoCapitalize="none"
-                                    autoComplete="cc-number"
-                                    keyboardType="numeric"
-                                    returnKeyType="default"
-                                    onBlur={onBlur}
-                                    onChangeText={text => {
-                                      onChange(text.trim())
-                                    }}
-                                    value={value}
-                                  />
-                                </>
-                              )}
-                            />
-                          </TextField.Root>
-                        </View>
-                      </View>
                     </View>
-                    {errors?.amount?.ref?.name === 'amount' && (
-                      <Text
-                        style={[
-                          a.text_sm,
-                          a.mt_xs,
-                          a.text_right,
-                          {color: t.palette.negative_500},
-                        ]}>
-                        {errors?.amount?.message || 'Validation error'}
-                      </Text>
-                    )}
                   </View>
+                  {errors?.amount?.ref?.name === 'amount' && (
+                    <Text
+                      style={[
+                        a.text_sm,
+                        a.mt_xs,
+                        a.text_right,
+                        {color: t.palette.negative_500},
+                      ]}>
+                      {errors?.amount?.message || 'Validation error'}
+                    </Text>
+                  )}
                 </View>
+              </View>
+              <View
+                style={[a.flex_row, a.align_center, a.my_2xs, {width: '100%'}]}>
+                {/* Left Line */}
                 <View
                   style={[
-                    a.flex_row,
-                    a.align_center,
-                    a.my_2xs,
-                    {width: '100%'},
-                  ]}>
-                  {/* Left Line */}
-                  <View
-                    style={[
-                      a.border_b,
-                      a.rounded_xs,
-                      a.flex_1,
-                      {borderColor: t.palette.contrast_100, borderWidth: 1},
-                    ]}
-                  />
+                    a.border_b,
+                    a.rounded_xs,
+                    a.flex_1,
+                    {borderColor: t.palette.contrast_100, borderWidth: 1},
+                  ]}
+                />
 
-                  {/* Circle with Icon */}
-
-                  <Button
-                    label={_(msg`market order`)}
-                    onPress={handleSwapCurrency}
-                    disabled={isCalculatingAmount || isMakingOrder}
-                    style={[
-                      a.rounded_full,
-                      a.justify_center,
-                      a.align_center,
-                      {
-                        width: 35,
-                        height: 35,
-                        borderColor: t.palette.contrast_100,
-                        borderWidth: 2,
-                        transform: [{rotate: '90deg'}],
-                      },
-                    ]}>
-                    {isCalculatingAmount ? (
-                      <Loader
-                        size="xl"
-                        style={[{color: t.palette.primary_600}]}
-                      />
-                    ) : (
-                      <FontAwesome5
-                        name="exchange-alt"
-                        size={15}
-                        style={[{color: t.palette.contrast_900}]}
-                      />
-                    )}
-                  </Button>
-
-                  {/* Right Line */}
-                  <View
-                    style={[
-                      a.border_b,
-                      a.rounded_xs,
-                      a.flex_1,
-                      {borderColor: t.palette.contrast_100, borderWidth: 1},
-                    ]}
-                  />
-                </View>
-
-                <TextField.LabelText nativeID="amount">
-                  <Trans>Exchange To</Trans>
-                </TextField.LabelText>
-                <View style={[a.flex_row, a.justify_between, a.align_center]}>
-                  <View>
-                    <Controller
-                      control={control}
-                      name="secondCurrency"
-                      rules={{
-                        required: 'Amount is required',
-                      }}
-                      render={({field: {onChange, value}}) => (
-                        <MarketSelect
-                          selectedValue={value}
-                          onValueChange={(value: any) => {
-                            onChange(value)
-                          }}
-                          placeholder={_(msg`-----`)}
-                          canUnSelect={false}
-                          options={listCountries}
-                          disabled={isCalculatingAmount || isMakingOrder}
-                          dropdownStyle={{
-                            minWidth: 90,
-                            maxHeight: 40,
-                            paddingLeft: 4,
-                            borderColor: t.palette.contrast_200,
-                            borderWidth: 1.5,
-                            paddingTop: 6,
-                          }}
-                          labelStyle={[
-                            a.text_sm,
-                            a.font_bold,
-                            t.atoms.text_contrast_medium,
-                            {
-                              paddingBottom: 7,
-                            },
-                          ]}
-                          selectedItemStyle={[a.text_lg, a.font_bold]}
-                          dropdownIconStyle={{top: 10, right: 6}}
-                          primaryColor={t.palette.positive_300}
-                          //   isSearchable
-                          placeholderStyle={[
-                            {
-                              color: t.palette.contrast_500,
-                            },
-                            a.text_lg,
-                          ]}
-                          ref={refModal}
-                          modalOptionsContainerStyle={{maxHeight: '88%'}}
-                          listHeaderComponent={
-                            <DropDownHeader>
-                              <View style={[a.justify_end, a.align_end]}>
-                                <Button
-                                  label={_(msg`Close`)}
-                                  onPress={() => refModal.current?.close()}
-                                  size="small"
-                                  color="secondary"
-                                  shape="round">
-                                  <ButtonIcon icon={CloseIcon} />
-                                </Button>
-                              </View>
-                            </DropDownHeader>
-                          }
-                        />
-                      )}
-                    />
-                  </View>
-                  <View>
-                    {!calculatedAmountInfo ? (
-                      <>
-                        {(isCalculatingAmount || !isCalculatingAmount) && (
-                          <Text
-                            style={[
-                              a.text_2xl,
-                              a.text_right,
-                              a.px_0,
-                              a.mr_0,
-                              a.font_bold,
-                            ]}>
-                            0.00
-                          </Text>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        {isCalculatingAmount ? (
-                          <Text
-                            style={[
-                              a.text_2xl,
-                              a.text_right,
-                              a.px_0,
-                              a.mr_0,
-                              a.font_bold,
-                            ]}>
-                            0.00
-                          </Text>
-                        ) : (
-                          <Text
-                            style={[
-                              a.text_2xl,
-                              a.text_right,
-                              a.px_0,
-                              a.mr_0,
-                              a.font_bold,
-                            ]}>
-                            {addCommas(calculatedAmountInfo?.convertedAmount)}
-                          </Text>
-                        )}
-                      </>
-                    )}
-                  </View>
-                </View>
-                <View>
-                  <View
-                    style={[
-                      a.border_b,
-                      a.rounded_xs,
-                      a.flex_1,
-                      a.mt_sm,
-                      {borderColor: t.palette.contrast_100, borderWidth: 1},
-                    ]}
-                  />
-                </View>
-
-                <View>
-                  <MarketOrderPaymentInfo
-                    calculatedAmountInfo={calculatedAmountInfo}
-                    isLoading={isCalculatingAmount}
-                    title={_(msg`You'll Pay`)}
-                    amount={calculatedAmountInfo?.amountToBePaidByCustomer}
-                    currency={calculatedAmountInfo?.customerCurrency}
-                    containerStyle={[a.mt_sm]}
-                  />
-                  <MarketOrderPaymentInfo
-                    calculatedAmountInfo={calculatedAmountInfo}
-                    isLoading={isCalculatingAmount}
-                    title={_(msg`Amount We'll Send`)}
-                    amount={calculatedAmountInfo?.customerAmountToTransact}
-                    currency={calculatedAmountInfo?.customerCurrency}
-                    containerStyle={[a.mt_sm]}
-                  />
-                  <MarketOrderPaymentInfo
-                    calculatedAmountInfo={calculatedAmountInfo}
-                    isLoading={isCalculatingAmount}
-                    title={_(msg`Service Charge`)}
-                    amount={calculatedAmountInfo?.customerServiceCharge}
-                    currency={calculatedAmountInfo?.customerCurrency}
-                    containerStyle={[a.mt_sm]}
-                  />
-
-                  <MarketOrderPaymentInfo
-                    calculatedAmountInfo={calculatedAmountInfo}
-                    isLoading={isCalculatingAmount}
-                    title={_(msg`You'll Receive`)}
-                    amount={calculatedAmountInfo?.traderAmountToTransact}
-                    currency={calculatedAmountInfo?.traderCurrency}
-                    containerStyle={[a.mt_sm]}
-                  />
-                </View>
-                {calculatedAmountInfo?.amountToBePaidByCustomer && (
-                  <View style={[a.mt_sm]}>
-                    <View
-                      style={[
-                        a.border,
-                        a.rounded_xs,
-                        a.px_xs,
-                        a.py_sm,
-                        {borderColor: t.palette.contrast_25, borderWidth: 1.5},
-                      ]}>
-                      <Text
-                        style={[
-                          a.font_bold,
-                          a.text_sm,
-                          a.text_center,
-                          a.rounded_xs,
-                          {backgroundColor: t.palette.warning_200, width: 40},
-                        ]}>
-                        <Trans>Note</Trans>
-                      </Text>
-                      <UserNote containerStyle={a.mt_xs}>
-                        <Text style={[a.text_xs, a.font_medium]}>
-                          <Trans>You must have</Trans>{' '}
-                          {addCommas(
-                            calculatedAmountInfo?.amountToBePaidByCustomer,
-                          )}{' '}
-                          {watchFirstCurrency?.value} {''}
-                          {''}
-                          <Trans>
-                            in your app wallet to complete this trade.
-                          </Trans>
-                        </Text>
-                      </UserNote>
-                    </View>
-                  </View>
-                )}
+                {/* Circle with Icon */}
 
                 <Button
-                  style={[{backgroundColor: t.palette.primary_600}, a.mt_xl]}
-                  label="Login"
-                  color="primary"
-                  size="large"
+                  label={_(msg`market order`)}
+                  onPress={handleSwapCurrency}
                   disabled={isCalculatingAmount || isMakingOrder}
-                  onPress={handleSubmit(onSubmit)}>
-                  <ButtonText style={[a.text_sm]}>
-                    <Trans>Convert</Trans> {watchFirstCurrency?.value}{' '}
-                    <Trans>to</Trans> {watchSecondCurrency?.value}
-                  </ButtonText>
-                  {isMakingOrder && <ButtonIcon icon={Loader} />}
+                  style={[
+                    a.rounded_full,
+                    a.justify_center,
+                    a.align_center,
+                    {
+                      width: 35,
+                      height: 35,
+                      borderColor: t.palette.contrast_100,
+                      borderWidth: 2,
+                      transform: [{rotate: '90deg'}],
+                    },
+                  ]}>
+                  {isCalculatingAmount ? (
+                    <Loader
+                      size="xl"
+                      style={[{color: t.palette.primary_600}]}
+                    />
+                  ) : (
+                    <FontAwesome5
+                      name="exchange-alt"
+                      size={15}
+                      style={[{color: t.palette.contrast_900}]}
+                    />
+                  )}
                 </Button>
+
+                {/* Right Line */}
+                <View
+                  style={[
+                    a.border_b,
+                    a.rounded_xs,
+                    a.flex_1,
+                    {borderColor: t.palette.contrast_100, borderWidth: 1},
+                  ]}
+                />
               </View>
+
+              <TextField.LabelText nativeID="amount">
+                <Trans>Exchange To</Trans>
+              </TextField.LabelText>
+              <View style={[a.flex_row, a.justify_between, a.align_center]}>
+                <View>
+                  <Controller
+                    control={control}
+                    name="secondCurrency"
+                    rules={{
+                      required: 'Amount is required',
+                    }}
+                    render={({field: {onChange, value}}) => (
+                      <MarketSelect
+                        selectedValue={value}
+                        onValueChange={(value: any) => {
+                          onChange(value)
+                        }}
+                        placeholder={_(msg`-----`)}
+                        canUnSelect={false}
+                        options={listCountries}
+                        disabled={isCalculatingAmount || isMakingOrder}
+                        dropdownStyle={{
+                          minWidth: 90,
+                          maxHeight: 40,
+                          paddingLeft: 4,
+                          borderColor: t.palette.contrast_200,
+                          borderWidth: 1.5,
+                          paddingTop: 6,
+                        }}
+                        labelStyle={[
+                          a.text_sm,
+                          a.font_bold,
+                          t.atoms.text_contrast_medium,
+                          {
+                            paddingBottom: 7,
+                          },
+                        ]}
+                        selectedItemStyle={[a.text_lg, a.font_bold]}
+                        dropdownIconStyle={{top: 10, right: 6}}
+                        primaryColor={t.palette.positive_300}
+                        //   isSearchable
+                        placeholderStyle={[
+                          {
+                            color: t.palette.contrast_500,
+                          },
+                          a.text_lg,
+                        ]}
+                        ref={refModal}
+                        modalOptionsContainerStyle={{maxHeight: '88%'}}
+                        listHeaderComponent={
+                          <DropDownHeader>
+                            <View style={[a.justify_end, a.align_end]}>
+                              <Button
+                                label={_(msg`Close`)}
+                                onPress={() => refModal.current?.close()}
+                                size="small"
+                                color="secondary"
+                                shape="round">
+                                <ButtonIcon icon={CloseIcon} />
+                              </Button>
+                            </View>
+                          </DropDownHeader>
+                        }
+                      />
+                    )}
+                  />
+                </View>
+                <View>
+                  {!calculatedAmountInfo ? (
+                    <>
+                      {(isCalculatingAmount || !isCalculatingAmount) && (
+                        <Text
+                          style={[
+                            a.text_2xl,
+                            a.text_right,
+                            a.px_0,
+                            a.mr_0,
+                            a.font_bold,
+                          ]}>
+                          0.00
+                        </Text>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {isCalculatingAmount ? (
+                        <Text
+                          style={[
+                            a.text_2xl,
+                            a.text_right,
+                            a.px_0,
+                            a.mr_0,
+                            a.font_bold,
+                          ]}>
+                          0.00
+                        </Text>
+                      ) : (
+                        <Text
+                          style={[
+                            a.text_2xl,
+                            a.text_right,
+                            a.px_0,
+                            a.mr_0,
+                            a.font_bold,
+                          ]}>
+                          {addCommas(calculatedAmountInfo?.convertedAmount)}
+                        </Text>
+                      )}
+                    </>
+                  )}
+                </View>
+              </View>
+              <View>
+                <View
+                  style={[
+                    a.border_b,
+                    a.rounded_xs,
+                    a.flex_1,
+                    a.mt_sm,
+                    {borderColor: t.palette.contrast_100, borderWidth: 1},
+                  ]}
+                />
+              </View>
+
+              <View>
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`You'll Pay`)}
+                  amount={calculatedAmountInfo?.amountToBePaidByCustomer}
+                  currency={calculatedAmountInfo?.customerCurrency}
+                  containerStyle={[a.mt_sm]}
+                />
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`Amount We'll Send`)}
+                  amount={calculatedAmountInfo?.customerAmountToTransact}
+                  currency={calculatedAmountInfo?.customerCurrency}
+                  containerStyle={[a.mt_sm]}
+                />
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`Service Charge`)}
+                  amount={calculatedAmountInfo?.customerServiceCharge}
+                  currency={calculatedAmountInfo?.customerCurrency}
+                  containerStyle={[a.mt_sm]}
+                />
+
+                <MarketOrderPaymentInfo
+                  calculatedAmountInfo={calculatedAmountInfo}
+                  isLoading={isCalculatingAmount}
+                  title={_(msg`You'll Receive`)}
+                  amount={calculatedAmountInfo?.traderAmountToTransact}
+                  currency={calculatedAmountInfo?.traderCurrency}
+                  containerStyle={[a.mt_sm]}
+                />
+              </View>
+              {calculatedAmountInfo?.amountToBePaidByCustomer && (
+                <View style={[a.mt_sm]}>
+                  <View
+                    style={[
+                      a.border,
+                      a.rounded_xs,
+                      a.px_xs,
+                      a.py_sm,
+                      {borderColor: t.palette.contrast_25, borderWidth: 1.5},
+                    ]}>
+                    <Text
+                      style={[
+                        a.font_bold,
+                        a.text_sm,
+                        a.text_center,
+                        a.rounded_xs,
+                        {backgroundColor: t.palette.warning_200, width: 40},
+                      ]}>
+                      <Trans>Note</Trans>
+                    </Text>
+                    <UserNote containerStyle={a.mt_xs}>
+                      <Text style={[a.text_xs, a.font_medium]}>
+                        <Trans>You must have</Trans>{' '}
+                        {addCommas(
+                          calculatedAmountInfo?.amountToBePaidByCustomer,
+                        )}{' '}
+                        {watchFirstCurrency?.value} {''}
+                        {''}
+                        <Trans>
+                          in your app wallet to complete this trade.
+                        </Trans>
+                      </Text>
+                    </UserNote>
+                  </View>
+                </View>
+              )}
+
+              <Button
+                style={[{backgroundColor: t.palette.primary_600}, a.mt_xl]}
+                label="Login"
+                color="primary"
+                size="large"
+                disabled={isCalculatingAmount || isMakingOrder}
+                onPress={handleSubmit(onSubmit)}>
+                <ButtonText style={[a.text_sm]}>
+                  <Trans>Convert</Trans> {watchFirstCurrency?.value}{' '}
+                  <Trans>to</Trans> {watchSecondCurrency?.value}
+                </ButtonText>
+                {isMakingOrder && <ButtonIcon icon={Loader} />}
+              </Button>
             </View>
           </View>
         </View>
-      </KeyboardAvoidingView>
+      </View>
+      {/* </KeyboardAvoidingView> */}
     </View>
   )
 }

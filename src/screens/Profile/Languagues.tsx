@@ -7,9 +7,12 @@ import {sanitizeAppLanguageSetting} from '#/locale/helpers'
 import {APP_LANGUAGES} from '#/locale/languages'
 import {useLanguagePrefs, useLanguagePrefsApi} from '#/state/preferences'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
+import {Button, ButtonText} from '#/components/Button'
+import {Check_Stroke2_Corner0_Rounded} from '#/components/icons/Check'
 import * as Layout from '#/components/Layout'
-import * as Select from '#/components/Select'
 import {Text} from '#/components/Typography'
+import Colors from '#/constants/Colors'
 
 export default function Languagues() {
   const t = useTheme()
@@ -29,15 +32,8 @@ export default function Languagues() {
 
   return (
     <Layout.Screen testID="PreferencesLanguagesScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Languages</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Languages`)} style={[a.px_md]} />
+
       <Layout.Content>
         <View style={[a.px_md]}>
           <Text style={[a.font_bold, a.text_xl, a.mt_xl]}>
@@ -50,26 +46,33 @@ export default function Languagues() {
                 Select which language to use for your app's user interface.
               </Trans>
             </Text>
-            <Select.Root
-              value={sanitizeAppLanguageSetting(langPrefs.appLanguage)}
-              onValueChange={onChangeAppLanguage}>
-              <Select.Trigger label={_(msg`Select app language`)}>
-                <Select.ValueText />
-                <Select.Icon />
-              </Select.Trigger>
-              <Select.Content
-                renderItem={({label, value}) => (
-                  <Select.Item value={value} label={label}>
-                    <Select.ItemIndicator />
-                    <Select.ItemText>{label}</Select.ItemText>
-                  </Select.Item>
-                )}
-                items={APP_LANGUAGES.map(l => ({
-                  label: l.name,
-                  value: l.code2,
-                }))}
-              />
-            </Select.Root>
+
+            {APP_LANGUAGES.map((lang, index) => {
+              const isSelected = lang.code2 === langPrefs.appLanguage
+
+              return (
+                <Button
+                  key={`theme-${lang.code2}-${index}`}
+                  size="small"
+                  label={`Set theme to "${lang.name}"`}
+                  onPress={() => onChangeAppLanguage(lang.code2)}
+                  style={[
+                    a.flex_row,
+                    a.justify_between,
+                    a.align_center,
+                    a.py_md,
+                  ]}>
+                  <ButtonText style={[a.text_md]}>{lang.name}</ButtonText>
+                  {isSelected && (
+                    <Check_Stroke2_Corner0_Rounded
+                      width={16}
+                      height={16}
+                      style={[{color: Colors.light_green}]}
+                    />
+                  )}
+                </Button>
+              )
+            })}
           </View>
         </View>
       </Layout.Content>

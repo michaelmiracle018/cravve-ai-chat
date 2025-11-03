@@ -12,9 +12,8 @@ import {
   type NavigationProp,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import SpecificQuoteDialog from '#/components/dialogs/QuoteDialog/SpecificQuoteDialog'
 import FormattedDate from '#/components/FormattedDate'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
@@ -24,6 +23,7 @@ import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import Colors from '#/constants/Colors'
 import {FontAwesome5} from '#/constants/icons'
+import {useModalControls} from '#/context/BottomModal'
 import {SINGLE_CURRENCY_PAIR} from '#/query-data/querykeys'
 import {serviceFetchSingleCurrencyPair} from '#/services/currencyPair.services'
 import {addCommas} from '#/utils/addCommas'
@@ -37,11 +37,11 @@ export default function SpecificQuote({
 }: NativeStackScreenProps<CommonNavigatorParams, 'SpecificQuoteScreen'>) {
   const t = useTheme()
   const {_} = useLingui()
-  const specificQuoteDialogControl = Dialog.useDialogControl()
   const {setAction} = useQuoteSelectorControls()
   const {action} = useQuoteSelector()
   const {id} = route.params
   const navigation = useNavigation<NavigationProp>()
+  const {openModal, closeModal} = useModalControls()
 
   const {
     isLoading: isLoadingQuote,
@@ -84,20 +84,23 @@ export default function SpecificQuote({
     }
   }, [quoteData?.isActive])
 
+  const openActionModal = () => {
+    closeModal()
+    openModal({
+      name: 'single-quote-modal',
+      id,
+      handleEditAdvert,
+      refetch,
+      scheduler: quoteData?.scheduler,
+    })
+  }
+
   useRefreshOnFocus(refetch)
 
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <Layout.Header.Outer>
-          <Layout.Header.BackButton />
-          <Layout.Header.Content>
-            <Layout.Header.TitleText>
-              <Trans>Quote Details</Trans>
-            </Layout.Header.TitleText>
-          </Layout.Header.Content>
-          <Layout.Header.Slot />
-        </Layout.Header.Outer>
+        <BackButtonHeader title={_(msg`Quote Details`)} style={[a.px_md]} />
         <Layout.Content keyboardShouldPersistTaps="handled">
           {isLoadingQuote ? (
             <View
@@ -352,7 +355,7 @@ export default function SpecificQuote({
                       color="primary"
                       size="small"
                       disabled={false}
-                      onPress={() => specificQuoteDialogControl.open()}>
+                      onPress={openActionModal}>
                       <ButtonText style={[a.text_md]}>
                         <Trans>Actions</Trans>
                       </ButtonText>
@@ -364,14 +367,6 @@ export default function SpecificQuote({
           )}
         </Layout.Content>
       </Layout.Screen>
-
-      <SpecificQuoteDialog
-        dialogControl={specificQuoteDialogControl}
-        id={id}
-        handleEditAdvert={handleEditAdvert}
-        refetch={refetch}
-        scheduler={quoteData?.scheduler}
-      />
     </>
   )
 }

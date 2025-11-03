@@ -13,14 +13,14 @@ import {
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import WarnUserAuthInformationDialog from '#/components/dialogs/WarnUserAuthInformationDialog'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import {Loader} from '#/components/Loader'
+import {magicModal} from '#/components/magicModal'
+import PersonalInformationMagicModal from '#/components/magicModal/PersonalInformationMagicModal'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
 import {MaterialCommunityIcons} from '#/constants/icons'
@@ -43,7 +43,6 @@ export default function BusinessInformation({
 }: signUp) {
   const t = useTheme()
   const {_} = useLingui()
-  const basic = Dialog.useDialogControl()
   const {errors} = useFormState({control})
   const watchBusinessType = useWatch({
     control,
@@ -59,6 +58,15 @@ export default function BusinessInformation({
     }))
   }, [])
 
+  const showPersonalInformationMagicModal = async () => {
+    magicModal.show(() => <PersonalInformationMagicModal />, {
+      swipeDirection: undefined,
+      style: {
+        padding: 8,
+      },
+    })
+  }
+
   return (
     <>
       <ScreenTransition>
@@ -71,7 +79,7 @@ export default function BusinessInformation({
               style={[a.mb_sm]}
               size="small"
               label={_(msg`Sign Up`)}
-              onPress={() => basic.open()}>
+              onPress={showPersonalInformationMagicModal}>
               <MaterialCommunityIcons
                 name="alert-circle"
                 size={24}
@@ -404,10 +412,6 @@ export default function BusinessInformation({
           </View>
         </View>
       </ScreenTransition>
-      <WarnUserAuthInformationDialog
-        basic={basic}
-        title={_(msg`Business Information`)}
-      />
     </>
   )
 }

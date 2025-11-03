@@ -11,15 +11,14 @@ import {useNavigation} from '@react-navigation/native'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useFormState, useWatch} from 'react-hook-form'
 
-import {HITSLOP_30} from '#/lib/constants'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import DropDownHeader from '#/components/DropDownHeader'
 import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
 import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
-import {ArrowLeft_Stroke2_Corner0_Rounded} from '#/components/icons/Arrow'
 import {CalendarDays_Stroke2_Corner0_Rounded as CalendarDays} from '#/components/icons/CalendarDays'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
@@ -203,41 +202,19 @@ export default function AddFundNGN() {
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg, a.mt_0]}>
-        <View style={[a.pb_md, a.border_b, t.atoms.border_contrast_low]}>
-          <View
-            style={[a.px_lg, a.flex_row, a.justify_between, a.align_center]}>
-            <View style={[a.flex_row, a.align_center]}>
-              <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                <Button
-                  label={_(msg`Go back`)}
-                  size="small"
-                  color="secondary"
-                  shape="square"
-                  onPress={onPressBack}
-                  hitSlop={HITSLOP_30}
-                  style={[
-                    {marginLeft: -Layout.BUTTON_VISUAL_ALIGNMENT_OFFSET},
-                    a.bg_transparent,
-                  ]}>
-                  <ButtonIcon
-                    icon={ArrowLeft_Stroke2_Corner0_Rounded}
-                    size="lg"
-                  />
-                </Button>
-
-                <Text style={[a.text_md, a.font_heavy, a.leading_tight]}>
-                  <Trans>Add Funds</Trans>
-                </Text>
-              </View>
-            </View>
-          </View>
+        <View>
+          <BackButtonHeader
+            title={_(msg`Add Funds`)}
+            style={[a.px_md]}
+            onPressBack={onPressBack}
+          />
         </View>
         <Layout.Content keyboardShouldPersistTaps="handled">
           <KeyboardAvoidingView
             testID="add fund"
             behavior="padding"
             style={a.flex_1}>
-            <View style={[a.px_lg, a.pb_2xl, a.mt_2xl]}>
+            <View style={[a.px_lg, a.pb_2xl, a.mt_5xl]}>
               <Text
                 style={[a.text_sm, a.font_bold, t.atoms.text_contrast_medium]}>
                 Step {activeStep + 1} of {3}

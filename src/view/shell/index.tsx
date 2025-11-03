@@ -8,7 +8,6 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {isAndroid, isIOS} from '#/platform/detection'
 import {useDialogFullyExpandedCountContext} from '#/state/dialogs'
 import {useCloseAnyActiveElement} from '#/state/util'
-import {ModalsContainer} from '#/view/com/modals/Modal'
 import {ErrorBoundary} from '#/view/com/util/ErrorBoundary'
 import {atoms as a, useTheme} from '#/alf'
 import {setSystemUITheme} from '#/alf/util/systemUI'
@@ -18,6 +17,8 @@ import {
   usePolicyUpdateContext,
 } from '#/components/PolicyUpdateOverlay'
 import {Outlet as PortalOutlet} from '#/components/Portal'
+import {BottomSheetDetachModalsContainer} from '#/bottomSheetModals/DetachModal'
+import {BottomSheetModalsContainer} from '#/bottomSheetModals/Modal'
 import {BottomSheetOutlet} from '../../../modules/bottom-sheet'
 import AllNavigation from './AllNavigation'
 import Navigation from './Navigation'
@@ -50,7 +51,6 @@ function ShellInner() {
         />
         <Navigation />
       </View>
-      <ModalsContainer />
 
       {/* Until policy update has been completed by the user, don't render anything that is portaled */}
       {policyUpdateState.completed && (
@@ -86,6 +86,8 @@ export function Shell() {
       />
       <AllNavigation>
         <ShellInner />
+        <BottomSheetDetachModalsContainer />
+        <BottomSheetModalsContainer />
         <MagicModalPortal />
       </AllNavigation>
     </View>

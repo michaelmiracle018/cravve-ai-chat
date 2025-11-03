@@ -3,7 +3,6 @@ import React, {useEffect, useState} from 'react'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
-import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 import {type TimerProps} from '#/types'
 
@@ -36,11 +35,16 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
   // Load from AsyncStorage
   const loadAutoLockSetting = async () => {
     try {
-      const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
-
-      const saved = secure.get<any>(`${accountInfo?.userID}-autoLockTime`)
-
-      if (saved) setAutoLockTimeState(saved as TimerProps)
+      const saved = secure.get<any>(`autoLockTime`)
+      if (saved) {
+        setAutoLockTimeState(saved as TimerProps)
+      } else {
+        setAutoLockTimeState({
+          label: _(msg`3 Minutes`),
+          value: '3min',
+          time: 3,
+        })
+      }
     } catch (e) {
       return
     }
@@ -50,8 +54,7 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
   const setAutoLockTime = async (value: TimerProps) => {
     try {
       setAutoLockTimeState(value)
-      const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
-      secure.set(`${accountInfo?.userID}-autoLockTime`, value)
+      secure.set(`autoLockTime`, value)
     } catch (e) {
       return
     }

@@ -3,6 +3,7 @@ import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonText} from '#/components/Button'
 import {Check_Stroke2_Corner0_Rounded} from '#/components/icons/Check'
 import * as Layout from '#/components/Layout'
@@ -24,6 +25,7 @@ export default function InActivityTimer() {
     {label: _(msg`5 Minutes`), value: '5min', time: 5},
     {label: _(msg`10 Minutes`), value: '10min', time: 10},
     {label: _(msg`15 Minutes`), value: '15min', time: 15},
+    {label: _(msg`30 Minutes`), value: '30min', time: 30},
   ]
 
   const handleSelect = async (value: TimerProps) => {
@@ -33,15 +35,7 @@ export default function InActivityTimer() {
   //   useLoadAutoLockSetting()
   return (
     <Layout.Screen testID="auto lock" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Auto Lock</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Auto Lock`)} style={[a.px_md]} />
       <Layout.Content>
         <View style={[a.px_lg, a.mt_2xl]}>
           <Text style={[a.font_bold, a.text_lg, a.mb_lg]}>

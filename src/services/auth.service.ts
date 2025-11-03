@@ -1,4 +1,3 @@
-// import {axiosInstance} from '~/api/axiosInstance'
 import {type userForgotPasswordProps} from '#/screens/Auth/ForgotPassword'
 import {type userSignUpProps} from '#/screens/Auth/SignUp'
 import {axiosInstance} from '#/api/axiosInstance'

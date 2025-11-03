@@ -24,7 +24,6 @@ import {Provider as A11yProvider} from '#/state/a11y'
 import {Provider as DialogStateProvider} from '#/state/dialogs'
 import {GlobalGestureEventsProvider} from '#/state/global-gesture-events'
 import {Provider as InvitesStateProvider} from '#/state/invites'
-import {Provider as ModalStateProvider} from '#/state/modals'
 import {init as initPersistedState} from '#/state/persisted'
 import {Provider as PrefsStateProvider} from '#/state/preferences'
 import {Provider as ShellStateProvider} from '#/state/shell'
@@ -32,6 +31,7 @@ import {Provider as StarterPackProvider} from '#/state/shell/starter-pack'
 import {Shell} from '#/view/shell'
 import {Provider as MarketStateProvider} from '#/screens/Market/context/marketContext/index'
 import {Provider as OrderHistoryContext} from '#/screens/Orders/context/orderHistoryContext/index'
+import {Provider as AutoLockProvider} from '#/screens/Profile/context/autoLock/index'
 import {Provider as ProfileStateProvider} from '#/screens/Profile/context/profileContext/index'
 import {Provider as QuoteStateProvider} from '#/screens/Quotes/context/quoteTabContext/index'
 import {Provider as TransactionsHistory} from '#/screens/Wallet/context/transactionHistoryContext/index'
@@ -43,6 +43,8 @@ import {ToastOutlet} from '#/components/Toast'
 import {BottomSheetProvider} from '../modules/bottom-sheet'
 import {ACCOUNT_TYPE, SECRET_RESET_KEY} from './api/common/secretKeys'
 import {Provider as AuthStateProvider} from './context/AuthProvider'
+import {Provider as ModalStateProvider} from './context/BottomModal'
+import {Provider as DetachModalStateProvider} from './context/DetachModal'
 import {Splash} from './Splash'
 import {createStorageWrapper, initSecureStorage} from './utils/secureStorage'
 
@@ -83,28 +85,31 @@ function InnerApp() {
     <Alf theme={theme}>
       <ThemeProvider theme={theme}>
         <Splash isReady={ready}>
-          <RootSiblingParent>
-            <React.Fragment
-              // Resets the entire tree below when it changes:
-              key={useId ? useId : SECRET_RESET_KEY}>
-              <AuthStateProvider>
-                <ProfileStateProvider>
-                  <QueryProvider currentDid={useId ? useId : SECRET_RESET_KEY}>
-                    <PolicyUpdateOverlayProvider>
-                      <HideBottomBarBorderProvider>
-                        <GestureHandlerRootView style={s.h100pct}>
-                          <GlobalGestureEventsProvider>
-                            <Shell />
-                            <ToastOutlet />
-                          </GlobalGestureEventsProvider>
-                        </GestureHandlerRootView>
-                      </HideBottomBarBorderProvider>
-                    </PolicyUpdateOverlayProvider>
-                  </QueryProvider>
-                </ProfileStateProvider>
-              </AuthStateProvider>
-            </React.Fragment>
-          </RootSiblingParent>
+          <AuthStateProvider>
+            <AutoLockProvider>
+              <RootSiblingParent>
+                <React.Fragment
+                  // Resets the entire tree below when it changes:
+                  key={useId ? useId : SECRET_RESET_KEY}>
+                  <ProfileStateProvider>
+                    <QueryProvider
+                      currentDid={useId ? useId : SECRET_RESET_KEY}>
+                      <PolicyUpdateOverlayProvider>
+                        <HideBottomBarBorderProvider>
+                          <GestureHandlerRootView style={s.h100pct}>
+                            <GlobalGestureEventsProvider>
+                              <Shell />
+                              <ToastOutlet />
+                            </GlobalGestureEventsProvider>
+                          </GestureHandlerRootView>
+                        </HideBottomBarBorderProvider>
+                      </PolicyUpdateOverlayProvider>
+                    </QueryProvider>
+                  </ProfileStateProvider>
+                </React.Fragment>
+              </RootSiblingParent>
+            </AutoLockProvider>
+          </AuthStateProvider>
         </Splash>
       </ThemeProvider>
     </Alf>
@@ -133,28 +138,30 @@ function App() {
           <I18nProvider>
             <ShellStateProvider>
               <InvitesStateProvider>
-                <ModalStateProvider>
-                  <DialogStateProvider>
-                    <PortalProvider>
-                      <BottomSheetProvider>
-                        <MarketStateProvider>
-                          <QuoteStateProvider>
-                            <TransactionsHistory>
-                              <OrderHistoryContext>
-                                <StarterPackProvider>
-                                  <SafeAreaProvider
-                                    initialMetrics={initialWindowMetrics}>
-                                    <InnerApp />
-                                  </SafeAreaProvider>
-                                </StarterPackProvider>
-                              </OrderHistoryContext>
-                            </TransactionsHistory>
-                          </QuoteStateProvider>
-                        </MarketStateProvider>
-                      </BottomSheetProvider>
-                    </PortalProvider>
-                  </DialogStateProvider>
-                </ModalStateProvider>
+                <DetachModalStateProvider>
+                  <ModalStateProvider>
+                    <DialogStateProvider>
+                      <PortalProvider>
+                        <BottomSheetProvider>
+                          <MarketStateProvider>
+                            <QuoteStateProvider>
+                              <TransactionsHistory>
+                                <OrderHistoryContext>
+                                  <StarterPackProvider>
+                                    <SafeAreaProvider
+                                      initialMetrics={initialWindowMetrics}>
+                                      <InnerApp />
+                                    </SafeAreaProvider>
+                                  </StarterPackProvider>
+                                </OrderHistoryContext>
+                              </TransactionsHistory>
+                            </QuoteStateProvider>
+                          </MarketStateProvider>
+                        </BottomSheetProvider>
+                      </PortalProvider>
+                    </DialogStateProvider>
+                  </ModalStateProvider>
+                </DetachModalStateProvider>
               </InvitesStateProvider>
             </ShellStateProvider>
           </I18nProvider>

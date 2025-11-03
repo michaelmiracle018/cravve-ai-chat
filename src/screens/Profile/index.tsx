@@ -4,17 +4,14 @@ import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {useQueryClient} from '@tanstack/react-query'
 
 import {useAppVersion} from '#/lib/hooks/useAppVersion'
 import {useBiometrics} from '#/lib/hooks/useBiometricAuth'
 import {useCheckAvailableBiometrics} from '#/lib/hooks/useCheckAvailableBiometrics'
 import {type NavigationProp} from '#/lib/routes/types'
-import {useCloseAllActiveElements} from '#/state/util'
 import {atoms as a, platform, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import LinkDialog from '#/components/dialogs/LinksDialog'
 import * as Toggle from '#/components/forms/Toggle'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
@@ -23,10 +20,9 @@ import {Lock_Stroke2_Corner2_Rounded as LockIcon} from '#/components/icons/Lock'
 import {PaintRoller_Stroke2_Corner2_Rounded as PaintRollerIcon} from '#/components/icons/PaintRoller'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import * as Prompt from '#/components/Prompt'
 import {Text} from '#/components/Typography'
 import VerifyAccountWrap from '#/components/VerifyAccountWrap'
-import {ACCOUNT_TYPE} from '#/api/common/secretKeys'
+import {TALK_ID, TALK_TOKEN} from '#/api/common/secretKeys'
 import {getSecureStorage} from '#/App.native'
 import {
   AntDesign,
@@ -37,8 +33,8 @@ import {
   MaterialIcons,
 } from '#/constants/icons'
 import {useAuthSelectorControls} from '#/context/AuthProvider'
+import {useDetachModalControls} from '#/context/DetachModal'
 import {useGetProfileData} from '#/query-data/queries'
-import {useAuthStore} from '#/stores/authStore'
 import {useOpenLink} from '#/utils/inAppBrowser'
 import {useAutoLockSelector} from './context/autoLock'
 import {
@@ -60,20 +56,16 @@ export default function ProfileScreen() {
   const navigation = useNavigation<NavigationProp>()
   const {setChecked} = useProfileSelectorControls()
   const {checked} = useProfileSelector()
-  const signOutPromptControl = Prompt.usePromptControl()
-  const clearCachePromptControl = Prompt.usePromptControl()
-  const linkDialogControl = Dialog.useDialogControl()
   const secure = getSecureStorage()
   const {checkBiometrics} = useAuthSelectorControls()
   const {enableBiometricAuth} = useBiometrics()
   const {checkAvailableBiometrics} = useCheckAvailableBiometrics()
-  const {logUserOut, removeUserAccountType} = useAuthStore()
-  const queryClient = useQueryClient()
   const openLink = useOpenLink()
   const [link, setLink] = useState('')
   const {version} = useAppVersion()
-  const closeAllModalsActivity = useCloseAllActiveElements()
+
   const {autoLockTime} = useAutoLockSelector()
+  const {openDetachModal, closeDetachModal} = useDetachModalControls()
 
   // ?  FETCH USER INFORmATION
   const {data: profileData, isLoading, refetch} = useGetProfileData()
@@ -91,12 +83,11 @@ export default function ProfileScreen() {
   const toggleEnableSecurity = async (userAction: boolean) => {
     const success = await enableBiometricAuth()
     const availableBiometrics = await checkAvailableBiometrics()
-    const accountInfo = secure.get<{userID: string}>(ACCOUNT_TYPE)
     if (!availableBiometrics) {
       return
     }
     if (success) {
-      secure.set(`${accountInfo?.userID}-userWantExtraSecurity`, userAction)
+      secure.set(`userWantExtraSecurity`, userAction)
 
       setChecked(userAction)
       checkBiometrics()
@@ -105,29 +96,20 @@ export default function ProfileScreen() {
     }
   }
 
-  const handleLogUserOut = async () => {
-    secure.delete('VerifyNewDeviceLogin')
-    await logUserOut()
-    await removeUserAccountType()
-    closeAllModalsActivity()
-    queryClient.clear()
-
-    navigation.navigate('LoginScreen')
+  const openLogoutModal = () => {
+    closeDetachModal()
+    openDetachModal({name: 'logout-modal'})
+  }
+  const openShareLinkModal = () => {
+    openDetachModal({name: 'share-link-modal', link})
   }
 
   useRefreshOnFocus(refetch)
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <Layout.Header.Outer>
-          <Layout.Header.BackButton />
-          <Layout.Header.Content>
-            <Layout.Header.TitleText>
-              <Trans>Profile</Trans>
-            </Layout.Header.TitleText>
-          </Layout.Header.Content>
-          <Layout.Header.Slot />
-        </Layout.Header.Outer>
+        <BackButtonHeader title={_(msg`Profile`)} style={[a.px_md]} />
+
         <Layout.Content keyboardShouldPersistTaps="handled">
           <View style={[a.px_lg, a.mt_xl]}>
             <VerifyAccountWrap />
@@ -231,7 +213,7 @@ export default function ProfileScreen() {
                   {borderColor: t.palette.contrast_100, borderWidth: 1},
                 ]}
               />
-              <View style={[a.px_lg, a.mt_xl]}>
+              <View style={[a.mt_xl]}>
                 <View>
                   <ProfileButton
                     testID="change-password"
@@ -313,6 +295,27 @@ export default function ProfileScreen() {
                   />
 
                   <ProfileButton
+                    testID="support"
+                    leadingIcon={
+                      <AntDesign
+                        name="customer-service"
+                        size={21}
+                        style={[{color: t.palette.contrast_900}]}
+                      />
+                    }
+                    trailingIcon={
+                      <ButtonIcon icon={ChevronRightIcon} size="md" />
+                    }
+                    label={_(msg`Get Support`)}
+                    onPress={() =>
+                      openLink({
+                        url: `https://tawk.to/chat/${TALK_TOKEN}/${TALK_ID}`,
+                        urlType: 'in_app_browser',
+                      })
+                    }
+                  />
+
+                  <ProfileButton
                     testID="profile"
                     leadingIcon={
                       <Feather
@@ -325,7 +328,7 @@ export default function ProfileScreen() {
                       <ButtonIcon icon={ChevronRightIcon} size="md" />
                     }
                     label={_(msg`Check Update`)}
-                    onPress={() => navigation.navigate('AppearanceScreen')}
+                    onPress={() => {}}
                   />
                   <Toggle.Item
                     disabled={false}
@@ -380,7 +383,7 @@ export default function ProfileScreen() {
                 ]}
                 testID="profile"
                 label={_(msg`profile`)}
-                onPress={() => signOutPromptControl.open()}>
+                onPress={openLogoutModal}>
                 <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                   <MaterialIcons
                     name="logout"
@@ -408,7 +411,9 @@ export default function ProfileScreen() {
                 ]}
                 testID="Clear Cache"
                 label={_(msg`Clear Cache`)}
-                onPress={() => clearCachePromptControl.open()}>
+                onPress={() => {
+                  openDetachModal({name: 'clear-cache-modal'})
+                }}>
                 <Text style={[a.font_medium, a.text_md]}>
                   <Trans>Clear Cache</Trans>
                 </Text>
@@ -475,7 +480,7 @@ export default function ProfileScreen() {
                   label={_(msg`Follow us on Facebook`)}
                   onPress={() => {
                     setLink('https://www.facebook.com/share/1TDRoyjnBa/')
-                    linkDialogControl.open()
+                    openShareLinkModal()
                   }}
                 />
                 <ProfileButton
@@ -495,7 +500,7 @@ export default function ProfileScreen() {
                     setLink(
                       'https://x.com/sendafrika?t=_n64gG67V-K0sVlVyhLFXg&s=09',
                     )
-                    linkDialogControl.open()
+                    openShareLinkModal()
                   }}
                 />
                 <ProfileButton
@@ -513,7 +518,7 @@ export default function ProfileScreen() {
                   label={_(msg`Follow us on Threads`)}
                   onPress={() => {
                     setLink('https://www.threads.com/@send_afrika')
-                    linkDialogControl.open()
+                    openShareLinkModal()
                   }}
                 />
                 <ProfileButton
@@ -533,7 +538,7 @@ export default function ProfileScreen() {
                     setLink(
                       'https://www.instagram.com/send_afrika?igsh=cDFkcHdneW9zZzRk',
                     )
-                    linkDialogControl.open()
+                    openShareLinkModal()
                   }}
                 />
                 <ProfileButton
@@ -551,7 +556,7 @@ export default function ProfileScreen() {
                   label={_(msg`Follow us on LinkedIn`)}
                   onPress={() => {
                     setLink('https://www.linkedin.com/company/sendafrika-ltd/')
-                    linkDialogControl.open()
+                    openShareLinkModal()
                   }}
                 />
               </View>
@@ -560,25 +565,6 @@ export default function ProfileScreen() {
           )}
         </Layout.Content>
       </Layout.Screen>
-      <Prompt.Basic
-        control={signOutPromptControl}
-        title={_(msg`Sign out?`)}
-        description={_(msg`You will be signed out of your account.`)}
-        onConfirm={handleLogUserOut}
-        confirmButtonCta={_(msg`Sign out`)}
-        cancelButtonCta={_(msg`Cancel`)}
-        confirmButtonColor="negative"
-      />
-      <Prompt.Basic
-        control={clearCachePromptControl}
-        title={_(msg`Clear cache?`)}
-        description={_(msg`Do you want to clear cache?`)}
-        onConfirm={() => queryClient.clear()}
-        confirmButtonCta={_(msg`Clear`)}
-        cancelButtonCta={_(msg`Cancel`)}
-        confirmButtonColor="negative"
-      />
-      <LinkDialog dialogControl={linkDialogControl} link={link} />
     </>
   )
 }

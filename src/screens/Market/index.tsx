@@ -11,7 +11,7 @@ import {isIOS, isNative} from '#/platform/detection'
 import {useSetMinimalShellMode} from '#/state/shell'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {useTheme} from '#/alf'
+import {ios, useTheme} from '#/alf'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
@@ -28,6 +28,7 @@ export default function MarketScreen() {
   const t = useTheme()
   const {_} = useLingui()
   const setMinimalShellMode = useSetMinimalShellMode()
+  const [isPTRing, setIsPTRing] = useState(false)
 
   const scrollElRef = useRef<ListMethods>(null)
   const headerOffset = useHeaderOffset()
@@ -55,7 +56,6 @@ export default function MarketScreen() {
     hasNextPage,
     isFetchingNextPage,
     isError,
-    isRefetching,
     refetch,
   } = useInfiniteQuery({
     queryKey: [FETCHALLMARKETS, {tradingCurrency, targetCurrency}],
@@ -84,10 +84,11 @@ export default function MarketScreen() {
     }
   }, [data, targetCurrency, tradingCurrency])
 
-  // ? REFRESH MARKET
-  async function onRefresh() {
+  const onRefresh = useCallback(async () => {
+    setIsPTRing(true)
     await refetch()
-  }
+    setIsPTRing(false)
+  }, [refetch])
 
   const onEndReached = useCallback(async () => {
     if (isFetchingNextPage || !hasNextPage || isError) return
@@ -122,23 +123,6 @@ export default function MarketScreen() {
     )
   }, [isLoading, isFetchingNextPage, hasNextPage, marketData?.length])
 
-  // const MarketTabHeader = useCallback(() => {
-  //   return (
-  //     <>
-  //       <View style={[a.px_md]}>
-  //         <Admonition type="warning">
-  //           <Trans>
-  //             Complete identity verification to access all services.
-  //           </Trans>
-  //         </Admonition>
-  //         <View style={[a.mt_lg]}>
-  //           <MarketTabs />
-  //         </View>
-  //       </View>
-  //     </>
-  //   )
-  // }, [])
-
   useRefreshOnFocus(refetch)
 
   return (
@@ -156,7 +140,7 @@ export default function MarketScreen() {
             ref={scrollElRef}
             data={marketData}
             keyExtractor={item =>
-              (item as unknown as MarketGetAllCurrencypairInfoProps)._id
+              (item as unknown as MarketGetAllCurrencypairInfoProps)?._id
             }
             renderItem={renderMarketItem}
             ListEmptyComponent={
@@ -168,7 +152,7 @@ export default function MarketScreen() {
               </View>
             }
             ListFooterComponent={MarketFooter}
-            refreshing={isRefetching}
+            refreshing={isPTRing}
             onRefresh={onRefresh}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
@@ -183,6 +167,7 @@ export default function MarketScreen() {
             windowSize={9}
             maxToRenderPerBatch={isIOS ? 5 : 1}
             updateCellsBatchingPeriod={40}
+            progressViewOffset={ios(0)}
           />
           {isScrolledDown && (
             <LoadLatestBtn

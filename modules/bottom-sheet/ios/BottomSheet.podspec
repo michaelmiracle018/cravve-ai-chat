@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary        = 'A bottom sheet for use in SendAfrika'
   s.description    = 'A bottom sheet for use in SendAfrika'
   s.author         = ''
-  s.homepage       = ''
+  s.homepage       = 'https://github.com/SENDAFRIKA1/sendAfrika_newest_mobile_app'
   s.platforms      = { :ios => '15.0', :tvos => '15.0' }
   s.source         = { git: '' }
   s.static_framework = true

@@ -1,18 +1,14 @@
 import {memo} from 'react'
 import {View} from 'react-native'
-import {msg, Trans} from '@lingui/macro'
+import {Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import MarketWarningInfoDialog from '#/components/dialogs/MarketWarningInfoDialog'
 import {magicModal} from '#/components/magicModal'
 import MarketAdWarningMagicModal from '#/components/magicModal/MarketAdWarningMagicModal'
-import NotificationBanner from '#/components/NotificationBanner'
-import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import {useAuthStore} from '#/stores/authStore'
 import {type MarketGetAllCurrencypairInfoProps} from '#/types'
@@ -29,13 +25,12 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
     rate,
     user,
     businessInfo,
-    scheduler,
     currencyRateDisplay,
+    balanceDetails,
   } = props
   const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
   const t = useTheme()
-  const dialogControl = Dialog.useDialogControl()
   const {getUserAccountType} = useAuthStore()
 
   function extractName(email: string | undefined) {
@@ -75,7 +70,7 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
   return (
     <>
       <View style={[a.px_lg]}>
-        {scheduler?.setAutomatedTrade && (
+        {/* {scheduler?.setAutomatedTrade && (
           <View style={[a.flex_row, a.justify_between, a.align_center]}>
             <NotificationBanner
               text={_(msg`Automated Trade`)}
@@ -92,7 +87,7 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
               />
             </View>
           </View>
-        )}
+        )} */}
         <View style={[a.flex_row, a.justify_between, a.align_end]}>
           <View>
             <Text style={[a.text_md, a.font_bold, a.py_2xs]}>
@@ -126,14 +121,14 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
                 {currencyRateDisplay?.tradingRateCurrency}
               </Text>
               <Text style={[a.font_bold]}>
-                {addCommas(rate?.tradingCurrencyRate?.$numberDecimal)}
+                {addCommas(Number(rate?.tradingCurrencyRate?.$numberDecimal))}
               </Text>
               <Text style={[a.font_bold]}>=</Text>
               <Text style={[a.font_bold]}>
                 {currencyRateDisplay?.targetRateCurrency}
               </Text>
               <Text style={[a.font_bold]}>
-                {addCommas(rate?.targetCurrencyRate?.$numberDecimal)}
+                {addCommas(Number(rate?.targetCurrencyRate?.$numberDecimal))}
               </Text>
             </View>
             <View style={[a.mt_xs, a.flex_row]}>
@@ -143,8 +138,12 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
               <View style={[a.flex_row, a.gap_xs]}>
                 <Text style={[a.text_xs]}>
                   {' '}
-                  ({addCommas(tradingAmountRange?.min?.$numberDecimal)} {''} -{' '}
-                  {addCommas(tradingAmountRange?.max?.$numberDecimal)}){' '}
+                  ({addCommas(
+                    Number(tradingAmountRange?.min?.$numberDecimal),
+                  )}{' '}
+                  {''} -{' '}
+                  {addCommas(Number(tradingAmountRange?.max?.$numberDecimal))}
+                  ){' '}
                 </Text>
               </View>
               <Text style={[a.text_xs]}>{amountRangeCurrency}</Text>
@@ -156,12 +155,35 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
               <View style={[a.flex_row, a.gap_xs]}>
                 <Text style={[a.text_xs]}>
                   {' '}
-                  ({addCommas(alternativeAmountRange?.min?.$numberDecimal)} {''}{' '}
-                  - {addCommas(alternativeAmountRange?.max?.$numberDecimal)}
+                  (
+                  {addCommas(
+                    Number(alternativeAmountRange?.min?.$numberDecimal),
+                  )}{' '}
+                  {''} -{' '}
+                  {addCommas(
+                    Number(alternativeAmountRange?.max?.$numberDecimal),
+                  )}
                   ){' '}
                 </Text>
               </View>
               <Text style={[a.text_xs]}>{alternativeAmountRangeCurrency}</Text>
+            </View>
+            <View style={[a.mt_xs, a.flex_row]}>
+              <Text style={[a.text_xs, a.font_bold]}>
+                <Trans>Available:</Trans>
+              </Text>
+              <Text
+                style={[
+                  a.text_xs,
+                  a.font_bold,
+                  {color: t.palette.primary_500},
+                ]}>
+                {' '}
+                {addCommas(
+                  Number(balanceDetails?.currentBalance?.$numberDecimal),
+                )}{' '}
+                {balanceDetails?.symbol}
+              </Text>
             </View>
           </View>
           <View>
@@ -190,7 +212,6 @@ function RenderMarketTrades(props: MarketGetAllCurrencypairInfoProps) {
           {borderColor: t.palette.contrast_25, borderWidth: 1},
         ]}
       />
-      <MarketWarningInfoDialog dialogControl={dialogControl} />
     </>
   )
 }

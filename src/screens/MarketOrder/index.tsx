@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useEffect} from 'react'
+import React, {useCallback, useEffect} from 'react'
 import {Keyboard, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
@@ -8,6 +8,7 @@ import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 import {roundToUp} from 'round-to'
 
+import {HITSLOP_10, HITSLOP_30} from '#/lib/constants'
 import useDebounce from '#/lib/hooks/useDebounce'
 import useWait from '#/lib/hooks/useWait'
 import {
@@ -17,8 +18,11 @@ import {
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import CustomTextInput from '#/components/CustomTextInput'
 import * as TextField from '#/components/forms/TextField'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
+import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeft} from '#/components/icons/Arrow'
+import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import NotificationBanner from '#/components/NotificationBanner'
@@ -38,7 +42,7 @@ import {useAuthStore} from '#/stores/authStore'
 import {type MakeOrderProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
 import {checkIsNumber} from '#/utils/checkIsNumber'
-import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
+import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
 import MarketOrderPaymentInfo from './features/MarketOrderPaymentInfo'
 
 export interface MarketOrderInputPropss {
@@ -90,8 +94,12 @@ export default function MarketOrder({
     control,
     name: 'amount',
   })
+  const showClear = amountFigure && amountFigure.length > 0
 
-  const debouncedAmount = useDebounce(amountFigure, 500)
+  const debouncedAmountFigure = useDebounce(amountFigure, 500)
+  const debouncedAmount = formatNumberBeforeSubmit(
+    String(debouncedAmountFigure),
+  )
 
   //   ? FETCH SINGLE MARKET AD
   const {
@@ -289,9 +297,9 @@ export default function MarketOrder({
   })
 
   const onSubmit = async (value: MarketOrderInputPropss) => {
-    const validAmount = validateAndFixNumbers(value.amount)
-    Keyboard.dismiss()
+    const validAmount = formatNumberBeforeSubmit(String(value.amount))
 
+    Keyboard.dismiss()
     submitToMakeOrder({
       tradeInAmount: Number(validAmount),
       tradeInCurrency: firstCurrencyName,
@@ -318,24 +326,37 @@ export default function MarketOrder({
     }, []),
   )
 
+  const handleBackPress = React.useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack()
+    }
+  }, [navigation])
+
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText
-            style={[a.flex_row, a.justify_between, a.gap_lg]}>
-            {tradingCurrency}{' '}
-            <FontAwesome5
-              name="exchange-alt"
-              size={17}
-              style={[{color: t.palette.contrast_900}]}
-            />{' '}
-            {targetCurrency}
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <View style={[a.flex_row, a.align_center, a.gap_sm, a.px_md]}>
+        <Button
+          label={'back'}
+          size="small"
+          variant="ghost"
+          color="secondary"
+          shape="square"
+          onPress={handleBackPress}
+          hitSlop={HITSLOP_30}
+          style={[a.bg_transparent]}>
+          <ButtonIcon icon={ArrowLeft} size="lg" />
+        </Button>
+        <Text style={[a.text_md, a.font_bold]}>
+          {tradingCurrency}{' '}
+          <FontAwesome5
+            name="exchange-alt"
+            size={17}
+            style={[{color: t.palette.contrast_900}]}
+          />{' '}
+          {targetCurrency}
+        </Text>
+      </View>
+
       <Layout.Content keyboardShouldPersistTaps="handled">
         <View style={[a.px_lg, a.mt_5xl]}>
           <View
@@ -444,24 +465,42 @@ export default function MarketOrder({
                 style={[
                   a.border_b,
                   a.rounded_xs,
-                  a.my_4xl,
+                  a.mt_4xl,
+                  a.mb_2xl,
                   {borderColor: t.palette.contrast_100, borderWidth: 2},
                 ]}
               />
               <View>
-                {/*         FIRST  */}
-                <View>
-                  <TextField.LabelText nativeID="amount">
-                    <Trans>Enter amount</Trans>
-                  </TextField.LabelText>
-                  <View style={[a.flex_row, a.align_center]}>
-                    <View>
-                      <Text style={[a.font_bold, a.text_2xl]}>
-                        {firstCurrencyName}
-                      </Text>
-                    </View>
-                    <View style={[a.flex_1]}>
-                      <TextField.Root>
+                <View style={[a.mt_sm]}>
+                  {/*         FIRST  */}
+                  <View>
+                    <TextField.LabelText nativeID="amount">
+                      <Trans>Enter amount</Trans>
+                    </TextField.LabelText>
+                    <View
+                      style={[a.flex_row, a.align_center, a.justify_between]}>
+                      <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+                        <Text style={[a.font_bold, a.text_2xl, a.text_center]}>
+                          {firstCurrencyName}
+                        </Text>
+                        {showClear && (
+                          <View>
+                            <Button
+                              testID="searchTextInputClearBtn"
+                              onPress={() => {
+                                resetField('amount')
+                              }}
+                              label={_(msg`Clear search query`)}
+                              hitSlop={HITSLOP_10}
+                              size="tiny"
+                              shape="round"
+                              color="primary_subtle">
+                              <ButtonIcon icon={X} size="xs" />
+                            </Button>
+                          </View>
+                        )}
+                      </View>
+                      <View style={[a.flex_1]}>
                         <Controller
                           control={control}
                           name="amount"
@@ -470,33 +509,37 @@ export default function MarketOrder({
                           }}
                           render={({field: {onChange, onBlur, value}}) => (
                             <>
-                              <TextField.Input
+                              <CustomTextInput
                                 testID="amount"
                                 style={[
                                   a.text_2xl,
                                   a.text_right,
-                                  // a.px_0,
-                                  // a.py_md,
                                   a.font_bold,
-                                  {marginRight: -13, minHeight: 50},
+                                  {color: t.palette.contrast_975},
                                 ]}
-                                label="0.00"
+                                placeholder="0.00"
                                 autoCapitalize="none"
                                 autoComplete="cc-number"
-                                keyboardType="numeric"
+                                keyboardType="decimal-pad"
                                 returnKeyType="default"
                                 onBlur={onBlur}
                                 onChangeText={text => {
-                                  onChange(text.trim())
+                                  onChange(
+                                    handleNumberInput(
+                                      String(value),
+                                      text.trim(),
+                                    ),
+                                  )
                                 }}
                                 value={value}
                               />
                             </>
                           )}
                         />
-                      </TextField.Root>
+                      </View>
                     </View>
                   </View>
+
                   {errors?.amount?.ref?.name === 'amount' && (
                     <Text
                       style={[

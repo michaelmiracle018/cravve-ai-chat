@@ -1,4 +1,4 @@
-import {Platform} from 'react-native'
+import {Dimensions, Platform} from 'react-native'
 
 export const isIOS = Platform.OS === 'ios'
 export const isAndroid = Platform.OS === 'android'
@@ -9,4 +9,5 @@ export const isMobileWeb =
   isWeb &&
   // @ts-ignore we know window exists -prf
   global.window.matchMedia(isMobileWebMediaQuery)?.matches
-export const isIPhoneWeb = isWeb && /iPhone/.test(navigator.userAgent)
+export const windowWidth = Dimensions.get('window').width
+export const windowHeight = Dimensions.get('window').height

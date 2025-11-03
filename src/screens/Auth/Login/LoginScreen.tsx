@@ -131,6 +131,7 @@ export default function LoginScreen() {
       deviceName,
       deviceId,
     }
+
     if (value.phone) {
       const newData = {
         password: value.password,

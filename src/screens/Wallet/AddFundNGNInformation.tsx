@@ -12,6 +12,7 @@ import {
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
+import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonText} from '#/components/Button'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
@@ -49,18 +50,11 @@ export default function AddFundNGNInformation({
 
   useEffect(() => {
     mutate(walletId)
-  }, [])
+  }, [walletId])
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <Layout.Header.Outer>
-        <Layout.Header.BackButton />
-        <Layout.Header.Content>
-          <Layout.Header.TitleText>
-            <Trans>Add Funds</Trans>
-          </Layout.Header.TitleText>
-        </Layout.Header.Content>
-        <Layout.Header.Slot />
-      </Layout.Header.Outer>
+      <BackButtonHeader title={_(msg`Add Funds`)} style={[a.px_md]} />
+
       <Layout.Content keyboardShouldPersistTaps="handled">
         {isSubmittingValues ? (
           <View style={[a.flex_1, a.justify_center, a.align_center, a.mt_5xl]}>
@@ -90,12 +84,6 @@ export default function AddFundNGNInformation({
                   ]}>
                   <Trans>Note</Trans>
                 </Text>
-                {/* <UserNote containerStyle={a.mt_xs}>
-              <Trans>
-                You can take a screenshoot of the account details, so you don't
-                lose it incase you move back.
-              </Trans>
-            </UserNote> */}
                 <UserNote containerStyle={a.mt_xs}>
                   <Trans>
                     After successful payment, your account will be credited.
@@ -119,13 +107,14 @@ export default function AddFundNGNInformation({
               <View
                 style={[
                   a.border,
-                  a.rounded_xs,
+                  a.rounded_md,
                   a.px_xs,
                   a.mt_5xl,
                   a.pb_xl,
                   {
                     borderColor: t.palette.contrast_25,
                     borderWidth: 1.5,
+                    backgroundColor: t.palette.contrast_25,
                   },
                 ]}>
                 <TransactionHistoryTextInfo
