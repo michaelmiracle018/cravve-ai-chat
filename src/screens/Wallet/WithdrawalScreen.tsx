@@ -348,7 +348,7 @@ export default function WithdrawalScreen({
                                   placeholderTextColor={t.palette.contrast_500}
                                   autoCapitalize="none"
                                   autoComplete="cc-number"
-                                  keyboardType="numeric"
+                                  keyboardType="decimal-pad"
                                   returnKeyType="default"
                                   onBlur={onBlur}
                                   onChangeText={text => {

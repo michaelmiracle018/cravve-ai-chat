@@ -367,7 +367,6 @@ msgstr "Verrouillage automatique"
 msgid "Automated Quote"
 msgstr "Devis automatisé"
 
-#: src/screens/Market/features/RenderMarketTrades.tsx:79
 #: src/screens/MarketOrder/index.tsx:376
 #: src/screens/Quotes/features/RenderQuotesList.tsx:50
 #: src/screens/Quotes/SpecificQuote.tsx:148
@@ -391,7 +390,7 @@ msgstr "Échange automatique annulé avec succès"
 msgid "Automatic trade has been set for"
 msgstr "Le commerce automatique a été défini pour"
 
-#: src/screens/Market/features/RenderMarketTrades.tsx:176
+#: src/screens/Market/features/RenderMarketTrades.tsx:173
 msgid "Available:"
 msgstr "Disponible:"
 
@@ -1453,18 +1452,18 @@ msgstr "Limite"
 msgid "limit is between"
 msgstr "la limite est entre"
 
-#: src/screens/Market/features/RenderMarketTrades.tsx:139
-#: src/screens/Market/features/RenderMarketTrades.tsx:156
+#: src/screens/Market/features/RenderMarketTrades.tsx:136
+#: src/screens/Market/features/RenderMarketTrades.tsx:153
 #: src/screens/MarketOrder/index.tsx:446
 msgid "Limit:"
 msgstr "Limite:"
 
 #: src/screens/BeneficiaryAccount/index.tsx:179
-#: src/screens/Market/index.tsx:173
-#: src/screens/Orders/index.tsx:166
-#: src/screens/Quotes/index.tsx:189
+#: src/screens/Market/index.tsx:175
+#: src/screens/Orders/index.tsx:169
+#: src/screens/Quotes/index.tsx:193
 #: src/screens/Wallet/AccountBalanceCurrency.tsx:210
-#: src/screens/Wallet/TransactionHistory.tsx:190
+#: src/screens/Wallet/TransactionHistory.tsx:193
 #: src/view/com/util/ScrollableList.tsx:149
 msgid "Load new posts"
 msgstr "Charger de nouveaux messages"
@@ -1577,7 +1576,7 @@ msgid "Mobile Number"
 msgstr "Numéro de portable"
 
 #: src/screens/BeneficiaryAccount/index.tsx:107
-#: src/screens/Quotes/index.tsx:129
+#: src/screens/Quotes/index.tsx:132
 msgid "More options"
 msgstr "Plus d'options"
 
@@ -1665,7 +1664,7 @@ msgstr "Aucune donnée trouvée"
 msgid "No fx quote found for this amount, please try again"
 msgstr "Aucune cotation FX trouvée pour ce montant, veuillez réessayer"
 
-#: src/screens/Market/index.tsx:149
+#: src/screens/Market/index.tsx:150
 msgid "No market Found"
 msgstr "Aucun marché trouvé"
 
@@ -1680,11 +1679,11 @@ msgstr "Plus de données"
 msgid "No options available"
 msgstr "Aucune option disponible"
 
-#: src/screens/Orders/index.tsx:148
+#: src/screens/Orders/index.tsx:150
 msgid "No Order Found"
 msgstr "Aucune commande trouvée"
 
-#: src/screens/Quotes/index.tsx:165
+#: src/screens/Quotes/index.tsx:168
 msgid "No Quote Found"
 msgstr "Aucune citation trouvée"
 
@@ -1694,7 +1693,7 @@ msgstr "Aucun résultat trouvé"
 
 #: src/screens/Wallet/AccountBalanceCurrency.tsx:154
 #: src/screens/Wallet/index.tsx:110
-#: src/screens/Wallet/TransactionHistory.tsx:164
+#: src/screens/Wallet/TransactionHistory.tsx:166
 msgid "No Transaction Found"
 msgstr "Aucune transaction trouvée"
 
@@ -2100,7 +2099,7 @@ msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une n
 msgid "Pull down to refresh the page when you receive approval notification."
 msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une notification d'approbation."
 
-#: src/screens/Quotes/index.tsx:139
+#: src/screens/Quotes/index.tsx:142
 msgid "Quote"
 msgstr "Citation"
 
@@ -2523,7 +2522,7 @@ msgstr "Le montant total dépasse le montant de votre portefeuille"
 msgid "Total amount exceeds your wallet amount."
 msgstr "Le montant total dépasse le montant de votre portefeuille."
 
-#: src/screens/Market/features/RenderMarketTrades.tsx:201
+#: src/screens/Market/features/RenderMarketTrades.tsx:198
 msgid "Trade"
 msgstr "Commerce"
 
@@ -2571,7 +2570,7 @@ msgstr "Type de transaction"
 
 #: src/screens/Wallet/features/AccountBalance.tsx:51
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:325
-#: src/screens/Wallet/TransactionHistory.tsx:142
+#: src/screens/Wallet/TransactionHistory.tsx:144
 msgid "Transactions"
 msgstr "Transactions"
 

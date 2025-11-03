@@ -520,7 +520,7 @@ export default function MarketOrder({
                                 placeholder="0.00"
                                 autoCapitalize="none"
                                 autoComplete="cc-number"
-                                keyboardType="numeric"
+                                keyboardType="decimal-pad"
                                 returnKeyType="default"
                                 onBlur={onBlur}
                                 onChangeText={text => {
