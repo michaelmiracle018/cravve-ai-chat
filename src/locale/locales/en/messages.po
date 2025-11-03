@@ -621,7 +621,7 @@ msgstr ""
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:470
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:553
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:678
-#: src/screens/JailMonkeyScreen.tsx:37
+#: src/screens/JailMonkeyScreen.tsx:38
 #: src/screens/Market/features/MarketLeftCurrencySelector.tsx:97
 #: src/screens/Market/features/MarketRIghtCurrencySelector.tsx:98
 #: src/screens/QuickTrade/index.tsx:231
@@ -1447,7 +1447,7 @@ msgstr ""
 #: src/screens/BeneficiaryAccount/index.tsx:204
 #: src/screens/Market/index.tsx:190
 #: src/screens/Orders/index.tsx:166
-#: src/screens/Quotes/index.tsx:191
+#: src/screens/Quotes/index.tsx:189
 #: src/screens/Wallet/AccountBalanceCurrency.tsx:215
 #: src/screens/Wallet/TransactionHistory.tsx:231
 #: src/view/com/util/ScrollableList.tsx:149
@@ -1661,7 +1661,7 @@ msgstr ""
 msgid "No Order Found"
 msgstr ""
 
-#: src/screens/Quotes/index.tsx:167
+#: src/screens/Quotes/index.tsx:165
 msgid "No Quote Found"
 msgstr ""
 
@@ -2086,7 +2086,7 @@ msgstr ""
 msgid "Pull down to refresh the page when you receive approval notification."
 msgstr ""
 
-#: src/screens/Quotes/index.tsx:141
+#: src/screens/Quotes/index.tsx:139
 msgid "Quote"
 msgstr ""
 
@@ -2102,7 +2102,7 @@ msgstr ""
 msgid "Quote edited successfully"
 msgstr ""
 
-#: src/screens/Quotes/features/QuoteTabs.tsx:40
+#: src/screens/Quotes/features/QuoteTabs.tsx:39
 msgid "quote tabs"
 msgstr ""
 
@@ -2184,7 +2184,7 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: src/screens/JailMonkeyScreen.tsx:17
+#: src/screens/JailMonkeyScreen.tsx:18
 msgid "Security Alert"
 msgstr ""
 
@@ -2865,7 +2865,7 @@ msgstr ""
 msgid "Your device does not support biometric authentication."
 msgstr ""
 
-#: src/screens/JailMonkeyScreen.tsx:20
+#: src/screens/JailMonkeyScreen.tsx:21
 msgid "Your device/app environment triggered a security warning (e.g., developer mode, root access, app intergrity.) For secure use, kindly disable developer mode, use a non-rooted device, and ensure you have the official app installed."
 msgstr ""
 

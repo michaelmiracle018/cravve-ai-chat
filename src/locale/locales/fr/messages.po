@@ -621,7 +621,7 @@ msgstr "Cliquez sur le numéro de compte à copier."
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:470
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:553
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:678
-#: src/screens/JailMonkeyScreen.tsx:37
+#: src/screens/JailMonkeyScreen.tsx:38
 #: src/screens/Market/features/MarketLeftCurrencySelector.tsx:97
 #: src/screens/Market/features/MarketRIghtCurrencySelector.tsx:98
 #: src/screens/QuickTrade/index.tsx:231
@@ -1447,7 +1447,7 @@ msgstr "Limite:"
 #: src/screens/BeneficiaryAccount/index.tsx:204
 #: src/screens/Market/index.tsx:190
 #: src/screens/Orders/index.tsx:166
-#: src/screens/Quotes/index.tsx:191
+#: src/screens/Quotes/index.tsx:189
 #: src/screens/Wallet/AccountBalanceCurrency.tsx:215
 #: src/screens/Wallet/TransactionHistory.tsx:231
 #: src/view/com/util/ScrollableList.tsx:149
@@ -1661,7 +1661,7 @@ msgstr "Aucune option disponible"
 msgid "No Order Found"
 msgstr "Aucune commande trouvée"
 
-#: src/screens/Quotes/index.tsx:167
+#: src/screens/Quotes/index.tsx:165
 msgid "No Quote Found"
 msgstr "Aucune citation trouvée"
 
@@ -2086,7 +2086,7 @@ msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une n
 msgid "Pull down to refresh the page when you receive approval notification."
 msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une notification d'approbation."
 
-#: src/screens/Quotes/index.tsx:141
+#: src/screens/Quotes/index.tsx:139
 msgid "Quote"
 msgstr "Citation"
 
@@ -2102,7 +2102,7 @@ msgstr "Détails du devis"
 msgid "Quote edited successfully"
 msgstr "Citation éditée avec succès"
 
-#: src/screens/Quotes/features/QuoteTabs.tsx:40
+#: src/screens/Quotes/features/QuoteTabs.tsx:39
 msgid "quote tabs"
 msgstr "onglets de citation"
 
@@ -2184,7 +2184,7 @@ msgstr "Échanges P2P fluides sur Afrique.."
 msgid "Search"
 msgstr "Recherche"
 
-#: src/screens/JailMonkeyScreen.tsx:17
+#: src/screens/JailMonkeyScreen.tsx:18
 msgid "Security Alert"
 msgstr "Alerte de sécurité"
 
@@ -2865,7 +2865,7 @@ msgstr "Votre consentement est nécessaire pour procéder à la transaction auto
 msgid "Your device does not support biometric authentication."
 msgstr "Votre appareil ne prend pas en charge l'authentification biométrique."
 
-#: src/screens/JailMonkeyScreen.tsx:20
+#: src/screens/JailMonkeyScreen.tsx:21
 msgid "Your device/app environment triggered a security warning (e.g., developer mode, root access, app intergrity.) For secure use, kindly disable developer mode, use a non-rooted device, and ensure you have the official app installed."
 msgstr "Votre environnement d'appareil/d'application a déclenché un avertissement de sécurité (par exemple, mode développeur, accès root, intégrité de l'application). Pour une utilisation sécurisée, veuillez désactiver le mode développeur, utiliser un appareil non rooté et vous assurer que l'application officielle est installée."
 
