@@ -1,17 +1,24 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo, useState} from 'react'
-import {View} from 'react-native'
+import {useCallback, useMemo, useRef, useState} from 'react'
+import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  View,
+} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
+import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
-import ScrollableList from '#/view/com/util/ScrollableList'
-import {atoms as a, ios, useTheme} from '#/alf'
+import {isIOS} from '#/platform/detection'
+import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
+import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
+import {ListItem, type ListMethods} from '#/components/ListItem'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
 import {FETCH_ALL_TRANSACTION_HISTORY} from '#/query-data/querykeys'
@@ -27,6 +34,28 @@ export default function TransactionHistory() {
   const {filterTransactionsHistory} = useTransactionsHistorySelector()
   const [isPTRing, setIsPTRing] = useState(false)
   const navigation = useNavigation<NavigationProp>()
+  const initialNumToRender = useInitialNumToRender()
+
+  const listRef = useRef<ListMethods>(null)
+  // State to track if we should show the button
+  const [showScrollToTop, setShowScrollToTop] = useState(false)
+
+  const scrollToTop = () => {
+    if (listRef.current) {
+      listRef.current.scrollToOffset({offset: 0, animated: true})
+    }
+  }
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const scrollY = event.nativeEvent.contentOffset.y
+    const SCROLL_THRESHOLD = 300 // Show button after scrolling down 300 points
+
+    if (scrollY > SCROLL_THRESHOLD && !showScrollToTop) {
+      setShowScrollToTop(true)
+    } else if (scrollY <= SCROLL_THRESHOLD && showScrollToTop) {
+      setShowScrollToTop(false)
+    }
+  }
 
   const {
     data,
@@ -132,9 +161,10 @@ export default function TransactionHistory() {
         <View>
           <TransactionHistoryTab />
         </View>
-        <View style={[a.flex_1]}>
-          <ScrollableList
-            estimatedItemSize={100}
+        <View>
+          <ListItem
+            ref={listRef}
+            onScroll={handleScroll}
             key={filterTransactionsHistory}
             keyboardShouldPersistTaps="handled"
             testID={true ? `${'transaction'}-flatlist` : undefined}
@@ -143,8 +173,6 @@ export default function TransactionHistory() {
               (item as unknown as TransactionsHistoryFlashListProps)._id
             }
             renderItem={renderItemList}
-            drawDistance={200}
-            getItemType={(item, idx) => (idx < 7 ? idx : item.type)}
             ListFooterComponent={MarketFooter}
             ListEmptyComponent={
               <View>
@@ -159,15 +187,24 @@ export default function TransactionHistory() {
             contentContainerStyle={[
               {
                 paddingBottom: 190,
-                // minHeight: Dimensions.get('window').height * 1,
               },
             ]}
             onEndReached={LoadMoreTransaction}
-            onEndReachedThreshold={0.2}
             removeClippedSubviews={true}
             scrollEnabled={!isFetchingNextPage}
-            progressViewOffset={ios(0)}
+            initialNumToRender={initialNumToRender}
+            windowSize={9}
+            maxToRenderPerBatch={isIOS ? 5 : 1}
+            updateCellsBatchingPeriod={40}
           />
+          {showScrollToTop && (
+            <LoadLatestBtn
+              onPress={scrollToTop}
+              label={_(msg`Load new posts`)}
+              showIndicator={true}
+              additionalBottomInset={200}
+            />
+          )}
         </View>
       </Layout.Screen>
     </>

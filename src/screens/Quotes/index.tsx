@@ -1,19 +1,26 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo, useState} from 'react'
-import {View} from 'react-native'
+import {useCallback, useMemo, useRef, useState} from 'react'
+import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  View,
+} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useInfiniteQuery, useQueryClient} from '@tanstack/react-query'
 
 import {HITSLOP_20} from '#/lib/constants'
+import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
-import ScrollableList from '#/view/com/util/ScrollableList'
+import {isIOS} from '#/platform/detection'
+import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as Layout from '#/components/Layout'
+import {ListItem, type ListMethods} from '#/components/ListItem'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
 import {
@@ -31,6 +38,27 @@ export default function Quotes() {
   const navigation = useNavigation<NavigationProp>()
   const queryClient = useQueryClient()
   const [isPTRing, setIsPTRing] = useState(false)
+  const initialNumToRender = useInitialNumToRender()
+
+  const listRef = useRef<ListMethods>(null)
+  const [showScrollToTop, setShowScrollToTop] = useState(false)
+
+  const scrollToTop = () => {
+    if (listRef.current) {
+      listRef.current.scrollToOffset({offset: 0, animated: true})
+    }
+  }
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const scrollY = event.nativeEvent.contentOffset.y
+    const SCROLL_THRESHOLD = 300 // Show button after scrolling down 300 points
+
+    if (scrollY > SCROLL_THRESHOLD && !showScrollToTop) {
+      setShowScrollToTop(true)
+    } else if (scrollY <= SCROLL_THRESHOLD && showScrollToTop) {
+      setShowScrollToTop(false)
+    }
+  }
 
   const {
     data,
@@ -129,17 +157,15 @@ export default function Quotes() {
           {borderColor: t.palette.contrast_25, borderWidth: 1},
         ]}
       />
-      <View style={[a.px_lg, a.h_full]}>
-        <ScrollableList
-          estimatedItemSize={50}
+      <View style={[a.px_lg]}>
+        <ListItem
+          ref={listRef}
           keyboardShouldPersistTaps="handled"
           testID={true ? `${'kkk'}-flatlist` : undefined}
           data={currencyPair}
           keyExtractor={item => (item as unknown as QuoteProps)._id}
           renderItem={renderItemList}
           showsVerticalScrollIndicator={false}
-          drawDistance={200}
-          getItemType={(item, idx) => (idx < 7 ? idx : item.type)}
           ListEmptyComponent={
             <View>
               {((!isFetchingNextPage && !isLoadingAdvert) ||
@@ -155,12 +181,22 @@ export default function Quotes() {
             paddingBottom: 200,
             // minHeight: Dimensions.get('window').height * 1,
           }}
+          onScroll={handleScroll}
           scrollEnabled={!isFetchingNextPage}
           onEndReached={onEndReached}
-          onEndReachedThreshold={1} // number of posts left to trigger load more
-          removeClippedSubviews={true}
-          additionalBottomInset={200}
+          initialNumToRender={initialNumToRender}
+          windowSize={9}
+          maxToRenderPerBatch={isIOS ? 5 : 1}
+          updateCellsBatchingPeriod={40}
         />
+        {showScrollToTop && (
+          <LoadLatestBtn
+            onPress={scrollToTop}
+            label={_(msg`Load new posts`)}
+            showIndicator={true}
+            additionalBottomInset={150}
+          />
+        )}
       </View>
     </Layout.Screen>
   )

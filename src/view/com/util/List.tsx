@@ -74,6 +74,7 @@ let List = React.forwardRef<ListMethods, ListProps>(
       onScroll: onScrollFromContext,
       onMomentumEnd: onMomentumEndFromContext,
     } = useScrollHandlers()
+
     const scrollHandler = useAnimatedScrollHandler({
       onBeginDrag(e, ctx) {
         onBeginDragFromContext?.(e, ctx)

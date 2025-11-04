@@ -1,7 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import {useCallback, useState} from 'react'
-import {View} from 'react-native'
+import {useCallback, useRef, useState} from 'react'
+import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  View,
+} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
@@ -9,8 +13,9 @@ import {useQuery} from '@tanstack/react-query'
 
 import {HITSLOP_10} from '#/lib/constants'
 import useDebounce from '#/lib/hooks/useDebounce'
+import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
-import ScrollableList from '#/view/com/util/ScrollableList'
+import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -18,6 +23,7 @@ import {SearchInput} from '#/components/forms/SearchInput'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as Layout from '#/components/Layout'
+import {ListItem, type ListMethods} from '#/components/ListItem'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
 import {AllPAYMENTDETAILS} from '#/query-data/querykeys'
@@ -33,8 +39,29 @@ export default function BeneficiaryAccount() {
   const {_} = useLingui()
   const [query, setQuery] = useState('')
   const debouncedSearchPayment = useDebounce(query, 400)
+  const initialNumToRender = useInitialNumToRender()
 
   const navigation = useNavigation<NavigationProp>()
+  const listRef = useRef<ListMethods>(null)
+  // State to track if we should show the button
+  const [showScrollToTop, setShowScrollToTop] = useState(false)
+
+  const scrollToTop = () => {
+    if (listRef.current) {
+      listRef.current.scrollToOffset({offset: 0, animated: true})
+    }
+  }
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const scrollY = event.nativeEvent.contentOffset.y
+    const SCROLL_THRESHOLD = 300 // Show button after scrolling down 300 points
+
+    if (scrollY > SCROLL_THRESHOLD && !showScrollToTop) {
+      setShowScrollToTop(true)
+    } else if (scrollY <= SCROLL_THRESHOLD && showScrollToTop) {
+      setShowScrollToTop(false)
+    }
+  }
 
   const {isLoading, data, refetch, isRefetching} = useQuery({
     queryKey: [AllPAYMENTDETAILS, debouncedSearchPayment],
@@ -127,9 +154,10 @@ export default function BeneficiaryAccount() {
               ]}
             />
           </View>
-          <View style={[a.px_lg, a.h_full]}>
-            <ScrollableList
-              estimatedItemSize={20}
+          <View style={[a.px_lg]}>
+            <ListItem
+              ref={listRef}
+              onScroll={handleScroll}
               keyboardShouldPersistTaps="handled"
               testID={true ? `${'kkk'}-flatlist` : undefined}
               data={data}
@@ -154,7 +182,16 @@ export default function BeneficiaryAccount() {
               }}
               onEndReachedThreshold={2}
               removeClippedSubviews={true}
+              initialNumToRender={initialNumToRender}
             />
+            {showScrollToTop && (
+              <LoadLatestBtn
+                onPress={scrollToTop}
+                label={_(msg`Load new posts`)}
+                showIndicator={true}
+                additionalBottomInset={150}
+              />
+            )}
           </View>
         </View>
       </View>

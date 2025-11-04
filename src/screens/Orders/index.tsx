@@ -1,14 +1,21 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo, useState} from 'react'
-import {View} from 'react-native'
+import {useCallback, useMemo, useRef, useState} from 'react'
+import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  View,
+} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import ScrollableList from '#/view/com/util/ScrollableList'
-import {atoms as a, useTheme} from '#/alf'
+import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
+import {isIOS} from '#/platform/detection'
+import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
+import {useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
+import {ListItem, type ListMethods} from '#/components/ListItem'
 import NoItemFound from '#/components/NoItemFound'
 import RenderFooter from '#/components/RenderFooter'
 import {FETCH_ALL_ORDERS} from '#/query-data/querykeys'
@@ -22,8 +29,28 @@ export default function Orders() {
   const t = useTheme()
   const {_} = useLingui()
   const [isPTRing, setIsPTRing] = useState(false)
-
+  const initialNumToRender = useInitialNumToRender()
   const {filterOrderHistory: selectedFilter} = useOrderHistorySelector()
+  const listRef = useRef<ListMethods>(null)
+  // State to track if we should show the button
+  const [showScrollToTop, setShowScrollToTop] = useState(false)
+
+  const scrollToTop = () => {
+    if (listRef.current) {
+      listRef.current.scrollToOffset({offset: 0, animated: true})
+    }
+  }
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const scrollY = event.nativeEvent.contentOffset.y
+    const SCROLL_THRESHOLD = 300 // Show button after scrolling down 300 points
+
+    if (scrollY > SCROLL_THRESHOLD && !showScrollToTop) {
+      setShowScrollToTop(true)
+    } else if (scrollY <= SCROLL_THRESHOLD && showScrollToTop) {
+      setShowScrollToTop(false)
+    }
+  }
 
   const {
     data,
@@ -103,40 +130,47 @@ export default function Orders() {
       <View>
         <OrderTab />
       </View>
-      <View style={[a.flex_1]}>
-        <ScrollableList
-          getItemType={(item, idx) => (idx < 7 ? idx : item.type)}
-          drawDistance={200}
-          estimatedItemSize={100}
-          keyboardShouldPersistTaps="handled"
-          testID={true ? `${'orders'}-flatlist` : undefined}
-          data={orderData}
-          keyExtractor={item => (item as unknown as Orederprops)._id}
-          renderItem={renderItemList}
-          ListFooterComponent={MarketFooter}
-          refreshing={isPTRing}
-          onRefresh={onRefresh}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[
-            {
-              paddingBottom: 170,
-              // minHeight: Dimensions.get('window').height
-            },
-          ]}
-          ListEmptyComponent={
-            <View>
-              {((!isFetchingNextPage && !isLoading) ||
-                orderData?.length === 0) && (
-                <NoItemFound text={_(msg`No Order Found`)} />
-              )}
-            </View>
-          }
-          onEndReached={LoadMoreOrders}
-          onEndReachedThreshold={2} // number of posts left to trigger load more
-          removeClippedSubviews={true}
-          scrollEnabled={!isFetchingNextPage}
+      <ListItem
+        ref={listRef}
+        keyboardShouldPersistTaps="handled"
+        testID={true ? `${'orders'}-flatlist` : undefined}
+        data={orderData}
+        keyExtractor={item => (item as unknown as Orederprops)._id}
+        renderItem={renderItemList}
+        ListFooterComponent={MarketFooter}
+        refreshing={isPTRing}
+        onRefresh={onRefresh}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[
+          {
+            paddingBottom: 170,
+          },
+        ]}
+        ListEmptyComponent={
+          <View>
+            {((!isFetchingNextPage && !isLoading) ||
+              orderData?.length === 0) && (
+              <NoItemFound text={_(msg`No Order Found`)} />
+            )}
+          </View>
+        }
+        onScroll={handleScroll}
+        onEndReached={LoadMoreOrders}
+        removeClippedSubviews={true}
+        scrollEnabled={!isFetchingNextPage}
+        initialNumToRender={initialNumToRender}
+        windowSize={9}
+        maxToRenderPerBatch={isIOS ? 5 : 1}
+        updateCellsBatchingPeriod={40}
+      />
+      {showScrollToTop && (
+        <LoadLatestBtn
+          onPress={scrollToTop}
+          label={_(msg`Load new posts`)}
+          showIndicator={true}
+          additionalBottomInset={100}
         />
-      </View>
+      )}
     </Layout.Screen>
   )
 }
