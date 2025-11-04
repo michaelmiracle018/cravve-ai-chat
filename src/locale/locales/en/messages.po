@@ -630,17 +630,10 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:215
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:277
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:157
-
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:363
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:470
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:553
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:678
-
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:365
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:472
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:555
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:680
-
 #: src/screens/JailMonkeyScreen.tsx:38
 #: src/screens/Market/features/MarketLeftCurrencySelector.tsx:97
 #: src/screens/Market/features/MarketRIghtCurrencySelector.tsx:98
@@ -1465,21 +1458,12 @@ msgstr ""
 msgid "Limit:"
 msgstr ""
 
-
-#: src/screens/BeneficiaryAccount/index.tsx:204
-#: src/screens/Market/index.tsx:190
-#: src/screens/Orders/index.tsx:166
-#: src/screens/Quotes/index.tsx:189
-#: src/screens/Wallet/AccountBalanceCurrency.tsx:215
-#: src/screens/Wallet/TransactionHistory.tsx:231
-
 #: src/screens/BeneficiaryAccount/index.tsx:179
 #: src/screens/Market/index.tsx:175
 #: src/screens/Orders/index.tsx:169
 #: src/screens/Quotes/index.tsx:193
 #: src/screens/Wallet/AccountBalanceCurrency.tsx:210
 #: src/screens/Wallet/TransactionHistory.tsx:193
-
 #: src/view/com/util/ScrollableList.tsx:149
 msgid "Load new posts"
 msgstr ""
@@ -1698,9 +1682,6 @@ msgstr ""
 #: src/screens/Orders/index.tsx:150
 msgid "No Order Found"
 msgstr ""
-
-
-#: src/screens/Quotes/index.tsx:165
 
 #: src/screens/Quotes/index.tsx:168
 msgid "No Quote Found"
@@ -2118,8 +2099,6 @@ msgstr ""
 msgid "Pull down to refresh the page when you receive approval notification."
 msgstr ""
 
-
-#: src/screens/Quotes/index.tsx:139
 #: src/screens/Quotes/index.tsx:142
 msgid "Quote"
 msgstr ""

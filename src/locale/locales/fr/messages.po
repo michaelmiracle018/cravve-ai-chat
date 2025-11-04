@@ -630,10 +630,6 @@ msgstr "Cliquez sur le numéro de compte à copier."
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:215
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:277
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:157
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:363
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:470
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:553
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:678
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:365
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:472
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:555
@@ -1462,12 +1458,6 @@ msgstr "la limite est entre"
 msgid "Limit:"
 msgstr "Limite:"
 
-#: src/screens/BeneficiaryAccount/index.tsx:204
-#: src/screens/Market/index.tsx:190
-#: src/screens/Orders/index.tsx:166
-#: src/screens/Quotes/index.tsx:189
-#: src/screens/Wallet/AccountBalanceCurrency.tsx:215
-#: src/screens/Wallet/TransactionHistory.tsx:231
 #: src/screens/BeneficiaryAccount/index.tsx:179
 #: src/screens/Market/index.tsx:175
 #: src/screens/Orders/index.tsx:169
@@ -1693,7 +1683,6 @@ msgstr "Aucune option disponible"
 msgid "No Order Found"
 msgstr "Aucune commande trouvée"
 
-#: src/screens/Quotes/index.tsx:165
 #: src/screens/Quotes/index.tsx:168
 msgid "No Quote Found"
 msgstr "Aucune citation trouvée"
@@ -2110,7 +2099,6 @@ msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une n
 msgid "Pull down to refresh the page when you receive approval notification."
 msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une notification d'approbation."
 
-#: src/screens/Quotes/index.tsx:139
 #: src/screens/Quotes/index.tsx:142
 msgid "Quote"
 msgstr "Citation"
