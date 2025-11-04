@@ -108,8 +108,6 @@ export default function TabsNavigator() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    zIndex: 10,
-    position: 'absolute',
     ...Platform.select({
       ios: {
         height: 70,

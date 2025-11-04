@@ -1,6 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useMemo, useRef, useState} from 'react'
 import {LayoutAnimation, View} from 'react-native'
 import DatePicker from 'react-native-date-picker'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
@@ -196,9 +194,9 @@ export default function AddFundNGN() {
     mutateCreateNairaAcccount(formData)
   }
 
-  const onPressBack = useCallback(() => {
+  const onPressBack = () => {
     showBackAddFundBankMagicModal()
-  }, [navigation])
+  }
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg, a.mt_0]}>

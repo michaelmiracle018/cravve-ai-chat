@@ -1,5 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback} from 'react'
 import {RefreshControl, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
@@ -11,7 +9,6 @@ import {
   type CommonNavigatorParams,
   type NavigationProp,
 } from '#/lib/routes/types'
-import {isIOS} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {
@@ -70,22 +67,18 @@ export default function SingleTransaction({
       />
     ) : undefined
 
-  const onPressBack = useCallback(() => {
+  const onPressBack = () => {
     if (
       routeName === 'AddFundGHSDataPage' ||
       routeName === 'AddFundXOFPage' ||
       routeName === 'AddFundGHSMoolreOtp' ||
       routeName === 'WithdrawalScreen'
     ) {
-      if (isIOS) {
-        navigation.navigate('Home')
-      } else {
-        navigation.navigate('HomeScreen')
-      }
+      navigation.navigate('HomeScreen')
     } else {
       navigation.goBack()
     }
-  }, [navigation])
+  }
 
   useRefreshOnFocus(refetchSingleTransactionHistory)
 
