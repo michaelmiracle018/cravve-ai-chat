@@ -1,17 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {isIOS, isNative} from '#/platform/detection'
-import {useSetMinimalShellMode} from '#/state/shell'
-import {List, type ListMethods} from '#/view/com/util/List'
-import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {ios, useTheme} from '#/alf'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import ScrollableList from '#/view/com/util/ScrollableList'
+import {atoms as a, useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
@@ -26,24 +21,7 @@ import RenderOrderLists from './features/RenderOrderLists'
 export default function Orders() {
   const t = useTheme()
   const {_} = useLingui()
-  const [isScrolledDown, setIsScrolledDown] = useState(false)
-  const initialNumToRender = useInitialNumToRender()
-  const headerOffset = useHeaderOffset()
-  const setMinimalShellMode = useSetMinimalShellMode()
   const [isPTRing, setIsPTRing] = useState(false)
-
-  const scrollElRef = useRef<ListMethods>(null)
-
-  const scrollToTop = useCallback(() => {
-    scrollElRef.current?.scrollToOffset({
-      animated: isNative,
-      offset: -headerOffset,
-    })
-    setMinimalShellMode(false)
-  }, [headerOffset, setMinimalShellMode])
-  const onPressLoadLatest = useCallback(() => {
-    scrollToTop()
-  }, [scrollToTop])
 
   const {filterOrderHistory: selectedFilter} = useOrderHistorySelector()
 
@@ -125,11 +103,13 @@ export default function Orders() {
       <View>
         <OrderTab />
       </View>
-      <View>
-        <List
+      <View style={[a.flex_1]}>
+        <ScrollableList
+          getItemType={(item, idx) => (idx < 7 ? idx : item.type)}
+          drawDistance={200}
+          estimatedItemSize={100}
           keyboardShouldPersistTaps="handled"
           testID={true ? `${'orders'}-flatlist` : undefined}
-          ref={scrollElRef}
           data={orderData}
           keyExtractor={item => (item as unknown as Orederprops)._id}
           renderItem={renderItemList}
@@ -140,7 +120,7 @@ export default function Orders() {
           contentContainerStyle={[
             {
               paddingBottom: 170,
-              // minHeight: Dimensions.get('window').height * 1,
+              // minHeight: Dimensions.get('window').height
             },
           ]}
           ListEmptyComponent={
@@ -151,26 +131,11 @@ export default function Orders() {
               )}
             </View>
           }
-          onScrolledDownChange={setIsScrolledDown}
           onEndReached={LoadMoreOrders}
           onEndReachedThreshold={2} // number of posts left to trigger load more
           removeClippedSubviews={true}
-          initialNumToRender={initialNumToRender}
-          windowSize={9}
-          // headerOffset={headerOffset}
-          maxToRenderPerBatch={isIOS ? 5 : 1}
-          updateCellsBatchingPeriod={40}
           scrollEnabled={!isFetchingNextPage}
-          progressViewOffset={ios(0)}
         />
-        {isScrolledDown && (
-          <LoadLatestBtn
-            onPress={onPressLoadLatest}
-            label={_(msg`Load new posts`)}
-            showIndicator={true}
-            additionalBottomInset={170}
-          />
-        )}
       </View>
     </Layout.Screen>
   )

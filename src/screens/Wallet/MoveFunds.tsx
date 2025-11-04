@@ -130,9 +130,17 @@ export default function MoveFunds({
 
     mutateMoveFund({amount: Number(validAmount), fromWalletId, toWalletId})
   }
+
+  const onPressBack = () => {
+    navigation.goBack()
+  }
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Move Funds`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Move Funds`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
       <Layout.Content keyboardShouldPersistTaps="handled">
         <View style={[a.mt_5xl, a.px_lg]}>
           <Text style={[a.text_center, a.text_md, a.font_medium]}>

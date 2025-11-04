@@ -1,20 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useCallback, useMemo} from 'react'
 import {Dimensions, View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {type CommonNavigatorParams} from '#/lib/routes/types'
-import {isIOS, isNative} from '#/platform/detection'
-import {useSetMinimalShellMode} from '#/state/shell'
-import {List, type ListMethods} from '#/view/com/util/List'
-import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
+import {
+  type CommonNavigatorParams,
+  type NavigationProp,
+} from '#/lib/routes/types'
+import ScrollableList from '#/view/com/util/ScrollableList'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
@@ -48,24 +47,7 @@ export default function AccountBalanceCurrency({
   } = route.params
   const t = useTheme()
   const {_} = useLingui()
-
-  const setMinimalShellMode = useSetMinimalShellMode()
-
-  const scrollElRef = useRef<ListMethods>(null)
-  const headerOffset = useHeaderOffset()
-  const [isScrolledDown, setIsScrolledDown] = useState(false)
-  const initialNumToRender = useInitialNumToRender()
-  const scrollToTop = useCallback(() => {
-    scrollElRef.current?.scrollToOffset({
-      animated: isNative,
-      offset: -headerOffset,
-    })
-    setMinimalShellMode(false)
-  }, [headerOffset, setMinimalShellMode])
-
-  const onPressLoadLatest = useCallback(() => {
-    scrollToTop()
-  }, [scrollToTop])
+  const navigation = useNavigation<NavigationProp>()
 
   const {data, isLoading, refetch} = useInfiniteQuery({
     queryKey: [FETCH_ALL_TRANSACTION_HISTORY_SPECIFIC_CURRENCY, currency],
@@ -112,17 +94,25 @@ export default function AccountBalanceCurrency({
     ),
     [transactionHistoryData, currency],
   )
+
+  const onPressBack = () => {
+    navigation.goBack()
+  }
   useRefreshOnFocus(refetch)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <View>
-        <BackButtonHeader title={_(msg`Wallet`)} style={[a.px_md]} />
+        <BackButtonHeader
+          title={_(msg`Wallet`)}
+          style={[a.px_md]}
+          onPressBack={onPressBack}
+        />
       </View>
 
       <View style={[a.flex_1]}>
-        <List
-          ref={scrollElRef}
+        <ScrollableList
+          estimatedItemSize={10}
           keyboardShouldPersistTaps="handled"
           testID={true ? `${'accountWallet'}-flatlist` : undefined}
           key={'accountWallet-flatlist'}
@@ -198,20 +188,7 @@ export default function AccountBalanceCurrency({
           }}
           removeClippedSubviews={true}
           //  scrollEnabled={!transactionHistoryData?.length}
-          onScrolledDownChange={setIsScrolledDown}
-          initialNumToRender={initialNumToRender}
-          windowSize={9}
-          maxToRenderPerBatch={isIOS ? 5 : 1}
-          updateCellsBatchingPeriod={40}
         />
-        {isScrolledDown && (
-          <LoadLatestBtn
-            onPress={onPressLoadLatest}
-            label={_(msg`Load new posts`)}
-            showIndicator={true}
-            additionalBottomInset={150}
-          />
-        )}
       </View>
     </Layout.Screen>
   )

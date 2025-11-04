@@ -2,10 +2,12 @@ import {useState} from 'react'
 import {KeyboardAvoidingView, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {useMutation} from '@tanstack/react-query'
 import {useForm} from 'react-hook-form'
 import {Controller, useWatch} from 'react-hook-form'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -29,6 +31,7 @@ export default function ChangePassword() {
   const {_} = useLingui()
   const {hide} = useMagicModal()
   const [validated, setValidated] = useState(false)
+  const navigation = useNavigation<NavigationProp>()
 
   const {
     control,
@@ -84,10 +87,18 @@ export default function ChangePassword() {
       newPassword: value.newPassword,
     })
   }
+
+  const onPressBack = () => {
+    navigation.goBack()
+  }
   return (
     <>
       <Layout.Screen testID="Change Password" style={[t.atoms.bg]}>
-        <BackButtonHeader title={_(msg`Change Password`)} style={[a.px_md]} />
+        <BackButtonHeader
+          title={_(msg`Change Password`)}
+          style={[a.px_md]}
+          onPressBack={onPressBack}
+        />
         <Layout.Content keyboardShouldPersistTaps="handled">
           <KeyboardAvoidingView
             testID="Change Password"

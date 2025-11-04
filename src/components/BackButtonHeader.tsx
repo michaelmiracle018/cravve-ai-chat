@@ -1,7 +1,6 @@
-import * as React from 'react'
 import {type StyleProp, View, type ViewStyle} from 'react-native'
 import {Trans} from '@lingui/macro'
-import {useNavigation} from '@react-navigation/native'
+import type * as React from 'react'
 
 import {HITSLOP_30} from '#/lib/constants'
 import {atoms as a} from '#/alf'
@@ -26,16 +25,6 @@ export function BackButtonHeader({
   label = 'Go back',
   style,
 }: BackButtonHeaderProps) {
-  const navigation = useNavigation()
-
-  const handleBackPress = React.useCallback(() => {
-    if (onPressBack?.()) {
-      onPressBack()
-    } else if (navigation.canGoBack()) {
-      navigation.goBack()
-    }
-  }, [onPressBack, navigation])
-
   return (
     <View style={[a.flex_row, a.align_center, a.gap_xs, style]}>
       <Button
@@ -44,7 +33,7 @@ export function BackButtonHeader({
         variant="ghost"
         color="secondary"
         shape="square"
-        onPress={handleBackPress}
+        onPress={onPressBack}
         hitSlop={HITSLOP_30}
         style={[a.bg_transparent]}>
         <ButtonIcon icon={ArrowLeft} size="lg" />

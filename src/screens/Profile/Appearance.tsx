@@ -2,7 +2,9 @@ import {useCallback, useState} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {useSetThemePrefs, useThemePrefs} from '#/state/shell'
 import {atoms as a, useAlf, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
@@ -21,6 +23,7 @@ export default function Appearance() {
   const {fonts} = useAlf()
   const {setColorMode, setDarkTheme} = useSetThemePrefs()
   const {colorMode, darkTheme} = useThemePrefs()
+  const navigation = useNavigation<NavigationProp>()
 
   function getInitialTheme(
     colorMode: 'system' | 'light' | 'dark',
@@ -87,9 +90,17 @@ export default function Appearance() {
     theme?.onPress()
   }
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <Layout.Screen testID="preferencesThreadsScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Appearance`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Appearance`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
 
       <Layout.Content>
         <View style={[a.mt_5xl, a.px_md]}>

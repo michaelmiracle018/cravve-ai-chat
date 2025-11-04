@@ -7,13 +7,14 @@ import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useFocusEffect} from '@react-navigation/native'
+import {useFocusEffect, useNavigation} from '@react-navigation/native'
 import {useMutation, useQuery} from '@tanstack/react-query'
 import {Controller, useForm, useFormState, useWatch} from 'react-hook-form'
 
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
+  type NavigationProp,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
@@ -66,6 +67,7 @@ export default function CreatBeneficiaryAccount({
   const [paymentTypeState, setPaymentTypeState] = useState<any>(null)
   const [countryCode, setCountryCode] = useState<any>(null)
   const [countryBankCode, setCountryBankCode] = useState<any>(null)
+  const navigation = useNavigation<NavigationProp>()
 
   const {trigger, control, reset, handleSubmit, setValue, resetField} =
     useForm<CreatePaymentTypeProps>({
@@ -290,11 +292,17 @@ export default function CreatBeneficiaryAccount({
       setActiveStep(0)
     }, []),
   )
-
+  const onPressBack = () => {
+    navigation.goBack()
+  }
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <BackButtonHeader title={_(msg`Create Account`)} style={[a.px_md]} />
+        <BackButtonHeader
+          title={_(msg`Create Account`)}
+          style={[a.px_md]}
+          onPressBack={onPressBack}
+        />
         <Layout.Content keyboardShouldPersistTaps="handled">
           <KeyboardAvoidingView
             testID="add fund"

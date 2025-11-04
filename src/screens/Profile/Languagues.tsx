@@ -2,7 +2,9 @@ import {useCallback} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {sanitizeAppLanguageSetting} from '#/locale/helpers'
 import {APP_LANGUAGES} from '#/locale/languages'
 import {useLanguagePrefs, useLanguagePrefsApi} from '#/state/preferences'
@@ -19,6 +21,7 @@ export default function Languagues() {
   const {_} = useLingui()
   const langPrefs = useLanguagePrefs()
   const setLangPrefs = useLanguagePrefsApi()
+  const navigation = useNavigation<NavigationProp>()
 
   const onChangeAppLanguage = useCallback(
     (value: string) => {
@@ -30,9 +33,17 @@ export default function Languagues() {
     [langPrefs, setLangPrefs],
   )
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <Layout.Screen testID="PreferencesLanguagesScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Languages`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Languages`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
 
       <Layout.Content>
         <View style={[a.px_md]}>

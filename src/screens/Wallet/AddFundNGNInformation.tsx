@@ -5,11 +5,13 @@ import {useEffect} from 'react'
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
+  type NavigationProp,
 } from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
@@ -33,6 +35,7 @@ export default function AddFundNGNInformation({
   const t = useTheme()
   const {_} = useLingui()
   const queryClient = useQueryClient()
+  const navigation = useNavigation<NavigationProp>()
 
   const {
     mutate,
@@ -47,13 +50,20 @@ export default function AddFundNGNInformation({
     },
     onError: () => {},
   })
+  const onPressBack = () => {
+    navigation.goBack()
+  }
 
   useEffect(() => {
     mutate(walletId)
   }, [walletId])
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Add Funds`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Add Funds`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
 
       <Layout.Content keyboardShouldPersistTaps="handled">
         {isSubmittingValues ? (

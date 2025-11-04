@@ -11,6 +11,7 @@ import {
   type CommonNavigatorParams,
   type NavigationProp,
 } from '#/lib/routes/types'
+import {isIOS} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {
@@ -76,7 +77,11 @@ export default function SingleTransaction({
       routeName === 'AddFundGHSMoolreOtp' ||
       routeName === 'WithdrawalScreen'
     ) {
-      navigation.navigate('HomeScreen')
+      if (isIOS) {
+        navigation.navigate('Home')
+      } else {
+        navigation.navigate('HomeScreen')
+      }
     } else {
       navigation.goBack()
     }

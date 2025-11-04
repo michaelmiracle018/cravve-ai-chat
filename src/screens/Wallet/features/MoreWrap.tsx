@@ -23,7 +23,7 @@ export default function MoreWrap() {
 
   if (isLoadingProfileData) {
     return (
-      <View style={[a.flex_row]}>
+      <View style={[a.flex_row, a.mt_xl]}>
         {[1, 2, 3].map(item => (
           <View key={item} style={[a.px_lg, a.mb_md]}>
             <Skeleton

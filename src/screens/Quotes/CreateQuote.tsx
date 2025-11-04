@@ -414,12 +414,20 @@ export default function CreateQuote() {
     }))
   }, [])
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   useRefreshOnFocus(refetchPayment)
   useRefreshOnFocus(refetchCurrencyRate)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Create Quote`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Create Quote`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView
           testID="create quote"

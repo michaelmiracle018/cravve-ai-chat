@@ -1,18 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import {useCallback, useMemo, useRef, useState} from 'react'
-import {Dimensions, View} from 'react-native'
+import {useCallback, useMemo, useState} from 'react'
+import {View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {isIOS, isNative} from '#/platform/detection'
-import {useSetMinimalShellMode} from '#/state/shell'
-import {List, type ListMethods} from '#/view/com/util/List'
-import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {ios, useTheme} from '#/alf'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
+import ScrollableList from '#/view/com/util/ScrollableList'
+import {atoms as a, useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
@@ -27,23 +22,7 @@ import RenderMarketTrades from './features/RenderMarketTrades'
 export default function MarketScreen() {
   const t = useTheme()
   const {_} = useLingui()
-  const setMinimalShellMode = useSetMinimalShellMode()
   const [isPTRing, setIsPTRing] = useState(false)
-
-  const scrollElRef = useRef<ListMethods>(null)
-  const headerOffset = useHeaderOffset()
-  const [isScrolledDown, setIsScrolledDown] = useState(false)
-  const initialNumToRender = useInitialNumToRender()
-  const scrollToTop = useCallback(() => {
-    scrollElRef.current?.scrollToOffset({
-      animated: isNative,
-      offset: -headerOffset,
-    })
-    setMinimalShellMode(false)
-  }, [headerOffset, setMinimalShellMode])
-  const onPressLoadLatest = useCallback(() => {
-    scrollToTop()
-  }, [scrollToTop])
 
   const {marketTargetCurrency, marketTradingCurrency} = useMarketSelector()
   const tradingCurrency = marketTradingCurrency?.value
@@ -129,15 +108,15 @@ export default function MarketScreen() {
     <>
       <Layout.Screen testID="Markets" style={[t.atoms.bg]}>
         <View>
-          <View>
-            <View>
-              <MarketTabs />
-            </View>
-          </View>
-          <List
+          <MarketTabs />
+        </View>
+        <View style={[a.flex_1]}>
+          <ScrollableList
+            estimatedItemSize={60}
+            getItemType={(item, idx) => (idx < 7 ? idx : item.type)}
+            drawDistance={200}
             keyboardShouldPersistTaps="handled"
             testID={true ? `${'kkk'}-flatlist` : undefined}
-            ref={scrollElRef}
             data={marketData}
             keyExtractor={item =>
               (item as unknown as MarketGetAllCurrencypairInfoProps)?._id
@@ -156,27 +135,13 @@ export default function MarketScreen() {
             onRefresh={onRefresh}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
-              paddingBottom: 150,
-              minHeight: Dimensions.get('window').height * 1,
+              paddingBottom: 200,
+              // minHeight: Dimensions.get('window').height * 1,
             }}
-            onScrolledDownChange={setIsScrolledDown}
             onEndReached={onEndReached}
             onEndReachedThreshold={2} // number of posts left to trigger load more
             removeClippedSubviews={true}
-            initialNumToRender={initialNumToRender}
-            windowSize={9}
-            maxToRenderPerBatch={isIOS ? 5 : 1}
-            updateCellsBatchingPeriod={40}
-            progressViewOffset={ios(0)}
           />
-          {isScrolledDown && (
-            <LoadLatestBtn
-              onPress={onPressLoadLatest}
-              label={_(msg`Load new posts`)}
-              showIndicator={true}
-              additionalBottomInset={200}
-            />
-          )}
         </View>
       </Layout.Screen>
     </>

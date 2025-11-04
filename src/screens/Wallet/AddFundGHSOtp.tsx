@@ -64,9 +64,17 @@ export default function AddFundGHSOtp({
     mutate(data)
   }
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Add Funds OTP`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Add Funds OTP`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
 
       <Layout.Content keyboardShouldPersistTaps="handled">
         <View style={[a.mt_5xl, a.px_lg]}>

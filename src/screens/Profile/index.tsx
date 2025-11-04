@@ -104,11 +104,19 @@ export default function ProfileScreen() {
     openDetachModal({name: 'share-link-modal', link})
   }
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   useRefreshOnFocus(refetch)
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <BackButtonHeader title={_(msg`Profile`)} style={[a.px_md]} />
+        <BackButtonHeader
+          title={_(msg`Profile`)}
+          style={[a.px_md]}
+          onPressBack={onPressBack}
+        />
 
         <Layout.Content keyboardShouldPersistTaps="handled">
           <View style={[a.px_lg, a.mt_xl]}>

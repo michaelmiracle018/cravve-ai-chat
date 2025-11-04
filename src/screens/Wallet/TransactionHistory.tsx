@@ -1,18 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {isIOS, isNative} from '#/platform/detection'
-import {useSetMinimalShellMode} from '#/state/shell'
-import {List, type ListMethods} from '#/view/com/util/List'
-import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
+import {type NavigationProp} from '#/lib/routes/types'
+import ScrollableList from '#/view/com/util/ScrollableList'
 import {atoms as a, ios, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
@@ -29,24 +26,7 @@ export default function TransactionHistory() {
   const {_} = useLingui()
   const {filterTransactionsHistory} = useTransactionsHistorySelector()
   const [isPTRing, setIsPTRing] = useState(false)
-
-  const setMinimalShellMode = useSetMinimalShellMode()
-
-  const scrollElRef = useRef<ListMethods>(null)
-  const headerOffset = useHeaderOffset()
-  const [isScrolledDown, setIsScrolledDown] = useState(false)
-  const initialNumToRender = useInitialNumToRender()
-  const scrollToTop = useCallback(() => {
-    scrollElRef.current?.scrollToOffset({
-      animated: isNative,
-      offset: -headerOffset,
-    })
-    setMinimalShellMode(false)
-  }, [headerOffset, setMinimalShellMode])
-
-  const onPressLoadLatest = useCallback(() => {
-    scrollToTop()
-  }, [scrollToTop])
+  const navigation = useNavigation<NavigationProp>()
 
   const {
     data,
@@ -134,6 +114,9 @@ export default function TransactionHistory() {
     hasNextPage,
     transactionHistoryData?.length,
   ])
+  const onPressBack = () => {
+    navigation.goBack()
+  }
 
   useRefreshOnFocus(refetch)
 
@@ -143,14 +126,15 @@ export default function TransactionHistory() {
         <BackButtonHeader
           title={_(msg`Transactions`)}
           style={[a.px_md, a.mb_lg]}
+          onPressBack={onPressBack}
         />
 
         <View>
           <TransactionHistoryTab />
         </View>
         <View style={[a.flex_1]}>
-          <List
-            ref={scrollElRef}
+          <ScrollableList
+            estimatedItemSize={100}
             key={filterTransactionsHistory}
             keyboardShouldPersistTaps="handled"
             testID={true ? `${'transaction'}-flatlist` : undefined}
@@ -159,6 +143,8 @@ export default function TransactionHistory() {
               (item as unknown as TransactionsHistoryFlashListProps)._id
             }
             renderItem={renderItemList}
+            drawDistance={200}
+            getItemType={(item, idx) => (idx < 7 ? idx : item.type)}
             ListFooterComponent={MarketFooter}
             ListEmptyComponent={
               <View>
@@ -180,21 +166,8 @@ export default function TransactionHistory() {
             onEndReachedThreshold={0.2}
             removeClippedSubviews={true}
             scrollEnabled={!isFetchingNextPage}
-            onScrolledDownChange={setIsScrolledDown}
-            initialNumToRender={initialNumToRender}
-            windowSize={9}
-            maxToRenderPerBatch={isIOS ? 5 : 1}
-            updateCellsBatchingPeriod={40}
             progressViewOffset={ios(0)}
           />
-          {isScrolledDown && (
-            <LoadLatestBtn
-              onPress={onPressLoadLatest}
-              label={_(msg`Load new posts`)}
-              showIndicator={true}
-              additionalBottomInset={150}
-            />
-          )}
         </View>
       </Layout.Screen>
     </>

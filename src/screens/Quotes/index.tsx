@@ -1,21 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useMemo, useRef, useState} from 'react'
-import {Dimensions, View} from 'react-native'
+import {useCallback, useMemo, useState} from 'react'
+import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useInfiniteQuery, useQueryClient} from '@tanstack/react-query'
 
 import {HITSLOP_20} from '#/lib/constants'
-import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
-import {isIOS, isNative} from '#/platform/detection'
-import {useSetMinimalShellMode} from '#/state/shell'
-import {List, type ListMethods} from '#/view/com/util/List'
-import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
-import {atoms as a, ios, useTheme} from '#/alf'
+import ScrollableList from '#/view/com/util/ScrollableList'
+import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as Layout from '#/components/Layout'
@@ -34,21 +29,8 @@ export default function Quotes() {
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
-  const setMinimalShellMode = useSetMinimalShellMode()
   const queryClient = useQueryClient()
   const [isPTRing, setIsPTRing] = useState(false)
-
-  const scrollElRef = useRef<ListMethods>(null)
-  const headerOffset = useHeaderOffset()
-  const [isScrolledDown, setIsScrolledDown] = useState(false)
-  const initialNumToRender = useInitialNumToRender()
-  const scrollToTop = useCallback(() => {
-    scrollElRef.current?.scrollToOffset({
-      animated: isNative,
-      offset: -headerOffset,
-    })
-    setMinimalShellMode(false)
-  }, [headerOffset, setMinimalShellMode])
 
   const {
     data,
@@ -88,10 +70,6 @@ export default function Quotes() {
       await fetchNextPage()
     } catch (error) {}
   }, [isFetchingNextPage, hasNextPage, isError, fetchNextPage])
-
-  const onPressLoadLatest = useCallback(() => {
-    scrollToTop()
-  }, [scrollToTop])
 
   const MarketFooter = useCallback(() => {
     return (
@@ -148,19 +126,20 @@ export default function Quotes() {
         style={[
           a.border_b,
           a.rounded_xs,
-          a.flex_1,
           {borderColor: t.palette.contrast_25, borderWidth: 1},
         ]}
       />
-      <View style={[a.px_lg]}>
-        <List
+      <View style={[a.px_lg, a.h_full]}>
+        <ScrollableList
+          estimatedItemSize={50}
           keyboardShouldPersistTaps="handled"
           testID={true ? `${'kkk'}-flatlist` : undefined}
-          ref={scrollElRef}
           data={currencyPair}
           keyExtractor={item => (item as unknown as QuoteProps)._id}
           renderItem={renderItemList}
           showsVerticalScrollIndicator={false}
+          drawDistance={200}
+          getItemType={(item, idx) => (idx < 7 ? idx : item.type)}
           ListEmptyComponent={
             <View>
               {((!isFetchingNextPage && !isLoadingAdvert) ||
@@ -173,28 +152,15 @@ export default function Quotes() {
           refreshing={isPTRing}
           onRefresh={onRefresh}
           contentContainerStyle={{
-            paddingBottom: 150,
-            minHeight: Dimensions.get('window').height * 1,
+            paddingBottom: 200,
+            // minHeight: Dimensions.get('window').height * 1,
           }}
           scrollEnabled={!isFetchingNextPage}
-          onScrolledDownChange={setIsScrolledDown}
           onEndReached={onEndReached}
           onEndReachedThreshold={1} // number of posts left to trigger load more
           removeClippedSubviews={true}
-          initialNumToRender={initialNumToRender}
-          windowSize={9}
-          maxToRenderPerBatch={isIOS ? 5 : 1}
-          updateCellsBatchingPeriod={40}
-          progressViewOffset={ios(0)}
+          additionalBottomInset={200}
         />
-        {isScrolledDown && (
-          <LoadLatestBtn
-            onPress={onPressLoadLatest}
-            label={_(msg`Load new posts`)}
-            showIndicator={true}
-            additionalBottomInset={150}
-          />
-        )}
       </View>
     </Layout.Screen>
   )

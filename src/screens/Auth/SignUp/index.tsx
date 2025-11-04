@@ -208,9 +208,17 @@ export default function SignUpScreen() {
     resetField('website', {keepError: true})
   }, [watchBusinessType])
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Sign Up`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Sign Up`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView
           testID="signIn"

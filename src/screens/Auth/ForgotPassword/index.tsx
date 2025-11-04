@@ -8,9 +8,11 @@ import {
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {useMutation} from '@tanstack/react-query'
 import {useForm, useWatch} from 'react-hook-form'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import * as Layout from '#/components/Layout'
@@ -34,6 +36,7 @@ export type userForgotPasswordProps = {
 export default function ForgotPasswordScreen() {
   const [activeStep, setActiveStep] = useState(0)
   const [validated, setValidated] = useState(false)
+  const navigation = useNavigation<NavigationProp>()
 
   const t = useTheme()
   const {_} = useLingui()
@@ -117,9 +120,17 @@ export default function ForgotPasswordScreen() {
     mutate(data)
   }
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Forgot Password`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Forgot Password`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
 
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView

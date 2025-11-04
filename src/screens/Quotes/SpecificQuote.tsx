@@ -94,13 +94,20 @@ export default function SpecificQuote({
       scheduler: quoteData?.scheduler,
     })
   }
+  const onPressBack = () => {
+    navigation.goBack()
+  }
 
   useRefreshOnFocus(refetch)
 
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-        <BackButtonHeader title={_(msg`Quote Details`)} style={[a.px_md]} />
+        <BackButtonHeader
+          title={_(msg`Quote Details`)}
+          style={[a.px_md]}
+          onPressBack={onPressBack}
+        />
         <Layout.Content keyboardShouldPersistTaps="handled">
           {isLoadingQuote ? (
             <View

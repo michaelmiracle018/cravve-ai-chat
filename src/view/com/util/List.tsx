@@ -15,6 +15,8 @@ import {isIOS} from '#/platform/detection'
 import {useTheme} from '#/alf'
 import {FlatList_INTERNAL} from './Views'
 
+// THIS LIST IS FAULTY, WE NEED TO KNOW WHAT HAPPENED
+
 export type ListMethods = FlatList_INTERNAL
 export type ListProps<ItemT = any> = Omit<
   FlatListPropsWithLayout<ItemT>,

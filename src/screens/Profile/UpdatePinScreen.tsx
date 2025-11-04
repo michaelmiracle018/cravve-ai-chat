@@ -126,9 +126,17 @@ export default function UpdatePinScreen() {
     }
   }, [keys])
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <Layout.Screen testID="verifyPin" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Update Pin`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Update Pin`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
       <ScrollView contentContainerStyle={[a.flex_grow]}>
         <View style={[a.flex_1]}>
           {activeStep === 0 ? (

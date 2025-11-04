@@ -183,11 +183,19 @@ export default function AddFundGHS({
     mutate(data)
   }
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   useRefreshOnFocus(refetch)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Add Funds`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Add Funds`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
 
       <Layout.Content keyboardShouldPersistTaps="handled">
         <KeyboardAvoidingView

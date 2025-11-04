@@ -1,7 +1,9 @@
 import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 
+import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonText} from '#/components/Button'
@@ -17,6 +19,7 @@ export default function InActivityTimer() {
   const {_} = useLingui()
   const {autoLockTime} = useAutoLockSelector()
   const {setAutoLockTime} = useAutoLockControls()
+  const navigation = useNavigation<NavigationProp>()
 
   const options = [
     {label: _(msg`Immediately`), value: 'immediately', time: 3},
@@ -31,11 +34,17 @@ export default function InActivityTimer() {
   const handleSelect = async (value: TimerProps) => {
     await setAutoLockTime(value)
   }
+  const onPressBack = () => {
+    navigation.goBack()
+  }
 
-  //   useLoadAutoLockSetting()
   return (
     <Layout.Screen testID="auto lock" style={[t.atoms.bg]}>
-      <BackButtonHeader title={_(msg`Auto Lock`)} style={[a.px_md]} />
+      <BackButtonHeader
+        title={_(msg`Auto Lock`)}
+        style={[a.px_md]}
+        onPressBack={onPressBack}
+      />
       <Layout.Content>
         <View style={[a.px_lg, a.mt_2xl]}>
           <Text style={[a.font_bold, a.text_lg, a.mb_lg]}>

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import {useCallback, useRef, useState} from 'react'
-import {Dimensions, View} from 'react-native'
+import {useCallback, useState} from 'react'
+import {View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
@@ -9,17 +9,12 @@ import {useQuery} from '@tanstack/react-query'
 
 import {HITSLOP_10} from '#/lib/constants'
 import useDebounce from '#/lib/hooks/useDebounce'
-import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {type NavigationProp} from '#/lib/routes/types'
-import {isIOS, isNative} from '#/platform/detection'
-import {useSetMinimalShellMode} from '#/state/shell'
-import {List, type ListMethods} from '#/view/com/util/List'
-import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
+import ScrollableList from '#/view/com/util/ScrollableList'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {SearchInput} from '#/components/forms/SearchInput'
-import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
 import * as Layout from '#/components/Layout'
@@ -40,22 +35,6 @@ export default function BeneficiaryAccount() {
   const debouncedSearchPayment = useDebounce(query, 400)
 
   const navigation = useNavigation<NavigationProp>()
-  const setMinimalShellMode = useSetMinimalShellMode()
-
-  const scrollElRef = useRef<ListMethods>(null)
-  const headerOffset = useHeaderOffset()
-  const [isScrolledDown, setIsScrolledDown] = useState(false)
-  const initialNumToRender = useInitialNumToRender()
-  const scrollToTop = useCallback(() => {
-    scrollElRef.current?.scrollToOffset({
-      animated: isNative,
-      offset: -headerOffset,
-    })
-    setMinimalShellMode(false)
-  }, [headerOffset, setMinimalShellMode])
-  const onPressLoadLatest = useCallback(() => {
-    scrollToTop()
-  }, [scrollToTop])
 
   const {isLoading, data, refetch, isRefetching} = useQuery({
     queryKey: [AllPAYMENTDETAILS, debouncedSearchPayment],
@@ -89,6 +68,10 @@ export default function BeneficiaryAccount() {
 
   useRefreshOnFocus(refetch)
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <Layout.Screen testID="WalletScreen" style={[t.atoms.bg]}>
       <View
@@ -99,7 +82,11 @@ export default function BeneficiaryAccount() {
           a.align_center,
           a.mb_md,
         ]}>
-        <BackButtonHeader title={_(msg`Accounts`)} style={[a.px_0]} />
+        <BackButtonHeader
+          title={_(msg`Accounts`)}
+          style={[a.px_0]}
+          onPressBack={onPressBack}
+        />
 
         <Button
           style={[{backgroundColor: t.palette.contrast_25}, a.gap_sm]}
@@ -140,11 +127,11 @@ export default function BeneficiaryAccount() {
               ]}
             />
           </View>
-          <View style={[a.px_lg]}>
-            <List
+          <View style={[a.px_lg, a.h_full]}>
+            <ScrollableList
+              estimatedItemSize={20}
               keyboardShouldPersistTaps="handled"
               testID={true ? `${'kkk'}-flatlist` : undefined}
-              ref={scrollElRef}
               data={data}
               keyExtractor={item =>
                 (item as unknown as AllPaymentDetailsProps)._id
@@ -162,25 +149,12 @@ export default function BeneficiaryAccount() {
               }
               onRefresh={onRefresh}
               contentContainerStyle={{
-                paddingBottom: 50,
-                minHeight: Dimensions.get('window').height * 1.5,
+                paddingBottom: 200,
+                // minHeight: Dimensions.get('window').height * 1.5,
               }}
-              onScrolledDownChange={setIsScrolledDown}
               onEndReachedThreshold={2}
               removeClippedSubviews={true}
-              initialNumToRender={initialNumToRender}
-              windowSize={9}
-              maxToRenderPerBatch={isIOS ? 5 : 1}
-              updateCellsBatchingPeriod={40}
             />
-            {isScrolledDown && (
-              <LoadLatestBtn
-                onPress={onPressLoadLatest}
-                label={_(msg`Load new posts`)}
-                showIndicator={true}
-                additionalBottomInset={250}
-              />
-            )}
           </View>
         </View>
       </View>

@@ -36,6 +36,8 @@ interface ScrollableListProps<T>
   progressViewOffset?: number
   estimatedItemSize: number
   showScrollTopThreshold?: number
+  getItemType?: (item: T, index: number) => string | number
+  additionalBottomInset?: number
 }
 
 const ScrollableListComponent = forwardRef<
@@ -52,6 +54,8 @@ const ScrollableListComponent = forwardRef<
       progressViewOffset,
       style,
       showScrollTopThreshold = 400,
+      additionalBottomInset = 100,
+      getItemType,
       ...rest
     },
     ref,
@@ -59,15 +63,13 @@ const ScrollableListComponent = forwardRef<
     const internalListRef = useRef<FlashListRef<any> | null>(null)
     const [showScrollToTop, setShowScrollToTop] = useState(false)
     const {_} = useLingui()
-
     const t = useTheme()
 
-    // Expose internal FlashList ref to parent
     useImperativeHandle(ref, () => internalListRef.current as FlashListRef<any>)
 
-    // Optional refresh control
-    const refreshControl =
-      refreshing !== undefined || onRefresh ? (
+    let refreshControl
+    if (refreshing !== undefined || onRefresh !== undefined) {
+      refreshControl = (
         <RefreshControl
           key={t.atoms.text.color}
           refreshing={refreshing ?? false}
@@ -76,9 +78,9 @@ const ScrollableListComponent = forwardRef<
           titleColor={t.atoms.text.color}
           progressViewOffset={progressViewOffset ?? headerOffset}
         />
-      ) : undefined
+      )
+    }
 
-    // Viewability config for detecting visible items
     const viewabilityConfig = useRef<ViewabilityConfig>({
       itemVisiblePercentThreshold: 40,
       minimumViewTime: 500,
@@ -117,7 +119,6 @@ const ScrollableListComponent = forwardRef<
       })
     }
 
-    // Handle header offset padding
     let contentOffset
     if (headerOffset != null) {
       style = addStyle(style, {paddingTop: headerOffset})
@@ -129,7 +130,7 @@ const ScrollableListComponent = forwardRef<
         <FlashList
           ref={internalListRef}
           showsVerticalScrollIndicator
-          automaticallyAdjustContentInsets={false}
+          automaticallyAdjustContentInsets={true}
           indicatorStyle={t.scheme === 'dark' ? 'white' : 'black'}
           contentOffset={contentOffset}
           refreshControl={refreshControl}
@@ -140,7 +141,9 @@ const ScrollableListComponent = forwardRef<
           removeClippedSubviews={false}
           scrollEventThrottle={16}
           onScroll={handleScroll}
+          getItemType={getItemType}
           style={style}
+          decelerationRate={0.95}
           {...rest}
         />
         {showScrollToTop && (
@@ -148,7 +151,7 @@ const ScrollableListComponent = forwardRef<
             onPress={scrollToTop}
             label={_(msg`Load new posts`)}
             showIndicator={true}
-            additionalBottomInset={100}
+            additionalBottomInset={additionalBottomInset}
           />
         )}
       </>
@@ -156,6 +159,5 @@ const ScrollableListComponent = forwardRef<
   },
 )
 
-// ✅ Memoized version — prevents unnecessary re-renders
 export const ScrollableList = memo(ScrollableListComponent)
 export default ScrollableList

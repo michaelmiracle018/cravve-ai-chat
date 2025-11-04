@@ -4,11 +4,15 @@ import {LayoutAnimation, View} from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
+import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useFormState, useWatch} from 'react-hook-form'
 
-import {type CommonNavigatorParams} from '#/lib/routes/types'
+import {
+  type CommonNavigatorParams,
+  type NavigationProp,
+} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -53,6 +57,7 @@ export default function AddFundXOFMobileMoneyPage({
   const queryClient = useQueryClient()
   const addFundXOFMobileMoneyDialogControl = Dialog.useDialogControl()
   const {currencyName, walletId, paymentChannel} = route.params
+  const navigation = useNavigation<NavigationProp>()
 
   const [countryBankCode, setCountryBankCode] = useState<
     | {
@@ -169,10 +174,18 @@ export default function AddFundXOFMobileMoneyPage({
     mutate(data)
   }
 
+  const onPressBack = () => {
+    navigation.goBack()
+  }
+
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg, a.mt_0]}>
-        <BackButtonHeader title={_(msg`Add Funds`)} style={[a.px_md]} />
+        <BackButtonHeader
+          title={_(msg`Add Funds`)}
+          style={[a.px_md]}
+          onPressBack={onPressBack}
+        />
 
         <Layout.Content keyboardShouldPersistTaps="handled">
           <LayoutAnimationConfig skipEntering skipExiting>

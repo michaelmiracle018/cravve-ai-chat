@@ -1,4 +1,4 @@
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
@@ -101,14 +101,6 @@ export default function WithdrawalScreen({
     name: 'paymentMethod',
   })
   const showClear = watchAmount && watchAmount.length > 0
-
-  const onPressBack = useCallback(() => {
-    if (switchPage) {
-      showBackAddFundBankMagicModal()
-    } else {
-      navigation.goBack()
-    }
-  }, [navigation, switchPage])
 
   // * SUBMIT FORM VALUES
   const {mutate, isPending: isSubmittingValues} = useMutation({
@@ -272,17 +264,25 @@ export default function WithdrawalScreen({
     })
   }
 
+  const onPressBack = () => {
+    if (switchPage) {
+      showBackAddFundBankMagicModal()
+    } else {
+      navigation.goBack()
+    }
+  }
+
   useRefreshOnFocus(refetchPayment)
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <View>
-        <BackButtonHeader
-          title={_(msg`Send Money`)}
-          style={[a.px_md]}
-          onPressBack={onPressBack}
-        />
-        <View style={[a.px_lg, a.flex_row, a.justify_between, a.align_center]}>
-          <View>
+        <View style={[a.flex_row, a.justify_between, a.align_center]}>
+          <BackButtonHeader
+            title={_(msg`Send Money`)}
+            style={[a.px_md]}
+            onPressBack={onPressBack}
+          />
+          <View style={[a.pr_lg]}>
             {switchPage && (
               <Button
                 label="biometrics"
