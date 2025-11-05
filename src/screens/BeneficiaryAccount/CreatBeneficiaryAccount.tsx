@@ -112,36 +112,26 @@ export default function CreatBeneficiaryAccount({
     name: 'address',
   })
 
-  function handleOpenModal(modalType: string) {
-    closeDetachModal()
-    openDetachModal({
-      name: 'create-account-payment-modal',
-      modalType,
-      accountName: watchAccountName,
-      reset,
-      watchAccountNumber,
-      watchAddress,
-      watchBankName,
-      watchCountryCFACode,
-      countryCode,
-      currencyInfo,
-      paymentInfo,
-      routeFrom,
-    })
-  }
-
   // ? Validate PAYMENT
   const {mutate: validateDetails, isPending: isPendingValidate} = useMutation({
     mutationFn: (value: any) => validatePaymentDetails(value),
     onSuccess: response => {
       const {result} = response.data
-      setValue('accountName', result?.accountName.trim(), {
-        shouldValidate: true,
+      closeDetachModal()
+      openDetachModal({
+        name: 'create-account-payment-modal',
+        modalType: 'validateUser',
+        accountName: result?.accountName,
+        reset,
+        watchAccountNumber: result?.accountNumber,
+        watchAddress,
+        watchBankName,
+        watchCountryCFACode,
+        countryCode,
+        currencyInfo,
+        paymentInfo,
+        routeFrom,
       })
-      setValue('accountNumber', result?.accountNumber, {
-        shouldValidate: true,
-      })
-      handleOpenModal('validateUser')
     },
     onError: () => {
       closeDetachModal()
@@ -254,6 +244,7 @@ export default function CreatBeneficiaryAccount({
 
   const validateUserDetails = () => {
     const bankInfo = watchBankName.split('-')
+
     let bankCode
     if (bankInfo.length === 2) {
       bankCode = bankInfo[0]
@@ -269,7 +260,21 @@ export default function CreatBeneficiaryAccount({
     // setActiveStep(cur => cur + 1)
     Keyboard.dismiss()
     if (currencyInfo === 'XOF') {
-      handleOpenModal('verifyUserInfo')
+      closeDetachModal()
+      openDetachModal({
+        name: 'create-account-payment-modal',
+        modalType: 'verifyUserInfo',
+        accountName: watchAccountName,
+        reset,
+        watchAccountNumber,
+        watchAddress,
+        watchBankName,
+        watchCountryCFACode,
+        countryCode,
+        currencyInfo,
+        paymentInfo,
+        routeFrom,
+      })
       return
     } else {
       validateUserDetails()
