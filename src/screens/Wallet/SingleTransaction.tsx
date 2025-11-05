@@ -141,7 +141,7 @@ export default function SingleTransaction({
               </View>
             </View>
             <View style={[a.justify_center, a.align_center, a.mt_sm]}>
-              <Text style={[a.font_bold, a.text_2xl, a.italic]}>
+              <Text style={[a.font_bold, a.text_xl, a.italic]}>
                 {data?.transactionType}
               </Text>
             </View>
