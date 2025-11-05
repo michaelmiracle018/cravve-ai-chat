@@ -131,7 +131,12 @@ export function Component({
                     a.pr_sm,
                     a.py_xs,
                     a.rounded_sm,
-                    {backgroundColor: Colors.light_green},
+                    {
+                      backgroundColor:
+                        action.value === true
+                          ? Colors.light_green
+                          : t.palette.contrast_400,
+                    },
                   ]}>
                   <Text
                     style={[
@@ -141,7 +146,7 @@ export function Component({
                         color: t.palette.white,
                       },
                     ]}>
-                    <Trans>Enabled</Trans>
+                    {action.value === true ? _(msg`Enabled`) : _(msg`Disabled`)}
                   </Text>
                 </View>
               )}

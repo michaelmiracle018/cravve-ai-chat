@@ -74,33 +74,33 @@ msgstr ""
 msgid "10 minutes"
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:26
+#: src/screens/Profile/InActivityTimer.tsx:29
 msgid "10 Minutes"
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:27
+#: src/screens/Profile/InActivityTimer.tsx:30
 msgid "15 Minutes"
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:23
+#: src/screens/Profile/InActivityTimer.tsx:26
 msgid "2 Minutes"
 msgstr ""
 
 #: src/screens/Profile/context/autoLock/index.tsx:29
 #: src/screens/Profile/context/autoLock/index.tsx:43
-#: src/screens/Profile/InActivityTimer.tsx:24
+#: src/screens/Profile/InActivityTimer.tsx:27
 msgid "3 Minutes"
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:28
+#: src/screens/Profile/InActivityTimer.tsx:31
 msgid "30 Minutes"
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:25
+#: src/screens/Profile/InActivityTimer.tsx:28
 msgid "5 Minutes"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGNInformation.tsx:97
+#: src/screens/Wallet/AddFundNGNInformation.tsx:107
 msgid "A fee of 0.75% is charged on every deposit, with a minimum charge of ₦50 and a maximum charge of ₦1,000."
 msgstr ""
 
@@ -108,7 +108,7 @@ msgstr ""
 msgid "account"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/index.tsx:118
+#: src/screens/BeneficiaryAccount/index.tsx:132
 msgid "Account"
 msgstr ""
 
@@ -125,14 +125,14 @@ msgstr ""
 msgid "Account Information"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:761
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:769
 #: src/screens/Orders/OfflinePayment.tsx:240
 #: src/screens/Orders/SingleOrders.tsx:651
-#: src/screens/Quotes/SpecificQuote.tsx:312
-#: src/screens/Wallet/AddFundNGNInformation.tsx:121
+#: src/screens/Quotes/SpecificQuote.tsx:319
+#: src/screens/Wallet/AddFundNGNInformation.tsx:131
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:137
-#: src/screens/Wallet/SingleTransaction.tsx:222
-#: src/screens/Wallet/WithdrawalScreen.tsx:566
+#: src/screens/Wallet/SingleTransaction.tsx:220
+#: src/screens/Wallet/WithdrawalScreen.tsx:567
 msgid "Account Name"
 msgstr ""
 
@@ -140,18 +140,18 @@ msgstr ""
 msgid "Account name is"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:817
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:825
 #: src/screens/Orders/OfflinePayment.tsx:245
 #: src/screens/Orders/SingleOrders.tsx:660
 #: src/screens/Orders/SingleOrders.tsx:963
 #: src/screens/Orders/SingleOrders.tsx:972
-#: src/screens/Quotes/SpecificQuote.tsx:327
-#: src/screens/Wallet/AddFundNGNInformation.tsx:131
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:455
+#: src/screens/Quotes/SpecificQuote.tsx:334
+#: src/screens/Wallet/AddFundNGNInformation.tsx:141
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:468
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:143
-#: src/screens/Wallet/SingleTransaction.tsx:227
-#: src/screens/Wallet/WithdrawalScreen.tsx:561
-#: src/screens/Wallet/WithdrawalScreen.tsx:576
+#: src/screens/Wallet/SingleTransaction.tsx:225
+#: src/screens/Wallet/WithdrawalScreen.tsx:562
+#: src/screens/Wallet/WithdrawalScreen.tsx:577
 msgid "Account Number"
 msgstr ""
 
@@ -161,12 +161,12 @@ msgstr ""
 msgid "account selection"
 msgstr ""
 
-#: src/components/BackButtonHeader.tsx:25
-#: src/screens/BeneficiaryAccount/index.tsx:102
+#: src/components/BackButtonHeader.tsx:24
+#: src/screens/BeneficiaryAccount/index.tsx:113
 msgid "Accounts"
 msgstr ""
 
-#: src/screens/Quotes/SpecificQuote.tsx:360
+#: src/screens/Quotes/SpecificQuote.tsx:367
 msgid "Actions"
 msgstr ""
 
@@ -174,9 +174,9 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:795
-#: src/screens/Quotes/EditQuote.tsx:768
-#: src/screens/Wallet/WithdrawalScreen.tsx:479
+#: src/screens/Quotes/CreateQuote.tsx:803
+#: src/screens/Quotes/EditQuote.tsx:776
+#: src/screens/Wallet/WithdrawalScreen.tsx:480
 msgid "Add account"
 msgstr ""
 
@@ -185,30 +185,30 @@ msgid "Add Fund"
 msgstr ""
 
 #: src/screens/Wallet/AddFundBankXOF.tsx:142
-#: src/screens/Wallet/AddFundGHS.tsx:190
-#: src/screens/Wallet/AddFundNGN.tsx:207
-#: src/screens/Wallet/AddFundNGNInformation.tsx:56
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:175
+#: src/screens/Wallet/AddFundGHS.tsx:195
+#: src/screens/Wallet/AddFundNGN.tsx:205
+#: src/screens/Wallet/AddFundNGNInformation.tsx:63
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:185
 msgid "Add Funds"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:69
+#: src/screens/Wallet/AddFundGHSOtp.tsx:74
 msgid "Add Funds OTP"
 msgstr ""
 
-#: src/screens/Wallet/SingleTransaction.tsx:181
+#: src/screens/Wallet/SingleTransaction.tsx:179
 msgid "Additional Charges"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:712
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:720
 msgid "Address"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGNInformation.tsx:88
+#: src/screens/Wallet/AddFundNGNInformation.tsx:98
 msgid "After successful payment, your account will be credited."
 msgstr ""
 
-#: src/screens/Profile/index.tsx:198
+#: src/screens/Profile/index.tsx:206
 msgid "Agent"
 msgstr ""
 
@@ -229,25 +229,25 @@ msgid "Already have an account?"
 msgstr ""
 
 #: src/screens/Quotes/features/RenderQuotesList.tsx:140
-#: src/screens/Quotes/SpecificQuote.tsx:264
+#: src/screens/Quotes/SpecificQuote.tsx:271
 msgid "Alternate Limit"
 msgstr ""
 
 #: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:41
 #: src/screens/Wallet/AddFundBankXOF.tsx:170
-#: src/screens/Wallet/AddFundGHS.tsx:215
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:188
+#: src/screens/Wallet/AddFundGHS.tsx:223
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:201
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:162
 #: src/screens/Wallet/features/RenderTransaction.tsx:80
-#: src/screens/Wallet/MoveFunds.tsx:169
-#: src/screens/Wallet/SingleTransaction.tsx:174
-#: src/screens/Wallet/WithdrawalScreen.tsx:323
-#: src/screens/Wallet/WithdrawalScreen.tsx:590
+#: src/screens/Wallet/MoveFunds.tsx:177
+#: src/screens/Wallet/SingleTransaction.tsx:172
+#: src/screens/Wallet/WithdrawalScreen.tsx:324
+#: src/screens/Wallet/WithdrawalScreen.tsx:591
 msgid "Amount"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:685
-#: src/screens/Quotes/EditQuote.tsx:661
+#: src/screens/Quotes/CreateQuote.tsx:693
+#: src/screens/Quotes/EditQuote.tsx:669
 msgid "Amount Range End"
 msgstr ""
 
@@ -258,8 +258,8 @@ msgstr ""
 msgid "Amount range end should be greater than amount range start"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:619
-#: src/screens/Quotes/EditQuote.tsx:590
+#: src/screens/Quotes/CreateQuote.tsx:627
+#: src/screens/Quotes/EditQuote.tsx:598
 msgid "Amount Range Start"
 msgstr ""
 
@@ -301,12 +301,12 @@ msgstr ""
 msgid "Announcement"
 msgstr ""
 
-#: src/screens/Profile/Languagues.tsx:40
+#: src/screens/Profile/Languagues.tsx:51
 msgid "App Language"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:92
-#: src/screens/Profile/index.tsx:293
+#: src/screens/Profile/Appearance.tsx:100
+#: src/screens/Profile/index.tsx:301
 msgid "Appearance"
 msgstr ""
 
@@ -358,8 +358,8 @@ msgstr ""
 msgid "Authentication cancelled."
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:38
-#: src/screens/Profile/index.tsx:279
+#: src/screens/Profile/InActivityTimer.tsx:44
+#: src/screens/Profile/index.tsx:287
 msgid "Auto Lock"
 msgstr ""
 
@@ -369,7 +369,7 @@ msgstr ""
 
 #: src/screens/MarketOrder/index.tsx:376
 #: src/screens/Quotes/features/RenderQuotesList.tsx:50
-#: src/screens/Quotes/SpecificQuote.tsx:148
+#: src/screens/Quotes/SpecificQuote.tsx:155
 #: src/screens/Wallet/SimpleTrade.tsx:287
 msgid "Automated Trade"
 msgstr ""
@@ -402,9 +402,9 @@ msgstr ""
 msgid "Back to Phone"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHS.tsx:278
-#: src/screens/Wallet/MoveFunds.tsx:231
-#: src/screens/Wallet/WithdrawalScreen.tsx:397
+#: src/screens/Wallet/AddFundGHS.tsx:286
+#: src/screens/Wallet/MoveFunds.tsx:239
+#: src/screens/Wallet/WithdrawalScreen.tsx:398
 msgid "Bal:"
 msgstr ""
 
@@ -412,19 +412,19 @@ msgstr ""
 msgid "Bank"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:141
+#: src/screens/Wallet/AddFundNGN.tsx:139
 msgid "Bank Account creation in progress, we will let you know when your account is ready"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:640
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:648
 #: src/screens/Orders/OfflinePayment.tsx:258
 #: src/screens/Orders/SingleOrders.tsx:678
 #: src/screens/Orders/SingleOrders.tsx:990
-#: src/screens/Quotes/SpecificQuote.tsx:342
-#: src/screens/Wallet/AddFundNGNInformation.tsx:126
+#: src/screens/Quotes/SpecificQuote.tsx:349
+#: src/screens/Wallet/AddFundNGNInformation.tsx:136
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:156
-#: src/screens/Wallet/SingleTransaction.tsx:237
-#: src/screens/Wallet/WithdrawalScreen.tsx:571
+#: src/screens/Wallet/SingleTransaction.tsx:235
+#: src/screens/Wallet/WithdrawalScreen.tsx:572
 msgid "Bank Name"
 msgstr ""
 
@@ -436,7 +436,7 @@ msgstr ""
 msgid "Beneficiary account deleted successfully"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:359
+#: src/screens/Profile/index.tsx:367
 msgid "Biometrics"
 msgstr ""
 
@@ -468,7 +468,7 @@ msgstr ""
 msgid "button."
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:358
+#: src/screens/Wallet/AddFundNGN.tsx:356
 msgid "BVN Number"
 msgstr ""
 
@@ -481,8 +481,8 @@ msgstr ""
 msgid "By clicking \"Continue\" you acknowledge that you understand and agree to these updates."
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:899
-#: src/screens/Quotes/EditQuote.tsx:868
+#: src/screens/Quotes/CreateQuote.tsx:907
+#: src/screens/Quotes/EditQuote.tsx:876
 msgid "By clicking submit, you agree you have provided the right information."
 msgstr ""
 
@@ -494,11 +494,11 @@ msgstr ""
 msgid "By signing up. I agree to SendAfrika's"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:218
+#: src/screens/Wallet/WithdrawalScreen.tsx:210
 msgid "can not withdraw all amount as charges will be applied."
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:229
+#: src/screens/Wallet/WithdrawalScreen.tsx:221
 msgid "Can not withdraw an amount greater than"
 msgstr ""
 
@@ -548,17 +548,17 @@ msgstr ""
 msgid "Change app language"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:90
-#: src/screens/Profile/index.tsx:230
+#: src/screens/Profile/ChangePassword.tsx:98
+#: src/screens/Profile/index.tsx:238
 msgid "Change Password"
 msgstr ""
 
 #: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:49
-#: src/screens/Wallet/WithdrawalScreen.tsx:601
+#: src/screens/Wallet/WithdrawalScreen.tsx:602
 msgid "Charges"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:152
+#: src/screens/Wallet/AddFundGHSOtp.tsx:160
 msgid "Charges are included, kindly ensure you have enough funds."
 msgstr ""
 
@@ -566,7 +566,7 @@ msgstr ""
 msgid "Chat us on Whatsapp"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:330
+#: src/screens/Profile/index.tsx:338
 msgid "Check Update"
 msgstr ""
 
@@ -578,7 +578,7 @@ msgstr ""
 msgid "Choose an account type"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:754
+#: src/screens/Wallet/AddFundNGN.tsx:752
 msgid "City"
 msgstr ""
 
@@ -586,8 +586,8 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:413
-#: src/screens/Profile/index.tsx:418
+#: src/screens/Profile/index.tsx:421
+#: src/screens/Profile/index.tsx:426
 msgid "Clear Cache"
 msgstr ""
 
@@ -597,9 +597,9 @@ msgstr ""
 
 #: src/components/forms/SearchInput.tsx:70
 #: src/screens/MarketOrder/index.tsx:493
-#: src/screens/Wallet/AddFundGHS.tsx:263
-#: src/screens/Wallet/MoveFunds.tsx:216
-#: src/screens/Wallet/WithdrawalScreen.tsx:376
+#: src/screens/Wallet/AddFundGHS.tsx:271
+#: src/screens/Wallet/MoveFunds.tsx:224
+#: src/screens/Wallet/WithdrawalScreen.tsx:377
 msgid "Clear search query"
 msgstr ""
 
@@ -611,7 +611,7 @@ msgstr ""
 msgid "Click create to continue"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGNInformation.tsx:94
+#: src/screens/Wallet/AddFundNGNInformation.tsx:104
 msgid "Click on the account number to copy."
 msgstr ""
 
@@ -630,30 +630,30 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:215
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:277
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:157
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:365
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:472
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:555
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:680
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:373
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:480
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:563
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:688
 #: src/screens/JailMonkeyScreen.tsx:38
 #: src/screens/Market/features/MarketLeftCurrencySelector.tsx:97
 #: src/screens/Market/features/MarketRIghtCurrencySelector.tsx:98
 #: src/screens/QuickTrade/index.tsx:231
 #: src/screens/QuickTrade/index.tsx:402
-#: src/screens/Quotes/CreateQuote.tsx:843
 #: src/screens/Quotes/CreateQuote.tsx:851
-#: src/screens/Quotes/EditQuote.tsx:812
+#: src/screens/Quotes/CreateQuote.tsx:859
 #: src/screens/Quotes/EditQuote.tsx:820
+#: src/screens/Quotes/EditQuote.tsx:828
 #: src/screens/Quotes/features/QuoteLeftCurrencySelector.tsx:97
 #: src/screens/Quotes/features/QuoteRIghtCurrencySelector.tsx:99
-#: src/screens/Wallet/AddFundGHS.tsx:409
-#: src/screens/Wallet/AddFundNGN.tsx:326
-#: src/screens/Wallet/AddFundNGN.tsx:499
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:311
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:424
+#: src/screens/Wallet/AddFundGHS.tsx:417
+#: src/screens/Wallet/AddFundNGN.tsx:324
+#: src/screens/Wallet/AddFundNGN.tsx:497
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:324
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:437
 #: src/screens/Wallet/SimpleTrade.tsx:427
 #: src/screens/Wallet/SimpleTrade.tsx:599
-#: src/screens/Wallet/WithdrawalScreen.tsx:500
-#: src/screens/Wallet/WithdrawalScreen.tsx:508
+#: src/screens/Wallet/WithdrawalScreen.tsx:501
+#: src/screens/Wallet/WithdrawalScreen.tsx:509
 msgid "Close"
 msgstr ""
 
@@ -683,7 +683,7 @@ msgstr ""
 msgid "code has expired, please try again."
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:99
+#: src/screens/Profile/Appearance.tsx:110
 msgid "Color mode"
 msgstr ""
 
@@ -708,17 +708,17 @@ msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:147
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:124
-#: src/screens/Profile/ChangePassword.tsx:245
+#: src/screens/Profile/ChangePassword.tsx:256
 msgid "confirm password does not match"
 msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:144
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:121
-#: src/screens/Profile/ChangePassword.tsx:242
+#: src/screens/Profile/ChangePassword.tsx:253
 msgid "Confirm Password is required"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:251
+#: src/screens/Profile/ChangePassword.tsx:262
 msgid "confirmPassword"
 msgstr ""
 
@@ -763,25 +763,25 @@ msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:136
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:113
-#: src/screens/Profile/ChangePassword.tsx:234
+#: src/screens/Profile/ChangePassword.tsx:245
 msgid "Cornfirm Password"
 msgstr ""
 
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:132
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:510
-#: src/screens/Wallet/AddFundNGN.tsx:285
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:269
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:518
+#: src/screens/Wallet/AddFundNGN.tsx:283
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:282
 msgid "Country"
 msgstr ""
 
 #: src/screens/Quotes/CreateQuote.tsx:335
 #: src/screens/Quotes/EditQuote.tsx:307
-#: src/screens/Wallet/WithdrawalScreen.tsx:176
+#: src/screens/Wallet/WithdrawalScreen.tsx:168
 msgid "Create a payment method"
 msgstr ""
 
 #: src/bottomSheetModals/beneficiaryModal/CreateBeneficiaryAccountModal.tsx:168
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:297
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:302
 msgid "Create Account"
 msgstr ""
 
@@ -803,19 +803,19 @@ msgstr ""
 msgid "Create Pin"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:422
+#: src/screens/Quotes/CreateQuote.tsx:427
 msgid "Create Quote"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:502
+#: src/screens/Quotes/CreateQuote.tsx:510
 msgid "create quote tabs"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:321
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:329
 #: src/screens/Orders/OfflinePayment.tsx:253
 #: src/screens/Orders/SingleOrders.tsx:669
 #: src/screens/Orders/SingleOrders.tsx:981
-#: src/screens/Wallet/SingleTransaction.tsx:232
+#: src/screens/Wallet/SingleTransaction.tsx:230
 msgid "Currency"
 msgstr ""
 
@@ -833,7 +833,7 @@ msgstr ""
 msgid "Customer Support"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:76
+#: src/screens/Profile/Appearance.tsx:79
 msgid "Dark"
 msgstr ""
 
@@ -841,17 +841,17 @@ msgstr ""
 #: src/screens/Orders/SingleOrders.tsx:548
 #: src/screens/Orders/SingleOrders.tsx:870
 #: src/screens/Quotes/features/RenderQuotesList.tsx:158
-#: src/screens/Quotes/SpecificQuote.tsx:299
+#: src/screens/Quotes/SpecificQuote.tsx:306
 #: src/screens/Wallet/features/RenderTransaction.tsx:89
-#: src/screens/Wallet/SingleTransaction.tsx:204
+#: src/screens/Wallet/SingleTransaction.tsx:202
 msgid "Date"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:581
+#: src/screens/Wallet/AddFundNGN.tsx:579
 msgid "Date of birth"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:47
+#: src/screens/Profile/Appearance.tsx:50
 msgid "Default"
 msgstr ""
 
@@ -864,8 +864,8 @@ msgstr ""
 msgid "Delete Account"
 msgstr ""
 
-#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:278
-#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:302
+#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:283
+#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:307
 #: src/screens/BeneficiaryAccount/features/RenderAccounts.tsx:66
 msgid "Delete fx quote"
 msgstr ""
@@ -882,12 +882,13 @@ msgstr ""
 msgid "Didn't receive a code?"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:68
+#: src/screens/Profile/Appearance.tsx:71
 msgid "Dim"
 msgstr ""
 
+#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:149
 #: src/screens/Quotes/features/RenderQuotesList.tsx:96
-#: src/screens/Quotes/SpecificQuote.tsx:216
+#: src/screens/Quotes/SpecificQuote.tsx:223
 msgid "Disabled"
 msgstr ""
 
@@ -921,16 +922,16 @@ msgstr ""
 msgid "Double tap to close the dialog"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:460
+#: src/screens/Wallet/AddFundNGN.tsx:458
 msgid "Drivers License"
 msgstr ""
 
-#: src/screens/Quotes/EditQuote.tsx:379
+#: src/screens/Quotes/EditQuote.tsx:384
 msgid "Edit Details"
 msgstr ""
 
-#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:168
-#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:192
+#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:173
+#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:197
 #: src/bottomSheetModals/walletModals/AccountBalanceXOFModal.tsx:50
 #: src/bottomSheetModals/walletModals/AccountBalanceXOFModal.tsx:79
 msgid "Edit fx quote"
@@ -948,18 +949,18 @@ msgstr ""
 msgid "Email verified successfully"
 msgstr ""
 
-#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:144
+#: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:149
 #: src/screens/Quotes/features/RenderQuotesList.tsx:94
-#: src/screens/Quotes/SpecificQuote.tsx:214
+#: src/screens/Quotes/SpecificQuote.tsx:221
 msgid "Enabled"
 msgstr ""
 
-#: src/screens/Profile/UpdatePinScreen.tsx:221
+#: src/screens/Profile/UpdatePinScreen.tsx:229
 #: src/screens/Security/SetAppPin.tsx:163
 msgid "Ensure no one is looking when entering your pin."
 msgstr ""
 
-#: src/screens/Profile/UpdatePinScreen.tsx:208
+#: src/screens/Profile/UpdatePinScreen.tsx:216
 #: src/screens/Security/SetAppPin.tsx:150
 msgid "Ensure pin cannot be in simple/reverse order (eg 123456, 987654) and the same number cannot appear more than 2 times."
 msgstr ""
@@ -968,12 +969,12 @@ msgstr ""
 msgid "Ensure that the names provided match the name on your ID card."
 msgstr ""
 
-#: src/screens/Profile/UpdatePinScreen.tsx:216
+#: src/screens/Profile/UpdatePinScreen.tsx:224
 #: src/screens/Security/SetAppPin.tsx:158
 msgid "Ensure you do not share the pin with anyone."
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:268
+#: src/screens/Wallet/AddFundNGN.tsx:266
 msgid "Ensure your details are correct and matches the ID type you picked."
 msgstr ""
 
@@ -983,49 +984,49 @@ msgid "Enter a valid number"
 msgstr ""
 
 #: src/screens/MarketOrder/index.tsx:478
-#: src/screens/Quotes/CreateQuote.tsx:458
-#: src/screens/Quotes/CreateQuote.tsx:459
-#: src/screens/Quotes/CreateQuote.tsx:536
-#: src/screens/Quotes/CreateQuote.tsx:537
-#: src/screens/Quotes/CreateQuote.tsx:642
-#: src/screens/Quotes/CreateQuote.tsx:643
-#: src/screens/Quotes/CreateQuote.tsx:708
-#: src/screens/Quotes/CreateQuote.tsx:709
-#: src/screens/Quotes/EditQuote.tsx:434
-#: src/screens/Quotes/EditQuote.tsx:435
-#: src/screens/Quotes/EditQuote.tsx:507
-#: src/screens/Quotes/EditQuote.tsx:508
-#: src/screens/Quotes/EditQuote.tsx:618
-#: src/screens/Quotes/EditQuote.tsx:619
-#: src/screens/Quotes/EditQuote.tsx:684
-#: src/screens/Quotes/EditQuote.tsx:685
+#: src/screens/Quotes/CreateQuote.tsx:466
+#: src/screens/Quotes/CreateQuote.tsx:467
+#: src/screens/Quotes/CreateQuote.tsx:544
+#: src/screens/Quotes/CreateQuote.tsx:545
+#: src/screens/Quotes/CreateQuote.tsx:650
+#: src/screens/Quotes/CreateQuote.tsx:651
+#: src/screens/Quotes/CreateQuote.tsx:716
+#: src/screens/Quotes/CreateQuote.tsx:717
+#: src/screens/Quotes/EditQuote.tsx:442
+#: src/screens/Quotes/EditQuote.tsx:443
+#: src/screens/Quotes/EditQuote.tsx:515
+#: src/screens/Quotes/EditQuote.tsx:516
+#: src/screens/Quotes/EditQuote.tsx:626
+#: src/screens/Quotes/EditQuote.tsx:627
+#: src/screens/Quotes/EditQuote.tsx:692
+#: src/screens/Quotes/EditQuote.tsx:693
 #: src/screens/Wallet/AddFundBankXOF.tsx:193
 #: src/screens/Wallet/AddFundBankXOF.tsx:194
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:211
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:212
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:224
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:225
 msgid "Enter amount"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:208
+#: src/screens/Wallet/WithdrawalScreen.tsx:200
 msgid "Enter an amount greater than or equal to 10 GHS to proceed"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:186
+#: src/screens/Wallet/WithdrawalScreen.tsx:178
 msgid "Enter an amount greater than or equal to 1000 NGN to proceed"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:197
+#: src/screens/Wallet/WithdrawalScreen.tsx:189
 msgid "Enter an amount greater than or equal to 500 XOF to proceed"
 msgstr ""
 
 #: src/screens/Wallet/AddFundBankXOF.tsx:90
 #: src/screens/Wallet/AddFundGHS.tsx:164
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:152
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:157
 #: src/screens/Wallet/MoveFunds.tsx:102
 msgid "Enter an amount greater than zero to proceed"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:216
+#: src/screens/Wallet/WithdrawalScreen.tsx:208
 msgid "Enter an amount less than"
 msgstr ""
 
@@ -1037,24 +1038,24 @@ msgstr ""
 msgid "Enter the OTP code sent to your email"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:139
+#: src/screens/Wallet/AddFundGHSOtp.tsx:147
 msgid "Enter the OTP to continue."
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:780
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:782
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:788
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:790
 msgid "Enter your account name"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:835
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:837
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:476
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:478
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:843
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:845
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:489
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:491
 msgid "Enter your account number"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:730
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:731
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:738
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:739
 msgid "Enter your address"
 msgstr ""
 
@@ -1062,13 +1063,13 @@ msgstr ""
 msgid "Enter your business name"
 msgstr ""
 
+#: src/screens/Wallet/AddFundNGN.tsx:379
 #: src/screens/Wallet/AddFundNGN.tsx:381
-#: src/screens/Wallet/AddFundNGN.tsx:383
 msgid "Enter your BVN number"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:774
-#: src/screens/Wallet/AddFundNGN.tsx:775
+#: src/screens/Wallet/AddFundNGN.tsx:772
+#: src/screens/Wallet/AddFundNGN.tsx:773
 msgid "Enter your city"
 msgstr ""
 
@@ -1081,8 +1082,8 @@ msgstr ""
 msgid "Enter your first name"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:550
-#: src/screens/Wallet/AddFundNGN.tsx:551
+#: src/screens/Wallet/AddFundNGN.tsx:548
+#: src/screens/Wallet/AddFundNGN.tsx:549
 msgid "Enter your id number"
 msgstr ""
 
@@ -1090,21 +1091,21 @@ msgstr ""
 msgid "Enter your last name"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:162
-#: src/screens/Profile/ChangePassword.tsx:176
+#: src/screens/Profile/ChangePassword.tsx:173
+#: src/screens/Profile/ChangePassword.tsx:187
 msgid "Enter your new password"
 msgstr ""
 
-#: src/screens/Profile/UpdatePinScreen.tsx:158
+#: src/screens/Profile/UpdatePinScreen.tsx:166
 msgid "Enter your new pin"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:114
-#: src/screens/Profile/ChangePassword.tsx:128
+#: src/screens/Profile/ChangePassword.tsx:125
+#: src/screens/Profile/ChangePassword.tsx:139
 msgid "Enter your old password"
 msgstr ""
 
-#: src/screens/Profile/UpdatePinScreen.tsx:138
+#: src/screens/Profile/UpdatePinScreen.tsx:146
 msgid "Enter your old pin"
 msgstr ""
 
@@ -1140,8 +1141,8 @@ msgstr ""
 msgid "Enter your pin"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:882
-#: src/screens/Wallet/AddFundNGN.tsx:883
+#: src/screens/Wallet/AddFundNGN.tsx:880
+#: src/screens/Wallet/AddFundNGN.tsx:881
 msgid "Enter your postal code"
 msgstr ""
 
@@ -1149,13 +1150,13 @@ msgstr ""
 msgid "Enter your registration number"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:827
-#: src/screens/Wallet/AddFundNGN.tsx:830
+#: src/screens/Wallet/AddFundNGN.tsx:825
+#: src/screens/Wallet/AddFundNGN.tsx:828
 msgid "Enter your state/ province / region"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:722
-#: src/screens/Wallet/AddFundNGN.tsx:723
+#: src/screens/Wallet/AddFundNGN.tsx:720
+#: src/screens/Wallet/AddFundNGN.tsx:721
 msgid "Enter your street name"
 msgstr ""
 
@@ -1189,7 +1190,7 @@ msgstr ""
 #: src/screens/Orders/features/RenderOrderLists.tsx:88
 #: src/screens/Orders/SingleOrders.tsx:101
 #: src/screens/Wallet/features/RenderTransaction.tsx:50
-#: src/screens/Wallet/SingleTransaction.tsx:138
+#: src/screens/Wallet/SingleTransaction.tsx:136
 msgid "FAILED"
 msgstr ""
 
@@ -1212,39 +1213,39 @@ msgstr ""
 msgid "first name is required"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:464
+#: src/screens/Profile/index.tsx:472
 msgid "Follow Us"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:480
+#: src/screens/Profile/index.tsx:488
 msgid "Follow us on Facebook"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:536
+#: src/screens/Profile/index.tsx:544
 msgid "Follow us on Instagram"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:556
+#: src/screens/Profile/index.tsx:564
 msgid "Follow us on LinkedIn"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:518
+#: src/screens/Profile/index.tsx:526
 msgid "Follow us on Threads"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:498
+#: src/screens/Profile/index.tsx:506
 msgid "Follow us on X"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:132
+#: src/screens/Profile/Appearance.tsx:143
 msgid "Font size"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHS.tsx:444
+#: src/screens/Wallet/AddFundGHS.tsx:452
 msgid "for all your deposit."
 msgstr ""
 
-#: src/screens/Auth/ForgotPassword/index.tsx:122
+#: src/screens/Auth/ForgotPassword/index.tsx:130
 #: src/screens/Auth/Login/LoginScreen.tsx:377
 msgid "Forgot Password"
 msgstr ""
@@ -1277,7 +1278,7 @@ msgstr ""
 msgid "Generating..."
 msgstr ""
 
-#: src/screens/Profile/index.tsx:309
+#: src/screens/Profile/index.tsx:317
 msgid "Get Support"
 msgstr ""
 
@@ -1346,15 +1347,15 @@ msgstr ""
 msgid "IBAN"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:530
+#: src/screens/Wallet/AddFundNGN.tsx:528
 msgid "ID Number"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:450
+#: src/screens/Wallet/AddFundNGN.tsx:448
 msgid "ID Type"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:144
+#: src/screens/Wallet/AddFundGHSOtp.tsx:152
 msgid "If you did not get the propmt, kindly go to your approvals or visit your network app for your approvals."
 msgstr ""
 
@@ -1362,7 +1363,7 @@ msgstr ""
 msgid "If you go back, you will lose the data."
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:22
+#: src/screens/Profile/InActivityTimer.tsx:25
 msgid "Immediately"
 msgstr ""
 
@@ -1398,7 +1399,7 @@ msgstr ""
 #: src/screens/MarketOrder/index.tsx:260
 #: src/screens/Wallet/AddFundBankXOF.tsx:98
 #: src/screens/Wallet/AddFundGHS.tsx:157
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:117
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:122
 #: src/screens/Wallet/MoveFunds.tsx:109
 #: src/screens/Wallet/SimpleTrade.tsx:166
 msgid "Invalid parameter"
@@ -1413,12 +1414,12 @@ msgstr ""
 msgid "Kindly login to continue"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:245
-#: src/screens/Profile/Languagues.tsx:35
+#: src/screens/Profile/index.tsx:253
+#: src/screens/Profile/Languagues.tsx:43
 msgid "Languages"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:48
+#: src/screens/Profile/Appearance.tsx:51
 msgid "Larger"
 msgstr ""
 
@@ -1439,12 +1440,12 @@ msgstr ""
 msgid "Learn more about these changes and how to share your thoughts with us by reading our blog post."
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:65
+#: src/screens/Profile/Appearance.tsx:68
 msgid "Light"
 msgstr ""
 
 #: src/screens/Quotes/features/RenderQuotesList.tsx:121
-#: src/screens/Quotes/SpecificQuote.tsx:231
+#: src/screens/Quotes/SpecificQuote.tsx:238
 msgid "Limit"
 msgstr ""
 
@@ -1458,17 +1459,16 @@ msgstr ""
 msgid "Limit:"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/index.tsx:179
-#: src/screens/Market/index.tsx:175
+#: src/screens/BeneficiaryAccount/index.tsx:190
+#: src/screens/Market/index.tsx:176
 #: src/screens/Orders/index.tsx:169
-#: src/screens/Quotes/index.tsx:193
-#: src/screens/Wallet/AccountBalanceCurrency.tsx:210
-#: src/screens/Wallet/TransactionHistory.tsx:193
-#: src/view/com/util/ScrollableList.tsx:149
+#: src/screens/Quotes/index.tsx:195
+#: src/screens/Wallet/TransactionHistory.tsx:203
+#: src/view/com/util/ScrollableList.tsx:152
 msgid "Load new posts"
 msgstr ""
 
-#: src/screens/Profile/InActivityTimer.tsx:42
+#: src/screens/Profile/InActivityTimer.tsx:51
 msgid "Lock app after"
 msgstr ""
 
@@ -1476,10 +1476,10 @@ msgstr ""
 #: src/screens/Home/HomeScreen.tsx:152
 #: src/screens/Home/HomeScreen.tsx:155
 #: src/screens/Home/HomeScreen.tsx:161
-#: src/screens/Profile/UpdatePinScreen.tsx:233
+#: src/screens/Profile/UpdatePinScreen.tsx:241
 #: src/screens/Security/SetAppPin.tsx:174
 #: src/screens/Security/VerifyPin.tsx:264
-#: src/screens/Wallet/MoveFunds.tsx:237
+#: src/screens/Wallet/MoveFunds.tsx:245
 msgid "Log In"
 msgstr ""
 
@@ -1488,7 +1488,7 @@ msgstr ""
 msgid "Login with password!"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:399
+#: src/screens/Profile/index.tsx:407
 msgid "Logout"
 msgstr ""
 
@@ -1497,7 +1497,7 @@ msgid "main account"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:226
-#: src/screens/Wallet/MoveFunds.tsx:148
+#: src/screens/Wallet/MoveFunds.tsx:156
 msgid "Main Account"
 msgstr ""
 
@@ -1535,7 +1535,7 @@ msgstr ""
 msgid "market order"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:243
+#: src/screens/Wallet/MoveFunds.tsx:251
 msgid "Max"
 msgstr ""
 
@@ -1556,27 +1556,27 @@ msgstr ""
 msgid "Mobile Money"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHS.tsx:320
-#: src/screens/Wallet/AddFundGHS.tsx:321
+#: src/screens/Wallet/AddFundGHS.tsx:328
+#: src/screens/Wallet/AddFundGHS.tsx:329
 msgid "Mobile money number"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHS.tsx:300
+#: src/screens/Wallet/AddFundGHS.tsx:308
 msgid "Mobile Money Number"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:639
-#: src/screens/Wallet/AddFundGHS.tsx:379
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:389
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:647
+#: src/screens/Wallet/AddFundGHS.tsx:387
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:402
 msgid "Mobile Network"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:815
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:823
 msgid "Mobile Number"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/index.tsx:107
-#: src/screens/Quotes/index.tsx:132
+#: src/screens/BeneficiaryAccount/index.tsx:121
+#: src/screens/Quotes/index.tsx:138
 msgid "More options"
 msgstr ""
 
@@ -1589,15 +1589,15 @@ msgid "Move"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:305
-#: src/screens/Wallet/MoveFunds.tsx:271
+#: src/screens/Wallet/MoveFunds.tsx:279
 msgid "Move Fund"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:135
+#: src/screens/Wallet/MoveFunds.tsx:140
 msgid "Move Funds"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:139
+#: src/screens/Wallet/MoveFunds.tsx:147
 msgid "Move funds to"
 msgstr ""
 
@@ -1605,7 +1605,7 @@ msgstr ""
 msgid "moved to"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHS.tsx:441
+#: src/screens/Wallet/AddFundGHS.tsx:449
 msgid "MTN"
 msgstr ""
 
@@ -1613,15 +1613,15 @@ msgstr ""
 msgid "Naira account created already"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:464
+#: src/screens/Wallet/AddFundNGN.tsx:462
 msgid "National Id"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:147
+#: src/screens/Profile/ChangePassword.tsx:158
 msgid "New Password"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:161
+#: src/screens/Profile/ChangePassword.tsx:172
 msgid "newPassword"
 msgstr ""
 
@@ -1631,12 +1631,12 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/EmailValidate.tsx:149
 #: src/screens/Auth/SignUp/features/PersonalInformation.tsx:204
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:246
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:414
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:617
-#: src/screens/Wallet/AddFundNGN.tsx:432
-#: src/screens/Wallet/AddFundNGN.tsx:692
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:250
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:370
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:422
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:625
+#: src/screens/Wallet/AddFundNGN.tsx:430
+#: src/screens/Wallet/AddFundNGN.tsx:690
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:263
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:383
 msgid "Next"
 msgstr ""
 
@@ -1644,7 +1644,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/index.tsx:159
+#: src/screens/BeneficiaryAccount/index.tsx:174
 msgid "No Account Found"
 msgstr ""
 
@@ -1652,11 +1652,11 @@ msgstr ""
 msgid "No biometric records found. Please enable Face ID or Fingerprint in your phone settings."
 msgstr ""
 
-#: src/screens/Quotes/SpecificQuote.tsx:113
+#: src/screens/Quotes/SpecificQuote.tsx:120
 msgid "No data found"
 msgstr ""
 
-#: src/screens/Wallet/SingleTransaction.tsx:104
+#: src/screens/Wallet/SingleTransaction.tsx:102
 msgid "No Data Found"
 msgstr ""
 
@@ -1664,7 +1664,7 @@ msgstr ""
 msgid "No fx quote found for this amount, please try again"
 msgstr ""
 
-#: src/screens/Market/index.tsx:150
+#: src/screens/Market/index.tsx:156
 msgid "No market Found"
 msgstr ""
 
@@ -1672,18 +1672,18 @@ msgstr ""
 msgid "No more data"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:781
-#: src/screens/Quotes/EditQuote.tsx:749
-#: src/screens/Wallet/AddFundGHS.tsx:370
-#: src/screens/Wallet/WithdrawalScreen.tsx:467
+#: src/screens/Quotes/CreateQuote.tsx:789
+#: src/screens/Quotes/EditQuote.tsx:757
+#: src/screens/Wallet/AddFundGHS.tsx:378
+#: src/screens/Wallet/WithdrawalScreen.tsx:468
 msgid "No options available"
 msgstr ""
 
-#: src/screens/Orders/index.tsx:150
+#: src/screens/Orders/index.tsx:153
 msgid "No Order Found"
 msgstr ""
 
-#: src/screens/Quotes/index.tsx:168
+#: src/screens/Quotes/index.tsx:173
 msgid "No Quote Found"
 msgstr ""
 
@@ -1691,13 +1691,13 @@ msgstr ""
 msgid "No results found"
 msgstr ""
 
-#: src/screens/Wallet/AccountBalanceCurrency.tsx:154
+#: src/screens/Wallet/AccountBalanceCurrency.tsx:144
 #: src/screens/Wallet/index.tsx:110
-#: src/screens/Wallet/TransactionHistory.tsx:166
+#: src/screens/Wallet/TransactionHistory.tsx:180
 msgid "No Transaction Found"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:175
+#: src/screens/Profile/index.tsx:183
 msgid "Not Verified"
 msgstr ""
 
@@ -1710,16 +1710,16 @@ msgstr ""
 #: src/screens/Orders/SingleOrders.tsx:1030
 #: src/screens/Orders/SingleOrders.tsx:1079
 #: src/screens/Orders/SingleOrders.tsx:1131
-#: src/screens/Profile/UpdatePinScreen.tsx:204
+#: src/screens/Profile/UpdatePinScreen.tsx:212
 #: src/screens/QuickTrade/index.tsx:490
 #: src/screens/Quotes/AutomaticQuote.tsx:278
-#: src/screens/Quotes/CreateQuote.tsx:895
-#: src/screens/Quotes/EditQuote.tsx:864
+#: src/screens/Quotes/CreateQuote.tsx:903
+#: src/screens/Quotes/EditQuote.tsx:872
 #: src/screens/Security/SetAppPin.tsx:146
-#: src/screens/Wallet/AddFundGHS.tsx:429
-#: src/screens/Wallet/AddFundGHSOtp.tsx:127
-#: src/screens/Wallet/AddFundNGN.tsx:249
-#: src/screens/Wallet/AddFundNGNInformation.tsx:85
+#: src/screens/Wallet/AddFundGHS.tsx:437
+#: src/screens/Wallet/AddFundGHSOtp.tsx:135
+#: src/screens/Wallet/AddFundNGN.tsx:247
+#: src/screens/Wallet/AddFundNGNInformation.tsx:95
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:86
 #: src/screens/Wallet/SimpleTrade.tsx:723
 msgid "Note"
@@ -1746,11 +1746,11 @@ msgstr ""
 msgid "Oh no!"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:99
+#: src/screens/Profile/ChangePassword.tsx:110
 msgid "Old Password"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:113
+#: src/screens/Profile/ChangePassword.tsx:124
 msgid "oldPassword"
 msgstr ""
 
@@ -1816,7 +1816,7 @@ msgstr ""
 msgid "otp code is required"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:74
+#: src/screens/Wallet/AddFundGHSOtp.tsx:82
 msgid "OTP Verification"
 msgstr ""
 
@@ -1829,7 +1829,7 @@ msgstr ""
 msgid "Page Not Found"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:458
+#: src/screens/Wallet/AddFundNGN.tsx:456
 msgid "Passport"
 msgstr ""
 
@@ -1850,11 +1850,11 @@ msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:67
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:45
-#: src/screens/Profile/ChangePassword.tsx:155
+#: src/screens/Profile/ChangePassword.tsx:166
 msgid "password is required"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:107
+#: src/screens/Profile/ChangePassword.tsx:118
 msgid "Password is required"
 msgstr ""
 
@@ -1884,7 +1884,7 @@ msgid "Payment Timer Limit"
 msgstr ""
 
 #: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:88
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:433
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:441
 msgid "Payment Type"
 msgstr ""
 
@@ -1976,11 +1976,11 @@ msgstr ""
 msgid "Please enter the 6-digits sent to your email"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:77
+#: src/screens/Wallet/AddFundGHSOtp.tsx:85
 msgid "Please enter the 6-digits sent to your mobile money number."
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:261
+#: src/screens/Wallet/AddFundNGN.tsx:259
 msgid "Please fill in the following details to proceed."
 msgstr ""
 
@@ -1997,7 +1997,7 @@ msgstr ""
 msgid "Please pay through one of the following means."
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGNInformation.tsx:103
+#: src/screens/Wallet/AddFundNGNInformation.tsx:113
 msgid "Please pay to the account details below."
 msgstr ""
 
@@ -2013,7 +2013,7 @@ msgstr ""
 msgid "Plus"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:862
+#: src/screens/Wallet/AddFundNGN.tsx:860
 msgid "Postal Code"
 msgstr ""
 
@@ -2028,18 +2028,18 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/EmailValidate.tsx:133
 #: src/screens/Auth/SignUp/features/PersonalInformation.tsx:189
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:230
-#: src/screens/Auth/SignUp/index.tsx:292
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:600
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:884
-#: src/screens/Wallet/AddFundNGN.tsx:675
-#: src/screens/Wallet/AddFundNGN.tsx:927
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:355
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:523
+#: src/screens/Auth/SignUp/index.tsx:300
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:608
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:892
+#: src/screens/Wallet/AddFundNGN.tsx:673
+#: src/screens/Wallet/AddFundNGN.tsx:925
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:368
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:536
 msgid "Prev"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:572
-#: src/screens/Quotes/EditQuote.tsx:543
+#: src/screens/Quotes/CreateQuote.tsx:580
+#: src/screens/Quotes/EditQuote.tsx:551
 msgid "Price range:"
 msgstr ""
 
@@ -2048,8 +2048,8 @@ msgstr ""
 msgid "Price should be between"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:430
 #: src/screens/Profile/index.tsx:438
+#: src/screens/Profile/index.tsx:446
 msgid "Privacy & Policy"
 msgstr ""
 
@@ -2073,7 +2073,7 @@ msgstr ""
 #: src/screens/Orders/features/RenderOrderLists.tsx:86
 #: src/screens/Orders/SingleOrders.tsx:104
 #: src/screens/Wallet/features/RenderTransaction.tsx:48
-#: src/screens/Wallet/SingleTransaction.tsx:136
+#: src/screens/Wallet/SingleTransaction.tsx:134
 msgid "PROCESSING"
 msgstr ""
 
@@ -2081,12 +2081,12 @@ msgstr ""
 msgid "Processing transaction"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:337
-#: src/screens/Profile/index.tsx:385
+#: src/screens/Profile/index.tsx:345
+#: src/screens/Profile/index.tsx:393
 msgid "profile"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:111
+#: src/screens/Profile/index.tsx:116
 msgid "Profile"
 msgstr ""
 
@@ -2099,7 +2099,7 @@ msgstr ""
 msgid "Pull down to refresh the page when you receive approval notification."
 msgstr ""
 
-#: src/screens/Quotes/index.tsx:142
+#: src/screens/Quotes/index.tsx:148
 msgid "Quote"
 msgstr ""
 
@@ -2107,7 +2107,7 @@ msgstr ""
 msgid "Quote created successfully"
 msgstr ""
 
-#: src/screens/Quotes/SpecificQuote.tsx:103
+#: src/screens/Quotes/SpecificQuote.tsx:107
 msgid "Quote Details"
 msgstr ""
 
@@ -2119,8 +2119,8 @@ msgstr ""
 msgid "quote tabs"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:435
-#: src/screens/Quotes/EditQuote.tsx:406
+#: src/screens/Quotes/CreateQuote.tsx:443
+#: src/screens/Quotes/EditQuote.tsx:414
 msgid "Rate"
 msgstr ""
 
@@ -2130,14 +2130,14 @@ msgstr ""
 msgid "Rate:"
 msgstr ""
 
-#: src/screens/Profile/UpdatePinScreen.tsx:177
+#: src/screens/Profile/UpdatePinScreen.tsx:185
 #: src/screens/Security/SetAppPin.tsx:120
 msgid "Re-enter your pin"
 msgstr ""
 
-#: src/screens/Quotes/CreateQuote.tsx:813
-#: src/screens/Quotes/EditQuote.tsx:778
-#: src/screens/Wallet/WithdrawalScreen.tsx:431
+#: src/screens/Quotes/CreateQuote.tsx:821
+#: src/screens/Quotes/EditQuote.tsx:786
+#: src/screens/Wallet/WithdrawalScreen.tsx:432
 msgid "Receipient Account"
 msgstr ""
 
@@ -2167,7 +2167,7 @@ msgstr ""
 
 #: src/components/Error.tsx:61
 #: src/components/Lists.tsx:111
-#: src/screens/Wallet/AddFundNGNInformation.tsx:163
+#: src/screens/Wallet/AddFundNGNInformation.tsx:173
 #: src/view/com/util/error/ErrorMessage.tsx:60
 #: src/view/com/util/error/ErrorScreen.tsx:97
 msgid "Retry"
@@ -2181,8 +2181,8 @@ msgstr ""
 msgid "Returns to previous page"
 msgstr ""
 
-#: src/screens/Profile/ChangePassword.tsx:252
-#: src/screens/Profile/ChangePassword.tsx:266
+#: src/screens/Profile/ChangePassword.tsx:263
+#: src/screens/Profile/ChangePassword.tsx:277
 msgid "Retype your new password"
 msgstr ""
 
@@ -2217,17 +2217,17 @@ msgstr ""
 #: src/components/dropDownSelect/components/Dropdown/DropdownSelectedItemsView.tsx:99
 #: src/components/Select/index.tsx:206
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:130
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:335
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:439
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:525
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:646
-#: src/screens/Quotes/CreateQuote.tsx:811
-#: src/screens/Quotes/EditQuote.tsx:776
-#: src/screens/Wallet/AddFundNGN.tsx:295
-#: src/screens/Wallet/AddFundNGN.tsx:455
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:281
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:394
-#: src/screens/Wallet/WithdrawalScreen.tsx:429
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:343
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:447
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:533
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:654
+#: src/screens/Quotes/CreateQuote.tsx:819
+#: src/screens/Quotes/EditQuote.tsx:784
+#: src/screens/Wallet/AddFundNGN.tsx:293
+#: src/screens/Wallet/AddFundNGN.tsx:453
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:294
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:407
+#: src/screens/Wallet/WithdrawalScreen.tsx:430
 msgid "Select an option"
 msgstr ""
 
@@ -2236,7 +2236,7 @@ msgstr ""
 msgid "Select language"
 msgstr ""
 
-#: src/screens/Profile/Languagues.tsx:45
+#: src/screens/Profile/Languagues.tsx:56
 msgid "Select which language to use for your app's user interface."
 msgstr ""
 
@@ -2250,7 +2250,7 @@ msgstr ""
 
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:272
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:286
-#: src/screens/Wallet/WithdrawalScreen.tsx:280
+#: src/screens/Wallet/WithdrawalScreen.tsx:282
 msgid "Send Money"
 msgstr ""
 
@@ -2274,7 +2274,7 @@ msgstr ""
 msgid "Service Charge"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:610
+#: src/screens/Wallet/AddFundNGN.tsx:608
 msgid "Set date of birth"
 msgstr ""
 
@@ -2297,31 +2297,31 @@ msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:119
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:96
-#: src/screens/Profile/ChangePassword.tsx:214
+#: src/screens/Profile/ChangePassword.tsx:225
 msgid "Should contain at least one lowercase letter"
 msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:123
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:100
-#: src/screens/Profile/ChangePassword.tsx:219
+#: src/screens/Profile/ChangePassword.tsx:230
 msgid "Should contain at least one numeric"
 msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:127
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:104
-#: src/screens/Profile/ChangePassword.tsx:224
+#: src/screens/Profile/ChangePassword.tsx:235
 msgid "Should contain at least one special character"
 msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:115
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:92
-#: src/screens/Profile/ChangePassword.tsx:208
+#: src/screens/Profile/ChangePassword.tsx:219
 msgid "Should contain at least one uppercase letter"
 msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:111
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:88
-#: src/screens/Profile/ChangePassword.tsx:203
+#: src/screens/Profile/ChangePassword.tsx:214
 msgid "Should contain more than 8 characters"
 msgstr ""
 
@@ -2343,7 +2343,7 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:165
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:179
 #: src/screens/Auth/SignUp/features/PersonalInformation.tsx:61
-#: src/screens/Auth/SignUp/index.tsx:213
+#: src/screens/Auth/SignUp/index.tsx:218
 #: src/screens/Market/features/MarketTabs.tsx:34
 msgid "Sign Up"
 msgstr ""
@@ -2352,7 +2352,7 @@ msgstr ""
 msgid "Sign Up Successful"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:46
+#: src/screens/Profile/Appearance.tsx:49
 msgid "Smaller"
 msgstr ""
 
@@ -2364,25 +2364,25 @@ msgstr ""
 msgid "Sorry something went wrong"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:806
+#: src/screens/Wallet/AddFundNGN.tsx:804
 msgid "State / Region / Province"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:702
+#: src/screens/Wallet/AddFundNGN.tsx:700
 msgid "Street"
 msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:208
-#: src/screens/Auth/SignUp/index.tsx:308
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:900
-#: src/screens/Profile/ChangePassword.tsx:295
+#: src/screens/Auth/SignUp/index.tsx:316
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:908
+#: src/screens/Profile/ChangePassword.tsx:306
 #: src/screens/Quotes/AutomaticQuote.tsx:304
-#: src/screens/Quotes/CreateQuote.tsx:916
-#: src/screens/Quotes/EditQuote.tsx:885
+#: src/screens/Quotes/CreateQuote.tsx:924
+#: src/screens/Quotes/EditQuote.tsx:893
 #: src/screens/Wallet/AddFundBankXOF.tsx:240
-#: src/screens/Wallet/AddFundNGN.tsx:945
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:541
-#: src/screens/Wallet/WithdrawalScreen.tsx:544
+#: src/screens/Wallet/AddFundNGN.tsx:943
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:554
+#: src/screens/Wallet/WithdrawalScreen.tsx:545
 msgid "Submit"
 msgstr ""
 
@@ -2394,7 +2394,7 @@ msgstr ""
 #: src/screens/Orders/features/RenderOrderLists.tsx:90
 #: src/screens/Orders/SingleOrders.tsx:103
 #: src/screens/Wallet/features/RenderTransaction.tsx:52
-#: src/screens/Wallet/SingleTransaction.tsx:140
+#: src/screens/Wallet/SingleTransaction.tsx:138
 msgid "SUCCESS"
 msgstr ""
 
@@ -2411,8 +2411,8 @@ msgid "Tap to dismiss"
 msgstr ""
 
 #: src/screens/Auth/SignUp/features/PasswordInformation.tsx:174
-#: src/screens/Profile/index.tsx:450
 #: src/screens/Profile/index.tsx:458
+#: src/screens/Profile/index.tsx:466
 msgid "Terms & Conditions"
 msgstr ""
 
@@ -2445,20 +2445,20 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:187
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:249
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:121
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:316
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:428
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:505
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:631
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:324
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:436
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:513
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:639
 #: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:82
-#: src/screens/Quotes/CreateQuote.tsx:762
-#: src/screens/Quotes/EditQuote.tsx:738
-#: src/screens/Wallet/AddFundGHS.tsx:350
-#: src/screens/Wallet/AddFundNGN.tsx:280
-#: src/screens/Wallet/AddFundNGN.tsx:445
-#: src/screens/Wallet/AddFundNGN.tsx:617
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:264
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:384
-#: src/screens/Wallet/WithdrawalScreen.tsx:421
+#: src/screens/Quotes/CreateQuote.tsx:770
+#: src/screens/Quotes/EditQuote.tsx:746
+#: src/screens/Wallet/AddFundGHS.tsx:358
+#: src/screens/Wallet/AddFundNGN.tsx:278
+#: src/screens/Wallet/AddFundNGN.tsx:443
+#: src/screens/Wallet/AddFundNGN.tsx:615
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:277
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:397
+#: src/screens/Wallet/WithdrawalScreen.tsx:422
 msgid "This field is required."
 msgstr ""
 
@@ -2487,13 +2487,13 @@ msgid "Timely approval is required—kindly approve the order within 5 minutes i
 msgstr ""
 
 #: src/screens/MarketOrder/index.tsx:750
-#: src/screens/Quotes/CreateQuote.tsx:680
-#: src/screens/Quotes/EditQuote.tsx:656
+#: src/screens/Quotes/CreateQuote.tsx:688
+#: src/screens/Quotes/EditQuote.tsx:664
 #: src/screens/Wallet/SimpleTrade.tsx:751
 msgid "to"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:253
+#: src/screens/Wallet/AddFundNGN.tsx:251
 msgid "To deposite funds, you must create a naira account."
 msgstr ""
 
@@ -2509,16 +2509,16 @@ msgstr ""
 msgid "Toggle dropdown"
 msgstr ""
 
-#: src/screens/Wallet/SingleTransaction.tsx:188
-#: src/screens/Wallet/WithdrawalScreen.tsx:626
+#: src/screens/Wallet/SingleTransaction.tsx:186
+#: src/screens/Wallet/WithdrawalScreen.tsx:627
 msgid "Total Amount"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:653
+#: src/screens/Wallet/WithdrawalScreen.tsx:654
 msgid "Total amount exceeds your wallet amount"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:247
+#: src/screens/Wallet/WithdrawalScreen.tsx:240
 msgid "Total amount exceeds your wallet amount."
 msgstr ""
 
@@ -2535,7 +2535,7 @@ msgid "trading account"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:219
-#: src/screens/Wallet/MoveFunds.tsx:147
+#: src/screens/Wallet/MoveFunds.tsx:155
 msgid "Trading Account"
 msgstr ""
 
@@ -2543,16 +2543,16 @@ msgstr ""
 msgid "TRADING_WALLET"
 msgstr ""
 
-#: src/screens/Wallet/SingleTransaction.tsx:90
+#: src/screens/Wallet/SingleTransaction.tsx:88
 msgid "Transaction Details"
 msgstr ""
 
 #: src/screens/Wallet/features/RenderTransaction.tsx:74
-#: src/screens/Wallet/SingleTransaction.tsx:160
+#: src/screens/Wallet/SingleTransaction.tsx:158
 msgid "Transaction ID"
 msgstr ""
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:556
+#: src/screens/Wallet/WithdrawalScreen.tsx:557
 msgid "Transaction Information"
 msgstr ""
 
@@ -2564,13 +2564,13 @@ msgstr ""
 msgid "Transaction type"
 msgstr ""
 
-#: src/screens/Wallet/SingleTransaction.tsx:168
+#: src/screens/Wallet/SingleTransaction.tsx:166
 msgid "Transaction Type"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalance.tsx:51
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:325
-#: src/screens/Wallet/TransactionHistory.tsx:144
+#: src/screens/Wallet/TransactionHistory.tsx:156
 msgid "Transactions"
 msgstr ""
 
@@ -2589,9 +2589,9 @@ msgstr ""
 msgid "Update Name"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:261
-#: src/screens/Profile/UpdatePinScreen.tsx:131
-#: src/screens/Profile/UpdatePinScreen.tsx:241
+#: src/screens/Profile/index.tsx:269
+#: src/screens/Profile/UpdatePinScreen.tsx:136
+#: src/screens/Profile/UpdatePinScreen.tsx:249
 msgid "Update Pin"
 msgstr ""
 
@@ -2604,11 +2604,11 @@ msgstr ""
 msgid "Update Sender's Name"
 msgstr ""
 
-#: src/screens/Profile/Appearance.tsx:62
+#: src/screens/Profile/Appearance.tsx:65
 msgid "Use Device Theme"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:200
+#: src/screens/Profile/index.tsx:208
 msgid "User"
 msgstr ""
 
@@ -2626,7 +2626,7 @@ msgstr ""
 msgid "Verification Pending"
 msgstr ""
 
-#: src/screens/Profile/index.tsx:173
+#: src/screens/Profile/index.tsx:181
 msgid "Verified"
 msgstr ""
 
@@ -2640,7 +2640,7 @@ msgstr ""
 msgid "Verify Device"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:172
+#: src/screens/Wallet/AddFundGHSOtp.tsx:180
 msgid "Verify OTP"
 msgstr ""
 
@@ -2678,7 +2678,7 @@ msgstr ""
 msgid "Visit Fx Market"
 msgstr ""
 
-#: src/screens/Wallet/AddFundNGN.tsx:468
+#: src/screens/Wallet/AddFundNGN.tsx:466
 msgid "Voters Card"
 msgstr ""
 
@@ -2692,7 +2692,7 @@ msgstr ""
 msgid "wallet"
 msgstr ""
 
-#: src/screens/Wallet/AccountBalanceCurrency.tsx:120
+#: src/screens/Wallet/AccountBalanceCurrency.tsx:107
 msgid "Wallet"
 msgstr ""
 
@@ -2700,7 +2700,7 @@ msgstr ""
 msgid "Wallet Funds"
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHS.tsx:433
+#: src/screens/Wallet/AddFundGHS.tsx:441
 msgid "We recommend you use"
 msgstr ""
 
@@ -2805,7 +2805,7 @@ msgstr ""
 msgid "You will have to add it again as recipient to use it."
 msgstr ""
 
-#: src/screens/Wallet/AddFundGHSOtp.tsx:131
+#: src/screens/Wallet/AddFundGHSOtp.tsx:139
 msgid "You’ll get a prompt from your mobile money network after entering the OTP."
 msgstr ""
 
@@ -2873,6 +2873,6 @@ msgstr ""
 
 #: src/screens/Wallet/MoveFunds.tsx:116
 #: src/screens/Wallet/MoveFunds.tsx:118
-#: src/screens/Wallet/WithdrawalScreen.tsx:169
+#: src/screens/Wallet/WithdrawalScreen.tsx:161
 msgid "Your wallet is empty"
 msgstr ""

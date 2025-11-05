@@ -126,16 +126,11 @@ export default function WithdrawalScreen({
     data: newCalculatedCharges,
   } = useMutation({
     mutationFn: value => serviceCalculateCharges(value as any),
-    onSuccess: async response => {
-      console.log(response, 'KLIII')
+    onSuccess: async () => {
       setSwitchPage(true)
     },
 
-    onError: (error: any) => {
-      const errorMessage = error?.response?.data?.message
-
-      console.log(errorMessage, 'ERROR')
-    },
+    onError: () => {},
   })
 
   const {
@@ -231,8 +226,6 @@ export default function WithdrawalScreen({
       })
       return
     }
-
-    console.log(validAmount, 'jjj')
 
     const data = {
       amount: Number(validAmount),

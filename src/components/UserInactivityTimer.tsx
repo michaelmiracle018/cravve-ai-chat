@@ -16,21 +16,26 @@ export default function UserInactivityTimer({
   const {autoLockTime} = useAutoLockSelector()
 
   const [openLockModal, setOpenLockModal] = useState(false)
-  const {appState} = useAppState()
+  const {appState} = useAppState({
+    onBackground: () => {
+      if (autoLockTime?.value === 'immediately') {
+        setOpenLockModal(true)
+      }
+    },
+  })
 
   useEffect(() => {
-    if (!autoLockTime) return
+    if (!autoLockTime || openLockModal) return
 
     const isImmediate = autoLockTime.value === 'immediately'
-    if (openLockModal) return
-
     if (isImmediate) {
-      // run effect based on app state and activity
-      if (!active || appState === 'background') {
+      if (!active) {
         setOpenLockModal(true)
       }
       return
     }
+
+    // non-immediate: lock when inactive
     if (!active) {
       setOpenLockModal(true)
     }
