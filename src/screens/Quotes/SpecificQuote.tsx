@@ -18,8 +18,6 @@ import FormattedDate from '#/components/FormattedDate'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import NotificationBanner from '#/components/NotificationBanner'
-import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import Colors from '#/constants/Colors'
 import {FontAwesome5} from '#/constants/icons'
@@ -143,13 +141,48 @@ export default function SpecificQuote({
               </View>
               <View
                 style={[
-                  a.mt_5xl,
-                  a.border,
-                  a.rounded_sm,
-
-                  {borderColor: t.palette.contrast_25, borderWidth: 1.5},
+                  a.flex_row,
+                  a.justify_center,
+                  a.align_center,
+                  a.mt_md,
+                  a.gap_sm,
                 ]}>
-                {quoteData?.scheduler?.setAutomatedTrade && (
+                <Text style={[a.font_bold, a.text_xl]}>
+                  <Trans>Quote</Trans>
+                </Text>
+                <View
+                  style={[
+                    a.pl_sm,
+                    a.pr_sm,
+                    a.py_2xs,
+                    a.rounded_sm,
+
+                    {
+                      backgroundColor:
+                        action.value === true
+                          ? Colors.light_green
+                          : t.palette.contrast_400,
+                    },
+                  ]}>
+                  <Text
+                    style={[
+                      a.text_sm,
+                      a.font_bold,
+                      a.text_center,
+                      {
+                        color: t.palette.white,
+                      },
+                    ]}>
+                    {action.value === true ? (
+                      <Trans>Enabled</Trans>
+                    ) : (
+                      <Trans>Disabled</Trans>
+                    )}
+                  </Text>
+                </View>
+              </View>
+              <View style={[a.mt_5xl]}>
+                {/* {quoteData?.scheduler?.setAutomatedTrade && (
                   <View style={[a.flex_row, a.justify_between, a.align_center]}>
                     <NotificationBanner
                       text={_(msg`Automated Trade`)}
@@ -167,7 +200,7 @@ export default function SpecificQuote({
                       />
                     </View>
                   </View>
-                )}
+                )} */}
                 <View style={[a.px_xs, a.py_md]}>
                   <View style={[a.flex_row, a.justify_between, a.align_center]}>
                     <View
@@ -195,65 +228,36 @@ export default function SpecificQuote({
                         )}
                       </Text>
                     </View>
-                    <View>
-                      <View
-                        style={[
-                          a.pl_sm,
-                          a.pr_sm,
-                          a.py_xs,
-                          a.rounded_sm,
-                          {
-                            backgroundColor:
-                              action.value === true
-                                ? Colors.light_green
-                                : t.palette.contrast_400,
-                          },
-                        ]}>
-                        <Text
-                          style={[
-                            a.text_sm,
-                            a.font_bold,
-                            {
-                              color: t.palette.white,
-                            },
-                          ]}>
-                          {action.value === true ? (
-                            <Trans>Enabled</Trans>
-                          ) : (
-                            <Trans>Disabled</Trans>
-                          )}
-                        </Text>
-                      </View>
-                    </View>
                   </View>
                   {/* LIMIT */}
                   <View
                     style={[
-                      a.flex_row,
-                      a.justify_between,
-                      a.align_center,
+                      a.flex_col,
+                      a.justify_start,
+                      a.align_start,
+                      a.gap_sm,
                       a.mt_xl,
                     ]}>
                     <Text style={[a.font_normal, a.text_md]}>
                       <Trans>Limit</Trans>
                     </Text>
                     <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-                      <Text style={[a.font_normal, a.text_md]}>
+                      <Text style={[a.font_bold, a.text_md]}>
                         {addCommas(
                           Number(
                             quoteData?.tradingAmountRange?.min?.$numberDecimal,
                           ),
                         )}
                       </Text>
-                      <Text style={[a.font_normal, a.text_md]}>-</Text>
-                      <Text style={[a.font_normal, a.text_md]}>
+                      <Text style={[a.font_bold, a.text_md]}>-</Text>
+                      <Text style={[a.font_bold, a.text_md]}>
                         {addCommas(
                           Number(
                             quoteData?.tradingAmountRange?.max?.$numberDecimal,
                           ),
                         )}
                       </Text>
-                      <Text style={[a.font_normal, a.text_md]}>
+                      <Text style={[a.font_bold, a.text_md]}>
                         {quoteData?.amountRangeCurrency}
                       </Text>
                     </View>
@@ -262,16 +266,17 @@ export default function SpecificQuote({
 
                   <View
                     style={[
-                      a.flex_row,
-                      a.justify_between,
-                      a.align_center,
+                      a.flex_col,
+                      a.justify_start,
+                      a.align_start,
                       a.mt_xl,
+                      a.gap_sm,
                     ]}>
                     <Text style={[a.font_normal, a.text_md]}>
                       <Trans>Alternate Limit</Trans>
                     </Text>
                     <View style={[a.flex_row, a.align_center, a.gap_xs]}>
-                      <Text style={[a.font_normal, a.text_md]}>
+                      <Text style={[a.font_bold, a.text_md]}>
                         {addCommas(
                           Number(
                             quoteData?.alternativeAmountRange?.min
@@ -279,8 +284,8 @@ export default function SpecificQuote({
                           ),
                         )}
                       </Text>
-                      <Text style={[a.font_normal, a.text_md]}>-</Text>
-                      <Text style={[a.font_normal, a.text_md]}>
+                      <Text style={[a.font_bold, a.text_md]}>-</Text>
+                      <Text style={[a.font_bold, a.text_md]}>
                         {addCommas(
                           Number(
                             quoteData?.alternativeAmountRange?.max
@@ -288,7 +293,7 @@ export default function SpecificQuote({
                           ),
                         )}
                       </Text>
-                      <Text style={[a.font_normal, a.text_md]}>
+                      <Text style={[a.font_bold, a.text_md]}>
                         {quoteData?.alternativeAmountRangeCurrency}
                       </Text>
                     </View>
@@ -297,10 +302,11 @@ export default function SpecificQuote({
 
                   <View
                     style={[
-                      a.flex_row,
-                      a.justify_between,
-                      a.align_center,
+                      a.flex_col,
+                      a.justify_start,
+                      a.align_start,
                       a.mt_xl,
+                      a.gap_sm,
                     ]}>
                     <Text style={[a.font_normal, a.text_md]}>
                       <Trans>Date</Trans>
@@ -310,57 +316,61 @@ export default function SpecificQuote({
 
                   <View
                     style={[
-                      a.flex_row,
-                      a.justify_between,
-                      a.align_center,
+                      a.flex_col,
+                      a.justify_start,
+                      a.align_start,
                       a.mt_xl,
+                      a.gap_sm,
                     ]}>
                     <Text style={[a.font_normal, a.text_md]}>
                       <Trans>Account Name</Trans>
                     </Text>
-                    <Text style={[a.font_normal, a.text_md]}>
+                    <Text style={[a.font_bold, a.text_md]}>
                       {quoteData?.paymentDetails?.accountName}
                     </Text>
                   </View>
 
                   <View
                     style={[
-                      a.flex_row,
-                      a.justify_between,
-                      a.align_center,
+                      a.flex_col,
+                      a.justify_start,
+                      a.align_start,
                       a.mt_xl,
+                      a.gap_sm,
                     ]}>
                     <Text style={[a.font_normal, a.text_md]}>
                       <Trans>Account Number</Trans>
                     </Text>
-                    <Text style={[a.font_normal, a.text_md]}>
+                    <Text style={[a.font_bold, a.text_md]}>
                       {quoteData?.paymentDetails?.accountNumber}
                     </Text>
                   </View>
 
                   <View
                     style={[
-                      a.flex_row,
-                      a.justify_between,
-                      a.align_center,
+                      a.flex_col,
+                      a.justify_start,
+                      a.align_start,
                       a.mt_xl,
+                      a.gap_sm,
                     ]}>
                     <Text style={[a.font_normal, a.text_md]}>
                       <Trans>Bank Name</Trans>
                     </Text>
-                    <Text style={[a.font_normal, a.text_md]}>
+                    <Text style={[a.font_bold, a.text_md]}>
                       {quoteData?.paymentDetails?.bankName}
                     </Text>
                   </View>
                   <View style={[a.justify_end, a.align_end, a.mb_xl]}>
                     <Button
                       style={[
-                        a.mt_2xl,
+                        a.mt_5xl,
+                        a.w_full,
                         {backgroundColor: t.palette.primary_600},
                       ]}
                       label="Login"
                       color="primary"
-                      size="small"
+                      size="large"
                       disabled={false}
                       onPress={openActionModal}>
                       <ButtonText style={[a.text_md]}>

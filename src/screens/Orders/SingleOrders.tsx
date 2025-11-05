@@ -290,7 +290,7 @@ export default function SingleTransaction({
                     )}
                   </View>
 
-                  <View>
+                  <View style={[a.mt_lg]}>
                     <View
                       style={[a.flex_row, a.justify_between, a.align_center]}>
                       <View
@@ -360,13 +360,13 @@ export default function SingleTransaction({
                           a.mt_md,
                           a.mb_md,
                         ]}>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {
                             singleOrderData?.currencyPair?.currencyPair
                               ?.tradingCurrency
                           }
                         </Text>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {addCommas(
                             roundToUp(
                               Number(
@@ -377,14 +377,14 @@ export default function SingleTransaction({
                             ),
                           )}
                         </Text>
-                        <Text style={[a.text_md]}>=</Text>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>=</Text>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {
                             singleOrderData?.currencyPair?.currencyPair
                               ?.targetCurrency
                           }
                         </Text>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {addCommas(
                             roundToUp(
                               Number(
@@ -405,13 +405,13 @@ export default function SingleTransaction({
                           a.mt_md,
                           a.mb_md,
                         ]}>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {
                             singleOrderData?.currencyPair?.currencyPair
                               ?.tradingCurrency
                           }
                         </Text>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {addCommas(
                             roundToUp(
                               Number(
@@ -422,14 +422,14 @@ export default function SingleTransaction({
                             ),
                           )}
                         </Text>
-                        <Text style={[a.text_md]}>=</Text>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>=</Text>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {
                             singleOrderData?.currencyPair?.currencyPair
                               ?.targetCurrency
                           }
                         </Text>
-                        <Text style={[a.text_md]}>
+                        <Text style={[a.text_md, a.font_bold]}>
                           {addCommas(
                             roundToUp(
                               Number(
@@ -446,33 +446,20 @@ export default function SingleTransaction({
                     {/* ------------------ CUSTOMER INFORMATION ------------------------------------------*/}
                     {singleOrderData?.user?._id === loginUserID ? (
                       <View style={[a.mt_lg]}>
-                        <View
-                          style={[
-                            a.border,
-                            a.rounded_sm,
-                            a.px_xs,
-                            a.py_md,
-                            {
-                              borderColor: t.palette.contrast_25,
-                              borderWidth: 1.5,
-                            },
-                          ]}>
+                        <View>
                           <View
                             style={[
-                              a.flex_row,
-                              a.justify_between,
-                              a.align_center,
+                              a.flex_col,
+                              a.justify_start,
+                              a.align_start,
                               a.my_lg,
+                              a.gap_sm,
                             ]}>
                             <Text style={[a.text_md]}>
                               <Trans>Agent Name</Trans>
                             </Text>
                             <Text
-                              style={[
-                                a.text_md,
-                                a.font_medium,
-                                {maxWidth: 200, flexShrink: 1},
-                              ]}
+                              style={[a.text_md, a.font_bold]}
                               ellipsizeMode="tail"
                               numberOfLines={8}>
                               {singleOrderData?.currencyPair?.user?.firstName}{' '}
@@ -539,10 +526,11 @@ export default function SingleTransaction({
 
                           <View
                             style={[
-                              a.flex_row,
-                              a.justify_between,
-                              a.align_center,
+                              a.flex_col,
+                              a.justify_start,
+                              a.align_start,
                               a.mt_2xl,
+                              a.gap_sm,
                             ]}>
                             <Text style={[a.font_normal, a.text_md]}>
                               <Trans>Date</Trans>
@@ -555,7 +543,7 @@ export default function SingleTransaction({
                             singleOrderData?.status === 'APPROVED' ||
                             singleOrderData?.status === 'SUCCESS') && (
                             <>
-                              <View
+                              {/* <View
                                 style={[
                                   a.mt_xl,
                                   a.border_b,
@@ -566,7 +554,7 @@ export default function SingleTransaction({
                                     borderWidth: 1,
                                   },
                                 ]}
-                              />
+                              /> */}
                               {singleOrderData?.status === 'SUCCESS' ? (
                                 <View
                                   style={[
@@ -628,7 +616,7 @@ export default function SingleTransaction({
                                   </Text>
                                 </View>
                               )}
-                              <View
+                              {/* <View
                                 style={[
                                   // a.my_sm,
                                   a.border_b,
@@ -639,7 +627,7 @@ export default function SingleTransaction({
                                     borderWidth: 1,
                                   },
                                 ]}
-                              />
+                              /> */}
                             </>
                           )}
                           {singleOrderData?.status === 'PROCESSING' && (
@@ -789,18 +777,8 @@ export default function SingleTransaction({
                     ) : (
                       <>
                         <View>
-                          <View style={[a.mt_lg]}>
-                            <View
-                              style={[
-                                a.border,
-                                a.rounded_sm,
-                                a.px_xs,
-                                a.py_md,
-                                {
-                                  borderColor: t.palette.contrast_25,
-                                  borderWidth: 1.5,
-                                },
-                              ]}>
+                          <View>
+                            <View>
                               <OrderTextInfo
                                 title={_(msg`Order Number`)}
                                 text={singleOrderData?.orderNumber}
@@ -861,10 +839,11 @@ export default function SingleTransaction({
 
                               <View
                                 style={[
-                                  a.flex_row,
-                                  a.justify_between,
-                                  a.align_center,
+                                  a.flex_col,
+                                  a.justify_start,
+                                  a.align_start,
                                   a.mt_2xl,
+                                  a.gap_sm,
                                 ]}>
                                 <Text style={[a.font_normal, a.text_md]}>
                                   <Trans>Date</Trans>
@@ -877,7 +856,7 @@ export default function SingleTransaction({
                                 {(singleOrderData?.status === 'SUCCESS' ||
                                   singleOrderData?.status === 'PROCESSING') && (
                                   <>
-                                    <View
+                                    {/* <View
                                       style={[
                                         a.mt_xl,
                                         a.border_b,
@@ -888,7 +867,7 @@ export default function SingleTransaction({
                                           borderWidth: 1,
                                         },
                                       ]}
-                                    />
+                                    /> */}
                                     {(singleOrderData?.status === 'SUCCESS' ||
                                       singleOrderData?.status ===
                                         'PROCESSING') && (
@@ -898,7 +877,7 @@ export default function SingleTransaction({
                                           a.gap_2xs,
                                           a.align_center,
                                           a.justify_center,
-                                          a.my_lg,
+                                          a.my_xl,
                                         ]}>
                                         <Text>
                                           <Text
@@ -939,7 +918,7 @@ export default function SingleTransaction({
                                         </Text>
                                       </View>
                                     )}
-                                    <View
+                                    {/* <View
                                       style={[
                                         a.border_b,
                                         a.rounded_xs,
@@ -949,7 +928,7 @@ export default function SingleTransaction({
                                           borderWidth: 1,
                                         },
                                       ]}
-                                    />
+                                    /> */}
                                   </>
                                 )}
                               </View>

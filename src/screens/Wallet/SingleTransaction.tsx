@@ -140,20 +140,28 @@ export default function SingleTransaction({
                 </Text>
               </View>
             </View>
-            <View style={[a.mt_md]}>
+            <View style={[a.justify_center, a.align_center, a.mt_sm]}>
+              <Text style={[a.font_bold, a.text_2xl, a.italic]}>
+                {data?.transactionType}
+              </Text>
+            </View>
+            <View style={[a.mt_sm]}>
               <Text style={[a.text_center, a.font_bold, a.text_xl, a.italic]}>
                 {data?.currency} {addCommas(Number(data?.amount))}
               </Text>
             </View>
-            <View style={[a.mt_lg]}>
-              <View
-                style={[
-                  a.border,
-                  a.rounded_sm,
-                  a.px_xs,
-                  a.py_md,
-                  {borderColor: t.palette.contrast_25, borderWidth: 1.5},
-                ]}>
+            <Text style={[a.font_bold, a.mt_xl, a.text_xl]}>
+              <Trans>Details</Trans>
+            </Text>
+            <View
+              style={[
+                a.mt_xs,
+                a.border_b,
+                {borderColor: t.palette.contrast_25, borderWidth: 0.6},
+              ]}
+            />
+            <View style={[a.mt_2xs]}>
+              <View style={[a.py_md]}>
                 <TransactionHistoryTextInfo
                   title={_(msg`Transaction ID`)}
                   text={data?.transactionId}
@@ -162,12 +170,12 @@ export default function SingleTransaction({
                   style={[a.mt_sm]}
                 />
 
-                <TransactionHistoryTextInfo
+                {/* <TransactionHistoryTextInfo
                   title={_(msg`Transaction Type`)}
                   text={data?.transactionType}
                   withCurrency={false}
                   style={[a.mt_2xl]}
-                />
+                /> */}
                 <TransactionHistoryTextInfo
                   title={_(msg`Amount`)}
                   text={addCommas(Number(data?.amount))}
@@ -193,9 +201,10 @@ export default function SingleTransaction({
 
                 <View
                   style={[
-                    a.flex_row,
+                    a.flex_col,
                     a.justify_between,
-                    a.align_center,
+                    a.align_start,
+                    a.gap_sm,
                     a.mt_2xl,
                   ]}>
                   <Text style={[a.font_normal, a.text_md]}>

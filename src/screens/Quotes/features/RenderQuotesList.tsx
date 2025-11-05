@@ -42,7 +42,7 @@ function RenderQuotesList(props: QuoteProps) {
         style={[
           a.border,
           a.rounded_sm,
-          {borderColor: t.palette.contrast_25, borderWidth: 1.5},
+          {borderColor: t.palette.contrast_25, borderWidth: 1},
         ]}>
         {scheduler?.setAutomatedTrade && (
           <View>

@@ -40,7 +40,7 @@ export default function TransactionHistoryTextInfo({
   return (
     <View style={[a.mt_lg, style]}>
       {withCurrency ? (
-        <View style={[a.flex_row, a.justify_between, a.align_center]}>
+        <View style={[a.flex_col, a.justify_start, a.align_start, a.gap_sm]}>
           <Text
             style={[
               a.font_normal,
@@ -53,15 +53,15 @@ export default function TransactionHistoryTextInfo({
             ellipsizeMode="clip">
             {title}
           </Text>
-          <View style={[a.flex_row, a.align_center, a.gap_sm]}>
+          <View style={[a.flex_row, a.align_start, a.gap_sm]}>
             <Text
-              style={[a.font_normal, a.text_md, a.flex_wrap, a.flex_shrink]}
+              style={[a.font_bold, a.text_md, a.flex_wrap, a.flex_shrink]}
               numberOfLines={4}
               ellipsizeMode="clip">
               {text}
             </Text>
             <Text
-              style={[a.font_normal, a.text_md, a.flex_wrap, a.flex_shrink]}
+              style={[a.font_bold, a.text_md, a.flex_wrap, a.flex_shrink]}
               numberOfLines={4}
               ellipsizeMode="clip">
               {currency}
@@ -69,7 +69,14 @@ export default function TransactionHistoryTextInfo({
           </View>
         </View>
       ) : canCopyText ? (
-        <View style={[a.flex_row, a.justify_between, a.align_center, a.mt_sm]}>
+        <View
+          style={[
+            a.flex_col,
+            a.justify_start,
+            a.align_start,
+            a.mt_sm,
+            a.gap_sm,
+          ]}>
           <Text
             style={[a.font_normal, a.text_md, a.flex_wrap, a.flex_shrink]}
             numberOfLines={4}
@@ -82,7 +89,7 @@ export default function TransactionHistoryTextInfo({
             <Text
               style={[
                 a.text_md,
-                a.font_medium,
+                a.font_bold,
                 a.px_xs,
                 a.rounded_2xs,
                 a.py_xs,
@@ -95,12 +102,19 @@ export default function TransactionHistoryTextInfo({
               ]}
               numberOfLines={3}
               ellipsizeMode="clip">
-              {isTruncate ? text : truncateString(text)}
+              {isTruncate ? text : truncateString(text, 30)}
             </Text>
           </TouchableOpacity>
         </View>
       ) : (
-        <View style={[a.flex_row, a.justify_between, a.align_center, a.mt_sm]}>
+        <View
+          style={[
+            a.flex_col,
+            a.justify_start,
+            a.align_start,
+            a.mt_sm,
+            a.gap_sm,
+          ]}>
           <Text
             style={[a.font_normal, a.text_md, a.flex_wrap, a.flex_shrink]}
             numberOfLines={4}
@@ -108,7 +122,7 @@ export default function TransactionHistoryTextInfo({
             {title}
           </Text>
           <Text
-            style={[a.font_normal, a.text_md, a.flex_wrap, a.flex_shrink]}
+            style={[a.font_bold, a.text_md, a.flex_wrap, a.flex_shrink]}
             numberOfLines={4}
             ellipsizeMode="clip">
             {text}
