@@ -87,6 +87,7 @@ export default function MoreWrap() {
                   })
                   return
                 } else if (
+                  account?.accountReference &&
                   profileData?.userProfile?.usegraphAccountStatus === 'PENDING'
                 ) {
                   toast.show(

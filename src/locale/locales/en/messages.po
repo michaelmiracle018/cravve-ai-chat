@@ -116,7 +116,7 @@ msgstr ""
 msgid "Account Balance"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:251
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:252
 #: src/screens/Wallet/features/MoreWrap.tsx:94
 msgid "Account creation pending, please wait a little while"
 msgstr ""
@@ -125,7 +125,7 @@ msgstr ""
 msgid "Account Information"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:769
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:774
 #: src/screens/Orders/OfflinePayment.tsx:240
 #: src/screens/Orders/SingleOrders.tsx:639
 #: src/screens/Quotes/SpecificQuote.tsx:326
@@ -140,7 +140,7 @@ msgstr ""
 msgid "Account name is"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:825
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:830
 #: src/screens/Orders/OfflinePayment.tsx:245
 #: src/screens/Orders/SingleOrders.tsx:648
 #: src/screens/Orders/SingleOrders.tsx:942
@@ -170,7 +170,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:198
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:199
 msgid "Add"
 msgstr ""
 
@@ -180,7 +180,7 @@ msgstr ""
 msgid "Add account"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:200
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:201
 msgid "Add Fund"
 msgstr ""
 
@@ -200,7 +200,7 @@ msgstr ""
 msgid "Additional Charges"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:720
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:725
 msgid "Address"
 msgstr ""
 
@@ -420,7 +420,7 @@ msgstr ""
 msgid "Bank Account creation in progress, we will let you know when your account is ready"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:648
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:653
 #: src/screens/Orders/OfflinePayment.tsx:258
 #: src/screens/Orders/SingleOrders.tsx:666
 #: src/screens/Orders/SingleOrders.tsx:969
@@ -634,10 +634,10 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:215
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:277
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:157
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:373
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:480
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:563
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:688
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:377
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:485
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:568
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:693
 #: src/screens/JailMonkeyScreen.tsx:38
 #: src/screens/Market/features/MarketLeftCurrencySelector.tsx:97
 #: src/screens/Market/features/MarketRIghtCurrencySelector.tsx:98
@@ -772,7 +772,7 @@ msgid "Cornfirm Password"
 msgstr ""
 
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:132
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:518
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:523
 #: src/screens/Wallet/AddFundNGN.tsx:283
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:282
 msgid "Country"
@@ -785,7 +785,7 @@ msgid "Create a payment method"
 msgstr ""
 
 #: src/bottomSheetModals/beneficiaryModal/CreateBeneficiaryAccountModal.tsx:168
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:302
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:306
 msgid "Create Account"
 msgstr ""
 
@@ -815,7 +815,7 @@ msgstr ""
 msgid "create quote tabs"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:329
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:333
 #: src/screens/Orders/OfflinePayment.tsx:253
 #: src/screens/Orders/SingleOrders.tsx:657
 #: src/screens/Orders/SingleOrders.tsx:960
@@ -1047,20 +1047,20 @@ msgstr ""
 msgid "Enter the OTP to continue."
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:788
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:790
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:793
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:795
 msgid "Enter your account name"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:843
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:845
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:848
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:850
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:489
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:491
 msgid "Enter your account number"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:738
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:739
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:743
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:744
 msgid "Enter your address"
 msgstr ""
 
@@ -1569,13 +1569,13 @@ msgstr ""
 msgid "Mobile Money Number"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:647
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:652
 #: src/screens/Wallet/AddFundGHS.tsx:387
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:402
 msgid "Mobile Network"
 msgstr ""
 
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:823
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:828
 msgid "Mobile Number"
 msgstr ""
 
@@ -1588,11 +1588,11 @@ msgstr ""
 msgid "More with sendAfrika"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:303
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:304
 msgid "Move"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:305
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:306
 #: src/screens/Wallet/MoveFunds.tsx:280
 msgid "Move Fund"
 msgstr ""
@@ -1635,8 +1635,8 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/EmailValidate.tsx:149
 #: src/screens/Auth/SignUp/features/PersonalInformation.tsx:204
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:246
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:422
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:625
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:426
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:630
 #: src/screens/Wallet/AddFundNGN.tsx:430
 #: src/screens/Wallet/AddFundNGN.tsx:690
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:263
@@ -1888,7 +1888,7 @@ msgid "Payment Timer Limit"
 msgstr ""
 
 #: src/components/dialogs/Orders/CustomerConfirmOrderPaymentModeModal.tsx:88
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:441
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:446
 msgid "Payment Type"
 msgstr ""
 
@@ -2033,8 +2033,8 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/PersonalInformation.tsx:189
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:230
 #: src/screens/Auth/SignUp/index.tsx:300
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:608
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:892
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:613
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:897
 #: src/screens/Wallet/AddFundNGN.tsx:673
 #: src/screens/Wallet/AddFundNGN.tsx:925
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:368
@@ -2206,7 +2206,7 @@ msgid "Security Alert"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalance.tsx:61
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:335
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:336
 msgid "See all"
 msgstr ""
 
@@ -2221,10 +2221,10 @@ msgstr ""
 #: src/components/dropDownSelect/components/Dropdown/DropdownSelectedItemsView.tsx:99
 #: src/components/Select/index.tsx:206
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:130
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:343
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:447
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:533
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:654
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:347
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:452
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:538
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:659
 #: src/screens/Quotes/CreateQuote.tsx:819
 #: src/screens/Quotes/EditQuote.tsx:784
 #: src/screens/Wallet/AddFundNGN.tsx:293
@@ -2248,12 +2248,12 @@ msgstr ""
 msgid "Selects option {0} of {numItems}"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:270
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:271
 msgid "Send"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:272
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:286
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:273
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:287
 #: src/screens/Wallet/WithdrawalScreen.tsx:282
 msgid "Send Money"
 msgstr ""
@@ -2378,7 +2378,7 @@ msgstr ""
 
 #: src/screens/Auth/ForgotPassword/features/ForgotSetPassword.tsx:208
 #: src/screens/Auth/SignUp/index.tsx:316
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:908
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:913
 #: src/screens/Profile/ChangePassword.tsx:306
 #: src/screens/Quotes/AutomaticQuote.tsx:304
 #: src/screens/Quotes/CreateQuote.tsx:924
@@ -2448,10 +2448,10 @@ msgstr ""
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:187
 #: src/screens/Auth/SignUp/features/BusinessInformation.tsx:249
 #: src/screens/Auth/SignUp/features/PhoneValidate.tsx:121
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:324
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:436
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:513
-#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:639
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:328
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:441
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:518
+#: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:644
 #: src/screens/Orders/OfflineUpdateSenderNameOrder.tsx:82
 #: src/screens/Quotes/CreateQuote.tsx:770
 #: src/screens/Quotes/EditQuote.tsx:746
@@ -2567,7 +2567,7 @@ msgid "Transaction type"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalance.tsx:51
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:325
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:326
 #: src/screens/Wallet/TransactionHistory.tsx:156
 msgid "Transactions"
 msgstr ""
@@ -2668,7 +2668,7 @@ msgid "View"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalance.tsx:55
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:329
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:330
 msgid "View More"
 msgstr ""
 
@@ -2744,8 +2744,8 @@ msgstr ""
 msgid "Wrong code. Attempts Remaining is"
 msgstr ""
 
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:210
-#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:277
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:211
+#: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:278
 msgid "XOF not available at the moment, We are working hard to get this up and running."
 msgstr ""
 
