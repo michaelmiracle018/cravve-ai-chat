@@ -1,13 +1,10 @@
 import {useEffect} from 'react'
-import {BackHandler, View} from 'react-native'
+import {View} from 'react-native'
 import {SystemBars} from 'react-native-edge-to-edge'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 
-// import {useNavigation} from '@react-navigation/native'
-// import {useDedupe} from '#/lib/hooks/useDedupe'
-import {isAndroid, isIOS} from '#/platform/detection'
+import {isIOS} from '#/platform/detection'
 import {useDialogFullyExpandedCountContext} from '#/state/dialogs'
-import {useCloseAnyActiveElement} from '#/state/util'
 import {ErrorBoundary} from '#/view/com/util/ErrorBoundary'
 import {atoms as a, useTheme} from '#/alf'
 import {setSystemUITheme} from '#/alf/util/systemUI'
@@ -26,19 +23,6 @@ import Navigation from './Navigation'
 function ShellInner() {
   const insets = useSafeAreaInsets()
   const {state: policyUpdateState} = usePolicyUpdateContext()
-  const closeAnyActiveElement = useCloseAnyActiveElement()
-
-  useEffect(() => {
-    if (isAndroid) {
-      const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-        return closeAnyActiveElement()
-      })
-
-      return () => {
-        listener.remove()
-      }
-    }
-  }, [closeAnyActiveElement])
 
   return (
     <>
