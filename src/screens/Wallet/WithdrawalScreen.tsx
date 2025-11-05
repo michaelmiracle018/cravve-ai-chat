@@ -126,11 +126,16 @@ export default function WithdrawalScreen({
     data: newCalculatedCharges,
   } = useMutation({
     mutationFn: value => serviceCalculateCharges(value as any),
-    onSuccess: async () => {
+    onSuccess: async response => {
+      console.log(response, 'KLIII')
       setSwitchPage(true)
     },
 
-    onError: () => {},
+    onError: (error: any) => {
+      const errorMessage = error?.response?.data?.message
+
+      console.log(errorMessage, 'ERROR')
+    },
   })
 
   const {
@@ -227,6 +232,8 @@ export default function WithdrawalScreen({
       return
     }
 
+    console.log(validAmount, 'jjj')
+
     const data = {
       amount: Number(validAmount),
       paymentId: value.paymentMethod,
@@ -235,6 +242,7 @@ export default function WithdrawalScreen({
   }
 
   async function handleSendMoney() {
+    const validAmount = formatNumberBeforeSubmit(String(watchAmount))
     if (Number(newCalculatedCharges?.totalAmount) > Number(amount)) {
       toast.show(_(msg`Total amount exceeds your wallet amount.`), {
         type: 'error',
@@ -247,7 +255,7 @@ export default function WithdrawalScreen({
       const data = {
         pins: pin,
         walletId,
-        amount: Number(watchAmount),
+        amount: Number(validAmount),
         paymentId: watchPaymentMethod,
       } as withdrawalInfoProps
       mutate(data)
