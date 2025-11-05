@@ -95,21 +95,6 @@ export default function MoveFunds({
 
   const onSubmit = async (value: FormProps) => {
     const validAmount = formatNumberBeforeSubmit(String(value.amount))
-
-    if (Number(value.amount) === 0) {
-      setError('amount', {
-        type: 'manual',
-        message: _(msg`Enter an amount greater than zero to proceed`),
-      })
-      return
-    }
-    if (!validAmount) {
-      setError('amount', {
-        type: 'manual',
-        message: _(msg`Invalid parameter`),
-      })
-      return
-    }
     if (Number(amount) <= 0) {
       setError('amount', {
         type: 'manual',
@@ -118,8 +103,24 @@ export default function MoveFunds({
       toast.show(_(msg`Your wallet is empty`), {type: 'error'})
       return
     }
+    if (Number(validAmount) < 1) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Amount should be 1 and above`),
+      })
+      toast.show(_(msg`Amount should be 1 and above`), {type: 'error'})
+      return
+    }
 
-    if (Number(value.amount) > Number(amount)) {
+    if (!validAmount) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Invalid parameter`),
+      })
+      return
+    }
+
+    if (Number(validAmount) > Number(amount)) {
       setError('amount', {
         type: 'manual',
         message: _(msg`You don't have enough funds`),

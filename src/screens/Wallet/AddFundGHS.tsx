@@ -158,10 +158,10 @@ export default function AddFundGHS({
       })
       return
     }
-    if (Number(validAmount) === 0) {
+    if (Number(validAmount) < 1) {
       setError('amount', {
         type: 'manual',
-        message: _(msg`Enter an amount greater than zero to proceed`),
+        message: _(msg`Amount should be 1 and above`),
       })
       return
     }

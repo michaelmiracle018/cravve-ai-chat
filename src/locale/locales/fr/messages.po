@@ -239,7 +239,7 @@ msgstr "Limite alternative"
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:201
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:162
 #: src/screens/Wallet/features/RenderTransaction.tsx:80
-#: src/screens/Wallet/MoveFunds.tsx:177
+#: src/screens/Wallet/MoveFunds.tsx:180
 #: src/screens/Wallet/SingleTransaction.tsx:172
 #: src/screens/Wallet/WithdrawalScreen.tsx:324
 #: src/screens/Wallet/WithdrawalScreen.tsx:591
@@ -262,6 +262,12 @@ msgstr "La fin de la plage de montants doit être supérieure au début de la pl
 #: src/screens/Quotes/EditQuote.tsx:598
 msgid "Amount Range Start"
 msgstr "Début de la plage de montants"
+
+#: src/screens/Wallet/AddFundGHS.tsx:164
+#: src/screens/Wallet/MoveFunds.tsx:109
+#: src/screens/Wallet/MoveFunds.tsx:111
+msgid "Amount should be 1 and above"
+msgstr "Le montant doit être égal ou supérieur à un."
 
 #: src/screens/Quotes/CreateQuote.tsx:272
 #: src/screens/Quotes/EditQuote.tsx:244
@@ -403,7 +409,7 @@ msgid "Back to Phone"
 msgstr "Retour au téléphone"
 
 #: src/screens/Wallet/AddFundGHS.tsx:286
-#: src/screens/Wallet/MoveFunds.tsx:239
+#: src/screens/Wallet/MoveFunds.tsx:242
 #: src/screens/Wallet/WithdrawalScreen.tsx:398
 msgid "Bal:"
 msgstr "Équilibre:"
@@ -598,7 +604,7 @@ msgstr "Vider le cache?"
 #: src/components/forms/SearchInput.tsx:70
 #: src/screens/MarketOrder/index.tsx:493
 #: src/screens/Wallet/AddFundGHS.tsx:271
-#: src/screens/Wallet/MoveFunds.tsx:224
+#: src/screens/Wallet/MoveFunds.tsx:227
 #: src/screens/Wallet/WithdrawalScreen.tsx:377
 msgid "Clear search query"
 msgstr "Effacer la requête de recherche"
@@ -1020,9 +1026,7 @@ msgid "Enter an amount greater than or equal to 500 XOF to proceed"
 msgstr "Saisissez un montant supérieur ou égal à 500 XOF pour continuer"
 
 #: src/screens/Wallet/AddFundBankXOF.tsx:90
-#: src/screens/Wallet/AddFundGHS.tsx:164
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:157
-#: src/screens/Wallet/MoveFunds.tsx:102
 msgid "Enter an amount greater than zero to proceed"
 msgstr "Saisissez un montant supérieur à zéro pour continuer"
 
@@ -1400,7 +1404,7 @@ msgstr "Instructions sur la façon de payer"
 #: src/screens/Wallet/AddFundBankXOF.tsx:98
 #: src/screens/Wallet/AddFundGHS.tsx:157
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:122
-#: src/screens/Wallet/MoveFunds.tsx:109
+#: src/screens/Wallet/MoveFunds.tsx:118
 #: src/screens/Wallet/SimpleTrade.tsx:166
 msgid "Invalid parameter"
 msgstr "Paramètre invalide"
@@ -1479,7 +1483,7 @@ msgstr "Verrouiller l'application après"
 #: src/screens/Profile/UpdatePinScreen.tsx:241
 #: src/screens/Security/SetAppPin.tsx:174
 #: src/screens/Security/VerifyPin.tsx:264
-#: src/screens/Wallet/MoveFunds.tsx:245
+#: src/screens/Wallet/MoveFunds.tsx:248
 msgid "Log In"
 msgstr "Se connecter"
 
@@ -1497,7 +1501,7 @@ msgid "main account"
 msgstr "compte principal"
 
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:226
-#: src/screens/Wallet/MoveFunds.tsx:156
+#: src/screens/Wallet/MoveFunds.tsx:159
 msgid "Main Account"
 msgstr "Compte principal"
 
@@ -1535,7 +1539,7 @@ msgstr "Assurez-vous de vérifier le nom de l'expéditeur ou du client"
 msgid "market order"
 msgstr "ordre au marché"
 
-#: src/screens/Wallet/MoveFunds.tsx:251
+#: src/screens/Wallet/MoveFunds.tsx:254
 msgid "Max"
 msgstr "Max"
 
@@ -1589,15 +1593,15 @@ msgid "Move"
 msgstr "Se déplacer"
 
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:305
-#: src/screens/Wallet/MoveFunds.tsx:279
+#: src/screens/Wallet/MoveFunds.tsx:282
 msgid "Move Fund"
 msgstr "Fonds de déménagement"
 
-#: src/screens/Wallet/MoveFunds.tsx:140
+#: src/screens/Wallet/MoveFunds.tsx:143
 msgid "Move Funds"
 msgstr "Déplacer des fonds"
 
-#: src/screens/Wallet/MoveFunds.tsx:147
+#: src/screens/Wallet/MoveFunds.tsx:150
 msgid "Move funds to"
 msgstr "Transférer des fonds vers"
 
@@ -2535,7 +2539,7 @@ msgid "trading account"
 msgstr "compte de trading"
 
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:219
-#: src/screens/Wallet/MoveFunds.tsx:155
+#: src/screens/Wallet/MoveFunds.tsx:158
 msgid "Trading Account"
 msgstr "Compte de trading"
 
@@ -2771,8 +2775,8 @@ msgstr "Vous ne pouvez pas passer de commande pour une annonce que vous avez cr�
 msgid "You created this Ad"
 msgstr "Vous avez créé cette annonce"
 
-#: src/screens/Wallet/MoveFunds.tsx:125
-#: src/screens/Wallet/MoveFunds.tsx:127
+#: src/screens/Wallet/MoveFunds.tsx:128
+#: src/screens/Wallet/MoveFunds.tsx:130
 msgid "You don't have enough funds"
 msgstr "Vous n'avez pas assez de fonds"
 
@@ -2871,8 +2875,8 @@ msgstr "Votre environnement d'appareil/d'application a déclenché un avertissem
 msgid "Your quote is now live on the market."
 msgstr "Votre devis est désormais en ligne sur le marché."
 
-#: src/screens/Wallet/MoveFunds.tsx:116
-#: src/screens/Wallet/MoveFunds.tsx:118
+#: src/screens/Wallet/MoveFunds.tsx:101
+#: src/screens/Wallet/MoveFunds.tsx:103
 #: src/screens/Wallet/WithdrawalScreen.tsx:161
 msgid "Your wallet is empty"
 msgstr "Votre portefeuille est vide"
