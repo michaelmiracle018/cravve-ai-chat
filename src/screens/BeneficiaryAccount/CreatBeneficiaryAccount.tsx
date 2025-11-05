@@ -26,7 +26,6 @@ import * as TextField from '#/components/forms/TextField'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import LoadingModal from '#/components/LoadingModal/LoadingModal'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
 import {useDetachModalControls} from '#/context/DetachModal'
@@ -414,13 +413,14 @@ export default function CreatBeneficiaryAccount({
                           label="add fund"
                           color="primary"
                           size="large"
-                          disabled={false}
+                          disabled={isLoadingBankData}
                           onPress={() => {
                             nextPaymentStep()
                           }}>
                           <ButtonText>
                             <Trans>Next</Trans>
                           </ButtonText>
+                          {isLoadingBankData && <ButtonIcon icon={Loader} />}
                         </Button>
                       </View>
                     </>
@@ -918,7 +918,6 @@ export default function CreatBeneficiaryAccount({
           </KeyboardAvoidingView>
         </Layout.Content>
       </Layout.Screen>
-      <LoadingModal modalVisible={isLoadingBankData} />
     </>
   )
 }

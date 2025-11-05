@@ -291,7 +291,6 @@ export default function WithdrawalScreen({
                 style={[a.rounded_full, {width: 40, height: 40}]}
                 onPress={() => {
                   setSwitchPage(false)
-                  reset()
                 }}>
                 <ButtonIcon icon={CloseIcon} size="md" />
               </Button>
@@ -650,7 +649,7 @@ export default function WithdrawalScreen({
 
                     {Number(newCalculatedCharges?.totalAmount) >
                       Number(amount) && (
-                      <Text style={[{color: t.palette.negative_600}]}>
+                      <Text style={[{color: t.palette.negative_600}, a.mt_sm]}>
                         <Trans>Total amount exceeds your wallet amount</Trans>
                       </Text>
                     )}

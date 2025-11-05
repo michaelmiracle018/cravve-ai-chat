@@ -177,8 +177,7 @@ export default function BeneficiaryAccount() {
               }
               onRefresh={onRefresh}
               contentContainerStyle={{
-                paddingBottom: 200,
-                // minHeight: Dimensions.get('window').height * 1.5,
+                paddingBottom: 300,
               }}
               onEndReachedThreshold={2}
               removeClippedSubviews={true}

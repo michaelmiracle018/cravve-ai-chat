@@ -70,7 +70,7 @@ msgid "{0}s"
 msgstr "{0}s"
 
 #: src/screens/Orders/OfflinePayment.tsx:204
-#: src/screens/Orders/SingleOrders.tsx:716
+#: src/screens/Orders/SingleOrders.tsx:713
 msgid "10 minutes"
 msgstr "10 minutes"
 
@@ -104,7 +104,7 @@ msgstr "5 minutes"
 msgid "A fee of 0.75% is charged on every deposit, with a minimum charge of ₦50 and a maximum charge of ₦1,000."
 msgstr "Des frais de 0,75 % sont facturés sur chaque dépôt, avec un minimum de ₦50 et un maximum de ₦1 000."
 
-#: src/screens/Orders/SingleOrders.tsx:919
+#: src/screens/Orders/SingleOrders.tsx:916
 msgid "account"
 msgstr "compte"
 
@@ -127,12 +127,12 @@ msgstr "Informations sur le compte"
 
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:769
 #: src/screens/Orders/OfflinePayment.tsx:240
-#: src/screens/Orders/SingleOrders.tsx:642
-#: src/screens/Quotes/SpecificQuote.tsx:321
+#: src/screens/Orders/SingleOrders.tsx:639
+#: src/screens/Quotes/SpecificQuote.tsx:326
 #: src/screens/Wallet/AddFundNGNInformation.tsx:131
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:137
 #: src/screens/Wallet/SingleTransaction.tsx:229
-#: src/screens/Wallet/WithdrawalScreen.tsx:567
+#: src/screens/Wallet/WithdrawalScreen.tsx:566
 msgid "Account Name"
 msgstr "Nom du compte"
 
@@ -142,16 +142,16 @@ msgstr "Le nom du compte est"
 
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:825
 #: src/screens/Orders/OfflinePayment.tsx:245
-#: src/screens/Orders/SingleOrders.tsx:651
-#: src/screens/Orders/SingleOrders.tsx:945
-#: src/screens/Orders/SingleOrders.tsx:954
-#: src/screens/Quotes/SpecificQuote.tsx:337
+#: src/screens/Orders/SingleOrders.tsx:648
+#: src/screens/Orders/SingleOrders.tsx:942
+#: src/screens/Orders/SingleOrders.tsx:951
+#: src/screens/Quotes/SpecificQuote.tsx:342
 #: src/screens/Wallet/AddFundNGNInformation.tsx:141
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:468
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:143
 #: src/screens/Wallet/SingleTransaction.tsx:234
-#: src/screens/Wallet/WithdrawalScreen.tsx:562
-#: src/screens/Wallet/WithdrawalScreen.tsx:577
+#: src/screens/Wallet/WithdrawalScreen.tsx:561
+#: src/screens/Wallet/WithdrawalScreen.tsx:576
 msgid "Account Number"
 msgstr "Numéro de compte"
 
@@ -166,7 +166,7 @@ msgstr "sélection de compte"
 msgid "Accounts"
 msgstr "Comptes"
 
-#: src/screens/Quotes/SpecificQuote.tsx:372
+#: src/screens/Quotes/SpecificQuote.tsx:377
 msgid "Actions"
 msgstr "Actes"
 
@@ -176,7 +176,7 @@ msgstr "Ajouter"
 
 #: src/screens/Quotes/CreateQuote.tsx:803
 #: src/screens/Quotes/EditQuote.tsx:776
-#: src/screens/Wallet/WithdrawalScreen.tsx:480
+#: src/screens/Wallet/WithdrawalScreen.tsx:479
 msgid "Add account"
 msgstr "Ajouter un compte"
 
@@ -229,7 +229,7 @@ msgid "Already have an account?"
 msgstr "Vous avez déjà un compte ?"
 
 #: src/screens/Quotes/features/RenderQuotesList.tsx:140
-#: src/screens/Quotes/SpecificQuote.tsx:271
+#: src/screens/Quotes/SpecificQuote.tsx:276
 msgid "Alternate Limit"
 msgstr "Limite alternative"
 
@@ -240,8 +240,8 @@ msgstr "Limite alternative"
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:162
 #: src/screens/Wallet/MoveFunds.tsx:178
 #: src/screens/Wallet/SingleTransaction.tsx:180
-#: src/screens/Wallet/WithdrawalScreen.tsx:324
-#: src/screens/Wallet/WithdrawalScreen.tsx:591
+#: src/screens/Wallet/WithdrawalScreen.tsx:323
+#: src/screens/Wallet/WithdrawalScreen.tsx:590
 msgid "Amount"
 msgstr "Montant"
 
@@ -278,8 +278,8 @@ msgstr "Le montant doit être de 10 ou plus (GHS)"
 msgid "Amount should be 1000 or more (NGN)"
 msgstr "Le montant doit être de 1 000 ou plus (NGN)"
 
-#: src/screens/Orders/SingleOrders.tsx:496
-#: src/screens/Orders/SingleOrders.tsx:809
+#: src/screens/Orders/SingleOrders.tsx:493
+#: src/screens/Orders/SingleOrders.tsx:806
 msgid "Amount We'll Convert"
 msgstr "Montant que nous convertirons"
 
@@ -408,7 +408,7 @@ msgstr "Retour au téléphone"
 
 #: src/screens/Wallet/AddFundGHS.tsx:286
 #: src/screens/Wallet/MoveFunds.tsx:240
-#: src/screens/Wallet/WithdrawalScreen.tsx:398
+#: src/screens/Wallet/WithdrawalScreen.tsx:397
 msgid "Bal:"
 msgstr "Équilibre:"
 
@@ -422,13 +422,13 @@ msgstr "Création de compte bancaire en cours, nous vous informerons lorsque vot
 
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:648
 #: src/screens/Orders/OfflinePayment.tsx:258
-#: src/screens/Orders/SingleOrders.tsx:669
-#: src/screens/Orders/SingleOrders.tsx:972
-#: src/screens/Quotes/SpecificQuote.tsx:353
+#: src/screens/Orders/SingleOrders.tsx:666
+#: src/screens/Orders/SingleOrders.tsx:969
+#: src/screens/Quotes/SpecificQuote.tsx:358
 #: src/screens/Wallet/AddFundNGNInformation.tsx:136
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:156
 #: src/screens/Wallet/SingleTransaction.tsx:244
-#: src/screens/Wallet/WithdrawalScreen.tsx:572
+#: src/screens/Wallet/WithdrawalScreen.tsx:571
 msgid "Bank Name"
 msgstr "Nom de la banque"
 
@@ -558,7 +558,7 @@ msgid "Change Password"
 msgstr "Changer le mot de passe"
 
 #: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:49
-#: src/screens/Wallet/WithdrawalScreen.tsx:602
+#: src/screens/Wallet/WithdrawalScreen.tsx:601
 msgid "Charges"
 msgstr "Frais"
 
@@ -603,7 +603,7 @@ msgstr "Vider le cache?"
 #: src/screens/MarketOrder/index.tsx:493
 #: src/screens/Wallet/AddFundGHS.tsx:271
 #: src/screens/Wallet/MoveFunds.tsx:225
-#: src/screens/Wallet/WithdrawalScreen.tsx:377
+#: src/screens/Wallet/WithdrawalScreen.tsx:376
 msgid "Clear search query"
 msgstr "Effacer la requête de recherche"
 
@@ -656,8 +656,8 @@ msgstr "Cliquez sur le numéro de compte à copier."
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:437
 #: src/screens/Wallet/SimpleTrade.tsx:427
 #: src/screens/Wallet/SimpleTrade.tsx:599
-#: src/screens/Wallet/WithdrawalScreen.tsx:501
-#: src/screens/Wallet/WithdrawalScreen.tsx:509
+#: src/screens/Wallet/WithdrawalScreen.tsx:500
+#: src/screens/Wallet/WithdrawalScreen.tsx:508
 msgid "Close"
 msgstr "Fermer"
 
@@ -817,8 +817,8 @@ msgstr "créer des onglets de devis"
 
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:329
 #: src/screens/Orders/OfflinePayment.tsx:253
-#: src/screens/Orders/SingleOrders.tsx:660
-#: src/screens/Orders/SingleOrders.tsx:963
+#: src/screens/Orders/SingleOrders.tsx:657
+#: src/screens/Orders/SingleOrders.tsx:960
 #: src/screens/Wallet/SingleTransaction.tsx:239
 msgid "Currency"
 msgstr "Devise"
@@ -842,10 +842,10 @@ msgid "Dark"
 msgstr "Sombre"
 
 #: src/screens/Orders/features/RenderOrderLists.tsx:146
-#: src/screens/Orders/SingleOrders.tsx:539
-#: src/screens/Orders/SingleOrders.tsx:852
+#: src/screens/Orders/SingleOrders.tsx:536
+#: src/screens/Orders/SingleOrders.tsx:849
 #: src/screens/Quotes/features/RenderQuotesList.tsx:158
-#: src/screens/Quotes/SpecificQuote.tsx:307
+#: src/screens/Quotes/SpecificQuote.tsx:312
 #: src/screens/Wallet/SingleTransaction.tsx:211
 msgid "Date"
 msgstr "Date"
@@ -895,7 +895,7 @@ msgstr "Faible"
 
 #: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:149
 #: src/screens/Quotes/features/RenderQuotesList.tsx:96
-#: src/screens/Quotes/SpecificQuote.tsx:174
+#: src/screens/Quotes/SpecificQuote.tsx:179
 msgid "Disabled"
 msgstr "Désactivé"
 
@@ -958,7 +958,7 @@ msgstr "E-mail vérifié avec succès"
 
 #: src/bottomSheetModals/quotesModals/SpecificQuoteModal.tsx:149
 #: src/screens/Quotes/features/RenderQuotesList.tsx:94
-#: src/screens/Quotes/SpecificQuote.tsx:172
+#: src/screens/Quotes/SpecificQuote.tsx:177
 msgid "Enabled"
 msgstr "Activé"
 
@@ -1312,11 +1312,11 @@ msgstr "gérer Renvoyer"
 msgid "has been deposited into"
 msgstr "a été déposé dans"
 
-#: src/screens/Orders/SingleOrders.tsx:901
+#: src/screens/Orders/SingleOrders.tsx:898
 msgid "has been deposited into your"
 msgstr "a été déposé dans votre"
 
-#: src/screens/Orders/SingleOrders.tsx:584
+#: src/screens/Orders/SingleOrders.tsx:581
 msgid "has been deposited into your wallet"
 msgstr "a été déposé dans votre portefeuille"
 
@@ -1449,7 +1449,7 @@ msgid "Light"
 msgstr "Lumière"
 
 #: src/screens/Quotes/features/RenderQuotesList.tsx:121
-#: src/screens/Quotes/SpecificQuote.tsx:237
+#: src/screens/Quotes/SpecificQuote.tsx:242
 msgid "Limit"
 msgstr "Limite"
 
@@ -1463,7 +1463,7 @@ msgstr "la limite est entre"
 msgid "Limit:"
 msgstr "Limite:"
 
-#: src/screens/BeneficiaryAccount/index.tsx:190
+#: src/screens/BeneficiaryAccount/index.tsx:189
 #: src/screens/Market/index.tsx:176
 #: src/screens/Orders/index.tsx:169
 #: src/screens/Quotes/index.tsx:195
@@ -1517,7 +1517,7 @@ msgstr "Effectuer un paiement"
 msgid "Make sure the senders account holder matches the name"
 msgstr "Assurez-vous que le nom du titulaire du compte de l'expéditeur correspond au nom"
 
-#: src/screens/Orders/SingleOrders.tsx:1117
+#: src/screens/Orders/SingleOrders.tsx:1114
 msgid "Make sure to verify the exact amount before release of funds."
 msgstr "Assurez-vous de vérifier le montant exact avant le déblocage des fonds."
 
@@ -1525,7 +1525,7 @@ msgstr "Assurez-vous de vérifier le montant exact avant le déblocage des fonds
 msgid "Make sure to verify the exact amount before the release of funds."
 msgstr "Assurez-vous de vérifier le montant exact avant le déblocage des fonds."
 
-#: src/screens/Orders/SingleOrders.tsx:1125
+#: src/screens/Orders/SingleOrders.tsx:1122
 msgid "Make sure to verify the sender's name"
 msgstr "Assurez-vous de vérifier le nom de l'expéditeur"
 
@@ -1548,7 +1548,7 @@ msgid "Menu"
 msgstr "Menu"
 
 #: src/screens/Orders/OfflinePayment.tsx:236
-#: src/screens/Orders/SingleOrders.tsx:639
+#: src/screens/Orders/SingleOrders.tsx:636
 msgid "Merchant Account Information"
 msgstr "Informations sur le compte marchand"
 
@@ -1656,7 +1656,7 @@ msgstr "Aucun compte trouvé"
 msgid "No biometric records found. Please enable Face ID or Fingerprint in your phone settings."
 msgstr "Aucune donnée biométrique trouvée. Veuillez activer Face ID ou Fingerprint dans les paramètres de votre téléphone."
 
-#: src/screens/Quotes/SpecificQuote.tsx:120
+#: src/screens/Quotes/SpecificQuote.tsx:118
 msgid "No data found"
 msgstr "Aucune donnée trouvée"
 
@@ -1679,7 +1679,7 @@ msgstr "Plus de données"
 #: src/screens/Quotes/CreateQuote.tsx:789
 #: src/screens/Quotes/EditQuote.tsx:757
 #: src/screens/Wallet/AddFundGHS.tsx:378
-#: src/screens/Wallet/WithdrawalScreen.tsx:468
+#: src/screens/Wallet/WithdrawalScreen.tsx:467
 msgid "No options available"
 msgstr "Aucune option disponible"
 
@@ -1709,11 +1709,11 @@ msgstr "Non vérifié"
 #: src/screens/MarketOrder/index.tsx:705
 #: src/screens/Orders/features/SingleOrderHistoryMerchantReleaseFund.tsx:94
 #: src/screens/Orders/OfflinePayment.tsx:139
-#: src/screens/Orders/SingleOrders.tsx:708
-#: src/screens/Orders/SingleOrders.tsx:753
-#: src/screens/Orders/SingleOrders.tsx:1012
-#: src/screens/Orders/SingleOrders.tsx:1061
-#: src/screens/Orders/SingleOrders.tsx:1113
+#: src/screens/Orders/SingleOrders.tsx:705
+#: src/screens/Orders/SingleOrders.tsx:750
+#: src/screens/Orders/SingleOrders.tsx:1009
+#: src/screens/Orders/SingleOrders.tsx:1058
+#: src/screens/Orders/SingleOrders.tsx:1110
 #: src/screens/Profile/UpdatePinScreen.tsx:212
 #: src/screens/QuickTrade/index.tsx:490
 #: src/screens/Quotes/AutomaticQuote.tsx:278
@@ -1734,7 +1734,7 @@ msgid "now"
 msgstr "maintenant"
 
 #: src/screens/Orders/OfflinePayment.tsx:206
-#: src/screens/Orders/SingleOrders.tsx:718
+#: src/screens/Orders/SingleOrders.tsx:715
 msgid "of placing an order"
 msgstr "de passer une commande"
 
@@ -1794,13 +1794,13 @@ msgstr "Commande créée avec succès"
 msgid "Order Details"
 msgstr "Détails de la commande"
 
-#: src/screens/Orders/SingleOrders.tsx:1065
+#: src/screens/Orders/SingleOrders.tsx:1062
 msgid "Order is to be approved within 5 minutes"
 msgstr "La commande doit être approuvée dans les 5 minutes"
 
 #: src/screens/Orders/features/RenderOrderLists.tsx:153
-#: src/screens/Orders/SingleOrders.tsx:473
-#: src/screens/Orders/SingleOrders.tsx:786
+#: src/screens/Orders/SingleOrders.tsx:470
+#: src/screens/Orders/SingleOrders.tsx:783
 msgid "Order Number"
 msgstr "Numéro de commande"
 
@@ -1879,7 +1879,7 @@ msgid "Pay the exact amount so as to ensure succesful deposit."
 msgstr "Payez le montant exact afin de garantir un dépôt réussi."
 
 #: src/screens/Orders/OfflinePayment.tsx:202
-#: src/screens/Orders/SingleOrders.tsx:712
+#: src/screens/Orders/SingleOrders.tsx:709
 msgid "Payment is to be completed within"
 msgstr "Le paiement doit être effectué dans les"
 
@@ -2093,17 +2093,17 @@ msgstr "profil"
 msgid "Profile"
 msgstr "Profil"
 
-#: src/screens/Orders/SingleOrders.tsx:1023
-#: src/screens/Orders/SingleOrders.tsx:1072
+#: src/screens/Orders/SingleOrders.tsx:1020
+#: src/screens/Orders/SingleOrders.tsx:1069
 msgid "Pull down to refresh the page when you receive a notification."
 msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une notification."
 
-#: src/screens/Orders/SingleOrders.tsx:765
+#: src/screens/Orders/SingleOrders.tsx:762
 msgid "Pull down to refresh the page when you receive approval notification."
 msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une notification d'approbation."
 
 #: src/screens/Quotes/index.tsx:148
-#: src/screens/Quotes/SpecificQuote.tsx:146
+#: src/screens/Quotes/SpecificQuote.tsx:151
 msgid "Quote"
 msgstr "Citation"
 
@@ -2111,7 +2111,7 @@ msgstr "Citation"
 msgid "Quote created successfully"
 msgstr "Citation créée avec succès"
 
-#: src/screens/Quotes/SpecificQuote.tsx:107
+#: src/screens/Quotes/SpecificQuote.tsx:105
 msgid "Quote Details"
 msgstr "Détails du devis"
 
@@ -2141,7 +2141,7 @@ msgstr "Ré-entrez votre code PIN"
 
 #: src/screens/Quotes/CreateQuote.tsx:821
 #: src/screens/Quotes/EditQuote.tsx:786
-#: src/screens/Wallet/WithdrawalScreen.tsx:432
+#: src/screens/Wallet/WithdrawalScreen.tsx:431
 msgid "Receipient Account"
 msgstr "Compte du destinataire"
 
@@ -2231,7 +2231,7 @@ msgstr "Sélectionnez une langue d'application"
 #: src/screens/Wallet/AddFundNGN.tsx:453
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:294
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:407
-#: src/screens/Wallet/WithdrawalScreen.tsx:430
+#: src/screens/Wallet/WithdrawalScreen.tsx:429
 msgid "Select an option"
 msgstr "Sélectionnez une option"
 
@@ -2271,8 +2271,8 @@ msgid "Sender's Name"
 msgstr "Nom de l'expéditeur"
 
 #: src/screens/MarketOrder/index.tsx:672
-#: src/screens/Orders/SingleOrders.tsx:508
-#: src/screens/Orders/SingleOrders.tsx:821
+#: src/screens/Orders/SingleOrders.tsx:505
+#: src/screens/Orders/SingleOrders.tsx:818
 #: src/screens/QuickTrade/index.tsx:459
 #: src/screens/Wallet/SimpleTrade.tsx:690
 msgid "Service Charge"
@@ -2386,7 +2386,7 @@ msgstr "Rue"
 #: src/screens/Wallet/AddFundBankXOF.tsx:240
 #: src/screens/Wallet/AddFundNGN.tsx:943
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:554
-#: src/screens/Wallet/WithdrawalScreen.tsx:545
+#: src/screens/Wallet/WithdrawalScreen.tsx:544
 msgid "Submit"
 msgstr "Soumettre"
 
@@ -2461,7 +2461,7 @@ msgstr "Ce champ est obligatoire"
 #: src/screens/Wallet/AddFundNGN.tsx:615
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:277
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:397
-#: src/screens/Wallet/WithdrawalScreen.tsx:422
+#: src/screens/Wallet/WithdrawalScreen.tsx:421
 msgid "This field is required."
 msgstr "Ce champ est obligatoire"
 
@@ -2513,11 +2513,11 @@ msgid "Toggle dropdown"
 msgstr "Basculer la liste déroulante"
 
 #: src/screens/Wallet/SingleTransaction.tsx:194
-#: src/screens/Wallet/WithdrawalScreen.tsx:627
+#: src/screens/Wallet/WithdrawalScreen.tsx:626
 msgid "Total Amount"
 msgstr "Montant total"
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:654
+#: src/screens/Wallet/WithdrawalScreen.tsx:653
 msgid "Total amount exceeds your wallet amount"
 msgstr "Le montant total dépasse le montant de votre portefeuille"
 
@@ -2554,7 +2554,7 @@ msgstr "Détails de la transaction"
 msgid "Transaction ID"
 msgstr "ID de transaction"
 
-#: src/screens/Wallet/WithdrawalScreen.tsx:557
+#: src/screens/Wallet/WithdrawalScreen.tsx:556
 msgid "Transaction Information"
 msgstr "Informations sur la transaction"
 
@@ -2680,12 +2680,12 @@ msgstr "Visitez le marché des changes"
 msgid "Voters Card"
 msgstr "Carte d'électeur"
 
-#: src/screens/Orders/SingleOrders.tsx:1016
+#: src/screens/Orders/SingleOrders.tsx:1013
 msgid "Wait for customer to complete payment."
 msgstr "Attendez que le client termine le paiement."
 
 #: src/screens/Market/features/MarketHeader.tsx:75
-#: src/screens/Orders/SingleOrders.tsx:913
+#: src/screens/Orders/SingleOrders.tsx:910
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:179
 msgid "wallet"
 msgstr "portefeuille"
@@ -2702,7 +2702,7 @@ msgstr "Fonds du portefeuille"
 msgid "We recommend you use"
 msgstr "Nous vous recommandons d'utiliser"
 
-#: src/screens/Orders/SingleOrders.tsx:757
+#: src/screens/Orders/SingleOrders.tsx:754
 msgid "We'll notify you when this order is approved by the merchant."
 msgstr "Nous vous informerons lorsque cette commande sera approuvée par le commerçant."
 
@@ -2778,7 +2778,7 @@ msgstr "Vous n'avez pas assez de fonds"
 msgid "You have 10 minutes to make the payment before the order is canceled."
 msgstr "Vous disposez de 10 minutes pour effectuer le paiement avant que la commande ne soit annulée."
 
-#: src/screens/Orders/SingleOrders.tsx:603
+#: src/screens/Orders/SingleOrders.tsx:600
 msgid "You have paid"
 msgstr "Vous avez payé"
 
@@ -2807,13 +2807,13 @@ msgstr "Vous devrez l'ajouter à nouveau en tant que destinataire pour l'utilise
 msgid "You’ll get a prompt from your mobile money network after entering the OTP."
 msgstr "Vous recevrez une invite de votre réseau de paiement mobile après avoir saisi l’OTP."
 
-#: src/screens/Orders/SingleOrders.tsx:601
+#: src/screens/Orders/SingleOrders.tsx:598
 msgid "You'll pay"
 msgstr "Tu paieras"
 
 #: src/screens/MarketOrder/index.tsx:658
-#: src/screens/Orders/SingleOrders.tsx:481
-#: src/screens/Orders/SingleOrders.tsx:794
+#: src/screens/Orders/SingleOrders.tsx:478
+#: src/screens/Orders/SingleOrders.tsx:791
 #: src/screens/QuickTrade/index.tsx:445
 #: src/screens/Wallet/SimpleTrade.tsx:674
 msgid "You'll Pay"
@@ -2824,8 +2824,8 @@ msgid "You'll pay an amount of"
 msgstr "Vous paierez un montant de"
 
 #: src/screens/MarketOrder/index.tsx:679
-#: src/screens/Orders/SingleOrders.tsx:518
-#: src/screens/Orders/SingleOrders.tsx:831
+#: src/screens/Orders/SingleOrders.tsx:515
+#: src/screens/Orders/SingleOrders.tsx:828
 #: src/screens/QuickTrade/index.tsx:466
 #: src/screens/Wallet/SimpleTrade.tsx:699
 msgid "You'll Receive"
