@@ -245,7 +245,7 @@ export default function AddFundGHS({
                               placeholder={'0'}
                               placeholderTextColor={t.palette.contrast_500}
                               autoCapitalize="none"
-                              autoComplete="cc-number"
+                              autoComplete="off"
                               keyboardType="decimal-pad"
                               returnKeyType="default"
                               onBlur={onBlur}
@@ -328,7 +328,7 @@ export default function AddFundGHS({
                             placeholder={_(msg`Mobile money number`)}
                             label={_(msg`Mobile money number`)}
                             autoCapitalize="none"
-                            // autoComplete="cc-number"
+                            autoComplete="cc-number"
                             keyboardType="numeric"
                             returnKeyType="default"
                             onBlur={onBlur}

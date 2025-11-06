@@ -458,7 +458,7 @@ export default function Trade() {
                                 ]}
                                 placeholder="0.00"
                                 autoCapitalize="none"
-                                autoComplete="cc-number"
+                                autoComplete="off"
                                 keyboardType="decimal-pad"
                                 returnKeyType="default"
                                 onBlur={onBlur}

@@ -17,6 +17,7 @@ import {Eye_Stroke2_Corner0_Rounded as Eye} from '#/components/icons/Eye'
 import {EyeSlash_Stroke2_Corner0_Rounded as EyeSlash} from '#/components/icons/EyeSlash'
 import {Skeleton} from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
+import {Feather} from '#/constants/icons'
 import {Assets_Images} from '#/constants/images'
 import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
 import {serviceGetAccountBalances} from '#/services/accounts.balance.services'
@@ -188,6 +189,23 @@ export default function AccountBalanceWallet() {
               )}
             </Button>
           </View>
+        </View>
+        <View>
+          <Button
+            style={[{backgroundColor: t.palette.contrast_50}]}
+            size="small"
+            color="secondary"
+            label={`customer care`}
+            shape="square"
+            onPress={() => {
+              refetch()
+            }}>
+            <Feather
+              name="refresh-cw"
+              size={15}
+              style={[t.atoms.text_contrast_high]}
+            />
+          </Button>
         </View>
       </View>
       {isLoading ? (

@@ -201,7 +201,7 @@ export default function MoveFunds({
                             placeholder={'0'}
                             placeholderTextColor={t.palette.contrast_500}
                             autoCapitalize="none"
-                            autoComplete="cc-number"
+                            autoComplete="off"
                             keyboardType="decimal-pad"
                             returnKeyType="default"
                             onBlur={onBlur}

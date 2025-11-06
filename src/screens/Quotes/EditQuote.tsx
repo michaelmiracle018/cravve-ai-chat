@@ -442,7 +442,7 @@ export default function EditQuote({
                             placeholder={_(msg`Enter amount`)}
                             label={_(msg`Enter amount`)}
                             autoCapitalize="none"
-                            autoComplete="cc-number"
+                            autoComplete="off"
                             keyboardType="numeric"
                             returnKeyType="default"
                             onBlur={onBlur}
@@ -515,7 +515,7 @@ export default function EditQuote({
                             placeholder={_(msg`Enter amount`)}
                             label={_(msg`Enter amount`)}
                             autoCapitalize="none"
-                            autoComplete="cc-number"
+                            autoComplete="off"
                             keyboardType="numeric"
                             returnKeyType="default"
                             onBlur={onBlur}
@@ -626,7 +626,7 @@ export default function EditQuote({
                             placeholder={_(msg`Enter amount`)}
                             label={_(msg`Enter amount`)}
                             autoCapitalize="none"
-                            autoComplete="cc-number"
+                            autoComplete="off"
                             keyboardType="numeric"
                             returnKeyType="default"
                             onBlur={onBlur}
@@ -692,7 +692,7 @@ export default function EditQuote({
                             placeholder={_(msg`Enter amount`)}
                             label={_(msg`Enter amount`)}
                             autoCapitalize="none"
-                            autoComplete="cc-number"
+                            autoComplete="off"
                             keyboardType="numeric"
                             returnKeyType="default"
                             onBlur={onBlur}
