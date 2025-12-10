@@ -45,6 +45,7 @@ interface Props {
   fromWalletId: string | any
   toWalletId: string | undefined
   accountReference: string | undefined | null
+  roundFlagURL: string
 }
 
 export default function AccountBalanceCurrencyWalletHeader({
@@ -57,6 +58,7 @@ export default function AccountBalanceCurrencyWalletHeader({
   currency,
   currentBalance,
   accountType,
+  roundFlagURL,
 }: Props) {
   const t = useTheme()
   const {_} = useLingui()
@@ -77,6 +79,7 @@ export default function AccountBalanceCurrencyWalletHeader({
   //       paymentChannel:'BANK'
   //   })
   // }
+  console.log(roundFlagURL, 'ddd')
 
   useRefreshOnFocus(refetch)
 
@@ -90,13 +93,12 @@ export default function AccountBalanceCurrencyWalletHeader({
               {currencyShortHand === 'XOF' || currencyShortHand === 'XAF' ? (
                 <View
                   style={[
-                    a.rounded_sm,
+                    a.rounded_full,
                     a.justify_center,
                     a.align_center,
-                    a.mt_md,
                     {
-                      width: 44,
-                      height: 45,
+                      width: 60,
+                      height: 60,
                       backgroundColor: t.palette.positive_700,
                     },
                   ]}>
@@ -109,12 +111,11 @@ export default function AccountBalanceCurrencyWalletHeader({
                     }}
                   />
                 </View>
-              ) : currencyShortHand === 'NGN' ? (
+              ) : currencyShortHand === 'NGN' || currencyShortHand === 'GHS' ? (
                 <View
                   style={[
                     a.justify_center,
                     a.align_center,
-                    a.mt_md,
                     {
                       width: 40,
                       height: 35,
@@ -122,58 +123,38 @@ export default function AccountBalanceCurrencyWalletHeader({
                   ]}>
                   <Image
                     accessibilityIgnoresInvertColors
-                    source={Assets_Images.NG_img}
+                    source={{uri: roundFlagURL}}
                     style={[
                       a.rounded_sm,
                       {
-                        width: 45,
-                        height: 45,
-                      },
-                    ]}
-                  />
-                </View>
-              ) : currencyShortHand === 'GHS' ? (
-                <View
-                  style={[
-                    a.justify_center,
-                    a.align_center,
-                    a.mt_md,
-                    {
-                      width: 40,
-                      height: 35,
-                    },
-                  ]}>
-                  <Image
-                    accessibilityIgnoresInvertColors
-                    source={Assets_Images.GH_img}
-                    style={[
-                      a.rounded_sm,
-                      {
-                        width: 45,
-                        height: 45,
+                        width: 60,
+                        height: 60,
                       },
                     ]}
                   />
                 </View>
               ) : null}
             </View>
+          </View>
+          <Button
+            label="balance"
+            onPress={toggleBalance}
+            style={[a.mt_md, a.flex_row, a.gap_xs, a.align_center]}>
             <View
               style={[
-                a.rounded_full,
-                a.border,
+                // a.rounded_full,
+                // a.border,
                 a.justify_center,
                 a.align_center,
                 {width: 60, height: 60},
-                t.atoms.border_contrast_medium,
+                // t.atoms.border_contrast_medium,
               ]}>
               <Text style={[a.text_2xl, a.font_medium]}>{currency}</Text>
             </View>
-          </View>
-          <Button label="balance" onPress={toggleBalance}>
             {!showBalance ? (
-              <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>*****</Text>
+              <Text style={[a.font_bold, a.text_2xl]}>*****</Text>
             ) : (
-              <Text style={[a.font_bold, a.text_2xl, a.mt_md]}>
+              <Text style={[a.font_bold, a.text_2xl]}>
                 {Number(currentBalance?.$numberDecimal) === 0
                   ? '0.00'
                   : addCommas(Number(currentBalance?.$numberDecimal))}

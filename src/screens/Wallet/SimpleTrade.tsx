@@ -170,6 +170,11 @@ export default function Trade() {
     }
 
     if (debouncedAmount) {
+      if (watchFirstCurrency?.value === watchSecondCurrency?.value) {
+        toast.show(_(msg`currencies cannot be the same.`), {type: 'info'})
+        return
+      }
+
       clearErrors('amount')
       if (
         watchFirstCurrency?.value &&

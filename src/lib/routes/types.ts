@@ -157,6 +157,7 @@ export type CommonNavigatorParams = {
     fromWalletId?: string
     toWalletId?: string | undefined
     accountReference: string | undefined | null
+    roundFlagURL: string
   }
   Market: undefined
   PinLockScreen: undefined

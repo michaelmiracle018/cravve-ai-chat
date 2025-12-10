@@ -6,7 +6,8 @@
         "currencyShortHand": "GHS",
         "area": "",
         "isActive": true,
-        "isBalance": true
+        "isBalance": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/gh.svg"
     },
     {
         "flagEmoji": "🇳🇬",
@@ -15,7 +16,8 @@
         "area": "",
         "currencyShortHand": "NGN",
         "isActive": true,
-        "isBalance": true
+        "isBalance": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ng.svg"
     },
     {
         "flagEmoji": "XOF",

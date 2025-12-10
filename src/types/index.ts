@@ -376,6 +376,7 @@ export interface AccountBalanceProps {
   symbol: string
   walletType: string
   accountReference: string | undefined | null
+  roundFlagURL: string
 }
 
 interface PaymentWithdrawalProps {

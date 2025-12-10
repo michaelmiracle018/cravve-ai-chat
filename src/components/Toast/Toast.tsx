@@ -157,7 +157,7 @@ function useToastStyles({type}: {type: ToastType}) {
         textColor: t.atoms.text.color,
       },
       info: {
-        backgroundColor: t.atoms.bg_contrast_25.backgroundColor,
+        backgroundColor: t.palette.primary_25,
         borderColor: t.atoms.border_contrast_low.borderColor,
         iconColor: t.atoms.text.color,
         textColor: t.atoms.text.color,

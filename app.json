@@ -83,7 +83,15 @@
             "compileSdkVersion": 35,
             "targetSdkVersion": 35,
             "buildToolsVersion": "35.0.0",
-            "enableProguardInReleaseBuilds": true
+            "enableProguardInReleaseBuilds": true,
+                        "androidGradlePluginVersion": "8.5.1",
+                        "ndkVersion": "28.0.12433566",
+                         "packagingOptions": {
+              "jniLibs": {
+                "useLegacyPackaging": false
+              }
+            }
+
           }
         }
       ],

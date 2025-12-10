@@ -12,7 +12,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "AO",
-    "currencyShortHand": "AOA"
+    "currencyShortHand": "AOA",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ao.svg"
   },
   {
     "phoneCode": 229,
@@ -28,7 +29,8 @@
     "area": "",
     "countryCode": "BJ",
     "currencyShortHand": "XOF",
-    "isActive":true
+    "isActive": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/bj.svg"
   },
   {
     "phoneCode": 267,
@@ -43,7 +45,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "BW",
-    "currencyShortHand": "BWP"
+    "currencyShortHand": "BWP",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/bw.svg"
   },
   {
     "phoneCode": 226,
@@ -59,7 +62,8 @@
     "area": "",
     "countryCode": "BF",
     "currencyShortHand": "XOF",
-    "isActive":true
+    "isActive": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/bf.svg"
   },
   {
     "phoneCode": 257,
@@ -74,7 +78,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "BI",
-    "currencyShortHand": "BIF"
+    "currencyShortHand": "BIF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/bi.svg"
   },
   {
     "phoneCode": 238,
@@ -89,7 +94,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "CV",
-    "currencyShortHand": "CVE"
+    "currencyShortHand": "CVE",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/cv.svg"
   },
   {
     "phoneCode": 237,
@@ -104,7 +110,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "CM",
-    "currencyShortHand": "XAF"
+    "currencyShortHand": "XAF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/cm.svg"
   },
   {
     "phoneCode": 236,
@@ -119,7 +126,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "CF",
-    "currencyShortHand": "XAF"
+    "currencyShortHand": "XAF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/cf.svg"
   },
   {
     "phoneCode": 213,
@@ -134,7 +142,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "DZ",
-    "currencyShortHand": "DZD"
+    "currencyShortHand": "DZD",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/dz.svg"
   },
   {
     "phoneCode": 235,
@@ -149,7 +158,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "TD",
-    "currencyShortHand": "XAF"
+    "currencyShortHand": "XAF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/td.svg"
   },
   {
     "phoneCode": 269,
@@ -164,7 +174,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "KM",
-    "currencyShortHand": "KMF"
+    "currencyShortHand": "KMF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/km.svg"
   },
   {
     "phoneCode": 243,
@@ -179,7 +190,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "CD",
-    "currencyShortHand": "CDF"
+    "currencyShortHand": "CDF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/cd.svg"
   },
   {
     "phoneCode": 242,
@@ -194,7 +206,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "CG",
-    "currencyShortHand": "XAF"
+    "currencyShortHand": "XAF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/cg.svg"
   },
   {
     "phoneCode": 225,
@@ -210,7 +223,8 @@
     "area": "",
     "countryCode": "CI",
     "currencyShortHand": "XOF",
-    "isActive":true
+    "isActive": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ci.svg"
   },
   {
     "phoneCode": 253,
@@ -225,7 +239,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "DJ",
-    "currencyShortHand": "DJF"
+    "currencyShortHand": "DJF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/dj.svg"
   },
   {
     "phoneCode": 20,
@@ -240,7 +255,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "EG",
-    "currencyShortHand": "EGP"
+    "currencyShortHand": "EGP",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/eg.svg"
   },
   {
     "phoneCode": 240,
@@ -255,7 +271,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "GQ",
-    "currencyShortHand": "XAF"
+    "currencyShortHand": "XAF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/gq.svg"
   },
   {
     "phoneCode": 291,
@@ -270,7 +287,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "ER",
-    "currencyShortHand": "ERN"
+    "currencyShortHand": "ERN",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/er.svg"
   },
   {
     "phoneCode": 251,
@@ -285,7 +303,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "ET",
-    "currencyShortHand": "ETB"
+    "currencyShortHand": "ETB",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/et.svg"
   },
   {
     "phoneCode": 241,
@@ -300,7 +319,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "GA",
-    "currencyShortHand": "XAF"
+    "currencyShortHand": "XAF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ga.svg"
   },
   {
     "phoneCode": 233,
@@ -317,7 +337,8 @@
     "countryCode": "GH",
     "currencyShortHand": "GHS",
     "isActive": true,
-    "isBalance": true
+    "isBalance": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/gh.svg"
   },
   {
     "phoneCode": 220,
@@ -332,7 +353,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "GM",
-    "currencyShortHand": "GMD"
+    "currencyShortHand": "GMD",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/gm.svg"
   },
   {
     "phoneCode": 224,
@@ -347,7 +369,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "GN",
-    "currencyShortHand": "GNF"
+    "currencyShortHand": "GNF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/gn.svg"
   },
   {
     "phoneCode": 245,
@@ -362,7 +385,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "GW",
-    "currencyShortHand": "XOF"
+    "currencyShortHand": "XOF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/gw.svg"
   },
   {
     "phoneCode": 254,
@@ -377,7 +401,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "KE",
-    "currencyShortHand": "KES"
+    "currencyShortHand": "KES",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ke.svg"
   },
   {
     "phoneCode": 266,
@@ -392,7 +417,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "LS",
-    "currencyShortHand": "LSL"
+    "currencyShortHand": "LSL",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ls.svg"
   },
   {
     "phoneCode": 231,
@@ -407,7 +433,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "LR",
-    "currencyShortHand": "LRD"
+    "currencyShortHand": "LRD",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/lr.svg"
   },
   {
     "phoneCode": 218,
@@ -422,7 +449,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "LY",
-    "currencyShortHand": "LYD"
+    "currencyShortHand": "LYD",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ly.svg"
   },
   {
     "phoneCode": 261,
@@ -437,7 +465,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "MG",
-    "currencyShortHand": "MGA"
+    "currencyShortHand": "MGA",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/mg.svg"
   },
   {
     "phoneCode": 265,
@@ -452,7 +481,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "MW",
-    "currencyShortHand": "MWK"
+    "currencyShortHand": "MWK",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/mw.svg"
   },
   {
     "phoneCode": 223,
@@ -467,7 +497,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "ML",
-    "currencyShortHand": "XOF"
+    "currencyShortHand": "XOF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ml.svg"
   },
   {
     "phoneCode": 222,
@@ -482,7 +513,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "MR",
-    "currencyShortHand": "MRO"
+    "currencyShortHand": "MRO",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/mr.svg"
   },
   {
     "phoneCode": 230,
@@ -497,7 +529,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "MU",
-    "currencyShortHand": "MUR"
+    "currencyShortHand": "MUR",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/mu.svg"
   },
   {
     "phoneCode": 212,
@@ -512,7 +545,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "MA",
-    "currencyShortHand": "MAD"
+    "currencyShortHand": "MAD",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ma.svg"
   },
   {
     "phoneCode": 258,
@@ -527,7 +561,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "MZ",
-    "currencyShortHand": "MZN"
+    "currencyShortHand": "MZN",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/mz.svg"
   },
   {
     "phoneCode": 264,
@@ -542,7 +577,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "NA",
-    "currencyShortHand": "NAD"
+    "currencyShortHand": "NAD",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/na.svg"
   },
   {
     "phoneCode": 227,
@@ -557,7 +593,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "NE",
-    "currencyShortHand": "XOF"
+    "currencyShortHand": "XOF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ne.svg"
   },
   {
     "phoneCode": 234,
@@ -573,8 +610,9 @@
     "area": "",
     "countryCode": "NG",
     "currencyShortHand": "NGN",
-    "isActive":true,
-    "isBalance": true
+    "isActive": true,
+    "isBalance": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ng.svg"
   },
   {
     "phoneCode": 250,
@@ -589,7 +627,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "RW",
-    "currencyShortHand": "RWF"
+    "currencyShortHand": "RWF",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/rw.svg"
   },
   {
     "phoneCode": 239,
@@ -604,7 +643,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "ST",
-    "currencyShortHand": "STD"
+    "currencyShortHand": "STD",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/st.svg"
   },
   {
     "phoneCode": 221,
@@ -620,7 +660,8 @@
     "area": "",
     "countryCode": "SN",
     "currencyShortHand": "XOF",
-    "isActive":true
+    "isActive": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/sn.svg"
   },
   {
     "phoneCode": 248,
@@ -635,7 +676,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "SC",
-    "currencyShortHand": "SCR"
+    "currencyShortHand": "SCR",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/sc.svg"
   },
   {
     "phoneCode": 232,
@@ -650,7 +692,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "SL",
-    "currencyShortHand": "SLL"
+    "currencyShortHand": "SLL",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/sl.svg"
   },
   {
     "phoneCode": 252,
@@ -665,7 +708,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "SO",
-    "currencyShortHand": "SOS"
+    "currencyShortHand": "SOS",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/so.svg"
   },
   {
     "phoneCode": 27,
@@ -680,7 +724,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "ZA",
-    "currencyShortHand": "ZAR"
+    "currencyShortHand": "ZAR",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/za.svg"
   },
   {
     "phoneCode": 211,
@@ -695,7 +740,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "SS",
-    "currencyShortHand": "SSP"
+    "currencyShortHand": "SSP",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ss.svg"
   },
   {
     "phoneCode": 249,
@@ -710,7 +756,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "SD",
-    "currencyShortHand": "SDG"
+    "currencyShortHand": "SDG",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/sd.svg"
   },
   {
     "phoneCode": 268,
@@ -725,7 +772,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "SZ",
-    "currencyShortHand": "SZL"
+    "currencyShortHand": "SZL",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/sz.svg"
   },
   {
     "phoneCode": 255,
@@ -740,7 +788,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "TZ",
-    "currencyShortHand": "TZS"
+    "currencyShortHand": "TZS",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/tz.svg"
   },
   {
     "phoneCode": 228,
@@ -756,8 +805,8 @@
     "area": "",
     "countryCode": "TG",
     "currencyShortHand": "XOF",
-    "isActive":true
-
+    "isActive": true,
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/tg.svg"
   },
   {
     "phoneCode": 216,
@@ -772,7 +821,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "TN",
-    "currencyShortHand": "TND"
+    "currencyShortHand": "TND",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/tn.svg"
   },
   {
     "phoneCode": 256,
@@ -787,7 +837,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "UG",
-    "currencyShortHand": "UGX"
+    "currencyShortHand": "UGX",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ug.svg"
   },
   {
     "phoneCode": 260,
@@ -802,7 +853,8 @@
     "subRegion": "",
     "area": "",
     "countryCode": "ZM",
-    "currencyShortHand": "ZMW"
+    "currencyShortHand": "ZMW",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/zm.svg"
   },
   {
     "phoneCode": 263,
@@ -817,6 +869,7 @@
     "subRegion": "",
     "area": "",
     "countryCode": "ZW",
-    "currencyShortHand": "ZWL"
+    "currencyShortHand": "ZWL",
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/zw.svg"
   }
 ]

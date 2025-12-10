@@ -26,6 +26,7 @@ import {getSecureStorage} from '#/App.native'
 import {serviceAuthLogin} from '#/services/auth.service'
 import {useAuthStore} from '#/stores/authStore'
 import {type LoginProps} from '#/types'
+import {cleanInput, formatNumber} from '#/utils/formatPhoneInput'
 import {useOpenLink} from '#/utils/inAppBrowser'
 import {oneSignalNotify} from '#/utils/oneSignalNotification'
 
@@ -251,24 +252,55 @@ export default function LoginScreen() {
                         control={control}
                         name="phone"
                         rules={{
-                          required: 'Phone number is required',
+                          required: 'Phone number is required.',
+                          validate: value => {
+                            if (value.length !== 10) {
+                              return 'Phone number must be exactly 10 digits.'
+                            }
+                            if (!value.startsWith('0')) {
+                              return 'Phone number must start with 0.'
+                            }
+                            return true
+                          },
                         }}
-                        render={({field: {onChange, onBlur, value}}) => (
-                          <>
-                            <TextField.Input
-                              testID="phoneInput"
-                              style={[]}
-                              label="Enter your phone number"
-                              autoCapitalize="none"
-                              autoComplete="tel"
-                              keyboardType="phone-pad"
-                              returnKeyType="next"
-                              onBlur={onBlur}
-                              onChangeText={text => onChange(text.trim())}
-                              value={value}
-                            />
-                          </>
-                        )}
+                        render={({field: {onChange, onBlur, value}}) => {
+                          const rawValue = cleanInput(value)
+                          const displayValue = formatNumber(rawValue)
+
+                          const handleCustomChange = (text: string) => {
+                            let newCleanValue = cleanInput(text)
+
+                            if (
+                              rawValue.length === 0 &&
+                              newCleanValue.length > 0 &&
+                              newCleanValue[0] !== '0'
+                            ) {
+                              newCleanValue = '0' + newCleanValue
+                            }
+
+                            if (newCleanValue.length > 10) {
+                              newCleanValue = newCleanValue.substring(0, 10)
+                            }
+
+                            onChange(newCleanValue)
+                          }
+                          return (
+                            <>
+                              <TextField.Input
+                                testID="phoneInput"
+                                label="e.g., 090 123 4567"
+                                autoCapitalize="none"
+                                autoComplete="tel"
+                                keyboardType="phone-pad"
+                                returnKeyType="next"
+                                onBlur={onBlur}
+                                onChangeText={text => handleCustomChange(text)}
+                                value={displayValue}
+                                maxLength={12}
+                              />
+                            </>
+                          )
+                        }}
                       />
                     </TextField.Root>
                     {errors?.phone?.ref?.name === 'phone' && (
@@ -364,7 +396,10 @@ export default function LoginScreen() {
                   size="small"
                   label={_(msg`Sign Up`)}
                   disabled={isPending}
-                  onPress={() => navigation.navigate('SignUpScreen')}>
+                  onPress={() => {
+                    reset()
+                    navigation.navigate('SignUpScreen')
+                  }}>
                   <ButtonText style={[{color: t.palette.primary_600}]}>
                     <Trans>Sign Up</Trans>
                   </ButtonText>
@@ -376,7 +411,10 @@ export default function LoginScreen() {
                 size="small"
                 label={_(msg`Forgot Password`)}
                 disabled={isPending}
-                onPress={() => navigation.navigate('ForgotPasswordScreen')}>
+                onPress={() => {
+                  reset()
+                  navigation.navigate('ForgotPasswordScreen')
+                }}>
                 <ButtonText style={[{color: t.palette.primary_600}]}>
                   <Trans>Forgot Password?</Trans>
                 </ButtonText>

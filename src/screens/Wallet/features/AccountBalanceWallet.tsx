@@ -19,6 +19,7 @@ import {Skeleton} from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
 import {Feather} from '#/constants/icons'
 import {Assets_Images} from '#/constants/images'
+import {SvgImages} from '#/constants/svgImg'
 import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
 import {serviceGetAccountBalances} from '#/services/accounts.balance.services'
 import {useAuthStore} from '#/stores/authStore'
@@ -33,6 +34,7 @@ interface AccountProps {
   currentBalance: NumberDecimal | any
   flagEmoji: string
   currencyShortHand: string
+  roundFlagURL: string
   symbol: string
   walletType: string
   accounts: AccountBalanceProps[]
@@ -92,6 +94,7 @@ export default function AccountBalanceWallet() {
     symbol,
     walletType,
     accounts,
+    roundFlagURL,
   }: AccountProps) => {
     const otherAccount = accounts?.find(account => account?._id !== _id)
     const toWalletId = otherAccount?._id
@@ -110,6 +113,7 @@ export default function AccountBalanceWallet() {
       fromWalletId: _id,
       toWalletId,
       accountReference,
+      roundFlagURL,
     })
   }
 
@@ -122,6 +126,7 @@ export default function AccountBalanceWallet() {
     currencyShortHand,
     symbol,
     walletType,
+    roundFlagURL,
   }: AccountBalanceProps) => {
     navigation.navigate('AccountBalanceCurrencyScreen', {
       showBalance,
@@ -135,6 +140,7 @@ export default function AccountBalanceWallet() {
       symbol,
       walletType,
       accountReference,
+      roundFlagURL,
     })
   }
 
@@ -147,6 +153,8 @@ export default function AccountBalanceWallet() {
       if (foundAccount) setAccount(foundAccount)
     }
   }, [newAccountBalanceData])
+
+  console.log(SvgImages, 'kkk')
 
   useRefreshOnFocus(refetch)
 
@@ -258,6 +266,7 @@ export default function AccountBalanceWallet() {
                   currencyShortHand,
                   symbol,
                   walletType,
+                  roundFlagURL,
                 }: AccountBalanceProps) => {
                   const accountBalance =
                     Number(currentBalance?.$numberDecimal) === 0
@@ -294,6 +303,7 @@ export default function AccountBalanceWallet() {
                           symbol,
                           walletType,
                           accounts,
+                          roundFlagURL,
                         })
                       }}>
                       <View
@@ -308,7 +318,7 @@ export default function AccountBalanceWallet() {
                           currencyShortHand === 'XAF' ? (
                             <View
                               style={[
-                                a.rounded_sm,
+                                a.rounded_full,
                                 a.justify_center,
                                 a.align_center,
                                 a.mt_md,
@@ -327,7 +337,8 @@ export default function AccountBalanceWallet() {
                                 }}
                               />
                             </View>
-                          ) : currencyShortHand === 'NGN' ? (
+                          ) : currencyShortHand === 'NGN' ||
+                            currencyShortHand === 'GHS' ? (
                             <View
                               style={[
                                 a.justify_center,
@@ -340,30 +351,7 @@ export default function AccountBalanceWallet() {
                               ]}>
                               <Image
                                 accessibilityIgnoresInvertColors
-                                source={Assets_Images.NG_img}
-                                style={[
-                                  a.rounded_sm,
-                                  {
-                                    width: 35,
-                                    height: 35,
-                                  },
-                                ]}
-                              />
-                            </View>
-                          ) : currencyShortHand === 'GHS' ? (
-                            <View
-                              style={[
-                                a.justify_center,
-                                a.align_center,
-                                a.mt_md,
-                                {
-                                  width: 40,
-                                  height: 35,
-                                },
-                              ]}>
-                              <Image
-                                accessibilityIgnoresInvertColors
-                                source={Assets_Images.GH_img}
+                                source={{uri: roundFlagURL}}
                                 style={[
                                   a.rounded_sm,
                                   {
@@ -412,6 +400,7 @@ export default function AccountBalanceWallet() {
                 currencyShortHand,
                 symbol,
                 walletType,
+                roundFlagURL,
               }: AccountBalanceProps) => {
                 const accountBalance =
                   Number(currentBalance?.$numberDecimal) === 0
@@ -443,6 +432,7 @@ export default function AccountBalanceWallet() {
                         currencyShortHand,
                         symbol,
                         walletType,
+                        roundFlagURL,
                       })
                     }>
                     <View
@@ -457,7 +447,7 @@ export default function AccountBalanceWallet() {
                         currencyShortHand === 'XAF' ? (
                           <View
                             style={[
-                              a.rounded_sm,
+                              a.rounded_full,
                               a.justify_center,
                               a.align_center,
                               a.mt_md,
@@ -476,7 +466,8 @@ export default function AccountBalanceWallet() {
                               }}
                             />
                           </View>
-                        ) : currencyShortHand === 'NGN' ? (
+                        ) : currencyShortHand === 'NGN' ||
+                          currencyShortHand === 'GHS' ? (
                           <View
                             style={[
                               a.justify_center,
@@ -489,30 +480,7 @@ export default function AccountBalanceWallet() {
                             ]}>
                             <Image
                               accessibilityIgnoresInvertColors
-                              source={Assets_Images.NG_img}
-                              style={[
-                                a.rounded_sm,
-                                {
-                                  width: 35,
-                                  height: 35,
-                                },
-                              ]}
-                            />
-                          </View>
-                        ) : currencyShortHand === 'GHS' ? (
-                          <View
-                            style={[
-                              a.justify_center,
-                              a.align_center,
-                              a.mt_md,
-                              {
-                                width: 40,
-                                height: 35,
-                              },
-                            ]}>
-                            <Image
-                              accessibilityIgnoresInvertColors
-                              source={Assets_Images.GH_img}
+                              source={{uri: roundFlagURL}}
                               style={[
                                 a.rounded_sm,
                                 {
@@ -527,10 +495,8 @@ export default function AccountBalanceWallet() {
                           style={[
                             a.font_bold,
                             a.text_lg,
-                            currencyShortHand === 'XOF' ||
-                            currencyShortHand === 'XAF'
-                              ? a.mt_sm
-                              : null,
+                            a.text_center,
+                            a.mt_sm,
                           ]}>
                           {currency}
                         </ButtonText>

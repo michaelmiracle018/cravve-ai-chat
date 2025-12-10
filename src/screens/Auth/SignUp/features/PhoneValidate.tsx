@@ -27,6 +27,7 @@ import {ScreenTransition} from '#/components/ScreenTransition'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {serviceSmsOtpPhone} from '#/services/auth.service'
+import {cleanInput, formatNumber} from '#/utils/formatPhoneInput'
 import countriesJson from '../../../../../assets/countries/countries.json'
 import {type userSignUpProps} from '..'
 import OtpPhoneCode from './OtpPhoneCode'
@@ -183,27 +184,56 @@ export default function PhoneValidate({
                 control={control}
                 name="phoneNumber"
                 rules={{
-                  required: 'phone number is required',
+                  required: 'Phone number is required.',
+                  validate: value => {
+                    if (value.length !== 10) {
+                      return 'Phone number must be exactly 10 digits.'
+                    }
+                    if (!value.startsWith('0')) {
+                      return 'Phone number must start with 0.'
+                    }
+                    return true
+                  },
                 }}
-                render={({field: {onChange, onBlur, value}}) => (
-                  <>
-                    <TextField.Input
-                      testID="phoneInput"
-                      label={_(msg`Enter your phone number`)}
-                      autoCapitalize="none"
-                      autoComplete="tel"
-                      keyboardType="phone-pad"
-                      returnKeyType="done"
-                      onBlur={onBlur}
-                      onChangeText={text => {
-                        onChange(text.trim())
-                      }}
-                      value={value}
-                      placeholder={_(msg`Enter your phone number`)}
-                      maxLength={15} // Adjust based on your needs
-                    />
-                  </>
-                )}
+                render={({field: {onChange, onBlur, value}}) => {
+                  const rawValue = cleanInput(value)
+                  const displayValue = formatNumber(rawValue)
+
+                  const handleCustomChange = (text: string) => {
+                    let newCleanValue = cleanInput(text)
+
+                    if (
+                      rawValue.length === 0 &&
+                      newCleanValue.length > 0 &&
+                      newCleanValue[0] !== '0'
+                    ) {
+                      newCleanValue = '0' + newCleanValue
+                    }
+
+                    if (newCleanValue.length > 10) {
+                      newCleanValue = newCleanValue.substring(0, 10)
+                    }
+
+                    onChange(newCleanValue)
+                  }
+                  return (
+                    <>
+                      <TextField.Input
+                        testID="phoneInput"
+                        label={_(msg`Enter your phone number`)}
+                        autoCapitalize="none"
+                        autoComplete="tel"
+                        keyboardType="phone-pad"
+                        returnKeyType="done"
+                        onBlur={onBlur}
+                        onChangeText={text => handleCustomChange(text)}
+                        value={displayValue}
+                        placeholder={_(msg`Enter your phone number`)}
+                        maxLength={12} // Adjust based on your needs
+                      />
+                    </>
+                  )
+                }}
               />
             </TextField.Root>
             {errors?.phoneNumber?.ref?.name === 'phoneNumber' && (

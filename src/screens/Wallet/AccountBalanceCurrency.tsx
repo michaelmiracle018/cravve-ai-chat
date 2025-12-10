@@ -44,6 +44,7 @@ export default function AccountBalanceCurrency({
     currentBalance,
     loginUserID,
     accountType,
+    roundFlagURL,
   } = route.params
   const t = useTheme()
   const {_} = useLingui()
@@ -136,6 +137,7 @@ export default function AccountBalanceCurrency({
               currentBalance={currentBalance}
               loginUserID={loginUserID}
               accountType={accountType}
+              roundFlagURL={roundFlagURL}
             />
           }
           ListEmptyComponent={

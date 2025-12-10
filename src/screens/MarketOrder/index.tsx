@@ -1,10 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, {useCallback, useEffect} from 'react'
+import React, {useCallback, useEffect, useState} from 'react'
 import {Keyboard, View} from 'react-native'
+import uuid from 'react-native-uuid'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useFocusEffect, useNavigation} from '@react-navigation/native'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
+import CountDown from 'new-react-native-countdown-component'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 import {roundToUp} from 'round-to'
 
@@ -30,7 +32,7 @@ import {Skeleton} from '#/components/Skeleton'
 import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
-import {Feather, FontAwesome5} from '#/constants/icons'
+import {FontAwesome5} from '#/constants/icons'
 import {
   FETCH_ALL_ORDERS,
   GET_ORDER_CALCULATED_VALUE,
@@ -63,6 +65,7 @@ export default function MarketOrder({
   const waitValue = useWait(300)
   const queryClient = useQueryClient()
   const {getUserAccountType} = useAuthStore()
+  const [countdownId, setCountdownId] = useState(uuid.v4())
 
   const {
     control,
@@ -314,6 +317,11 @@ export default function MarketOrder({
     setValue('firstCurrency', secondCurrency, {shouldValidate: true})
     setValue('secondCurrency', firstCurrency, {shouldValidate: true})
   }
+  const handleFinish = () => {
+    setCountdownId(uuid.v4())
+    refetchSingleMarket()
+    getCalculatedAmount()
+  }
   useRefreshOnFocus(refetchSingleMarket)
 
   useFocusEffect(
@@ -363,7 +371,6 @@ export default function MarketOrder({
             style={[
               a.border,
               a.rounded_md,
-              // a.py_xl,
               {
                 borderColor: t.palette.contrast_25,
                 borderWidth: 2,
@@ -391,37 +398,50 @@ export default function MarketOrder({
                 {isFetchingOrder ? (
                   <Skeleton style={[{width: '70%', height: 20}, a.my_sm]} />
                 ) : (
-                  <View style={[a.flex_row, a.gap_sm, a.align_center]}>
-                    <View style={[a.flex_row, a.gap_sm]}>
-                      <Text style={[a.text_md, a.font_medium]}>
-                        <Trans>Rate:</Trans>
-                      </Text>
+                  <View
+                    style={[
+                      a.flex_row,
+                      a.justify_between,
+                      a.gap_sm,
+                      a.align_center,
+                    ]}>
+                    <View style={[a.flex_row, a.gap_sm, a.align_center]}>
                       <View style={[a.flex_row, a.gap_sm]}>
-                        <Text style={[a.text_md]}>
-                          {marketData?.currencyRateDisplay?.tradingRateCurrency}
+                        <Text style={[a.text_md, a.font_medium]}>
+                          <Trans>Rate:</Trans>
                         </Text>
-                        <Text style={[a.text_md]}>
-                          {addCommas(
-                            marketData?.rate?.tradingCurrencyRate
-                              ?.$numberDecimal,
-                          )}
-                        </Text>
-                      </View>
-                      <Text style={[a.font_bold, a.text_md]}>=</Text>
+                        <View style={[a.flex_row, a.gap_sm]}>
+                          <Text style={[a.text_md]}>
+                            {
+                              marketData?.currencyRateDisplay
+                                ?.tradingRateCurrency
+                            }
+                          </Text>
+                          <Text style={[a.text_md]}>
+                            {addCommas(
+                              marketData?.rate?.tradingCurrencyRate
+                                ?.$numberDecimal,
+                            )}
+                          </Text>
+                        </View>
+                        <Text style={[a.font_bold, a.text_md]}>=</Text>
 
-                      <View style={[a.flex_row, a.gap_sm]}>
-                        <Text style={[a.text_md]}>
-                          {marketData?.currencyRateDisplay?.targetRateCurrency}
-                        </Text>
-                        <Text style={[a.text_md]}>
-                          {addCommas(
-                            marketData?.rate?.targetCurrencyRate
-                              ?.$numberDecimal,
-                          )}
-                        </Text>
+                        <View style={[a.flex_row, a.gap_sm]}>
+                          <Text style={[a.text_md]}>
+                            {
+                              marketData?.currencyRateDisplay
+                                ?.targetRateCurrency
+                            }
+                          </Text>
+                          <Text style={[a.text_md]}>
+                            {addCommas(
+                              marketData?.rate?.targetCurrencyRate
+                                ?.$numberDecimal,
+                            )}
+                          </Text>
+                        </View>
                       </View>
-                    </View>
-                    <Button
+                      {/* <Button
                       style={[{backgroundColor: t.palette.contrast_50}]}
                       size="small"
                       color="secondary"
@@ -435,7 +455,36 @@ export default function MarketOrder({
                         size={15}
                         style={[t.atoms.text_contrast_high]}
                       />
-                    </Button>
+                    </Button> */}
+                    </View>
+
+                    <CountDown
+                      id={countdownId}
+                      until={59}
+                      size={13}
+                      onFinish={handleFinish}
+                      digitStyle={{
+                        backgroundColor: t.palette.primary_50,
+                        // borderWidth: 1,
+                        borderColor: t.palette.contrast_50,
+                      }}
+                      digitTxtStyle={[
+                        a.text_sm,
+                        {
+                          color: t.palette.primary_600,
+                        },
+                      ]}
+                      separatorStyle={[
+                        a.text_lg,
+                        a.font_bold,
+                        {
+                          color: t.palette.primary_300,
+                        },
+                      ]}
+                      timeToShow={['S']}
+                      timeLabels={{m: undefined, s: undefined}}
+                      showSeparator
+                    />
                   </View>
                 )}
                 {isFetchingOrder ? (
@@ -570,7 +619,9 @@ export default function MarketOrder({
                 <Button
                   label={_(msg`market order`)}
                   onPress={handleSwapCurrency}
-                  disabled={isCalculatingAmount || isFetchingOrder}
+                  disabled={
+                    isCalculatingAmount || isFetchingOrder || isRefetchingOrder
+                  }
                   style={[
                     a.border,
                     a.rounded_full,
@@ -743,7 +794,10 @@ export default function MarketOrder({
               isRefetchingOrder
             }
             onPress={handleSubmit(onSubmit)}>
-            {isMakingOrder || isFetchingOrder || isCalculatingAmount ? (
+            {isMakingOrder ||
+            isFetchingOrder ||
+            isCalculatingAmount ||
+            isRefetchingOrder ? (
               <ButtonIcon icon={Loader} />
             ) : (
               <ButtonText>
