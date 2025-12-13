@@ -350,6 +350,7 @@ export default function CreatBeneficiaryAccount({
                                 dropdownStyle={{
                                   minWidth: 100,
                                   paddingLeft: 10,
+                                  height: 48,
                                 }}
                                 labelStyle={[
                                   a.text_sm,
@@ -359,7 +360,7 @@ export default function CreatBeneficiaryAccount({
                                     paddingBottom: 7,
                                   },
                                 ]}
-                                dropdownIconStyle={{top: 15, right: 8}}
+                                dropdownIconStyle={{top: 10, right: 8}}
                                 primaryColor={t.palette.positive_300}
                                 // isSearchable
                                 placeholderStyle={[
@@ -459,6 +460,7 @@ export default function CreatBeneficiaryAccount({
                               dropdownStyle={{
                                 minWidth: 100,
                                 paddingLeft: 10,
+                                height: 48,
                               }}
                               labelStyle={[
                                 a.text_sm,
@@ -468,7 +470,7 @@ export default function CreatBeneficiaryAccount({
                                   paddingBottom: 7,
                                 },
                               ]}
-                              dropdownIconStyle={{top: 15, right: 8}}
+                              dropdownIconStyle={{top: 10, right: 8}}
                               primaryColor={t.palette.positive_300}
                               placeholderStyle={[
                                 {
@@ -541,6 +543,7 @@ export default function CreatBeneficiaryAccount({
                                 dropdownStyle={{
                                   minWidth: 100,
                                   paddingLeft: 10,
+                                  height: 48,
                                 }}
                                 labelStyle={[
                                   a.text_sm,
@@ -550,7 +553,7 @@ export default function CreatBeneficiaryAccount({
                                     paddingBottom: 7,
                                   },
                                 ]}
-                                dropdownIconStyle={{top: 15, right: 8}}
+                                dropdownIconStyle={{top: 10, right: 8}}
                                 primaryColor={t.palette.positive_300}
                                 // isSearchable
                                 placeholderStyle={[
@@ -666,6 +669,7 @@ export default function CreatBeneficiaryAccount({
                               dropdownStyle={{
                                 minWidth: 100,
                                 paddingLeft: 10,
+                                height: 48,
                               }}
                               labelStyle={[
                                 a.text_sm,
@@ -675,7 +679,7 @@ export default function CreatBeneficiaryAccount({
                                   paddingBottom: 7,
                                 },
                               ]}
-                              dropdownIconStyle={{top: 15, right: 8}}
+                              dropdownIconStyle={{top: 10, right: 8}}
                               primaryColor={t.palette.positive_300}
                               isSearchable={selectedBankData?.length > 10}
                               placeholderStyle={[

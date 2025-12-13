@@ -5,11 +5,13 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
+import {Image} from 'expo-image'
+import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 
 import {isIOS} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
-import {ChevronBottom_Stroke2_Corner0_Rounded as ChevronDownIcon} from '#/components/icons/Chevron'
 import {Text} from '#/components/Typography'
+import {MaterialIcons} from '#/constants/icons'
 import {colors} from '../../styles/colors'
 import {inputStyles} from '../../styles/input'
 
@@ -100,7 +102,13 @@ const DropdownSelectedItemsView = ({
         </View>
       </ScrollView>
       <View style={[styles.iconStyle, dropdownIconStyle]}>
-        {dropdownIcon || <ChevronDownIcon style={[t.atoms.text]} size="sm" />}
+        {dropdownIcon || (
+          <MaterialIcons
+            name="arrow-drop-down"
+            size={29}
+            style={[t.atoms.text_contrast_high]}
+          />
+        )}
       </View>
     </Pressable>
   )
@@ -118,6 +126,38 @@ const DropdownContent = ({onPress, style, label, ...rest}: any) => {
         </View>
       ) : label?.country ? (
         <Text style={[style, a.text_md, a.font_normal]}>{label?.country}</Text>
+      ) : label?.isFlag ? (
+        <View>
+          {label?.isCrypto ? (
+            <View style={[a.flex_row, a.align_center, a.gap_xs]}>
+              <CryptoIcon
+                symbol={label?.flagImg?.toLowerCase()}
+                originSize={32}
+                size={18}
+              />
+              <Text style={[style, a.text_md, a.font_normal]}>
+                {label?.label}
+              </Text>
+            </View>
+          ) : (
+            <View style={[a.flex_row, a.align_center, a.gap_xs]}>
+              <Image
+                accessibilityIgnoresInvertColors
+                source={{uri: label?.flagImg}}
+                style={[
+                  a.rounded_sm,
+                  {
+                    width: 18,
+                    height: 18,
+                  },
+                ]}
+              />
+              <Text style={[style, a.text_md, a.font_normal]}>
+                {label?.label}
+              </Text>
+            </View>
+          )}
+        </View>
       ) : (
         <Text style={[style, a.text_md, a.font_normal]}>{label?.value}</Text>
       )}

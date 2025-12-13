@@ -9,8 +9,8 @@ import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
 import {atoms as a, useTheme} from '#/alf'
-import {ChevronBottom_Stroke2_Corner0_Rounded as ChevronDownIcon} from '#/components/icons/Chevron'
 import {Text} from '#/components/Typography'
+import {MaterialIcons} from '#/constants/icons'
 import {colors} from '../../styles/colors'
 import {inputStyles} from '../../styles/input'
 
@@ -37,6 +37,7 @@ const DropdownSelectedItemsView = ({
     openModal()
     setIndexOfSelectedItem(label) // immediately scrolls to list item with the specified label when modal
   }
+
   const {_} = useLingui()
   const t = useTheme()
 
@@ -103,7 +104,13 @@ const DropdownSelectedItemsView = ({
         </View>
       </ScrollView>
       <View style={[styles.iconStyle, dropdownIconStyle]}>
-        {dropdownIcon || <ChevronDownIcon style={[t.atoms.text]} size="sm" />}
+        {dropdownIcon || (
+          <MaterialIcons
+            name="arrow-drop-down"
+            size={29}
+            style={[t.atoms.text_contrast_high]}
+          />
+        )}
       </View>
     </Pressable>
   )

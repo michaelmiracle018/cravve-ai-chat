@@ -265,9 +265,16 @@ export default function WithdrawalScreen({
     })
   }
 
-  const onPressBack = () => {
+  const cancelPage = () => {
     if (switchPage) {
       showBackAddFundBankMagicModal()
+    } else {
+      navigation.goBack()
+    }
+  }
+  const onPressBack = () => {
+    if (switchPage) {
+      setSwitchPage(false)
     } else {
       navigation.goBack()
     }
@@ -287,11 +294,9 @@ export default function WithdrawalScreen({
             {switchPage && (
               <Button
                 label="biometrics"
-                color="secondary"
+                color="negative_subtle"
                 style={[a.rounded_full, {width: 40, height: 40}]}
-                onPress={() => {
-                  setSwitchPage(false)
-                }}>
+                onPress={cancelPage}>
                 <ButtonIcon icon={CloseIcon} size="md" />
               </Button>
             )}
@@ -441,8 +446,9 @@ export default function WithdrawalScreen({
                         dropdownStyle={{
                           minWidth: 100,
                           paddingLeft: 10,
+                          height: 48,
                         }}
-                        dropdownIconStyle={{top: 17, right: 8}}
+                        dropdownIconStyle={{top: 10, right: 8}}
                         primaryColor={t.palette.positive_300}
                         isSearchable={newPaymentFilteredData?.length > 10}
                         placeholderStyle={[

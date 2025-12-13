@@ -4,31 +4,23 @@ import {
   type NativeSyntheticEvent,
   Pressable,
   type ScrollView,
-  type StyleProp,
   TextInput,
   View,
-  type ViewStyle,
 } from 'react-native'
 import {
   KeyboardAwareScrollView,
   useKeyboardHandler,
   useReanimatedKeyboardAnimation,
 } from 'react-native-keyboard-controller'
-import Animated, {
-  runOnJS,
-  type ScrollEvent,
-  useAnimatedStyle,
-} from 'react-native-reanimated'
+import Animated, {runOnJS, useAnimatedStyle} from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 
 import {useEnableKeyboardController} from '#/lib/hooks/useEnableKeyboardController'
-import {ScrollProvider} from '#/lib/ScrollContext'
 import {isAndroid, isIOS} from '#/platform/detection'
 import {useA11y} from '#/state/a11y'
 import {useDialogStateControlContext} from '#/state/dialogs'
-import {List, type ListMethods, type ListProps} from '#/view/com/util/List'
 import {atoms as a, ios, platform, tokens, useTheme} from '#/alf'
 import {useThemeName} from '#/alf/util/useColorModeTheme'
 import {Context, useDialogContext} from '#/components/Dialog/context'
@@ -274,48 +266,6 @@ export const ScrollableInner = React.forwardRef<ScrollView, DialogInnerProps>(
     )
   },
 )
-
-export const InnerFlatList = React.forwardRef<
-  ListMethods,
-  ListProps<any> & {
-    webInnerStyle?: StyleProp<ViewStyle>
-    webInnerContentContainerStyle?: StyleProp<ViewStyle>
-    footer?: React.ReactNode
-  }
->(function InnerFlatList({footer, style, ...props}, ref) {
-  const insets = useSafeAreaInsets()
-  const {nativeSnapPoint, disableDrag, setDisableDrag} = useDialogContext()
-
-  useEnableKeyboardController(isIOS)
-
-  const onScroll = (e: ScrollEvent) => {
-    'worklet'
-    if (!isAndroid) {
-      return
-    }
-    const {contentOffset} = e
-    if (contentOffset.y > 0 && !disableDrag) {
-      runOnJS(setDisableDrag)(true)
-    } else if (contentOffset.y <= 1 && disableDrag) {
-      runOnJS(setDisableDrag)(false)
-    }
-  }
-
-  return (
-    <ScrollProvider onScroll={onScroll}>
-      <List
-        keyboardShouldPersistTaps="handled"
-        bounces={nativeSnapPoint === BottomSheetSnapPoint.Full}
-        ListFooterComponent={<View style={{height: insets.bottom + 100}} />}
-        ref={ref}
-        showsVerticalScrollIndicator={isAndroid ? false : undefined}
-        {...props}
-        style={[a.h_full, style]}
-      />
-      {footer}
-    </ScrollProvider>
-  )
-})
 
 export function FlatListFooter({children}: {children: React.ReactNode}) {
   const t = useTheme()

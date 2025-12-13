@@ -3,6 +3,7 @@ import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
+import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
@@ -39,13 +40,14 @@ interface Props {
   loginUserID: string | undefined
   accountType: string | undefined
   flagEmoji: any
-  currencyShortHand: string
+  currencyShortHand: string | any
   symbol: string
   walletType: string | any
   fromWalletId: string | any
   toWalletId: string | undefined
   accountReference: string | undefined | null
   roundFlagURL: string
+  isCrypto?: boolean
 }
 
 export default function AccountBalanceCurrencyWalletHeader({
@@ -59,6 +61,7 @@ export default function AccountBalanceCurrencyWalletHeader({
   currentBalance,
   accountType,
   roundFlagURL,
+  isCrypto,
 }: Props) {
   const t = useTheme()
   const {_} = useLingui()
@@ -79,7 +82,6 @@ export default function AccountBalanceCurrencyWalletHeader({
   //       paymentChannel:'BANK'
   //   })
   // }
-  console.log(roundFlagURL, 'ddd')
 
   useRefreshOnFocus(refetch)
 
@@ -90,71 +92,85 @@ export default function AccountBalanceCurrencyWalletHeader({
           <View style={[a.flex_row, a.align_center, a.gap_lg]}>
             <View
               style={[a.flex_row, a.justify_center, a.align_center, a.gap_sm]}>
-              {currencyShortHand === 'XOF' || currencyShortHand === 'XAF' ? (
-                <View
-                  style={[
-                    a.rounded_full,
-                    a.justify_center,
-                    a.align_center,
-                    {
-                      width: 60,
-                      height: 60,
-                      backgroundColor: t.palette.positive_700,
-                    },
-                  ]}>
-                  <Image
-                    accessibilityIgnoresInvertColors
-                    source={Assets_Images.xof_img}
-                    style={{
-                      width: 35,
-                      height: 35,
-                    }}
+              {!isCrypto ? (
+                <>
+                  {currencyShortHand === 'XOF' ||
+                  currencyShortHand === 'XAF' ? (
+                    <View
+                      style={[
+                        a.rounded_full,
+                        a.justify_center,
+                        a.align_center,
+                        {
+                          width: 60,
+                          height: 60,
+                          backgroundColor: t.palette.positive_700,
+                        },
+                      ]}>
+                      <Image
+                        accessibilityIgnoresInvertColors
+                        source={Assets_Images.xof_img}
+                        style={{
+                          width: 35,
+                          height: 35,
+                        }}
+                      />
+                    </View>
+                  ) : currencyShortHand === 'NGN' ||
+                    currencyShortHand === 'GHS' ? (
+                    <View
+                      style={[
+                        a.justify_center,
+                        a.align_center,
+                        {
+                          width: 40,
+                          height: 35,
+                        },
+                      ]}>
+                      <Image
+                        accessibilityIgnoresInvertColors
+                        source={{uri: roundFlagURL}}
+                        style={[
+                          a.rounded_sm,
+                          {
+                            width: 60,
+                            height: 60,
+                          },
+                        ]}
+                      />
+                    </View>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <CryptoIcon
+                    symbol={currencyShortHand.toLowerCase()}
+                    originSize={128}
+                    size={58}
                   />
-                </View>
-              ) : currencyShortHand === 'NGN' || currencyShortHand === 'GHS' ? (
-                <View
-                  style={[
-                    a.justify_center,
-                    a.align_center,
-                    {
-                      width: 40,
-                      height: 35,
-                    },
-                  ]}>
-                  <Image
-                    accessibilityIgnoresInvertColors
-                    source={{uri: roundFlagURL}}
-                    style={[
-                      a.rounded_sm,
-                      {
-                        width: 60,
-                        height: 60,
-                      },
-                    ]}
-                  />
-                </View>
-              ) : null}
+                </>
+              )}
+              <View
+                style={[
+                  // a.rounded_full,
+                  // a.border,
+                  a.justify_center,
+                  a.align_center,
+                  {width: 60, height: 60},
+                  // t.atoms.border_contrast_medium,
+                ]}>
+                <Text style={[a.text_2xl, a.font_medium]}>{currency}</Text>
+              </View>
             </View>
           </View>
           <Button
             label="balance"
             onPress={toggleBalance}
             style={[a.mt_md, a.flex_row, a.gap_xs, a.align_center]}>
-            <View
-              style={[
-                // a.rounded_full,
-                // a.border,
-                a.justify_center,
-                a.align_center,
-                {width: 60, height: 60},
-                // t.atoms.border_contrast_medium,
-              ]}>
-              <Text style={[a.text_2xl, a.font_medium]}>{currency}</Text>
-            </View>
             {!showBalance ? (
               <Text style={[a.font_bold, a.text_2xl]}>*****</Text>
             ) : (
-              <Text style={[a.font_bold, a.text_2xl]}>
+              <Text style={[a.font_bold, a.text_lg]}>
                 {Number(currentBalance?.$numberDecimal) === 0
                   ? '0.00'
                   : addCommas(Number(currentBalance?.$numberDecimal))}
@@ -183,58 +199,73 @@ export default function AccountBalanceCurrencyWalletHeader({
                         const isBusinessOrIndividual =
                           accountType === 'BUSINESS' ||
                           accountType === 'INDIVIDUAL'
+                        if (!isCrypto) {
+                          if (isBusinessOrIndividual && currency === 'XOF') {
+                            // handleSelectXOFModal()
+                            toast.show(
+                              _(
+                                msg`XOF not available at the moment, We are working hard to get this up and running.`,
+                              ),
+                            )
+                            return
+                          }
 
-                        if (isBusinessOrIndividual && currency === 'XOF') {
-                          // handleSelectXOFModal()
-                          toast.show(
-                            _(
-                              msg`XOF not available at the moment, We are working hard to get this up and running.`,
-                            ),
-                          )
-                          return
-                        }
-
-                        if (isBusinessOrIndividual && currency === 'GHS') {
-                          navigation.navigate('AddFundGHSScreen', {
-                            currencyName: currency,
-                            amount: currentBalance?.$numberDecimal,
-                            walletId: _id,
-                          })
-                          return
-                        }
-
-                        if (isBusinessOrIndividual && currency === 'NGN') {
-                          const status =
-                            data?.userProfile?.usegraphAccountStatus
-
-                          if (accountReference && status === 'ACTIVE') {
-                            navigation.navigate('AddFundNGNInformationScreen', {
+                          if (isBusinessOrIndividual && currency === 'GHS') {
+                            navigation.navigate('AddFundGHSScreen', {
+                              currencyName: currency,
+                              amount: currentBalance?.$numberDecimal,
                               walletId: _id,
+                              roundFlagURL,
                             })
                             return
                           }
 
-                          if (
-                            !accountReference ||
-                            (accountReference && status === 'FAILED')
-                          ) {
-                            navigation.navigate('AddFundNGNScreen', {
+                          if (isBusinessOrIndividual && currency === 'NGN') {
+                            const status =
+                              data?.userProfile?.usegraphAccountStatus
+
+                            if (accountReference && status === 'ACTIVE') {
+                              navigation.navigate(
+                                'AddFundNGNInformationScreen',
+                                {
+                                  walletId: _id,
+                                },
+                              )
+                              return
+                            }
+
+                            if (
+                              !accountReference ||
+                              (accountReference && status === 'FAILED')
+                            ) {
+                              navigation.navigate('AddFundNGNScreen', {
+                                currencyName: currency,
+                                amount: currentBalance?.$numberDecimal,
+                                walletId: _id,
+                              })
+                              return
+                            }
+
+                            if (accountReference && status === 'PENDING') {
+                              toast.show(
+                                _(
+                                  msg`Account creation pending, please wait a little while`,
+                                ),
+                                {type: 'info'},
+                              )
+                              return
+                            }
+                          }
+                        } else if (isCrypto) {
+                          if (currency === 'USDC' || currency === 'USDT') {
+                            navigation.navigate('AddFundCryptoScreen', {
                               currencyName: currency,
                               amount: currentBalance?.$numberDecimal,
                               walletId: _id,
                             })
-                            return
                           }
-
-                          if (accountReference && status === 'PENDING') {
-                            toast.show(
-                              _(
-                                msg`Account creation pending, please wait a little while`,
-                              ),
-                              {type: 'info'},
-                            )
-                            return
-                          }
+                        } else {
+                          return
                         }
                       }}
                     />
@@ -252,20 +283,31 @@ export default function AccountBalanceCurrencyWalletHeader({
                       palette={t.palette}
                       testID={_(msg`Send Money`)}
                       onPress={() => {
-                        if (currency === 'XOF') {
-                          toast.show(
-                            _(
-                              msg`XOF not available at the moment, We are working hard to get this up and running.`,
-                            ),
-                          )
+                        if (!isCrypto) {
+                          if (currency === 'XOF') {
+                            toast.show(
+                              _(
+                                msg`XOF not available at the moment, We are working hard to get this up and running.`,
+                              ),
+                            )
+                            return
+                          }
+                          navigation.navigate('WithdrawalScreen', {
+                            currencyName: currency,
+                            amount: currentBalance?.$numberDecimal,
+                            walletId: _id,
+                            name: _(msg`Send Money`),
+                          })
+                        } else if (isCrypto) {
+                          navigation.navigate('WithdrawalScreenCrypto', {
+                            currencyName: currency,
+                            amount: currentBalance?.$numberDecimal,
+                            walletId: _id,
+                            name: _(msg`Send Money`),
+                          })
+                        } else {
                           return
                         }
-                        navigation.navigate('WithdrawalScreen', {
-                          currencyName: currency,
-                          amount: currentBalance?.$numberDecimal,
-                          walletId: _id,
-                          name: _(msg`Send Money`),
-                        })
                       }}
                     />
                   </View>

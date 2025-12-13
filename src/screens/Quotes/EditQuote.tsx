@@ -793,7 +793,7 @@ export default function EditQuote({
                           paddingBottom: 7,
                         },
                       ]}
-                      dropdownIconStyle={{top: 17, right: 8}}
+                      dropdownIconStyle={{top: 10, right: 8}}
                       primaryColor={t.palette.positive_300}
                       isSearchable={newPaymentFilteredData?.length > 10}
                       placeholderStyle={[
@@ -805,6 +805,7 @@ export default function EditQuote({
                       dropdownStyle={{
                         minWidth: 100,
                         paddingLeft: 10,
+                        height: 48,
                       }}
                       ref={paymentRefModal}
                       modalOptionsContainerStyle={{maxHeight: '88%'}}

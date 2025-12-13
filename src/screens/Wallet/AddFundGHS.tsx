@@ -1,6 +1,7 @@
 import {useMemo, useRef} from 'react'
 import {View} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
+import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
@@ -47,7 +48,7 @@ export interface AddFundGHSNewProps {
 export default function AddFundGHS({
   route,
 }: NativeStackScreenProps<CommonNavigatorParams, 'AddFundGHSScreen'>) {
-  const {currencyName, walletId, amount} = route.params
+  const {currencyName, walletId, amount, roundFlagURL} = route.params
   const t = useTheme()
   const {_} = useLingui()
   const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
@@ -213,7 +214,23 @@ export default function AddFundGHS({
                   {backgroundColor: t.palette.contrast_25},
                 ]}>
                 <View style={[a.px_sm]}>
-                  <View>
+                  <View
+                    style={[
+                      a.align_center,
+                      a.flex_row,
+                      a.justify_center,
+                      a.gap_sm,
+                    ]}>
+                    <Image
+                      accessibilityIgnoresInvertColors
+                      source={{uri: roundFlagURL}}
+                      style={[
+                        {
+                          width: 35,
+                          height: 35,
+                        },
+                      ]}
+                    />
                     <Text style={[a.font_bold, a.text_xl, a.text_center]}>
                       {currencyName}
                     </Text>
@@ -394,7 +411,7 @@ export default function AddFundGHS({
                         paddingBottom: 7,
                       },
                     ]}
-                    dropdownIconStyle={{top: 17, right: 8}}
+                    dropdownIconStyle={{top: 10, right: 8}}
                     primaryColor={t.palette.positive_300}
                     isSearchable={selectedBankData?.length > 10}
                     placeholderStyle={[
@@ -406,6 +423,7 @@ export default function AddFundGHS({
                     dropdownStyle={{
                       minWidth: 100,
                       paddingLeft: 10,
+                      height: 48,
                     }}
                     ref={paymentRefModal}
                     modalOptionsContainerStyle={{maxHeight: '88%'}}

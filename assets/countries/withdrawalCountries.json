@@ -17,7 +17,9 @@
         "currencyShortHand": "NGN",
         "isActive": true,
         "isBalance": true,
-    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ng.svg"
+    "roundFlagURL": "https://hatscripts.github.io/circle-flags/flags/ng.svg",
+        "isCrypto": false
+
     },
     {
         "flagEmoji": "XOF",
@@ -25,7 +27,8 @@
         "subRegion": "",
         "area": "",
         "currencyShortHand": "XOF",
-        "isActive": true
+        "isActive": true,
+        "isCrypto": false
     },
     {
         "flagEmoji": "XAF",
@@ -33,6 +36,29 @@
         "subRegion": "",
         "area": "",
         "currencyShortHand": "XAF",
-        "isActive": true
+        "isActive": true,
+        "isCrypto": false
+    },
+     {
+        "flagEmoji": "",
+        "altSpellings": "",
+        "subRegion": "",
+        "currencyShortHand": "USDT",
+        "area": "",
+        "isActive": true,
+        "isBalance": true,
+        "isCrypto": true,
+    "roundFlagURL": "usd_tether"
+    },
+     {
+        "flagEmoji": "",
+        "altSpellings": "",
+        "subRegion": "",
+        "currencyShortHand": "USDC",
+        "area": "",
+        "isActive": true,
+        "isBalance": true,
+        "isCrypto": true,
+    "roundFlagURL": "usd_coin"
     }
 ]

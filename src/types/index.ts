@@ -372,11 +372,12 @@ export interface AccountBalanceProps {
   currency: string
   currentBalance: NumberDecimal | any
   flagEmoji: string
-  currencyShortHand: string
+  currencyShortHand: string | any
   symbol: string
   walletType: string
   accountReference: string | undefined | null
   roundFlagURL: string
+  isCrypto: boolean
 }
 
 interface PaymentWithdrawalProps {

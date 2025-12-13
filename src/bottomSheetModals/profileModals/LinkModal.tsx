@@ -47,7 +47,7 @@ export function Component({link}: Props) {
     const copied = await Clipboard.getStringAsync()
     if (copied) {
       closeDetachModal()
-      toast.show('Text copied to clipboard', {
+      toast.show(_(msg`Text copied to clipboard`), {
         type: 'success',
       })
     }
@@ -130,7 +130,6 @@ export const LinkButton: React.FC<SettingsButtonProps> = ({
         {leadingIcon}
         {<Text style={[a.font_bold, a.text_md]}>{label}</Text>}
       </View>
-      {/* <View>{trailingIcon}</View> */}
     </Button>
   )
 }

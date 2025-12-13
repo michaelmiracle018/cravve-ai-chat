@@ -470,6 +470,7 @@ export default function AddFundNGN() {
                               dropdownStyle={{
                                 minWidth: 100,
                                 paddingLeft: 10,
+                                height: 48,
                               }}
                               labelStyle={[
                                 a.text_sm,
@@ -479,7 +480,7 @@ export default function AddFundNGN() {
                                   paddingBottom: 7,
                                 },
                               ]}
-                              dropdownIconStyle={{top: 15, right: 8}}
+                              dropdownIconStyle={{top: 10, right: 8}}
                               primaryColor={t.palette.positive_300}
                               // isSearchable
                               placeholderStyle={[
@@ -583,7 +584,6 @@ export default function AddFundNGN() {
                         label="date"
                         //  color="secondary"
                         style={[
-                          ,
                           a.rounded_sm,
                           a.justify_start,
                           a.align_center,

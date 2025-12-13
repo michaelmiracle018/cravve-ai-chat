@@ -45,6 +45,7 @@ export default function AccountBalanceCurrency({
     loginUserID,
     accountType,
     roundFlagURL,
+    isCrypto,
   } = route.params
   const t = useTheme()
   const {_} = useLingui()
@@ -57,7 +58,7 @@ export default function AccountBalanceCurrency({
       getAllTransactionHistoryByCurrency({
         status: 'SUCCESS',
         limit: 15,
-        transactionType: 'DEBIT',
+        transactionType: '',
         currency,
         pageParam,
       }),
@@ -70,13 +71,7 @@ export default function AccountBalanceCurrency({
     enabled: !!currency,
   })
 
-  const allowedTypes = new Set([
-    'CREDIT',
-    'DEBIT',
-    'SWAP-DEBIT',
-    'SWAP-CREDIT',
-    'REFUND',
-  ])
+  const allowedTypes = new Set(['CREDIT', 'DEBIT'])
 
   const transactionHistoryData = useMemo(() => {
     if (!data) return []
@@ -138,6 +133,7 @@ export default function AccountBalanceCurrency({
               loginUserID={loginUserID}
               accountType={accountType}
               roundFlagURL={roundFlagURL}
+              isCrypto={isCrypto}
             />
           }
           ListEmptyComponent={

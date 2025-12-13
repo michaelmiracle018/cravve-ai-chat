@@ -6,6 +6,7 @@ import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {useQuery} from '@tanstack/react-query'
+import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 
 import {HITSLOP_20} from '#/lib/constants'
 import {type NavigationProp} from '#/lib/routes/types'
@@ -19,7 +20,6 @@ import {Skeleton} from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
 import {Feather} from '#/constants/icons'
 import {Assets_Images} from '#/constants/images'
-import {SvgImages} from '#/constants/svgImg'
 import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
 import {serviceGetAccountBalances} from '#/services/accounts.balance.services'
 import {useAuthStore} from '#/stores/authStore'
@@ -39,6 +39,7 @@ interface AccountProps {
   walletType: string
   accounts: AccountBalanceProps[]
   accountReference: string | undefined | null
+  isCrypto?: boolean
 }
 
 export default function AccountBalanceWallet() {
@@ -127,6 +128,7 @@ export default function AccountBalanceWallet() {
     symbol,
     walletType,
     roundFlagURL,
+    isCrypto,
   }: AccountBalanceProps) => {
     navigation.navigate('AccountBalanceCurrencyScreen', {
       showBalance,
@@ -141,6 +143,7 @@ export default function AccountBalanceWallet() {
       walletType,
       accountReference,
       roundFlagURL,
+      isCrypto,
     })
   }
 
@@ -153,8 +156,6 @@ export default function AccountBalanceWallet() {
       if (foundAccount) setAccount(foundAccount)
     }
   }, [newAccountBalanceData])
-
-  console.log(SvgImages, 'kkk')
 
   useRefreshOnFocus(refetch)
 
@@ -267,6 +268,7 @@ export default function AccountBalanceWallet() {
                   symbol,
                   walletType,
                   roundFlagURL,
+                  isCrypto,
                 }: AccountBalanceProps) => {
                   const accountBalance =
                     Number(currentBalance?.$numberDecimal) === 0
@@ -304,6 +306,7 @@ export default function AccountBalanceWallet() {
                           walletType,
                           accounts,
                           roundFlagURL,
+                          isCrypto,
                         })
                       }}>
                       <View
@@ -313,69 +316,82 @@ export default function AccountBalanceWallet() {
                           a.flex_1,
                           a.align_start,
                         ]}>
-                        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                          {currencyShortHand === 'XOF' ||
-                          currencyShortHand === 'XAF' ? (
-                            <View
-                              style={[
-                                a.rounded_full,
-                                a.justify_center,
-                                a.align_center,
-                                a.mt_md,
-                                {
-                                  width: 37,
-                                  height: 38,
-                                  backgroundColor: t.palette.positive_700,
-                                },
-                              ]}>
-                              <Image
-                                accessibilityIgnoresInvertColors
-                                source={Assets_Images.xof_img}
-                                style={{
-                                  width: 30,
-                                  height: 30,
-                                }}
+                        <View
+                          style={[
+                            a.flex_row,
+                            a.align_center,
+                            a.gap_sm,
+                            a.mt_md,
+                          ]}>
+                          {!isCrypto ? (
+                            <>
+                              {currencyShortHand === 'XOF' ||
+                              currencyShortHand === 'XAF' ? (
+                                <View
+                                  style={[
+                                    a.rounded_full,
+                                    a.justify_center,
+                                    a.align_center,
+                                    {
+                                      width: 37,
+                                      height: 38,
+                                      backgroundColor: t.palette.positive_700,
+                                    },
+                                  ]}>
+                                  <Image
+                                    accessibilityIgnoresInvertColors
+                                    source={Assets_Images.xof_img}
+                                    style={{
+                                      width: 30,
+                                      height: 30,
+                                    }}
+                                  />
+                                </View>
+                              ) : currencyShortHand === 'NGN' ||
+                                currencyShortHand === 'GHS' ? (
+                                <View
+                                  style={[
+                                    a.justify_center,
+                                    a.align_center,
+                                    {
+                                      width: 40,
+                                      height: 35,
+                                    },
+                                  ]}>
+                                  <Image
+                                    accessibilityIgnoresInvertColors
+                                    source={{uri: roundFlagURL}}
+                                    style={[
+                                      a.rounded_sm,
+                                      {
+                                        width: 35,
+                                        height: 35,
+                                      },
+                                    ]}
+                                  />
+                                </View>
+                              ) : null}
+                              <ButtonText
+                                style={[a.font_bold, a.text_lg, a.text_center]}>
+                                {currency}
+                              </ButtonText>
+                            </>
+                          ) : (
+                            <>
+                              <CryptoIcon
+                                symbol={currencyShortHand.toLowerCase()}
+                                originSize={128}
+                                size={38}
                               />
-                            </View>
-                          ) : currencyShortHand === 'NGN' ||
-                            currencyShortHand === 'GHS' ? (
-                            <View
-                              style={[
-                                a.justify_center,
-                                a.align_center,
-                                a.mt_md,
-                                {
-                                  width: 40,
-                                  height: 35,
-                                },
-                              ]}>
-                              <Image
-                                accessibilityIgnoresInvertColors
-                                source={{uri: roundFlagURL}}
-                                style={[
-                                  a.rounded_sm,
-                                  {
-                                    width: 35,
-                                    height: 35,
-                                  },
-                                ]}
-                              />
-                            </View>
-                          ) : null}
-                          <ButtonText
-                            style={[
-                              a.font_bold,
-                              a.text_lg,
-                              currencyShortHand === 'XOF' ||
-                              currencyShortHand === 'XAF'
-                                ? a.mt_sm
-                                : null,
-                            ]}>
-                            {currency}
-                          </ButtonText>
+                              <ButtonText
+                                style={[a.font_bold, a.text_lg, a.text_center]}>
+                                {currency}
+                              </ButtonText>
+                            </>
+                          )}
                         </View>
                         <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                          <Text style={[a.text_xl, a.font_heavy]}>
+                          <Text style={[a.text_lg, a.font_medium]}>
                             {showBalance ? accountBalance : '*****'}
                           </Text>
                         </View>
@@ -401,6 +417,7 @@ export default function AccountBalanceWallet() {
                 symbol,
                 walletType,
                 roundFlagURL,
+                isCrypto,
               }: AccountBalanceProps) => {
                 const accountBalance =
                   Number(currentBalance?.$numberDecimal) === 0
@@ -433,6 +450,7 @@ export default function AccountBalanceWallet() {
                         symbol,
                         walletType,
                         roundFlagURL,
+                        isCrypto,
                       })
                     }>
                     <View
@@ -442,67 +460,77 @@ export default function AccountBalanceWallet() {
                         a.flex_1,
                         a.align_start,
                       ]}>
-                      <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                        {currencyShortHand === 'XOF' ||
-                        currencyShortHand === 'XAF' ? (
-                          <View
-                            style={[
-                              a.rounded_full,
-                              a.justify_center,
-                              a.align_center,
-                              a.mt_md,
-                              {
-                                width: 37,
-                                height: 38,
-                                backgroundColor: t.palette.positive_700,
-                              },
-                            ]}>
-                            <Image
-                              accessibilityIgnoresInvertColors
-                              source={Assets_Images.xof_img}
-                              style={{
-                                width: 30,
-                                height: 30,
-                              }}
+                      <View
+                        style={[a.flex_row, a.align_center, a.gap_sm, a.mt_md]}>
+                        {!isCrypto ? (
+                          <>
+                            {currencyShortHand === 'XOF' ||
+                            currencyShortHand === 'XAF' ? (
+                              <View
+                                style={[
+                                  a.rounded_full,
+                                  a.justify_center,
+                                  a.align_center,
+                                  {
+                                    width: 37,
+                                    height: 38,
+                                    backgroundColor: t.palette.positive_700,
+                                  },
+                                ]}>
+                                <Image
+                                  accessibilityIgnoresInvertColors
+                                  source={Assets_Images.xof_img}
+                                  style={{
+                                    width: 30,
+                                    height: 30,
+                                  }}
+                                />
+                              </View>
+                            ) : currencyShortHand === 'NGN' ||
+                              currencyShortHand === 'GHS' ? (
+                              <View
+                                style={[
+                                  a.justify_center,
+                                  a.align_center,
+                                  {
+                                    width: 40,
+                                    height: 35,
+                                  },
+                                ]}>
+                                <Image
+                                  accessibilityIgnoresInvertColors
+                                  source={{uri: roundFlagURL}}
+                                  style={[
+                                    a.rounded_sm,
+                                    {
+                                      width: 35,
+                                      height: 35,
+                                    },
+                                  ]}
+                                />
+                              </View>
+                            ) : null}
+                            <ButtonText
+                              style={[a.font_bold, a.text_lg, a.text_center]}>
+                              {currency}
+                            </ButtonText>
+                          </>
+                        ) : (
+                          <>
+                            <CryptoIcon
+                              symbol={currencyShortHand.toLowerCase()}
+                              originSize={128}
+                              size={38}
                             />
-                          </View>
-                        ) : currencyShortHand === 'NGN' ||
-                          currencyShortHand === 'GHS' ? (
-                          <View
-                            style={[
-                              a.justify_center,
-                              a.align_center,
-                              a.mt_md,
-                              {
-                                width: 40,
-                                height: 35,
-                              },
-                            ]}>
-                            <Image
-                              accessibilityIgnoresInvertColors
-                              source={{uri: roundFlagURL}}
-                              style={[
-                                a.rounded_sm,
-                                {
-                                  width: 35,
-                                  height: 35,
-                                },
-                              ]}
-                            />
-                          </View>
-                        ) : null}
-                        <ButtonText
-                          style={[
-                            a.font_bold,
-                            a.text_lg,
-                            a.text_center,
-                            a.mt_sm,
-                          ]}>
-                          {currency}
-                        </ButtonText>
+                            <ButtonText
+                              style={[a.font_bold, a.text_lg, a.text_center]}>
+                              {currency}
+                            </ButtonText>
+                          </>
+                        )}
                       </View>
                       <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                        <Text style={[a.text_xl, a.font_heavy]}>
+                        <Text style={[a.text_lg, a.font_medium]}>
                           {showBalance ? accountBalance : '*****'}
                         </Text>
                       </View>

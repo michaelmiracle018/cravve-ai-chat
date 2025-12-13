@@ -297,6 +297,7 @@ export default function AddFundXOFMobileMoneyPage({
                               dropdownStyle={{
                                 minWidth: 100,
                                 paddingLeft: 7,
+                                height: 48,
                               }}
                               labelStyle={[
                                 a.text_sm,
@@ -306,7 +307,7 @@ export default function AddFundXOFMobileMoneyPage({
                                   paddingBottom: 7,
                                 },
                               ]}
-                              dropdownIconStyle={{top: 15, right: 8}}
+                              dropdownIconStyle={{top: 10, right: 8}}
                               primaryColor={t.palette.positive_300}
                               // isSearchable
                               placeholderStyle={[
@@ -410,6 +411,7 @@ export default function AddFundXOFMobileMoneyPage({
                               dropdownStyle={{
                                 minWidth: 100,
                                 paddingLeft: 7,
+                                height: 48,
                               }}
                               labelStyle={[
                                 a.text_sm,
@@ -419,7 +421,7 @@ export default function AddFundXOFMobileMoneyPage({
                                   paddingBottom: 7,
                                 },
                               ]}
-                              dropdownIconStyle={{top: 15, right: 8}}
+                              dropdownIconStyle={{top: 10, right: 8}}
                               primaryColor={t.palette.positive_300}
                               // isSearchable
                               placeholderStyle={[

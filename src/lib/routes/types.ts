@@ -19,6 +19,19 @@ type DeviceInfoProps = {
   deviceId: string | null
 }
 export type CommonNavigatorParams = {
+  WithdrawalScreenCrypto: {
+    name: string
+    currencyName: string | any
+    amount: string | number
+    walletId: string
+    // paymentChannel?: string
+  }
+  AddFundCryptoScreen: {
+    currencyName: string | any
+    amount: string | number
+    walletId: string
+    paymentChannel?: string
+  }
   LoginScreen: undefined
   Examples: undefined
   ForgotPasswordScreen: undefined
@@ -92,6 +105,7 @@ export type CommonNavigatorParams = {
     amount: string | number
     walletId: string
     paymentChannel?: string
+    roundFlagURL?: string
   }
   AddFundNGNScreen: {
     currencyName: string
@@ -158,6 +172,7 @@ export type CommonNavigatorParams = {
     toWalletId?: string | undefined
     accountReference: string | undefined | null
     roundFlagURL: string
+    isCrypto?: boolean
   }
   Market: undefined
   PinLockScreen: undefined

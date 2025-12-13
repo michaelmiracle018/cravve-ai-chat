@@ -29,6 +29,8 @@ import AddFundGHSOtp from '#/screens/Wallet/AddFundGHSOtp'
 import AddFundNGN from '#/screens/Wallet/AddFundNGN'
 import AddFundNGNInformation from '#/screens/Wallet/AddFundNGNInformation'
 import AddFundXOFMobileMoneyPage from '#/screens/Wallet/AddFundXOFMobileMoneyPage'
+import AddFundCrypto from '#/screens/Wallet/crypto/AddFundCrypto'
+import WithdrawalScreenCrypto from '#/screens/Wallet/crypto/WithdrawalScreenCrypto'
 import MoveFunds from '#/screens/Wallet/MoveFunds'
 import SingleTransaction from '#/screens/Wallet/SingleTransaction'
 import TransactionHistory from '#/screens/Wallet/TransactionHistory'
@@ -55,6 +57,20 @@ export default function MainNavigation() {
           <Stack.Screen
             name="Examples"
             getComponent={() => Examples}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="AddFundCryptoScreen"
+            getComponent={() => AddFundCrypto}
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="WithdrawalScreenCrypto"
+            getComponent={() => WithdrawalScreenCrypto}
             options={{
               headerShown: false,
             }}

@@ -32,6 +32,7 @@ import {addCommas} from '#/utils/addCommas'
 import {checkIsNumber} from '#/utils/checkIsNumber'
 import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
 import countriesJson from '../../../assets/countries/countries.json'
+import cryptoList from '../../../assets/cryptoList.json'
 import MarketOrderPaymentInfo from '../MarketOrder/features/MarketOrderPaymentInfo'
 
 export type MarketOrderInputProps = {
@@ -39,12 +40,20 @@ export type MarketOrderInputProps = {
   firstCurrency: null | {
     label: string
     value: string
-    id: number
+    isFlag: boolean
+    id: string | number
+    isCrypto: boolean
+    name: string
+    flagImg: string
   }
   secondCurrency: null | {
     label: string
     value: string
-    id: number
+    isFlag: boolean
+    id: string | number
+    isCrypto: boolean
+    name: string
+    flagImg: string
   }
   paymentMethod: any
 }
@@ -212,50 +221,36 @@ export default function Trade() {
     setValue('secondCurrency', firstCurrency, {shouldValidate: true})
   }
 
-  const listCountries = useMemo(() => {
-    return countriesJson.reduce(
-      (acc, item) => {
-        if (!item.isActive) return acc
-        acc.push({
-          label: `${item.name} - ${item.currencyShortHand}`,
-          value: item.currencyShortHand,
-          flag: item.flagEmoji,
-          id: item.phoneCode,
-        })
-        return acc
-      },
-      [] as {
-        label: string
-        value: string
-        flag: string
-        id: number
-      }[],
-    )
+  const combinedList = useMemo(() => {
+    const listCountries = countriesJson
+      .filter(item => item.isActive)
+      .map(item => ({
+        label: `${item.currencyShortHand}`,
+        value: item?.currencyShortHand,
+        isFlag: true,
+        id: item?.phoneCode,
+        isCrypto: false,
+        name: item?.name,
+        flagImg: item?.roundFlagURL,
+      }))
+
+    return [...listCountries, ...cryptoList]
   }, [])
 
   useEffect(() => {
-    let data = listCountries.filter(a => a.value === 'NGN')
-    const defaultData = data as any
-    const newData = {
-      label: `${defaultData[0].label}`,
-      value: defaultData[0]?.value,
-      id: defaultData[0].id,
-    }
-    setValue('firstCurrency', newData, {
-      shouldValidate: true,
-    })
-  }, [])
+    const defaultCurrencies: {
+      currency: string
+      field: keyof MarketOrderInputProps
+    }[] = [
+      {currency: 'NGN', field: 'firstCurrency'},
+      {currency: 'GHS', field: 'secondCurrency'},
+    ]
 
-  useEffect(() => {
-    let data = listCountries.filter(a => a.value === 'GHS')
-    const defaultData = data as any
-    const newData = {
-      label: `${defaultData[0].label}`,
-      value: defaultData[0]?.value,
-      id: defaultData[0].id,
-    }
-    setValue('secondCurrency', newData, {
-      shouldValidate: true,
+    defaultCurrencies.forEach(({currency, field}) => {
+      const data = combinedList.find(a => a.value === currency)
+      if (data) {
+        setValue(field, data as any, {shouldValidate: true})
+      }
     })
   }, [])
 
@@ -395,14 +390,15 @@ export default function Trade() {
                             }}
                             placeholder={_(msg`-----`)}
                             canUnSelect={false}
-                            options={listCountries}
+                            options={combinedList}
                             dropdownStyle={{
-                              minWidth: 90,
-                              maxHeight: 40,
-                              paddingLeft: 4,
+                              minWidth: 120,
+                              maxHeight: 45,
+                              paddingLeft: 5,
                               borderColor: t.palette.contrast_200,
                               borderWidth: 1.5,
-                              paddingTop: 6,
+                              paddingTop: 9,
+                              borderRadius: 7,
                             }}
                             labelStyle={[
                               a.text_sm,
@@ -414,7 +410,7 @@ export default function Trade() {
                             ]}
                             disabled={isCalculatingAmount || isMakingOrder}
                             selectedItemStyle={[a.text_lg, a.font_bold]}
-                            dropdownIconStyle={{top: 10, right: 6}}
+                            dropdownIconStyle={{top: 4, right: 1}}
                             primaryColor={t.palette.positive_300}
                             //   isSearchable
                             placeholderStyle={[
@@ -567,15 +563,16 @@ export default function Trade() {
                         }}
                         placeholder={_(msg`-----`)}
                         canUnSelect={false}
-                        options={listCountries}
+                        options={combinedList}
                         disabled={isCalculatingAmount || isMakingOrder}
                         dropdownStyle={{
-                          minWidth: 90,
-                          maxHeight: 40,
-                          paddingLeft: 4,
+                          minWidth: 120,
+                          maxHeight: 45,
+                          paddingLeft: 5,
                           borderColor: t.palette.contrast_200,
                           borderWidth: 1.5,
-                          paddingTop: 6,
+                          paddingTop: 9,
+                          borderRadius: 7,
                         }}
                         labelStyle={[
                           a.text_sm,
@@ -586,7 +583,7 @@ export default function Trade() {
                           },
                         ]}
                         selectedItemStyle={[a.text_lg, a.font_bold]}
-                        dropdownIconStyle={{top: 10, right: 6}}
+                        dropdownIconStyle={{top: 4, right: 1}}
                         primaryColor={t.palette.positive_300}
                         //   isSearchable
                         placeholderStyle={[

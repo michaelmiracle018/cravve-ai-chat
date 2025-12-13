@@ -121,6 +121,31 @@ export async function serviceCreditWallet({
   }
 }
 
+// * CREDIT CRYPTO WALLET
+export async function serviceCreditCryptoWallet({
+  walletId,
+  amount,
+  walletAddressNetwork,
+}: {
+  walletId: string
+  amount: number
+  walletAddressNetwork: string
+}) {
+  try {
+    const response = await axiosInstance.post(
+      `/account-balance/wallets/credit/${walletId}`,
+      {
+        amount,
+        walletAddressNetwork: walletAddressNetwork || '',
+      },
+    )
+    const {result} = response?.data
+    if (result) return result
+  } catch (error) {
+    throw error
+  }
+}
+
 // * GET CALCULATE CHARGES
 export async function serviceCreditNGNWallet(walletId: string) {
   try {

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useMemo, useRef} from 'react'
 import {View} from 'react-native'
 import {msg} from '@lingui/macro'
@@ -10,6 +11,7 @@ import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import MarketSelect from '#/components/MarketSelect/DropDownSelector/MarketSelect'
 import countriesJson from '../../../../assets/countries/countries.json'
+import cryptoList from '../../../../assets/cryptoList.json'
 import {
   useMarketSelector,
   useMarketSelectorControls,
@@ -21,39 +23,40 @@ export default function MarketRIghtCurrencySelector() {
   const t = useTheme()
   const {marketTargetCurrency} = useMarketSelector()
   const {setMarketTargetCurrency} = useMarketSelectorControls()
-  const listCountries = useMemo(() => {
-    return countriesJson.reduce(
-      (acc, item) => {
-        if (!item.isActive) return acc
-        acc.push({
-          label: `${item.name} - ${item.currencyShortHand}`,
-          value: item.currencyShortHand,
-          flag: item.flagEmoji,
-          id: `${item.name} - ${item.phoneCode}`,
-        })
-        return acc
-      },
-      [] as {
-        label: string
-        value: string
-        flag: string
-        id: string
-      }[],
-    )
+
+  const combinedList = useMemo(() => {
+    const listCountries = countriesJson
+      .filter(item => item.isActive)
+      .map(item => ({
+        label: `${item.currencyShortHand}`,
+        value: item?.currencyShortHand,
+        isFlag: true,
+        id: item?.phoneCode,
+        isCrypto: false,
+        name: item?.name,
+        flagImg: item?.roundFlagURL,
+      }))
+
+    return [...listCountries, ...cryptoList]
   }, [])
 
   useEffect(() => {
-    const found = listCountries.find(item => item.value === 'GHS')
-    if (found) {
-      const newData = {
-        label: found.label,
-        value: found.value,
-        flag: found.flag,
-        id: found.id,
-      }
-      setMarketTargetCurrency(newData)
+    const data = combinedList.find(a => a.value === 'GHS') // find is simpler
+
+    if (!data) return // safety check if NGN not found
+
+    // keep the full structure
+    const newData = {
+      label: data.label,
+      value: data.value,
+      isFlag: data.isFlag,
+      id: data.id,
+      isCrypto: data.isCrypto,
+      name: data.name,
+      flagImg: data.flagImg,
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
+    setMarketTargetCurrency(newData)
   }, [])
 
   return (
@@ -66,11 +69,14 @@ export default function MarketRIghtCurrencySelector() {
         placeholder={_(msg`-----`)}
         canUnSelect={false}
         // label={}
-        options={listCountries}
+        options={combinedList}
         dropdownStyle={{
-          minWidth: 100,
-
-          paddingLeft: 7,
+          minWidth: 115,
+          maxHeight: 50,
+          height: 47,
+          paddingLeft: 5,
+          paddingTop: 9,
+          borderRadius: 7,
         }}
         labelStyle={[
           a.text_sm,
@@ -80,7 +86,7 @@ export default function MarketRIghtCurrencySelector() {
             paddingBottom: 7,
           },
         ]}
-        dropdownIconStyle={{top: 15, right: 8}}
+        dropdownIconStyle={{top: 9, right: 2}}
         primaryColor={t.palette.positive_300}
         // isSearchable
         placeholderStyle={[

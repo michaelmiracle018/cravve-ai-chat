@@ -112,6 +112,12 @@ export default function BusinessInformation({
                         paddingBottom: 7,
                       },
                     ]}
+                    dropdownStyle={{
+                      minWidth: 100,
+                      paddingLeft: 10,
+                      height: 48,
+                    }}
+                    dropdownIconStyle={{top: 10, right: 8}}
                     primaryColor={t.palette.positive_300}
                     ref={currencyRefModal}
                     options={businessType}
@@ -203,6 +209,12 @@ export default function BusinessInformation({
                             paddingBottom: 7,
                           },
                         ]}
+                        dropdownStyle={{
+                          minWidth: 100,
+                          paddingLeft: 10,
+                          height: 48,
+                        }}
+                        dropdownIconStyle={{top: 10, right: 8}}
                         primaryColor={t.palette.positive_300}
                         options={incorporationItems}
                         ref={currencyRefModal}
@@ -265,6 +277,12 @@ export default function BusinessInformation({
                             paddingBottom: 7,
                           },
                         ]}
+                        dropdownStyle={{
+                          minWidth: 100,
+                          paddingLeft: 10,
+                          height: 48,
+                        }}
+                        dropdownIconStyle={{top: 10, right: 8}}
                         primaryColor={t.palette.positive_300}
                         options={listCountries}
                         isSearchable

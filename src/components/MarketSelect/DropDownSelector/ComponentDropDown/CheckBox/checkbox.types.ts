@@ -7,5 +7,6 @@ export type CheckboxProps = {
   value?: boolean
   disabled?: boolean
   primaryColor?: ColorValue
+  item?: any
   onChange?: (value: boolean | string | number) => void
 } & TCheckboxControls

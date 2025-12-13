@@ -36,6 +36,7 @@ const DropdownListItem = ({
         checkboxLabelStyle={
           checkboxComponentStyles?.checkboxLabelStyle || checkboxLabelStyle
         }
+        item={item}
         disabled={item.disabled}
         checkboxComponent={checkboxComponent}
       />
