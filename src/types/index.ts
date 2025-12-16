@@ -417,7 +417,7 @@ export interface TransactionsHistoryFlashListProps {
 }
 
 export interface withdrawalInfoProps {
-  amount: number
+  amount: string
   paymentId: string
   walletId: string
   pins: string

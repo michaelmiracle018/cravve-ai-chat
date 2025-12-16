@@ -48,7 +48,11 @@ import {
 import {serviceExactMatchFilterPaymentDetails} from '#/services/payment.services'
 import {type withdrawalInfoProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
-import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
+import {
+  formatOriginalAmount,
+  formatOriginalAmountBeforeSubmit,
+} from '#/utils/decimalUtils'
+import {handleNumberInput} from '#/utils/formatAmount'
 import OrderTextInfo from '../Orders/features/OrderTextInfo'
 
 interface WithdrawalProps {
@@ -156,7 +160,8 @@ export default function WithdrawalScreen({
   }, [getPaymentDetails])
 
   const onSubmit = async (value: WithdrawalProps) => {
-    const validAmount = formatNumberBeforeSubmit(String(value.amount))
+    const validAmount = formatOriginalAmountBeforeSubmit(String(value.amount))
+    const realAmount = addCommas(formatOriginalAmount(Number(amount)))
 
     if (Number(amount) <= 0) {
       toast.show(_(msg`Your wallet is empty`), {type: 'error'})
@@ -213,30 +218,31 @@ export default function WithdrawalScreen({
       )
       setError('amount', {
         type: 'manual',
-        message: `${toastMsg} ${amount}`,
+        message: `${toastMsg} ${realAmount}`,
       })
       return
     }
 
     if (Number(validAmount) > Number(amount)) {
       const toastMsg = _(msg`Can not withdraw an amount greater than`)
-      toast.show(`${toastMsg} ${amount}`, {type: 'warning'})
+      toast.show(`${toastMsg} ${realAmount}`, {type: 'warning'})
       setError('amount', {
         type: 'manual',
-        message: `${toastMsg} ${amount}`,
+        message: `${toastMsg} ${realAmount}`,
       })
       return
     }
 
     const data = {
-      amount: Number(validAmount),
+      amount: validAmount,
       paymentId: value.paymentMethod,
     } as any
+
     mutateCalculatedCharges(data)
   }
 
   async function handleSendMoney() {
-    const validAmount = formatNumberBeforeSubmit(String(watchAmount))
+    const validAmount = formatOriginalAmountBeforeSubmit(String(watchAmount))
     if (Number(newCalculatedCharges?.totalAmount) > Number(amount)) {
       toast.show(_(msg`Total amount exceeds your wallet amount.`), {
         type: 'error',
@@ -249,7 +255,7 @@ export default function WithdrawalScreen({
       const data = {
         pins: pin,
         walletId,
-        amount: Number(validAmount),
+        amount: validAmount,
         paymentId: watchPaymentMethod,
       } as withdrawalInfoProps
       mutate(data)

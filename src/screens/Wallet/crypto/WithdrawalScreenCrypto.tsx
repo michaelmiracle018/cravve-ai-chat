@@ -544,132 +544,156 @@ export default function WithdrawalScreenCrypto({
                       )}
                     </View>
                   </View>
-
-                  <View style={[a.mt_4xl]}>
-                    <View>
-                      <Controller
-                        control={control}
-                        rules={{
-                          required: _(msg`This field is required.`),
-                          maxLength: 12,
-                        }}
-                        render={({field: {onChange, value}}: any) => (
-                          <MarketSelect
-                            selectedValue={value}
-                            onValueChange={(value: string) => {
-                              onChange(value)
-                            }}
-                            listEmptyComponent={
-                              <View style={[a.justify_center, a.align_center]}>
-                                <View style={[a.mt_2xl]}>
-                                  {false ? (
-                                    <Loader
-                                      size="xl"
-                                      style={[{color: t.palette.primary_600}]}
-                                    />
-                                  ) : (
-                                    <View>
-                                      <Text style={[a.text_md, a.mb_md]}>
-                                        <Trans>No options available</Trans>
-                                      </Text>
-                                    </View>
-                                  )}
-                                </View>
-                              </View>
-                            }
-                            placeholder={_(msg`Select an option`)}
-                            canUnSelect={true}
-                            label={_(msg`Select Network`)}
-                            options={cryptoCoin}
-                            disabled={currencyName === 'USDC'}
-                            labelStyle={[
-                              a.text_sm,
-                              a.font_bold,
-                              t.atoms.text_contrast_medium,
-                              {
-                                paddingBottom: 7,
-                              },
-                            ]}
-                            dropdownIconStyle={{
-                              top: 10,
-                              right: 8,
-                              backgroundColor: t.palette.contrast_25,
-                              padding: 2,
-                              borderRadius: 5,
-                            }}
-                            primaryColor={t.palette.positive_300}
-                            // isSearchable={[]?.length > 10}
-                            placeholderStyle={[
-                              {
-                                color: t.palette.contrast_500,
-                              },
-                              a.text_lg,
-                            ]}
-                            dropdownStyle={{
-                              minWidth: 100,
-                              height: 48,
-                              paddingLeft: 10,
-                            }}
-                            dropdownIcon={
-                              <MaterialIcons
-                                name="arrow-drop-down"
-                                size={24}
-                                style={[t.atoms.text_contrast_high]}
-                              />
-                            }
-                            ref={paymentRefModal}
-                            modalOptionsContainerStyle={{maxHeight: '100%'}}
-                            listHeaderComponent={
-                              <DropDownHeader>
+                  {currencyName === 'USDT' && (
+                    <View style={[a.mt_4xl]}>
+                      <View>
+                        <Controller
+                          control={control}
+                          rules={{
+                            required: _(msg`This field is required.`),
+                            maxLength: 12,
+                          }}
+                          render={({field: {onChange, value}}: any) => (
+                            <MarketSelect
+                              selectedValue={value}
+                              onValueChange={(value: string) => {
+                                onChange(value)
+                              }}
+                              listEmptyComponent={
                                 <View
-                                  style={[
-                                    a.flex_row,
-                                    a.justify_end,
-                                    a.align_center,
-                                  ]}>
-                                  <Button
-                                    label={_(msg`Close`)}
-                                    onPress={() =>
-                                      paymentRefModal.current?.close()
-                                    }
-                                    size="small"
-                                    color="secondary"
-                                    shape="round">
-                                    <ButtonIcon icon={CloseIcon} />
-                                  </Button>
+                                  style={[a.justify_center, a.align_center]}>
+                                  <View style={[a.mt_2xl]}>
+                                    {false ? (
+                                      <Loader
+                                        size="xl"
+                                        style={[{color: t.palette.primary_600}]}
+                                      />
+                                    ) : (
+                                      <View>
+                                        <Text style={[a.text_md, a.mb_md]}>
+                                          <Trans>No options available</Trans>
+                                        </Text>
+                                      </View>
+                                    )}
+                                  </View>
                                 </View>
-                                <NoteWrapper
-                                  containerStyle={[{borderWidth: 0}]}>
-                                  <UserNote containerStyle={a.mt_xs}>
-                                    <Text>
-                                      <Trans>
-                                        Note that only supported networks should
-                                        be used for deposits. Using an
-                                        unsupported network may result in loss
-                                        of funds.
-                                      </Trans>
-                                    </Text>
-                                  </UserNote>
-                                </NoteWrapper>
-                              </DropDownHeader>
-                            }
-                          />
+                              }
+                              placeholder={_(msg`Select an option`)}
+                              canUnSelect={true}
+                              label={_(msg`Select Network`)}
+                              options={cryptoCoin}
+                              disabled={currencyName === 'USDC'}
+                              labelStyle={[
+                                a.text_sm,
+                                a.font_bold,
+                                t.atoms.text_contrast_medium,
+                                {
+                                  paddingBottom: 7,
+                                },
+                              ]}
+                              dropdownIconStyle={{
+                                top: 10,
+                                right: 8,
+                                backgroundColor: t.palette.contrast_25,
+                                padding: 2,
+                                borderRadius: 5,
+                              }}
+                              primaryColor={t.palette.positive_300}
+                              // isSearchable={[]?.length > 10}
+                              placeholderStyle={[
+                                {
+                                  color: t.palette.contrast_500,
+                                },
+                                a.text_lg,
+                              ]}
+                              dropdownStyle={{
+                                minWidth: 100,
+                                height: 48,
+                                paddingLeft: 10,
+                              }}
+                              dropdownIcon={
+                                <MaterialIcons
+                                  name="arrow-drop-down"
+                                  size={24}
+                                  style={[t.atoms.text_contrast_high]}
+                                />
+                              }
+                              ref={paymentRefModal}
+                              modalOptionsContainerStyle={{maxHeight: '100%'}}
+                              listHeaderComponent={
+                                <DropDownHeader>
+                                  <View
+                                    style={[
+                                      a.flex_row,
+                                      a.justify_end,
+                                      a.align_center,
+                                    ]}>
+                                    <Button
+                                      label={_(msg`Close`)}
+                                      onPress={() =>
+                                        paymentRefModal.current?.close()
+                                      }
+                                      size="small"
+                                      color="secondary"
+                                      shape="round">
+                                      <ButtonIcon icon={CloseIcon} />
+                                    </Button>
+                                  </View>
+                                  <NoteWrapper
+                                    containerStyle={[{borderWidth: 0}]}>
+                                    <UserNote containerStyle={a.mt_xs}>
+                                      <Text>
+                                        <Trans>
+                                          Note that only supported networks
+                                          should be used for deposits. Using an
+                                          unsupported network may result in loss
+                                          of funds.
+                                        </Trans>
+                                      </Text>
+                                    </UserNote>
+                                  </NoteWrapper>
+                                </DropDownHeader>
+                              }
+                            />
+                          )}
+                          name="network"
+                        />
+                        {errors?.network?.ref?.name === 'network' && (
+                          <Text
+                            style={[
+                              a.text_sm,
+                              a.mt_xs,
+                              {color: t.palette.negative_500},
+                            ]}>
+                            {errors?.network?.message}
+                          </Text>
                         )}
-                        name="network"
-                      />
-                      {errors?.network?.ref?.name === 'network' && (
+                      </View>
+                    </View>
+                  )}
+                </View>
+
+                {currencyName === 'USDC' && (
+                  <View>
+                    <NoteWrapper
+                      textStyle={[{width: 50}]}
+                      wrapperStyle={[a.mt_2xl]}>
+                      <UserNote containerStyle={a.mt_xs}>
+                        <Text>
+                          <Trans>The network used is </Trans>
+                        </Text>
                         <Text
                           style={[
-                            a.text_sm,
-                            a.mt_xs,
-                            {color: t.palette.negative_500},
+                            {color: t.palette.primary_500},
+                            a.font_heavy,
                           ]}>
-                          {errors?.network?.message}
+                          {' '}
+                          ETH
                         </Text>
-                      )}
-                    </View>
+                      </UserNote>
+                    </NoteWrapper>
                   </View>
-                </View>
+                )}
 
                 <View style={[a.mt_5xl]}>
                   <Button
@@ -685,23 +709,6 @@ export default function WithdrawalScreenCrypto({
                     {isCalculatingCharges && <ButtonIcon icon={Loader} />}
                   </Button>
                 </View>
-
-                {/* <View>
-                  <NoteWrapper
-                    textStyle={[{width: 50}]}
-                    wrapperStyle={[a.mt_2xl]}>
-                    <UserNote containerStyle={a.mt_xs}>
-                      <Text>
-                        <Trans>Minimum deposit is</Trans>
-                      </Text>
-                      <Text
-                        style={[{color: t.palette.primary_500}, a.font_heavy]}>
-                        {' '}
-                        {`20 ${currencyName}`}
-                      </Text>
-                    </UserNote>
-                  </NoteWrapper>
-                </View> */}
               </ScreenTransition>
             )}
 

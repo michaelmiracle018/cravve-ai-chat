@@ -52,11 +52,18 @@ export async function serviceCalculateChargesCrypto({
 }) {
   try {
     const response = await axiosInstance.get(
-      `/account-balance/wallets/calculate-crypto-charges?amount=${amount}&currency=${currency}&walletAddressNetwork=${walletAddressNetwork}`,
+      '/account-balance/wallets/calculate-crypto-charges',
+      {
+        params: {
+          amount,
+          currency,
+          walletAddressNetwork,
+        },
+      },
     )
-    const {result} = response?.data
-    if (result) return result
-    return null
+
+    const {result} = response.data ?? {}
+    return result ?? null
   } catch (error) {
     throw error
   }
