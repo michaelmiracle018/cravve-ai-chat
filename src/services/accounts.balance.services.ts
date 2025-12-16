@@ -1,5 +1,6 @@
 import {type AxiosRequestConfig} from 'axios'
 
+import {type WithdrawalProps} from '#/screens/Wallet/crypto/WithdrawalScreenCrypto'
 import {axiosInstance} from '#/api/axiosInstance'
 import {
   type AddFundScreenFormSubmitValueProps,
@@ -30,6 +31,28 @@ export async function serviceWithdrawal({
     const response = await axiosInstance.post(
       `/account-balance/wallets/withdraw/${walletId}/${paymentId}`,
       {amount, pin: pins} as AxiosRequestConfig,
+    )
+    const {result} = response?.data
+    if (result) return result
+    return null
+  } catch (error) {
+    throw error
+  }
+}
+
+// * GET CALCULATE CHARGES CRYPTO
+export async function serviceCalculateChargesCrypto({
+  amount,
+  currency,
+  walletAddressNetwork,
+}: {
+  amount: string
+  currency: string
+  walletAddressNetwork: string
+}) {
+  try {
+    const response = await axiosInstance.get(
+      `/account-balance/wallets/calculate-crypto-charges?amount=${amount}&currency=${currency}&walletAddressNetwork=${walletAddressNetwork}`,
     )
     const {result} = response?.data
     if (result) return result
@@ -137,6 +160,31 @@ export async function serviceCreditCryptoWallet({
       {
         amount,
         walletAddressNetwork: walletAddressNetwork || '',
+      },
+    )
+    const {result} = response?.data
+    if (result) return result
+  } catch (error) {
+    throw error
+  }
+}
+
+// * WITHDRAW CRYPTO WALLET
+export async function serviceCryptoWithdrawal({
+  walletId,
+  pin,
+  amount,
+  walletAddress,
+  walletAddressNetwork,
+}: WithdrawalProps) {
+  try {
+    const response = await axiosInstance.post(
+      `/account-balance/wallets/withdraw-crypto/${walletId}`,
+      {
+        amount,
+        walletAddressNetwork: walletAddressNetwork || '',
+        walletAddress,
+        pin,
       },
     )
     const {result} = response?.data

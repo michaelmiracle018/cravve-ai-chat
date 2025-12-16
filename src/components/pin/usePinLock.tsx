@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useState} from 'react'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {ScrollView, View} from 'react-native'
 import Animated, {
   LinearTransition,
@@ -22,50 +22,50 @@ import {Text} from '#/components/Typography'
 import {magicModal} from '../magicModal'
 
 /* ================= PinLock Modal ================= */
-const PinLockModal = ({
-  onClose,
-  onVerified,
-}: {
+
+type PinLockModalProps = {
   onClose: () => void
   onVerified: (pin: string) => void
-}) => {
+}
+
+const PIN_LENGTH = 6
+const KEYPAD_ROWS = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+]
+
+const PinLockModal = ({onClose, onVerified}: PinLockModalProps) => {
   const t = useTheme()
   useLingui()
 
-  const codeLength = useMemo(() => Array(6).fill(0), [])
+  const codeLength = useMemo(() => Array(PIN_LENGTH).fill(0), [])
   const offset = useSharedValue(0)
   const [keys, setKeys] = useState<string[]>([])
+  const verifiedRef = useRef(false)
 
   const style = useAnimatedStyle(() => ({
     transform: [{translateX: offset.value}],
   }))
 
-  const rows = useMemo(
-    () => [
-      ['1', '2', '3'],
-      ['4', '5', '6'],
-      ['7', '8', '9'],
-    ],
-    [],
-  )
+  const handleKeyPress = useCallback((val: string) => {
+    setKeys(prev => (prev.length >= PIN_LENGTH ? prev : [...prev, val]))
+  }, [])
 
-  const handleKeyPress = useCallback(
-    (val: string) => setKeys(prev => [...prev, val]),
-    [],
-  )
-
-  const handleBackspace = useCallback(
-    () => setKeys(prev => prev.slice(0, -1)),
-    [],
-  )
+  const handleBackspace = useCallback(() => {
+    setKeys(prev => (prev.length === 0 ? prev : prev.slice(0, -1)))
+  }, [])
 
   useEffect(() => {
-    if (keys.length === 6) onVerified(keys.join(''))
+    if (keys.length === PIN_LENGTH && !verifiedRef.current) {
+      verifiedRef.current = true
+      onVerified(keys.join(''))
+    }
   }, [keys, onVerified])
 
   const isDisabled = useCallback(
     (disableBackspace = false) =>
-      disableBackspace ? keys.length === 0 : keys.length === 6,
+      disableBackspace ? keys.length === 0 : keys.length === PIN_LENGTH,
     [keys],
   )
 
@@ -75,9 +75,10 @@ const PinLockModal = ({
         contentContainerStyle={[a.flex_1]}
         bounces={false}
         showsVerticalScrollIndicator={false}>
+        {/* Close Button */}
         <View style={[a.px_lg, a.justify_end, a.align_end]}>
           <Button
-            label="biometrics"
+            label="close"
             color="negative_subtle"
             style={[
               a.justify_center,
@@ -90,6 +91,7 @@ const PinLockModal = ({
           </Button>
         </View>
 
+        {/* Content */}
         <View style={[a.justify_center, a.align_center, a.flex_1]}>
           <View>
             <Text
@@ -119,13 +121,14 @@ const PinLockModal = ({
           </View>
         </View>
 
+        {/* Keypad */}
         <Animated.View
           layout={LinearTransition.springify().damping(
             ANIMATION_VALUES.damping,
           )}
           style={[a.justify_center, a.align_center, {paddingBottom: 70}]}>
           <View>
-            {rows.map((row, idx) => (
+            {KEYPAD_ROWS.map((row, idx) => (
               <View
                 key={idx}
                 style={[a.gap_4xl, a.flex_row, idx > 0 && {marginTop: 15}]}>
@@ -161,15 +164,12 @@ const PinLockModal = ({
 }
 
 /* ================= usePinLock Hook ================= */
+
 export function usePinLock() {
   const [modalId, setModalId] = useState<string | null>(null)
-  const [isShowing, setIsShowing] = useState(false)
 
   const showPinLock = useCallback((): Promise<string | null> => {
-    // 🛑 Prevent opening multiple modals
-    if (isShowing || modalId) return Promise.resolve(null)
-
-    setIsShowing(true)
+    if (modalId) return Promise.resolve(null)
 
     return new Promise(resolve => {
       const res = magicModal.show(() => (
@@ -177,13 +177,11 @@ export function usePinLock() {
           onClose={() => {
             magicModal.hide(res.modalID)
             setModalId(null)
-            setIsShowing(false)
             resolve(null)
           }}
           onVerified={pin => {
             magicModal.hide(res.modalID)
             setModalId(null)
-            setIsShowing(false)
             resolve(pin)
           }}
         />
@@ -191,13 +189,12 @@ export function usePinLock() {
 
       setModalId(res.modalID)
     })
-  }, [isShowing, modalId])
+  }, [modalId])
 
   const hidePinLock = useCallback(() => {
     if (modalId) {
       magicModal.hide(modalId)
       setModalId(null)
-      setIsShowing(false)
     }
   }, [modalId])
 

@@ -1,6 +1,7 @@
 import {useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
+import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
@@ -57,7 +58,7 @@ interface WithdrawalProps {
 export default function WithdrawalScreen({
   route,
 }: NativeStackScreenProps<CommonNavigatorParams, 'WithdrawalScreen'>) {
-  const {currencyName, amount, walletId, name} = route.params
+  const {currencyName, amount, walletId, name, roundFlagURL} = route.params
   const navigation = useNavigation<NavigationProp>()
   const [switchPage, setSwitchPage] = useState(false)
   const queryClient = useQueryClient()
@@ -318,7 +319,23 @@ export default function WithdrawalScreen({
                       {backgroundColor: t.palette.contrast_25},
                     ]}>
                     <View style={[a.px_sm]}>
-                      <View>
+                      <View
+                        style={[
+                          a.align_center,
+                          a.flex_row,
+                          a.justify_center,
+                          a.gap_sm,
+                        ]}>
+                        <Image
+                          accessibilityIgnoresInvertColors
+                          source={{uri: roundFlagURL}}
+                          style={[
+                            {
+                              width: 35,
+                              height: 35,
+                            },
+                          ]}
+                        />
                         <Text style={[a.font_bold, a.text_xl, a.text_center]}>
                           {currencyName}
                         </Text>
@@ -336,38 +353,40 @@ export default function WithdrawalScreen({
                             rules={{
                               required: 'Amount is required',
                             }}
-                            render={({field: {onChange, onBlur, value}}) => (
-                              <>
-                                <CustomTextInput
-                                  testID="amount"
-                                  style={[
-                                    a.text_4xl,
-                                    a.px_0,
-                                    a.pb_0,
-                                    {
-                                      color: t.palette.contrast_975,
-                                      width: windowWidth * 0.8,
-                                    },
-                                  ]}
-                                  placeholder={'0'}
-                                  placeholderTextColor={t.palette.contrast_500}
-                                  autoCapitalize="none"
-                                  autoComplete="off"
-                                  keyboardType="decimal-pad"
-                                  returnKeyType="default"
-                                  onBlur={onBlur}
-                                  onChangeText={text => {
-                                    onChange(
-                                      handleNumberInput(
-                                        String(value),
-                                        text.trim(),
-                                      ),
-                                    )
-                                  }}
-                                  value={value}
-                                />
-                              </>
-                            )}
+                            render={({field: {onChange, onBlur, value}}) => {
+                              const handleCustomChange = (text: string) => {
+                                onChange(
+                                  handleNumberInput(String(value), text.trim()),
+                                )
+                              }
+                              return (
+                                <>
+                                  <CustomTextInput
+                                    testID="amount"
+                                    style={[
+                                      a.text_5xl,
+                                      {
+                                        color: t.palette.contrast_975,
+                                        width: windowWidth * 0.8,
+                                      },
+                                    ]}
+                                    placeholder={'0'}
+                                    placeholderTextColor={
+                                      t.palette.contrast_500
+                                    }
+                                    autoCapitalize="none"
+                                    autoComplete="off"
+                                    keyboardType="decimal-pad"
+                                    returnKeyType="default"
+                                    onBlur={onBlur}
+                                    onChangeText={text =>
+                                      handleCustomChange(text)
+                                    }
+                                    value={value}
+                                  />
+                                </>
+                              )
+                            }}
                           />
                         </View>
 
@@ -401,7 +420,11 @@ export default function WithdrawalScreen({
                           <Text>
                             <Trans>Bal:</Trans>
                           </Text>
-                          <Text>{addCommas(Number(amount))}</Text>
+                          <Text>
+                            {Number(amount) === 0
+                              ? '0.00'
+                              : addCommas(Number(amount))}
+                          </Text>
                         </View>
                       </View>
                       {errors?.amount?.ref?.name === 'amount' && (
@@ -576,11 +599,6 @@ export default function WithdrawalScreen({
                     <OrderTextInfo
                       title={_(msg`Bank Name`)}
                       text={newCalculatedCharges?.payment?.bankName}
-                      withCurrency={false}
-                    />
-                    <OrderTextInfo
-                      title={_(msg`Account Number`)}
-                      text={newCalculatedCharges?.payment?.accountNumber}
                       withCurrency={false}
                     />
                     <View

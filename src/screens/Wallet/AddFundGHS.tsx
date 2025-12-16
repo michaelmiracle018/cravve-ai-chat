@@ -10,6 +10,7 @@ import {phone as validatePhone} from 'phone'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 
 import {HITSLOP_10} from '#/lib/constants'
+import {usePreventBack} from '#/lib/hooks/usePreventBack'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
@@ -53,6 +54,7 @@ export default function AddFundGHS({
   const {_} = useLingui()
   const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
   const navigation = useNavigation<NavigationProp>()
+  usePreventBack(true)
 
   const {
     control,

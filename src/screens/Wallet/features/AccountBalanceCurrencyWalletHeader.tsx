@@ -19,6 +19,7 @@ import {useAuthStore} from '#/stores/authStore'
 import {useWalletStore} from '#/stores/walletStore'
 import {type NumberDecimal} from '#/types'
 import {addCommas} from '#/utils/addCommas'
+import {formatOriginalAmountWithoutComma} from '#/utils/decimalUtils'
 
 type ActionButtonProps = {
   icon: React.ReactNode // can be any icon component
@@ -82,6 +83,9 @@ export default function AccountBalanceCurrencyWalletHeader({
   //       paymentChannel:'BANK'
   //   })
   // }
+  const realAmount = formatOriginalAmountWithoutComma(
+    currentBalance?.$numberDecimal,
+  )
 
   useRefreshOnFocus(refetch)
 
@@ -102,8 +106,8 @@ export default function AccountBalanceCurrencyWalletHeader({
                         a.justify_center,
                         a.align_center,
                         {
-                          width: 60,
-                          height: 60,
+                          width: 50,
+                          height: 50,
                           backgroundColor: t.palette.positive_700,
                         },
                       ]}>
@@ -118,23 +122,15 @@ export default function AccountBalanceCurrencyWalletHeader({
                     </View>
                   ) : currencyShortHand === 'NGN' ||
                     currencyShortHand === 'GHS' ? (
-                    <View
-                      style={[
-                        a.justify_center,
-                        a.align_center,
-                        {
-                          width: 40,
-                          height: 35,
-                        },
-                      ]}>
+                    <View style={[a.justify_center, a.align_center]}>
                       <Image
                         accessibilityIgnoresInvertColors
                         source={{uri: roundFlagURL}}
                         style={[
                           a.rounded_sm,
                           {
-                            width: 60,
-                            height: 60,
+                            width: 50,
+                            height: 50,
                           },
                         ]}
                       />
@@ -146,7 +142,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                   <CryptoIcon
                     symbol={currencyShortHand.toLowerCase()}
                     originSize={128}
-                    size={58}
+                    size={50}
                   />
                 </>
               )}
@@ -156,7 +152,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                   // a.border,
                   a.justify_center,
                   a.align_center,
-                  {width: 60, height: 60},
+                  // {width: 60, height: 60},
                   // t.atoms.border_contrast_medium,
                 ]}>
                 <Text style={[a.text_2xl, a.font_medium]}>{currency}</Text>
@@ -192,7 +188,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                   <View>
                     <ActionButton
                       icon={<Plus style={[{color: t.palette.contrast_900}]} />}
-                      label={_(msg`Add`)}
+                      label={_(msg`Add Fund`)}
                       palette={t.palette}
                       testID={_(msg`Add Fund`)}
                       onPress={() => {
@@ -240,7 +236,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                             ) {
                               navigation.navigate('AddFundNGNScreen', {
                                 currencyName: currency,
-                                amount: currentBalance?.$numberDecimal,
+                                amount: realAmount,
                                 walletId: _id,
                               })
                               return
@@ -260,7 +256,7 @@ export default function AccountBalanceCurrencyWalletHeader({
                           if (currency === 'USDC' || currency === 'USDT') {
                             navigation.navigate('AddFundCryptoScreen', {
                               currencyName: currency,
-                              amount: currentBalance?.$numberDecimal,
+                              amount: realAmount,
                               walletId: _id,
                             })
                           }
@@ -294,14 +290,15 @@ export default function AccountBalanceCurrencyWalletHeader({
                           }
                           navigation.navigate('WithdrawalScreen', {
                             currencyName: currency,
-                            amount: currentBalance?.$numberDecimal,
+                            amount: realAmount,
                             walletId: _id,
+                            roundFlagURL,
                             name: _(msg`Send Money`),
                           })
                         } else if (isCrypto) {
                           navigation.navigate('WithdrawalScreenCrypto', {
                             currencyName: currency,
-                            amount: currentBalance?.$numberDecimal,
+                            amount: realAmount,
                             walletId: _id,
                             name: _(msg`Send Money`),
                           })
@@ -329,11 +326,14 @@ export default function AccountBalanceCurrencyWalletHeader({
                     onPress={() => {
                       navigation.navigate('MoveFundScreen', {
                         currencyName: currency,
-                        amount: currentBalance?.$numberDecimal,
+                        amount: realAmount,
                         walletId: _id,
                         fromWalletId,
                         toWalletId,
                         walletType,
+                        isCrypto,
+                        currencyShortHand,
+                        roundFlagURL,
                       })
                     }}
                   />
@@ -394,7 +394,7 @@ export const ActionButton = ({
             ]}>
             {icon}
           </View>
-          <Text style={[a.font_medium, a.text_sm]}>{label}</Text>
+          <Text style={[a.font_bold, a.text_xs]}>{label}</Text>
         </View>
       </Button>
     </View>

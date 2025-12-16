@@ -25,7 +25,7 @@ import {serviceGetAccountBalances} from '#/services/accounts.balance.services'
 import {useAuthStore} from '#/stores/authStore'
 import {useWalletStore} from '#/stores/walletStore'
 import {type AccountBalanceProps, type NumberDecimal} from '#/types'
-import {addCommas} from '#/utils/addCommas'
+import {formatOriginalAmount} from '#/utils/decimalUtils'
 import withdrawalCountriesJson from '../../../../assets/countries/withdrawalCountries.json'
 
 interface AccountProps {
@@ -96,6 +96,7 @@ export default function AccountBalanceWallet() {
     walletType,
     accounts,
     roundFlagURL,
+    isCrypto,
   }: AccountProps) => {
     const otherAccount = accounts?.find(account => account?._id !== _id)
     const toWalletId = otherAccount?._id
@@ -115,6 +116,7 @@ export default function AccountBalanceWallet() {
       toWalletId,
       accountReference,
       roundFlagURL,
+      isCrypto,
     })
   }
 
@@ -273,7 +275,8 @@ export default function AccountBalanceWallet() {
                   const accountBalance =
                     Number(currentBalance?.$numberDecimal) === 0
                       ? '0.00'
-                      : addCommas(Number(currentBalance?.$numberDecimal))
+                      : formatOriginalAmount(currentBalance?.$numberDecimal)
+
                   return (
                     <TouchableOpacity
                       key={_id}
@@ -422,7 +425,8 @@ export default function AccountBalanceWallet() {
                 const accountBalance =
                   Number(currentBalance?.$numberDecimal) === 0
                     ? '0.00'
-                    : addCommas(Number(currentBalance?.$numberDecimal))
+                    : formatOriginalAmount(currentBalance?.$numberDecimal)
+
                 return (
                   <TouchableOpacity
                     key={_id}

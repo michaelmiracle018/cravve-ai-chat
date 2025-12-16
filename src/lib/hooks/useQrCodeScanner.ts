@@ -9,8 +9,10 @@ export interface ScanResult {
 
 export function useQrCodeScanner() {
   const [permission, requestPermission] = useCameraPermissions()
+
   const [scannedData, setScannedData] = useState<string | null>(null)
   const [isScanning, setIsScanning] = useState(false)
+  const [isTorchOn, setIsTorchOn] = useState(false) // 🔦 NEW
 
   const isPermissionLoading = permission == null
   const isPermissionGranted = permission?.granted ?? false
@@ -36,12 +38,24 @@ export function useQrCodeScanner() {
     setIsScanning(true)
   }, [isPermissionGranted])
 
+  // ❌ Close button handler
+  const closeScanner = useCallback(() => {
+    setIsScanning(false)
+    setIsTorchOn(false)
+  }, [])
+
+  // 🔦 Flashlight toggle
+  const toggleTorch = useCallback(() => {
+    setIsTorchOn(prev => !prev)
+  }, [])
+
   const handleBarCodeScanned = useCallback(
     (result: ScanResult) => {
       if (!isScanning) return
 
       setIsScanning(false)
       setScannedData(result?.data ?? null)
+      setIsTorchOn(false)
       vibrate()
     },
     [isScanning, vibrate],
@@ -53,13 +67,20 @@ export function useQrCodeScanner() {
   }, [])
 
   return {
+    // permissions
     isPermissionLoading,
     isPermissionGranted,
+    requestCameraPermission,
+
+    // scanning
     scannedData,
     isScanning,
-    handleBarCodeScanned,
     startScanning,
     scanAgain,
-    requestCameraPermission,
+    handleBarCodeScanned,
+
+    closeScanner,
+    isTorchOn,
+    toggleTorch,
   }
 }

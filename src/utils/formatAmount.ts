@@ -76,34 +76,37 @@ export function formatNumberBeforeSubmit(input: string): string {
 export function handleNumberInput(
   currentValue: string,
   newValue: string,
+  decimalPlaces: number = 2,
 ): string {
-  // Remove commas before processing
-  newValue = newValue.replace(/,/g, '')
+  // Remove commas
+  let value = newValue.replace(/,/g, '')
 
   // Allow only digits and one dot
-  if (!/^[0-9]*\.?[0-9]*$/.test(newValue)) return currentValue
+  if (!/^\d*\.?\d*$/.test(value)) return currentValue
 
-  // Split integer and decimal parts
-  const parts = newValue.split('.')
-  if (parts.length > 2) return currentValue // only one dot allowed
+  const parts = value.split('.')
+  if (parts.length > 2) return currentValue
 
-  // Prevent invalid leading zero (like 01, 001, etc.)
+  // Prevent invalid leading zeros
   if (
     parts[0].length > 1 &&
     parts[0].startsWith('0') &&
-    !newValue.startsWith('0.')
+    !value.startsWith('0.')
   ) {
     return currentValue
   }
 
-  // Limit to two decimal places
-  if (parts[1]?.length > 2) return currentValue
+  // Truncate decimals (NO flicker)
+  if (parts[1]?.length > decimalPlaces) {
+    parts[1] = parts[1].slice(0, decimalPlaces)
+    value = parts.join('.')
+  }
 
-  // Prevent starting with just '.'
-  if (newValue.startsWith('.')) newValue = '0' + newValue
+  // Prevent starting with "."
+  if (value.startsWith('.')) value = '0' + value
 
-  // Add comma separators to integer part
-  const [integer, decimal] = newValue.split('.')
+  // Add commas
+  const [integer, decimal] = value.split('.')
   const withCommas = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 
   return decimal !== undefined ? `${withCommas}.${decimal}` : withCommas

@@ -5,6 +5,7 @@ import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useQuery} from '@tanstack/react-query'
 
+import {usePreventBack} from '#/lib/hooks/usePreventBack'
 import {
   type CommonNavigatorParams,
   type NavigationProp,
@@ -36,6 +37,7 @@ export default function SingleTransaction({
   const {_} = useLingui()
   const {id, routeName} = route.params
   const navigation = useNavigation<NavigationProp>()
+  usePreventBack(true)
 
   // ? FUNCTION TO FETCH Transaction
   const {

@@ -23,7 +23,6 @@ const CheckBox = ({
   onChange,
 }: CheckboxProps) => {
   const t = useTheme()
-  console.log(item?.flagImg, 'ITEM')
 
   const fillColor = {
     backgroundColor: disabled

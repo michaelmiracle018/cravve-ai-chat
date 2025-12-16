@@ -1,14 +1,3 @@
-// export function addCommas(number) {
-//   // Check if the number has more than three digits
-//   if (number >= 1000 || number <= -1000) {
-//     // Add commas
-//     return number?.toLocaleString()
-//   } else {
-//     // Return the number as is
-//     return number?.toString()
-//   }
-// }
-
 export function addCommas(
   inputNumber: number | string | undefined,
   optionalSeparator?: any,

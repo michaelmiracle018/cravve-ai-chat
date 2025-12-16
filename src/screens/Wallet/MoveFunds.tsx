@@ -1,9 +1,11 @@
 import {View} from 'react-native'
+import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
+import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 
 import {HITSLOP_10} from '#/lib/constants'
@@ -23,6 +25,7 @@ import Line from '#/components/Line'
 import {Loader} from '#/components/Loader'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {Assets_Images} from '#/constants/images'
 import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
 import {serviceMoveFund} from '#/services/accounts.balance.services'
 import {addCommas} from '#/utils/addCommas'
@@ -39,8 +42,16 @@ interface MoveFundProps {
 export default function MoveFunds({
   route,
 }: NativeStackScreenProps<CommonNavigatorParams, 'MoveFundScreen'>) {
-  const {currencyName, amount, fromWalletId, toWalletId, walletType} =
-    route.params
+  const {
+    currencyName,
+    amount,
+    fromWalletId,
+    toWalletId,
+    walletType,
+    currencyShortHand,
+    isCrypto,
+    roundFlagURL,
+  } = route.params
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
@@ -169,12 +180,72 @@ export default function MoveFunds({
               ]}>
               <View style={[a.px_sm]}>
                 <View>
-                  <Text style={[a.font_bold, a.text_xl, a.text_center]}>
-                    {currencyName}
-                  </Text>
+                  <View
+                    style={[
+                      a.flex_row,
+                      a.justify_center,
+                      a.align_center,
+                      a.gap_sm,
+                    ]}>
+                    {!isCrypto ? (
+                      <>
+                        {currencyShortHand === 'XOF' ||
+                        currencyShortHand === 'XAF' ? (
+                          <View
+                            style={[
+                              a.rounded_full,
+                              a.justify_center,
+                              a.align_center,
+                              {
+                                width: 35,
+                                height: 35,
+                                backgroundColor: t.palette.positive_700,
+                              },
+                            ]}>
+                            <Image
+                              accessibilityIgnoresInvertColors
+                              source={Assets_Images.xof_img}
+                              style={{
+                                width: 35,
+                                height: 35,
+                              }}
+                            />
+                          </View>
+                        ) : currencyShortHand === 'NGN' ||
+                          currencyShortHand === 'GHS' ? (
+                          <View style={[a.justify_center, a.align_center]}>
+                            <Image
+                              accessibilityIgnoresInvertColors
+                              source={{uri: roundFlagURL}}
+                              style={[
+                                a.rounded_sm,
+                                {
+                                  width: 35,
+                                  height: 35,
+                                },
+                              ]}
+                            />
+                          </View>
+                        ) : null}
+                      </>
+                    ) : (
+                      <>
+                        <CryptoIcon
+                          symbol={currencyShortHand?.toLowerCase()}
+                          originSize={128}
+                          size={38}
+                        />
+                      </>
+                    )}
+                    <View style={[a.justify_center, a.align_center]}>
+                      <Text style={[a.text_2xl, a.font_medium]}>
+                        {currencyName}
+                      </Text>
+                    </View>
+                  </View>
                 </View>
 
-                <TextField.LabelText nativeID="secondAmountRange">
+                <TextField.LabelText nativeID="amount">
                   <Trans>Amount</Trans>
                 </TextField.LabelText>
                 <View style={[a.flex_row, a.align_center, a.justify_between]}>
@@ -190,9 +261,7 @@ export default function MoveFunds({
                           <CustomTextInput
                             testID="amount"
                             style={[
-                              a.text_4xl,
-                              a.px_0,
-                              a.pb_0,
+                              a.text_5xl,
                               {
                                 color: t.palette.contrast_975,
                                 width: windowWidth * 0.8,

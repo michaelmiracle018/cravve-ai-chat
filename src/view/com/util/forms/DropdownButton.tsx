@@ -202,18 +202,16 @@ function createDropdownMenu(
   }
   const onOuterPress = () => sibling.destroy()
   const sibling = new RootSiblings(
-    (
-      <DropdownItems
-        onOuterPress={onOuterPress}
-        x={x}
-        y={y}
-        pageY={pageY}
-        width={width}
-        items={items}
-        onPressItem={onPressItem}
-        openUpwards={opensUpwards}
-      />
-    ),
+    <DropdownItems
+      onOuterPress={onOuterPress}
+      x={x}
+      y={y}
+      pageY={pageY}
+      width={width}
+      items={items}
+      onPressItem={onPressItem}
+      openUpwards={opensUpwards}
+    />,
   )
   return sibling
 }

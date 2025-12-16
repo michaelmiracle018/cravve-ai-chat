@@ -22,13 +22,13 @@ export type CommonNavigatorParams = {
   WithdrawalScreenCrypto: {
     name: string
     currencyName: string | any
-    amount: string | number
+    amount: string | undefined
     walletId: string
     // paymentChannel?: string
   }
   AddFundCryptoScreen: {
     currencyName: string | any
-    amount: string | number
+    amount: string | undefined
     walletId: string
     paymentChannel?: string
   }
@@ -86,19 +86,23 @@ export type CommonNavigatorParams = {
   SingleTransactionScreen: {id: string; routeName?: string}
   MoveFundScreen: {
     currencyName: string
-    amount: string | number
+    amount: string | undefined
     walletId: string
     paymentChannel?: string
     fromWalletId: string
     toWalletId: string | undefined
     walletType: string
+    isCrypto?: boolean
+    currencyShortHand: string | any
+    roundFlagURL: string
   }
   WithdrawalScreen: {
     name: string
     currencyName: string
-    amount: string | number
+    amount: string | undefined
     walletId: string
     paymentChannel?: string
+    roundFlagURL: string
   }
   AddFundGHSScreen: {
     currencyName: string
@@ -109,7 +113,7 @@ export type CommonNavigatorParams = {
   }
   AddFundNGNScreen: {
     currencyName: string
-    amount: string | number
+    amount: string | undefined
     walletId: string
     paymentChannel?: string
   }

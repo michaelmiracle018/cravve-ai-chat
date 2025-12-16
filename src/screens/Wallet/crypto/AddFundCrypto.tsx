@@ -41,7 +41,8 @@ import UserNote from '#/components/UserNote'
 import {FontAwesome6, MaterialIcons} from '#/constants/icons'
 import {serviceCreditCryptoWallet} from '#/services/accounts.balance.services'
 import {addCommas} from '#/utils/addCommas'
-import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
+import {formatOriginalAmountBeforeSubmit} from '#/utils/decimalUtils'
+import {handleNumberInput} from '#/utils/formatAmount'
 import {getSecondsUntil} from '#/utils/getSecondsUntil'
 import TransactionHistoryTextInfo from '../features/TransactionHistoryTextInfo'
 
@@ -114,8 +115,7 @@ export default function AddFundCrypto({
     data: responseData,
   } = useMutation({
     mutationFn: (value: any) => serviceCreditCryptoWallet(value),
-    onSuccess: response => {
-      console.log(response, 'RES')
+    onSuccess: () => {
       reset()
       setSwitchPage(true)
     },
@@ -123,7 +123,8 @@ export default function AddFundCrypto({
   })
 
   const onSubmit = async (value: AddFundCryptoNewProps) => {
-    const validAmount = formatNumberBeforeSubmit(String(value.amount))
+    const validAmount = formatOriginalAmountBeforeSubmit(value.amount)
+
     if (!Number(validAmount) || Number(validAmount) === 0) {
       setError('amount', {
         type: 'manual',
@@ -142,7 +143,7 @@ export default function AddFundCrypto({
     if (currencyName === 'USDT') {
       const data = {
         walletId,
-        amount: Number(validAmount),
+        amount: validAmount,
         walletAddressNetwork: value.network.value,
       }
       mutateCreditWalletCrypto(data)
@@ -150,7 +151,7 @@ export default function AddFundCrypto({
     } else {
       const data = {
         walletId,
-        amount: Number(validAmount),
+        amount: validAmount,
       }
       mutateCreditWalletCrypto(data)
     }

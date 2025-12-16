@@ -1,4 +1,6 @@
+/* eslint-disable react/no-unstable-nested-components */
 import {Platform, StyleSheet, View} from 'react-native'
+import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {Image} from 'expo-image'
 import {Entypo, FontAwesome, Octicons} from '@expo/vector-icons'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
@@ -16,7 +18,7 @@ const Tab = createBottomTabNavigator<TabsParamList>()
 
 export default function TabsNavigator() {
   const {getUserAccountType} = useAuthStore()
-
+  const insets = useSafeAreaInsets()
   const t = useTheme()
 
   return (
@@ -26,7 +28,14 @@ export default function TabsNavigator() {
         headerShown: false,
         lazy: true,
         tabBarShowLabel: true,
-        tabBarStyle: [t.atoms.bg, styles.tabBar],
+        tabBarStyle: [
+          t.atoms.bg,
+          styles.tabBar,
+          {
+            paddingBottom: insets.bottom,
+            height: 45 + insets.bottom,
+          },
+        ],
         tabBarHideOnKeyboard: true,
       }}>
       <Tab.Screen

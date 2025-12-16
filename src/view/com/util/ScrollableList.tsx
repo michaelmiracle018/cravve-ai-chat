@@ -27,8 +27,10 @@ import {addStyle} from '#/lib/styles'
 import {useTheme} from '#/alf'
 import {LoadLatestBtn} from './load-latest/LoadLatestBtn'
 
-interface ScrollableListProps<T>
-  extends Omit<FlashListProps<T>, 'refreshControl'> {
+interface ScrollableListProps<T> extends Omit<
+  FlashListProps<T>,
+  'refreshControl'
+> {
   refreshing?: boolean
   onRefresh?: () => void
   onItemSeen?: (item: T) => void

@@ -188,7 +188,7 @@ interface UserCurrencyPairProps {
   _id?: string
 }
 export interface NumberDecimal {
-  $numberDecimal: string | number
+  $numberDecimal: string
 }
 
 interface RateCurrencyPairProps {

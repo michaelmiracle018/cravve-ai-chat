@@ -1,466 +1,202 @@
-import {useState, useMemo, JSX} from 'react'
-import {View, Text, ActivityIndicator} from 'react-native'
-import * as Print from 'expo-print'
-import * as Sharing from 'expo-sharing'
-import * as FileSystem from 'expo-file-system'
-import {toast} from 'sonner-native'
-import {useQuery} from '@tanstack/react-query'
-import {FETCH_SPECIFIC_TRANSACTION_HISTORY} from '#/query-data/querykeys'
-import {serviceGetSpecificTransactionHistory} from '#/services/transaction.history.services'
-import {SpecificTransactionsHistoryProps} from '#/types'
-import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {addCommas} from '#/utils/addCommas'
-import {Button, ButtonText} from '#/components/Button'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {ScrollView, View} from 'react-native'
+import Animated, {
+  LinearTransition,
+  useAnimatedStyle,
+  useSharedValue,
+  ZoomIn,
+  ZoomOut,
+} from 'react-native-reanimated'
 import {Trans} from '@lingui/macro'
+import {useLingui} from '@lingui/react'
+
 import {atoms as a, useTheme} from '#/alf'
-import {Feather} from '#/constants/icons'
+import {Button, ButtonIcon} from '#/components/Button'
+import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
+import * as Layout from '#/components/Layout'
+import {Loader} from '#/components/Loader'
+import {ANIMATION_VALUES} from '#/components/PinLock/animationConfig'
+import {Key} from '#/components/PinLock/Key'
+import PinCount from '#/components/PinLock/PinCount'
+import {Text} from '#/components/Typography'
+import {magicModal} from '../magicModal'
 
-export default function ReceiptScreen({id}: {id: string}): JSX.Element {
-  const [isGenerating, setIsGenerating] = useState(false)
+/* ================= PinLock Modal ================= */
 
-  // Fetch single transaction
-  const {
-    isLoading,
-    isRefetching,
-    data,
-    refetch: refetchSingleTransactionHistory,
-  } = useQuery({
-    queryKey: [FETCH_SPECIFIC_TRANSACTION_HISTORY, id],
-    refetchOnMount: true,
-    queryFn: () => serviceGetSpecificTransactionHistory({id}),
-    enabled: !!id,
-  })
+type PinLockModalProps = {
+  onClose: () => void
+  onVerified: (pin: string) => void
+}
 
-  const singleTransactionData = useMemo(() => {
-    return data ? (data as SpecificTransactionsHistoryProps) : null
-  }, [data])
+const PIN_LENGTH = 6
+const KEYPAD_ROWS = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+]
 
-  useRefreshOnFocus(refetchSingleTransactionHistory)
-
-  function formatDate(createdAt: string | Date): string {
-    const dateObject = new Date(createdAt)
-    return `${dateObject.toLocaleDateString()} ${dateObject.toLocaleTimeString()}`
-  }
-
-  const createReceiptHtml = async (): Promise<string> => {
-    return `
- <div style="background: #fff; padding: 40px 16px; font-family: 'Segoe UI', Roboto, Arial, sans-serif;">
-  <div style="max-width: 640px; margin: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 32px;">
-
-    <!-- Brand Header -->
-    <div style="text-align: center; margin-bottom: 24px;">
-     <div style="display: flex; justify-content: start; align-items: start;">
-
-       <img 
-       src="https://res.cloudinary.com/dhzxbh8hx/image/upload/v1758357951/sendafrika-splash_mcjc4q.png" 
-       alt="SendAfrika Logo" 
-       style="width: 200px; height: 100px; object-fit: contain;" 
-       />
-      </div>
-
-
-      <h2 style="margin: 18px 0 0; font-size: 30px; font-weight: 700; color: #111827;">
-        ${singleTransactionData?.currency} ${addCommas(Number(singleTransactionData?.amount))}
-      </h2>
-    </div>
-
-    <!-- Receipt Title -->
-    <p style="margin: 20px 0; text-align:center; font-size: 22px; color: #111827; font-weight: 700;">
-      Transaction Receipt
-    </p>
-
-    <!-- Transaction Table -->
-    <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #374151;">
-      <tbody>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Transaction ID</td>
-          <td style="padding: 12px 16px; color: #2563eb; font-weight: 500; text-align: right;">${singleTransactionData?.transactionId}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Transaction Type</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.transactionType}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Amount</td>
-          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.amount))} ${singleTransactionData?.currency}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Charges</td>
-          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.additionalCharges))} ${singleTransactionData?.currency}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Total Amount</td>
-          <td style="padding: 12px 16px; font-weight: 800; color: #111827; text-align: right;">
-            ${addCommas(Number(singleTransactionData?.totalAmount))} ${singleTransactionData?.currency}
-          </td>
-        </tr>
-
-        ${
-          singleTransactionData?.paymentDetails
-            ? `
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Transaction Date</td>
-          <td style="padding: 12px 16px; text-align: right;">${formatDate(singleTransactionData?.createdAt)}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Account Name</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountName}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Account Number</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountNumber}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Currency</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.currency}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Bank Name</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.bankName}</td>
-        </tr>`
-            : ''
-        }
-      </tbody>
-    </table>
-
-    <!-- Footer -->
-    <hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e7eb;" />
-    <p style="text-align: center; font-size: 13px; color: #6b7280; line-height: 1.6; margin: 0;">
-      Thank you for using <strong>SENDAFRIKA LTD</strong>.<br />
-      For more information, visit <a href="https://web.sendafrika.net/" style="color: #2563eb; text-decoration: none;">sendAfrika</a>
-    </p>
-
-  
-  </div>
-</div>
-    `
-  }
-
-  const generateAndSharePdf = async (): Promise<void> => {
-    if (isGenerating) return
-    setIsGenerating(true)
-
-    try {
-      const htmlContent = await createReceiptHtml()
-      const {uri} = await Print.printToFileAsync({html: htmlContent})
-
-      if (!uri) {
-        toast.error('Failed to generate PDF file')
-        return
-      }
-
-      // Custom filename (unique per transaction)
-    const documentDir = (FileSystem as any).documentDirectory as string
-const newFileUri = `${documentDir}SendAfrika-Receipt-${
-  singleTransactionData?.transactionId || Date.now()
-}.pdf`
-
-
-      // If file exists already, delete to avoid error
-      const fileInfo = 
-      
-      await FileSystem.getInfoAsync(newFileUri)
-      if (fileInfo.exists) {
-        await FileSystem.deleteAsync(newFileUri, {idempotent: true})
-      }
-
-      // Move/rename file
-      await FileSystem.moveAsync({
-        from: uri,
-        to: newFileUri,
-      })
-      
-
-      const sharingAvailable = await Sharing.isAvailableAsync()
-      if (!sharingAvailable) {
-        toast.error(`Sharing is not available. PDF saved at: ${newFileUri}`)
-        return
-      }
-
-      await Sharing.shareAsync(newFileUri, {
-        UTI: '.pdf',
-        mimeType: 'application/pdf',
-      })
-    } catch (error: any) {
-      toast.error(
-        `Failed to generate or share receipt: ${error.message || 'Unknown error'}`,
-      )
-    } finally {
-      setIsGenerating(false)
-    }
-  }
-
+const PinLockModal = ({onClose, onVerified}: PinLockModalProps) => {
   const t = useTheme()
+  useLingui()
+
+  const codeLength = useMemo(() => Array(PIN_LENGTH).fill(0), [])
+  const offset = useSharedValue(0)
+  const [keys, setKeys] = useState<string[]>([])
+  const verifiedRef = useRef(false)
+
+  const style = useAnimatedStyle(() => ({
+    transform: [{translateX: offset.value}],
+  }))
+
+  const handleKeyPress = useCallback((val: string) => {
+    setKeys(prev => (prev.length >= PIN_LENGTH ? prev : [...prev, val]))
+  }, [])
+
+  const handleBackspace = useCallback(() => {
+    setKeys(prev => (prev.length === 0 ? prev : prev.slice(0, -1)))
+  }, [])
+
+  useEffect(() => {
+    if (keys.length === PIN_LENGTH && !verifiedRef.current) {
+      verifiedRef.current = true
+      onVerified(keys.join(''))
+    }
+  }, [keys, onVerified])
+
+  const isDisabled = useCallback(
+    (disableBackspace = false) =>
+      disableBackspace ? keys.length === 0 : keys.length === PIN_LENGTH,
+    [keys],
+  )
 
   return (
-    <View style={[a.px_lg, a.mt_2xl]}>
-      <Button
-        size="small"
-        label={`Customer Service`}
-        onPress={generateAndSharePdf}>
-        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-          {isGenerating ? (
-            <ActivityIndicator size="small" color="#000" />
-          ) : (
-            <Feather name="share-2" size={24} color={t.palette.contrast_900} />
-          )}
-
-          <ButtonText disabled={isLoading || isRefetching || isGenerating}>
-            {isGenerating ? (
-              <Trans>Generating...</Trans>
-            ) : (
-              <Trans>Share Receipt</Trans>
-            )}
-          </ButtonText>
+    <Layout.Screen testID="verifyPin" style={[t.atoms.bg]}>
+      <ScrollView
+        contentContainerStyle={[a.flex_1]}
+        bounces={false}
+        showsVerticalScrollIndicator={false}>
+        {/* Close Button */}
+        <View style={[a.px_lg, a.justify_end, a.align_end]}>
+          <Button
+            label="close"
+            color="negative_subtle"
+            style={[
+              a.justify_center,
+              a.align_center,
+              a.rounded_full,
+              {width: 50, height: 50},
+            ]}
+            onPress={onClose}>
+            <ButtonIcon icon={CloseIcon} size="md" />
+          </Button>
         </View>
-      </Button>
-    </View>
+
+        {/* Content */}
+        <View style={[a.justify_center, a.align_center, a.flex_1]}>
+          <View>
+            <Text
+              style={[
+                a.font_bold,
+                a.text_lg,
+                a.mb_3xl,
+                a.text_center,
+                {color: t.palette.primary_600},
+              ]}>
+              <Trans>Enter your pin</Trans>
+            </Text>
+
+            <PinCount keys={keys} codeLength={codeLength} style={style} />
+
+            {false && (
+              <Animated.View
+                layout={LinearTransition.springify().damping(
+                  ANIMATION_VALUES.damping,
+                )}
+                entering={ZoomIn}
+                exiting={ZoomOut}
+                style={[a.justify_center, a.align_center, a.mt_xl]}>
+                <ButtonIcon icon={Loader} size="lg" />
+              </Animated.View>
+            )}
+          </View>
+        </View>
+
+        {/* Keypad */}
+        <Animated.View
+          layout={LinearTransition.springify().damping(
+            ANIMATION_VALUES.damping,
+          )}
+          style={[a.justify_center, a.align_center, {paddingBottom: 70}]}>
+          <View>
+            {KEYPAD_ROWS.map((row, idx) => (
+              <View
+                key={idx}
+                style={[a.gap_4xl, a.flex_row, idx > 0 && {marginTop: 15}]}>
+                {row.map(num => (
+                  <Key
+                    key={num}
+                    label={num}
+                    onPress={() => handleKeyPress(num)}
+                    disable={isDisabled()}
+                  />
+                ))}
+              </View>
+            ))}
+
+            <View style={[a.gap_4xl, a.flex_row, {marginTop: 15}]}>
+              <View style={{flex: 1}} />
+              <Key
+                label="0"
+                onPress={() => handleKeyPress('0')}
+                disable={isDisabled()}
+              />
+              <Key
+                label="<-"
+                onPress={handleBackspace}
+                disable={isDisabled(true)}
+              />
+            </View>
+          </View>
+        </Animated.View>
+      </ScrollView>
+    </Layout.Screen>
   )
 }
 
+/* ================= usePinLock Hook ================= */
 
+export function usePinLock() {
+  const [modalId, setModalId] = useState<string | null>(null)
 
+  const showPinLock = useCallback((): Promise<string | null> => {
+    if (modalId) return Promise.resolve(null)
 
+    return new Promise(resolve => {
+      const res = magicModal.show(() => (
+        <PinLockModal
+          onClose={() => {
+            magicModal.hide(res.modalID)
+            setModalId(null)
+            resolve(null)
+          }}
+          onVerified={pin => {
+            magicModal.hide(res.modalID)
+            setModalId(null)
+            resolve(pin)
+          }}
+        />
+      ))
 
+      setModalId(res.modalID)
+    })
+  }, [modalId])
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-import {useState, useMemo, JSX} from 'react'
-import {View,  ActivityIndicator} from 'react-native'
-import * as Print from 'expo-print'
-import * as Sharing from 'expo-sharing'
-import {File, Paths} from 'expo-file-system'
-import * as toast from '#/components/Toast'
-import {useQuery} from '@tanstack/react-query'
-import {FETCH_SPECIFIC_TRANSACTION_HISTORY} from '#/query-data/querykeys'
-import {serviceGetSpecificTransactionHistory} from '#/services/transaction.history.services'
-import {SpecificTransactionsHistoryProps} from '#/types'
-import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {addCommas} from '#/utils/addCommas'
-import {Button, ButtonText} from '#/components/Button'
-import {msg, Trans} from '@lingui/macro'
-import {atoms as a, useTheme} from '#/alf'
-import {Feather} from '#/constants/icons'
-import { useLingui } from '@lingui/react'
-
-export default function ReceiptScreen({id}: {id: string}): JSX.Element {
-  const [isGenerating, setIsGenerating] = useState(false)
-
-  // Fetch single transaction
-  const {
-    isLoading,
-    isRefetching,
-    data,
-    refetch: refetchSingleTransactionHistory,
-  } = useQuery({
-    queryKey: [FETCH_SPECIFIC_TRANSACTION_HISTORY, id],
-    refetchOnMount: true,
-    queryFn: () => serviceGetSpecificTransactionHistory({id}),
-    enabled: !!id,
-  })
-
-  const singleTransactionData = useMemo(() => {
-    return data ? (data as SpecificTransactionsHistoryProps) : null
-  }, [data])
-
-  useRefreshOnFocus(refetchSingleTransactionHistory)
-
-  function formatDate(createdAt: string | Date): string {
-    const dateObject = new Date(createdAt)
-    return `${dateObject.toLocaleDateString()} ${dateObject.toLocaleTimeString()}`
-  }
-
-  const createReceiptHtml = async (): Promise<string> => {
-    return `
- <div style="background: #fff; padding: 40px 16px; font-family: 'Segoe UI', Roboto, Arial, sans-serif;">
-  <div style="max-width: 640px; margin: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 32px;">
-
-    <!-- Brand Header -->
-    <div style="text-align: center; margin-bottom: 24px;">
-     <div style="display: flex; justify-content: start; align-items: start;">
-
-       <img 
-       src="https://res.cloudinary.com/dhzxbh8hx/image/upload/v1758357951/sendafrika-splash_mcjc4q.png" 
-       alt="SendAfrika Logo" 
-       style="width: 200px; height: 100px; object-fit: contain;" 
-       />
-      </div>
-
-
-      <h2 style="margin: 18px 0 0; font-size: 30px; font-weight: 700; color: #111827;">
-        ${singleTransactionData?.currency} ${addCommas(Number(singleTransactionData?.amount))}
-      </h2>
-    </div>
-
-    <!-- Receipt Title -->
-    <p style="margin: 20px 0; text-align:center; font-size: 22px; color: #111827; font-weight: 700;">
-      Transaction Receipt
-    </p>
-
-    <!-- Transaction Table -->
-    <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #374151;">
-      <tbody>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Transaction ID</td>
-          <td style="padding: 12px 16px; color: #2563eb; font-weight: 500; text-align: right;">${singleTransactionData?.transactionId}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Transaction Type</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.transactionType}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Amount</td>
-          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.amount))} ${singleTransactionData?.currency}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Charges</td>
-          <td style="padding: 12px 16px; text-align: right;">${addCommas(Number(singleTransactionData?.additionalCharges))} ${singleTransactionData?.currency}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Total Amount</td>
-          <td style="padding: 12px 16px; font-weight: 800; color: #111827; text-align: right;">
-            ${addCommas(Number(singleTransactionData?.totalAmount))} ${singleTransactionData?.currency}
-          </td>
-        </tr>
-
-        ${
-          singleTransactionData?.paymentDetails
-            ? `
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Transaction Date</td>
-          <td style="padding: 12px 16px; text-align: right;">${formatDate(singleTransactionData?.createdAt)}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Account Name</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountName}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Account Number</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.accountNumber}</td>
-        </tr>
-        <tr style="background: #f9fafb;">
-          <td style="padding: 12px 16px; font-weight: 600;">Currency</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.currency}</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 16px; font-weight: 600;">Bank Name</td>
-          <td style="padding: 12px 16px; text-align: right;">${singleTransactionData?.paymentDetails?.bankName}</td>
-        </tr>`
-            : ''
-        }
-      </tbody>
-    </table>
-
-    <!-- Footer -->
-    <hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e7eb;" />
-    <p style="text-align: center; font-size: 13px; color: #6b7280; line-height: 1.6; margin: 0;">
-      Thank you for using <strong>SENDAFRIKA LTD</strong>.<br />
-      For more information, visit <a href="https://web.sendafrika.net/" style="color: #2563eb; text-decoration: none;">sendAfrika</a>
-    </p>
-
-  
-  </div>
-</div>
-    `
-  }
-
-  const generateAndSharePdf = async (): Promise<void> => {
-    if (isGenerating) return
-    setIsGenerating(true)
-    
-const {_} = useLingui()
-    try {
-      const htmlContent = await createReceiptHtml()
-      const {uri} = await Print.printToFileAsync({html: htmlContent})
-
-      if (!uri) {
-        toast.show(_(msg`Failed to generate PDF file`), {type: "error"})
-        return
-      }
-
-      // Create a File object for the temporary source URI
-      const sourceFile = new File(uri)
-
-      // Create the destination File object
-      const destinationFile = new File(
-        Paths.document,
-        `SendAfrika-Receipt-${singleTransactionData?.transactionId || Date.now()}.pdf`,
-      )
-      
-      // Check if the destination file exists and delete it if it does
-      const exists =  destinationFile.exists
-      if (exists) {
-         destinationFile.delete()
-      }
-
-      // Move the file using the source File object's move method
-       sourceFile.move(destinationFile);
-      
-      const sharingAvailable = await Sharing.isAvailableAsync()
-      if (!sharingAvailable) {
-        const toastMsg = _(msg`Sharing is not available. PDF saved at`)
-        toast.show(` ${toastMsg} :${destinationFile.uri}`, {type: "warning"})
-        return
-      }
-
-      await Sharing.shareAsync(destinationFile.uri, {
-        UTI: '.pdf',
-        mimeType: 'application/pdf',
-      })
-    } catch (error: any) {
-      const toastMsg = _(msg`Failed to generate or share receipt`)
-      const toastMsg_1 = _(msg`Unknown error`)
-      toast.show(
-        `${toastMsg}: ${error.message || toastMsg_1}`,
-      )
-    } finally {
-      setIsGenerating(false)
+  const hidePinLock = useCallback(() => {
+    if (modalId) {
+      magicModal.hide(modalId)
+      setModalId(null)
     }
-  }
-  const t = useTheme()
+  }, [modalId])
 
-
-
-  return (
-    <View style={[a.px_lg, a.mt_2xl]}>
-      <Button
-        size="small"
-        label={`Customer Service`}
-        onPress={generateAndSharePdf}>
-        <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-          {isGenerating ? (
-            <ActivityIndicator size="small" color="#000" />
-          ) : (
-            <Feather name="share-2" size={24} color={t.palette.contrast_900} />
-          )}
-
-          <ButtonText disabled={isLoading || isRefetching || isGenerating}>
-            {isGenerating ? (
-              <Trans>Generating...</Trans>
-            ) : (
-              <Trans>Share Receipt</Trans>
-            )}
-          </ButtonText>
-        </View>
-      </Button>
-    </View>
-  )
+  return {showPinLock, hidePinLock}
 }
