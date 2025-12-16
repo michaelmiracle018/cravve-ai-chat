@@ -39,7 +39,8 @@ import {serviceCreditWallet} from '#/services/accounts.balance.services'
 import {getAllBankData} from '#/services/payment.services'
 import {type AddFundScreenFormSubmitValueProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
-import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
+import {formatOriginalAmountBeforeSubmit} from '#/utils/decimalUtils'
+import {handleNumberInput} from '#/utils/formatAmount'
 
 export interface AddFundGHSNewProps {
   amount: string
@@ -92,9 +93,6 @@ export default function AddFundGHS({
       serviceCreditWallet(value),
     onSuccess: response => {
       const {data, transactionId, message, otp} = response?.collection
-
-      const {amount, bankCode, accountNumber, walletId} =
-        variables as AddFundScreenFormSubmitValueProps
       if (otp === true) {
         toast.show(_(msg`Please check your sms for an otp.`), {type: 'success'})
         navigation.navigate('AddFundGHSOtpScreen', {
@@ -102,9 +100,9 @@ export default function AddFundGHS({
           message,
           otp,
           transactionId,
-          amount,
-          bankCode,
-          accountNumber,
+          amount: variables?.amount,
+          bankCode: variables?.bankCode,
+          accountNumber: variables?.accountNumber,
           walletId,
         })
       }
@@ -152,7 +150,7 @@ export default function AddFundGHS({
   const {isValid} = validatePhone(`+233${watchAccountNumber}`)
 
   const onSubmit = async (value: AddFundGHSNewProps) => {
-    const validAmount = formatNumberBeforeSubmit(String(value.amount))
+    const validAmount = formatOriginalAmountBeforeSubmit(value.amount)
 
     if (!validAmount) {
       setError('amount', {
@@ -177,7 +175,7 @@ export default function AddFundGHS({
       return
     }
     const data = {
-      amount: Number(validAmount),
+      amount: validAmount,
       bankCode: value.network,
       accountNumber: value.accountNumber,
       walletId,

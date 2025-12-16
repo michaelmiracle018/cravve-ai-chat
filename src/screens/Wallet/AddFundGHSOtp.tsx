@@ -30,6 +30,7 @@ export default function AddFundGHSOtp({
   const {_} = useLingui()
   const {transactionId, amount, bankCode, accountNumber, walletId} =
     route.params
+
   const [pin, setPin] = useState('')
   const otpRef = useRef<OtpInputRef>(null)
   const navigation = useNavigation<NavigationProp>()
@@ -61,6 +62,7 @@ export default function AddFundGHSOtp({
       bankCode,
       accountNumber,
     } as any
+
     mutate(data)
   }
 
