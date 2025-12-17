@@ -1,20 +1,21 @@
 [
   {
-    "label": "ERC20",
-    "value": "ERC20",
+    "label": "USDT",
+    "value": "USDT",
     "isFlag": true,
-    "id": "eth",
+    "id": "usdt",
     "isCrypto": true,
-    "name": "Ethereum",
-    "flagImg": "eth"
+    "name": "Tether USD",
+    "flagImg": "usdt"
   },
   {
-    "label": "TRC20",
-    "value": "TRC20",
+    "label": "USDC",
+    "value": "USDC",
     "isFlag": true,
-    "id": "trx",
+    "id": "usdc",
     "isCrypto": true,
-    "name": "Tron",
-    "flagImg": "trx"
+    "name": "USD Coin",
+    "flagImg": "usdc"
   }
 ]
+

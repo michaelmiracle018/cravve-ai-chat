@@ -30,7 +30,11 @@ import {calculateOrderAmount, createOrder} from '#/services/order.services'
 import {useAuthStore} from '#/stores/authStore'
 import {addCommas} from '#/utils/addCommas'
 import {checkIsNumber} from '#/utils/checkIsNumber'
-import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
+import {
+  decimalStringToNumber,
+  formatNumberBeforeSubmit,
+  handleNumberInput,
+} from '#/utils/formatAmount'
 import countriesJson from '../../../assets/countries/countries.json'
 import cryptoList from '../../../assets/cryptoList.json'
 import MarketOrderPaymentInfo from '../MarketOrder/features/MarketOrderPaymentInfo'
@@ -95,7 +99,7 @@ export default function Trade() {
     control,
     name: 'amount',
   })
-  const debouncedAmountFIgure = useDebounce(watchAmount, 600)
+  const debouncedAmountFIgure = useDebounce(watchAmount, 700)
   const debouncedAmount = formatNumberBeforeSubmit(
     String(debouncedAmountFIgure),
   )
@@ -153,7 +157,7 @@ export default function Trade() {
     Keyboard.dismiss()
 
     const data = {
-      tradeInAmount: Number(validAmount),
+      tradeInAmount: decimalStringToNumber(debouncedAmount),
       tradeInCurrency: watchFirstCurrency?.value,
       currencyPair: calculatedAmountInfo?.currencyPair?._id,
     } as any
@@ -193,8 +197,9 @@ export default function Trade() {
         queryClient.invalidateQueries({
           queryKey: [CALCULATE_ORDER_VALUE],
         })
+
         calculateOrderValue({
-          tradeInAmount: Number(debouncedAmount),
+          tradeInAmount: decimalStringToNumber(debouncedAmount),
           tradeInCurrency: watchFirstCurrency?.value,
           targetCurrency: watchSecondCurrency?.value,
           isQuickTrade: true,

@@ -27,9 +27,7 @@ import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeft} from '#/components/icons
 import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import NotificationBanner from '#/components/NotificationBanner'
 import {Skeleton} from '#/components/Skeleton'
-import CountTimer from '#/components/Timer/CountTimer'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
 import {FontAwesome5} from '#/constants/icons'
@@ -44,7 +42,11 @@ import {useAuthStore} from '#/stores/authStore'
 import {type MakeOrderProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
 import {checkIsNumber} from '#/utils/checkIsNumber'
-import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
+import {
+  decimalStringToNumber,
+  formatNumberBeforeSubmit,
+  handleNumberInput,
+} from '#/utils/formatAmount'
 import MarketOrderPaymentInfo from './features/MarketOrderPaymentInfo'
 
 export interface MarketOrderInputPropss {
@@ -182,7 +184,7 @@ export default function MarketOrder({
     if (marketData?.amountRangeCurrency === firstCurrencyName) {
       if (amount >= firstLimit && amount <= lastLimit) {
         calculateOrderValue({
-          tradeInAmount: amount,
+          tradeInAmount: decimalStringToNumber(debouncedAmount),
           tradeInCurrency: firstCurrencyName,
           currencyPair: _id,
         })
@@ -210,7 +212,7 @@ export default function MarketOrder({
 
       if (amount >= newFirstLimit && amount <= newLastLimit) {
         calculateOrderValue({
-          tradeInAmount: amount,
+          tradeInAmount: decimalStringToNumber(debouncedAmount),
           tradeInCurrency: firstCurrencyName,
           currencyPair: _id,
         })
@@ -237,7 +239,7 @@ export default function MarketOrder({
 
       if (amount >= newFirstLimit && amount <= newLastLimit) {
         calculateOrderValue({
-          tradeInAmount: amount,
+          tradeInAmount: decimalStringToNumber(debouncedAmount),
           tradeInCurrency: firstCurrencyName,
           currencyPair: _id,
         })
@@ -285,6 +287,8 @@ export default function MarketOrder({
   const {mutate: submitToMakeOrder, isPending: isMakingOrder} = useMutation({
     mutationFn: (value: MakeOrderProps) => createOrder(value),
     onSuccess: async (response: any) => {
+      console.log(response, 'RESPONSE')
+
       const {result} = response.data
 
       queryClient.invalidateQueries({
@@ -299,12 +303,12 @@ export default function MarketOrder({
     onError: () => {},
   })
 
-  const onSubmit = async (value: MarketOrderInputPropss) => {
+  const onSubmit = (value: MarketOrderInputPropss) => {
     const validAmount = formatNumberBeforeSubmit(String(value.amount))
 
     Keyboard.dismiss()
     submitToMakeOrder({
-      tradeInAmount: Number(validAmount),
+      tradeInAmount: decimalStringToNumber(validAmount),
       tradeInCurrency: firstCurrencyName,
       currencyPair: _id,
     })
@@ -317,10 +321,12 @@ export default function MarketOrder({
     setValue('firstCurrency', secondCurrency, {shouldValidate: true})
     setValue('secondCurrency', firstCurrency, {shouldValidate: true})
   }
-  const handleFinish = () => {
+  const handleFinish = async () => {
     setCountdownId(uuid.v4())
-    refetchSingleMarket()
-    getCalculatedAmount()
+    await Promise.all([
+      queryClient.invalidateQueries({queryKey: [GET_ORDER_CALCULATED_VALUE]}),
+      queryClient.invalidateQueries({queryKey: [MARKETORDER]}),
+    ])
   }
   useRefreshOnFocus(refetchSingleMarket)
 
@@ -377,22 +383,6 @@ export default function MarketOrder({
                 backgroundColor: t.palette.contrast_25,
               },
             ]}>
-            {marketData?.scheduler?.setAutomatedTrade && (
-              <View style={[a.flex_row, a.justify_between, a.align_center]}>
-                <NotificationBanner
-                  text={_(msg`Automated Trade`)}
-                  bannerContainerStyle={{
-                    borderTopLeftRadius: 12,
-                  }}
-                />
-                <View>
-                  <CountTimer
-                    timeStamp={marketData?.scheduler?.automatedUntil}
-                    timerContainerStyle={{borderTopRightRadius: 12}}
-                  />
-                </View>
-              </View>
-            )}
             <View style={[a.px_xs, a.py_xl]}>
               <View>
                 {isFetchingOrder ? (

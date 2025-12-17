@@ -1,3 +1,5 @@
+import Decimal from 'decimal.js'
+
 export function formatAmount(input: string, allowDecimal = false): string {
   if (!input) return ''
 
@@ -110,4 +112,8 @@ export function handleNumberInput(
   const withCommas = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 
   return decimal !== undefined ? `${withCommas}.${decimal}` : withCommas
+}
+
+export function decimalStringToNumber(input: string): number {
+  return new Decimal(input).toNumber()
 }

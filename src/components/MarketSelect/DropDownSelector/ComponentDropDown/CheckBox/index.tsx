@@ -125,7 +125,7 @@ const CheckBox = ({
             ]}>
             <CryptoIcon
               symbol={item?.flagImg?.toLowerCase()}
-              originSize={32}
+              originSize={128}
               size={24}
             />
             <Text

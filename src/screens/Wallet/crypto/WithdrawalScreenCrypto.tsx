@@ -1,5 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useRef, useState} from 'react'
+import {useRef, useState} from 'react'
 import {Keyboard, View} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
@@ -291,17 +290,6 @@ export default function WithdrawalScreenCrypto({
       return
     }
   }
-
-  useEffect(() => {
-    let coinToSelect = currencyName === 'USDC' ? 'ERC20' : null
-    const defaultCoin = cryptoCoin.find(c => c?.value === coinToSelect)
-
-    if (defaultCoin) {
-      setValue('network', defaultCoin, {
-        shouldValidate: false,
-      })
-    }
-  }, [currencyName])
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
@@ -727,7 +715,7 @@ export default function WithdrawalScreenCrypto({
                     </Text>
                     <View style={[a.align_center, a.flex_row, a.gap_sm]}>
                       <CryptoIcon
-                        symbol={currencyName.toLowerCase()}
+                        symbol={currencyName?.toLowerCase()}
                         originSize={128}
                         size={28}
                       />
@@ -786,12 +774,18 @@ export default function WithdrawalScreenCrypto({
 
                       <View style={[a.flex_row, a.align_center, a.gap_sm]}>
                         <CryptoIcon
-                          symbol={watchNetwork?.flagImg?.toLowerCase()}
+                          symbol={
+                            currencyName === 'USDT'
+                              ? watchNetwork?.flagImg?.toLowerCase()
+                              : 'eth'
+                          }
                           originSize={128}
                           size={28}
                         />
                         <Text style={[a.text_lg, a.font_medium]}>
-                          {watchNetwork?.flagImg?.toUpperCase()}
+                          {currencyName === 'USDT'
+                            ? watchNetwork?.flagImg?.toUpperCase()
+                            : 'ETH'}
                         </Text>
                       </View>
                     </View>

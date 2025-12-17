@@ -132,8 +132,8 @@ const DropdownContent = ({onPress, style, label, ...rest}: any) => {
             <View style={[a.flex_row, a.align_center, a.gap_xs]}>
               <CryptoIcon
                 symbol={label?.flagImg?.toLowerCase()}
-                originSize={32}
-                size={18}
+                originSize={128}
+                size={19}
               />
               <Text style={[style, a.text_md, a.font_normal]}>
                 {label?.label}
