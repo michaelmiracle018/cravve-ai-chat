@@ -4,10 +4,13 @@ export interface ActionProp {
 }
 
 export interface Currency {
-  flag: string
-  id: number
   label: string
   value: string
+  isFlag: boolean
+  id: string | any
+  isCrypto: boolean
+  name: string
+  flagImg: string
 }
 const QuoteContext = React.createContext<{
   selectQuoteFilter: string

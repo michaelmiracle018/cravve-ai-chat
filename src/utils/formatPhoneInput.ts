@@ -8,7 +8,7 @@ export const formatNumber = (cleanNumber: string): string => {
 
   const part1 = cleanNumber.substring(0, 3)
   const part2 = cleanNumber.substring(3, 6)
-  const part3 = cleanNumber.substring(6, 10)
+  const part3 = cleanNumber.substring(6, 11)
 
   let formatted = part1
   if (part2) {

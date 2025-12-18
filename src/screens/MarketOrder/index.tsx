@@ -287,8 +287,6 @@ export default function MarketOrder({
   const {mutate: submitToMakeOrder, isPending: isMakingOrder} = useMutation({
     mutationFn: (value: MakeOrderProps) => createOrder(value),
     onSuccess: async (response: any) => {
-      console.log(response, 'RESPONSE')
-
       const {result} = response.data
 
       queryClient.invalidateQueries({
@@ -385,7 +383,7 @@ export default function MarketOrder({
             ]}>
             <View style={[a.px_xs, a.py_xl]}>
               <View>
-                {isFetchingOrder ? (
+                {isFetchingOrder || !marketData ? (
                   <Skeleton style={[{width: '70%', height: 20}, a.my_sm]} />
                 ) : (
                   <View
@@ -477,7 +475,7 @@ export default function MarketOrder({
                     />
                   </View>
                 )}
-                {isFetchingOrder ? (
+                {isFetchingOrder || !marketData ? (
                   <Skeleton style={{width: '60%', height: 20}} />
                 ) : (
                   <View style={[a.mt_xs, a.flex_row]}>
@@ -497,6 +495,33 @@ export default function MarketOrder({
                       </Text>
                     </View>
                     <Text>{marketData?.amountRangeCurrency}</Text>
+                  </View>
+                )}
+              </View>
+
+              <View style={[a.mt_sm]}>
+                {isFetchingOrder || !marketData ? (
+                  <Skeleton style={[{width: '70%', height: 20}, a.my_sm]} />
+                ) : (
+                  <View style={[a.flex_row, a.gap_xs, a.align_center]}>
+                    <Text style={[a.text_xs, a.font_bold]}>
+                      <Trans>Available:</Trans>
+                    </Text>
+                    <Text
+                      style={[
+                        a.text_xs,
+                        a.font_bold,
+                        {color: t.palette.primary_500},
+                      ]}>
+                      {' '}
+                      {addCommas(
+                        Number(
+                          marketData?.balanceDetails?.currentBalance
+                            ?.$numberDecimal,
+                        ),
+                      )}{' '}
+                      {marketData?.balanceDetails?.symbol}
+                    </Text>
                   </View>
                 )}
               </View>

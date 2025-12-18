@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import {useEffect, useMemo, useRef} from 'react'
+import {useEffect} from 'react'
 import {KeyboardAvoidingView, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
@@ -17,13 +17,8 @@ import {
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import DropDownHeader from '#/components/DropDownHeader'
-import DropdownSelect from '#/components/dropDownSelect/DropDownSelect'
-import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
-import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
-import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import {magicModal} from '#/components/magicModal'
@@ -36,7 +31,6 @@ import {FontAwesome5} from '#/constants/icons'
 import {
   CURRENCY_PAIR_RATE,
   FETCHALLMARKETS,
-  FILTER_PAYMENT,
   GET_ALL_ADVERTS,
   SINGLE_CURRENCY_PAIR,
 } from '#/query-data/querykeys'
@@ -44,8 +38,8 @@ import {
   serviceCurrencyPairRate,
   serviceUpdateCurrencyPair,
 } from '#/services/currencyPair.services'
-import {serviceFilterPaymentDetails} from '#/services/payment.services'
 import {addCommas} from '#/utils/addCommas'
+import {decimalStringToNumber} from '#/utils/formatAmount'
 import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
 
 export interface EditQuoteProps {
@@ -54,7 +48,6 @@ export interface EditQuoteProps {
   firstAmountRange: string
   secondAmountRange: string
   amountRangeCurrency: any
-  paymentMethod: string
 }
 
 export default function EditQuote({
@@ -68,14 +61,12 @@ export default function EditQuote({
     targetCurrencyRate,
     min,
     max,
-    payId,
     amountRangeCurrencyName,
     currencyRateDisplay,
   } = route.params
   const t = useTheme()
   const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
-  const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
   const queryClient = useQueryClient()
 
   const {
@@ -90,7 +81,6 @@ export default function EditQuote({
       firstAmountRange: min,
       secondAmountRange: max,
       amountRangeCurrency: amountRangeCurrencyName,
-      paymentMethod: payId,
     },
   })
   const {errors} = useFormState({control})
@@ -115,10 +105,6 @@ export default function EditQuote({
   const watchAmountRangeCurrency = useWatch({
     control,
     name: 'amountRangeCurrency',
-  })
-  const watchPaymentMethod = useWatch({
-    control,
-    name: 'paymentMethod',
   })
 
   const debouncedFirstRate = useDebounce(watchFirstRate, 800)
@@ -186,32 +172,6 @@ export default function EditQuote({
       !!(currencyRateDisplay?.targetRateCurrency ?? targetCurrency) &&
       !!checkNumber,
   })
-
-  // * GET PAYMENT DETAILS
-  const {
-    isLoading: isFetchingPayment,
-    data: getPaymentDetails,
-    refetch: refetchPaymentDetails,
-  } = useQuery({
-    queryKey: [FILTER_PAYMENT, tradingCurrency, targetCurrency],
-    queryFn: () =>
-      serviceFilterPaymentDetails({
-        tradingCurrency,
-        targetCurrency,
-      }),
-    enabled: !!tradingCurrency && !!targetCurrency && !!newCurrencyRate,
-  })
-
-  // * SET PAYMENT DETAILS DATA
-  const newPaymentFilteredData = useMemo(() => {
-    if (Array.isArray(getPaymentDetails)) {
-      return getPaymentDetails.map(item => ({
-        label: `${item?.accountName || item?.bankName} (${item?.accountNumber})`,
-        value: item?.id,
-      }))
-    }
-    return []
-  }, [getPaymentDetails])
 
   // ? SUBMITTING QUOTES EDIT
   const onSubmit = async (value: any) => {
@@ -301,14 +261,6 @@ export default function EditQuote({
       return
     }
 
-    if (!watchPaymentMethod && !newPaymentFilteredData.length) {
-      setError('paymentMethod', {
-        type: 'manual',
-        message: _(msg`Create a payment method`),
-      })
-      return
-    }
-
     if (
       tradingCurrency === targetCurrency ||
       targetCurrency === tradingCurrency
@@ -324,41 +276,40 @@ export default function EditQuote({
 
     const data = {
       rate: {
-        tradingCurrencyRate: Number(value.firstRate),
-        targetCurrencyRate: Number(value.secondRate),
+        tradingCurrencyRate: decimalStringToNumber(value.firstRate),
+        targetCurrencyRate: decimalStringToNumber(value.secondRate),
       },
       currencyRateDisplay: {
         targetRateCurrency: currencyRateDisplay?.targetRateCurrency,
         tradingRateCurrency: currencyRateDisplay?.tradingRateCurrency,
       },
       tradingAmountRange: {
-        min: Number(value.firstAmountRange),
-        max: Number(value.secondAmountRange),
+        min: decimalStringToNumber(value.firstAmountRange),
+        max: decimalStringToNumber(value.secondAmountRange),
       },
-      paymentDetails: value.paymentMethod,
     }
 
     mutate({id, data})
   }
 
-  const handleCreatePayment = () => {
-    paymentRefModal.current?.close()
+  // const handleCreatePayment = () => {
+  //   paymentRefModal.current?.close()
 
-    if (
-      targetCurrency === 'GHS' ||
-      targetCurrency === 'NGN' ||
-      targetCurrency === 'XOF'
-    ) {
-      navigation.navigate('CreatBeneficiaryAccountScreen', {
-        currencyName: tradingCurrency,
-        routeFrom: 'EditQuoteScreen',
-      })
-    } else {
-      toast.show(_(msg`Currency is not available at the moment.`), {
-        type: 'error',
-      })
-    }
-  }
+  //   if (
+  //     targetCurrency === 'GHS' ||
+  //     targetCurrency === 'NGN' ||
+  //     targetCurrency === 'XOF'
+  //   ) {
+  //     navigation.navigate('CreatBeneficiaryAccountScreen', {
+  //       currencyName: tradingCurrency,
+  //       routeFrom: 'EditQuoteScreen',
+  //     })
+  //   } else {
+  //     toast.show(_(msg`Currency is not available at the moment.`), {
+  //       type: 'error',
+  //     })
+  //   }
+  // }
 
   useEffect(() => {
     if (!checkNumber) {
@@ -376,7 +327,6 @@ export default function EditQuote({
   }
 
   useRefreshOnFocus(refetchNewRate)
-  useRefreshOnFocus(refetchPaymentDetails)
 
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
@@ -475,7 +425,7 @@ export default function EditQuote({
               )}
             </View>
             <View style={[a.justify_center, a.align_center, a.my_md]}>
-              {isFetchingPayment || isLoadingNewRate ? (
+              {isLoadingNewRate ? (
                 <Loader size="2xl" style={[{color: t.palette.primary_600}]} />
               ) : (
                 <FontAwesome5
@@ -725,135 +675,7 @@ export default function EditQuote({
               )}
             </View>
 
-            <View
-              style={[
-                a.my_xl,
-                a.border_b,
-                a.rounded_xs,
-                a.flex_1,
-                {borderColor: t.palette.contrast_100, borderWidth: 2},
-              ]}
-            />
-            {isFetchingPayment ? (
-              <Skeleton
-                style={[{width: '100%', height: 40, borderRadius: 4}]}
-              />
-            ) : (
-              <View style={[a.mb_lg]}>
-                <Controller
-                  control={control}
-                  rules={{
-                    required: _(msg`This field is required.`),
-                  }}
-                  render={({field: {onChange, value}}: any) => (
-                    <DropdownSelect
-                      selectedValue={value}
-                      onValueChange={(value: string) => {
-                        onChange(value)
-                      }}
-                      listEmptyComponent={
-                        <View style={[a.justify_center, a.align_center]}>
-                          <Text style={[a.text_md]}>
-                            <Trans>No options available</Trans>
-                          </Text>
-                          <View style={[a.mt_2xl]}>
-                            {isFetchingPayment ? (
-                              <Loader
-                                size="xl"
-                                style={[{color: t.palette.primary_600}]}
-                              />
-                            ) : (
-                              <Button
-                                style={[
-                                  {backgroundColor: t.palette.primary_600},
-                                ]}
-                                label="Login"
-                                color="primary"
-                                size="small"
-                                disabled={isLoadingNewRate || isFetchingPayment}
-                                onPress={handleCreatePayment}>
-                                <ButtonText>
-                                  <Trans>Add account</Trans>
-                                </ButtonText>
-                                <ButtonIcon icon={Plus} size="sm" />
-                              </Button>
-                            )}
-                          </View>
-                        </View>
-                      }
-                      placeholder={_(msg`Select an option`)}
-                      canUnSelect={true}
-                      label={_(msg`Receipient Account`)}
-                      options={newPaymentFilteredData}
-                      labelStyle={[
-                        a.text_sm,
-                        a.font_bold,
-                        t.atoms.text_contrast_medium,
-                        {
-                          paddingBottom: 7,
-                        },
-                      ]}
-                      dropdownIconStyle={{top: 10, right: 8}}
-                      primaryColor={t.palette.positive_300}
-                      isSearchable={newPaymentFilteredData?.length > 10}
-                      placeholderStyle={[
-                        {
-                          color: t.palette.contrast_500,
-                        },
-                        a.text_lg,
-                      ]}
-                      dropdownStyle={{
-                        minWidth: 100,
-                        paddingLeft: 10,
-                        height: 48,
-                      }}
-                      ref={paymentRefModal}
-                      modalOptionsContainerStyle={{maxHeight: '88%'}}
-                      listHeaderComponent={
-                        <DropDownHeader>
-                          <View
-                            style={[
-                              a.flex_row,
-                              a.justify_between,
-                              a.align_center,
-                            ]}>
-                            <Button
-                              label={_(msg`Close`)}
-                              onPress={() => paymentRefModal.current?.close()}
-                              size="small"
-                              color="secondary"
-                              shape="round">
-                              <ButtonIcon icon={CloseIcon} />
-                            </Button>
-                            <Button
-                              label={_(msg`Close`)}
-                              onPress={handleCreatePayment}
-                              size="small"
-                              color="secondary"
-                              shape="round">
-                              <ButtonIcon icon={Plus} size="md" />
-                            </Button>
-                          </View>
-                        </DropDownHeader>
-                      }
-                    />
-                  )}
-                  name="paymentMethod"
-                />
-                {errors?.paymentMethod?.ref?.name === 'paymentMethod' && (
-                  <Text
-                    style={[
-                      a.text_sm,
-                      a.mt_xs,
-                      a.text_left,
-                      {color: t.palette.negative_500},
-                    ]}>
-                    {errors?.paymentMethod?.message}
-                  </Text>
-                )}
-              </View>
-            )}
-            <View style={[a.mt_lg]}>
+            <View style={[a.mt_5xl]}>
               <View
                 style={[
                   a.border,
@@ -888,12 +710,12 @@ export default function EditQuote({
                 label="Login"
                 color="primary"
                 size="large"
-                disabled={isPending || isFetchingPayment || isLoadingNewRate}
+                disabled={isPending || isLoadingNewRate}
                 onPress={handleSubmitAdvert(onSubmit)}>
                 <ButtonText>
                   <Trans>Submit</Trans>
                 </ButtonText>
-                {(isPending || isFetchingPayment || isLoadingNewRate) && (
+                {(isPending || isLoadingNewRate) && (
                   <ButtonIcon icon={Loader} />
                 )}
               </Button>

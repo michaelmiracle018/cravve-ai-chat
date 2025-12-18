@@ -29,7 +29,6 @@ const AuthorizedNavigation = () => {
 
 export default function Navigation() {
   const closeAnyActiveElement = useCloseAllActiveElements()
-  // console.log(closeAnyActiveElement());
 
   useEffect(() => {
     if (isAndroid) {

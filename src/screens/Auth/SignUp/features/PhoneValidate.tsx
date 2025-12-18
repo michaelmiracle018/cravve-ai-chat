@@ -210,8 +210,8 @@ export default function PhoneValidate({
                       newCleanValue = '0' + newCleanValue
                     }
 
-                    if (newCleanValue.length > 10) {
-                      newCleanValue = newCleanValue.substring(0, 10)
+                    if (newCleanValue.length > 11) {
+                      newCleanValue = newCleanValue.substring(0, 11)
                     }
 
                     onChange(newCleanValue)
@@ -229,7 +229,7 @@ export default function PhoneValidate({
                         onChangeText={text => handleCustomChange(text)}
                         value={displayValue}
                         placeholder={_(msg`Enter your phone number`)}
-                        maxLength={12} // Adjust based on your needs
+                        maxLength={13}
                       />
                     </>
                   )

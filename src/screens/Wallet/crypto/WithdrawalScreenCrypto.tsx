@@ -145,8 +145,6 @@ export default function WithdrawalScreenCrypto({
   const {mutate, isPending: isSubmittingValues} = useMutation({
     mutationFn: (value: WithdrawalProps) => serviceCryptoWithdrawal(value),
     onSuccess: response => {
-      console.log(response, 'RESPONSE')
-
       queryClient.invalidateQueries({
         queryKey: [FETCH_ALL_TRANSACTION_HISTORY],
       })

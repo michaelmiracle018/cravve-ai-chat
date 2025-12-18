@@ -1,5 +1,5 @@
-import React from 'react'
 import {ScrollView, StyleSheet, View} from 'react-native'
+import type React from 'react'
 
 import {useColorSchemeStyle} from '#/lib/hooks/useColorSchemeStyle'
 import {useIsKeyboardVisible} from '#/lib/hooks/useIsKeyboardVisible'
@@ -7,23 +7,15 @@ import {usePalette} from '#/lib/hooks/usePalette'
 import {useWebMediaQueries} from '#/lib/hooks/useWebMediaQueries'
 import {isWeb} from '#/platform/detection'
 import {atoms as a} from '#/alf'
-import {Text} from '../text/Text'
 
 export const LoggedOutLayout = ({
-  leadin,
-  title,
-  description,
   children,
   scrollable,
 }: React.PropsWithChildren<{
-  leadin: string
-  title: string
-  description: string
   scrollable?: boolean
 }>) => {
-  const {isMobile, isTabletOrMobile} = useWebMediaQueries()
+  const {isMobile} = useWebMediaQueries()
   const pal = usePalette('default')
-  const sideBg = useColorSchemeStyle(pal.viewLight, pal.view)
   const contentBg = useColorSchemeStyle(pal.view, {
     backgroundColor: pal.colors.background,
     borderColor: pal.colors.border,

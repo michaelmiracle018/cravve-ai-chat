@@ -155,11 +155,7 @@ export default function LoginScreen() {
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <KeyboardAvoidingView testID="signIn" behavior="padding" style={a.flex_1}>
-        <LoggedOutLayout
-          leadin=""
-          title={'Hello'}
-          description={'Sign in with your email or phone number to continue.'}
-          scrollable>
+        <LoggedOutLayout scrollable>
           <View style={[a.px_lg, a.pb_2xl, a.w_full]}>
             <Text style={[a.text_3xl, a.font_heavy]}>
               <Trans>Welcome</Trans>
@@ -278,8 +274,8 @@ export default function LoginScreen() {
                               newCleanValue = '0' + newCleanValue
                             }
 
-                            if (newCleanValue.length > 10) {
-                              newCleanValue = newCleanValue.substring(0, 10)
+                            if (newCleanValue.length > 11) {
+                              newCleanValue = newCleanValue.substring(0, 11)
                             }
 
                             onChange(newCleanValue)
@@ -296,7 +292,7 @@ export default function LoginScreen() {
                                 onBlur={onBlur}
                                 onChangeText={text => handleCustomChange(text)}
                                 value={displayValue}
-                                maxLength={12}
+                                maxLength={13}
                               />
                             </>
                           )
