@@ -87,7 +87,6 @@ export const useAuthStore = create<AuthState>(set => ({
       const response = await secure.get(ACCOUNT_TYPE)
       set({getUserAccountType: response as AccountType})
     } catch (error) {
-      console.error(error)
     } finally {
       set({isLoadingUserAccount: false})
     }
@@ -100,7 +99,7 @@ export const useAuthStore = create<AuthState>(set => ({
       const data = responseInfo(response)
       set({getUserAccountType: data as any})
     } catch (error) {
-      console.error(error)
+      s
     } finally {
       set({isLoadingUserAccount: false})
     }

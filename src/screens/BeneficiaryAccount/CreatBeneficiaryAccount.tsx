@@ -747,7 +747,7 @@ export default function CreatBeneficiaryAccount({
                                         placeholder={_(msg`Enter your address`)}
                                         label={_(msg`Enter your address`)}
                                         autoCapitalize="none"
-                                        // autoComplete="cc-number"
+                                        autoComplete="off"
                                         keyboardType="email-address"
                                         returnKeyType="default"
                                         onBlur={onBlur}
@@ -798,7 +798,7 @@ export default function CreatBeneficiaryAccount({
                                         )}
                                         label={_(msg`Enter your account name`)}
                                         autoCapitalize="none"
-                                        // autoComplete="cc-number"
+                                        autoComplete="off"
                                         keyboardType="email-address"
                                         returnKeyType="default"
                                         onBlur={onBlur}
@@ -853,7 +853,7 @@ export default function CreatBeneficiaryAccount({
                                     )}
                                     label={_(msg`Enter your account number`)}
                                     autoCapitalize="none"
-                                    // autoComplete="cc-number"
+                                    autoComplete="off"
                                     keyboardType="numeric"
                                     returnKeyType="default"
                                     onBlur={onBlur}

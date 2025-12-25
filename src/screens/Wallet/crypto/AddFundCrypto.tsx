@@ -186,7 +186,7 @@ export default function AddFundCrypto({
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <View style={[a.flex_row, a.justify_between, a.align_center]}>
         <BackButtonHeader
-          title={_(msg`Send Money`)}
+          title={_(msg`Add Funds`)}
           style={[a.px_md]}
           onPressBack={onPressBack}
         />
@@ -529,11 +529,16 @@ export default function AddFundCrypto({
                   </Text>
                 </View>
                 <View style={[a.align_center, a.justify_center, a.mt_2xl]}>
-                  <QRCodeGenerator
-                    value={responseData?.collection?.paymentAddress}
-                    size={170}
-                    color={t.palette.contrast_900}
-                  />
+                  <View
+                    style={[
+                      {backgroundColor: t.palette.white, width: 190},
+                      a.rounded_sm,
+                    ]}>
+                    <QRCodeGenerator
+                      value={responseData?.collection?.paymentAddress}
+                      size={170}
+                    />
+                  </View>
                 </View>
                 <View style={[a.mt_2xl]}>
                   <Text

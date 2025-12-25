@@ -172,21 +172,27 @@ export function usePinLock() {
     if (modalId) return Promise.resolve(null)
 
     return new Promise(resolve => {
-      const res = magicModal.show(() => (
-        <PinLockModal
-          onClose={() => {
-            magicModal.hide(res.modalID)
-            setModalId(null)
-            resolve(null)
-          }}
-          onVerified={pin => {
-            magicModal.hide(res.modalID)
-            setModalId(null)
-            resolve(pin)
-          }}
-        />
-      ))
-
+      const res = magicModal.show(
+        () => (
+          <PinLockModal
+            onClose={() => {
+              magicModal.hide(res.modalID)
+              setModalId(null)
+              resolve(null)
+            }}
+            onVerified={pin => {
+              magicModal.hide(res.modalID)
+              setModalId(null)
+              resolve(pin)
+            }}
+          />
+        ),
+        {
+          onBackButtonPress: () => {},
+          onBackdropPress: () => {},
+          swipeDirection: undefined,
+        },
+      )
       setModalId(res.modalID)
     })
   }, [modalId])

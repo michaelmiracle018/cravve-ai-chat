@@ -10,7 +10,6 @@ export function getSecondsUntil(validUntil: string): number {
 
     // If date failed to parse
     if (isNaN(expiry)) {
-      console.warn('Invalid date passed to getSecondsUntil:', validUntil)
       return 0
     }
 
@@ -22,7 +21,6 @@ export function getSecondsUntil(validUntil: string): number {
     // Convert milliseconds → seconds
     return Math.floor(diffMs / 1000)
   } catch (e) {
-    console.error('Error in getSecondsUntil:', e)
     return 0
   }
 }

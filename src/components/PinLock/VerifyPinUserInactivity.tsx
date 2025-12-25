@@ -237,7 +237,7 @@ export default function VerifyPinUserInactivity({
                       a.justify_center,
                       a.align_center,
                       a.rounded_full,
-                      {width: 70, height: 70},
+                      {width: 80, height: 80},
                     ]}
                     onPress={onBiometricPress}
                     disabled={isDisabled()}>

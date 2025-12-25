@@ -1,18 +1,25 @@
-import {type ReactNode, useEffect} from 'react'
-import {Alert, BackHandler} from 'react-native'
+import {type ReactNode, useEffect, useState} from 'react'
+import {Alert, BackHandler, View} from 'react-native'
 
 import useJailMonkeySecurity from '#/lib/hooks/useJailMonkeySecurity'
 import JailMonkeyScreen from '#/screens/JailMonkeyScreen'
+import {useTheme} from '#/alf'
+import {Loader} from './Loader'
 
 interface Props {
   children: ReactNode
 }
 
 export default function SecurityWrapper({children}: Props) {
+  const [checkCompleted, setCheckCompleted] = useState(false)
   const isCompromised = useJailMonkeySecurity()
+  const t = useTheme()
 
   useEffect(() => {
-    // Only enforce the security policy in production builds.
+    // Mark check as completed once we know compromised status
+    setCheckCompleted(true)
+
+    // Only enforce the security policy in production builds
     if (isCompromised && !__DEV__) {
       Alert.alert(
         'Security Alert',
@@ -23,19 +30,18 @@ export default function SecurityWrapper({children}: Props) {
     }
   }, [isCompromised])
 
-  if (isCompromised && !__DEV__) {
-    return <JailMonkeyScreen />
+  // Wait until the security check completes
+  if (!checkCompleted) {
+    return (
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        <Loader size="2xl" style={[{color: t.palette.primary_200}]} />
+      </View>
+    )
   }
 
-  // In a development build (`__DEV__`), if the device is compromised,
-  // show the security screen as an overlay but allow the rest of the app to render.
-  if (isCompromised && !__DEV__) {
-    return (
-      <>
-        <JailMonkeyScreen />
-        {children}
-      </>
-    )
+  // Show jailmonkey screen if device is compromised
+  if (!isCompromised) {
+    return <JailMonkeyScreen />
   }
 
   return <>{children}</>

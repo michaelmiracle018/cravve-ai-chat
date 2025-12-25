@@ -380,7 +380,7 @@ export default function AddFundNGN() {
                                         )}
                                         label={_(msg`Enter your BVN number`)}
                                         autoCapitalize="none"
-                                        // autoComplete="cc-number"
+                                        autoComplete="off"
                                         keyboardType="numeric"
                                         returnKeyType="default"
                                         onBlur={onBlur}
@@ -549,7 +549,7 @@ export default function AddFundNGN() {
                                     placeholder={_(msg`Enter your id number`)}
                                     label={_(msg`Enter your id number`)}
                                     autoCapitalize="none"
-                                    // autoComplete="cc-number"
+                                    autoComplete="off"
                                     keyboardType="email-address"
                                     returnKeyType="default"
                                     onBlur={onBlur}
@@ -720,7 +720,7 @@ export default function AddFundNGN() {
                                     placeholder={_(msg`Enter your street name`)}
                                     label={_(msg`Enter your street name`)}
                                     autoCapitalize="none"
-                                    // autoComplete="cc-number"
+                                    autoComplete="off"
                                     keyboardType="email-address"
                                     returnKeyType="default"
                                     onBlur={onBlur}
@@ -772,7 +772,7 @@ export default function AddFundNGN() {
                                     placeholder={_(msg`Enter your city`)}
                                     label={_(msg`Enter your city`)}
                                     autoCapitalize="none"
-                                    // autoComplete="cc-number"
+                                    autoComplete="off"
                                     keyboardType="email-address"
                                     returnKeyType="default"
                                     onBlur={onBlur}
@@ -828,7 +828,7 @@ export default function AddFundNGN() {
                                       msg`Enter your state/ province / region`,
                                     )}
                                     autoCapitalize="none"
-                                    // autoComplete="cc-number"
+                                    autoComplete="off"
                                     keyboardType="email-address"
                                     returnKeyType="default"
                                     onBlur={onBlur}
@@ -880,7 +880,7 @@ export default function AddFundNGN() {
                                     placeholder={_(msg`Enter your postal code`)}
                                     label={_(msg`Enter your postal code`)}
                                     autoCapitalize="none"
-                                    // autoComplete="cc-number"
+                                    autoComplete="off"
                                     keyboardType="email-address"
                                     returnKeyType="default"
                                     onBlur={onBlur}

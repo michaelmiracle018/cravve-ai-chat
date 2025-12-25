@@ -11,7 +11,6 @@ export function formatDateToShortMonthDay(dateString: string): string {
       day: '2-digit',
     }).format(date)
   } catch (error) {
-    console.error(error)
     return ''
   }
 }

@@ -6,11 +6,13 @@ import {
   type NativeSyntheticEvent,
   View,
 } from 'react-native'
+import uuid from 'react-native-uuid'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
-import {useInfiniteQuery} from '@tanstack/react-query'
+import {useInfiniteQuery, useQueryClient} from '@tanstack/react-query'
 
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
+import {useInvisibleCountdown} from '#/lib/hooks/useInvisibleCountdown'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
 import {useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
@@ -31,6 +33,8 @@ export default function MarketScreen() {
   const [isPTRing, setIsPTRing] = useState(false)
 
   const initialNumToRender = useInitialNumToRender()
+  const [countdownId, setCountdownId] = useState(uuid.v4())
+  const queryClient = useQueryClient()
 
   const listRef = useRef<ListMethods>(null)
   const [showScrollToTop, setShowScrollToTop] = useState(false)
@@ -129,6 +133,21 @@ export default function MarketScreen() {
       />
     )
   }, [isLoading, isFetchingNextPage, hasNextPage, marketData?.length])
+
+  // * FUNCTION TO INVALIDATE QUERY TO REFETCH NEW DATA
+  const handleFinish = async () => {
+    setCountdownId(uuid.v4())
+    await queryClient.invalidateQueries({queryKey: [FETCHALLMARKETS]})
+  }
+
+  // * COUNT DOWN TIMER INVISIBLE HOOK
+  useInvisibleCountdown({
+    id: countdownId,
+    until: 30,
+    onFinish: () => {
+      handleFinish()
+    },
+  })
 
   useRefreshOnFocus(refetch)
 

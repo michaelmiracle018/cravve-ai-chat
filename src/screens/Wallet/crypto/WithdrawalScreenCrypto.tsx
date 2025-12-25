@@ -281,8 +281,9 @@ export default function WithdrawalScreenCrypto({
         walletId,
         amount: validAmount,
         walletAddress: watchPaymentAddress,
-        walletAddressNetwork: watchNetwork.value,
+        walletAddressNetwork: watchNetwork?.value || '',
       } as WithdrawalProps
+
       mutate(data)
     } else {
       return

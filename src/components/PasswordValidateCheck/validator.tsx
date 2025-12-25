@@ -1,4 +1,4 @@
-import {PossibleRuleType, RuleType} from './types'
+import {type PossibleRuleType, type RuleType} from './types'
 
 export const isNumeric = (arg: any): boolean => {
   return !isNaN(arg) && !isNaN(parseFloat(arg))
@@ -30,7 +30,6 @@ export const checkValidationRules = (validationRules: RuleType[]) => {
               return true //  continue loop in `every`
             } else {
               checkPassed = false
-              console.error(`Add a valid numeric ruleValue for ${rule.key}`)
               return false //  stop loop in `every`
             }
 

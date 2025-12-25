@@ -1,6 +1,7 @@
 import {BackHandler, View} from 'react-native'
 import {Trans} from '@lingui/macro'
 
+import {isAndroid} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import WarningSign from '#/components/CustomSign/WarningSign'
@@ -26,19 +27,21 @@ export default function JailMonkeyScreen() {
           </Trans>
         </Text>
       </View>
-      <View style={[a.w_full, a.mt_5xl]}>
-        <Button
-          label="Login"
-          color="primary_subtle"
-          size="large"
-          onPress={() => {
-            BackHandler.exitApp()
-          }}>
-          <ButtonText>
-            <Trans>Close</Trans>
-          </ButtonText>
-        </Button>
-      </View>
+      {isAndroid && (
+        <View style={[a.w_full, a.mt_5xl]}>
+          <Button
+            label="Login"
+            color="primary_subtle"
+            size="large"
+            onPress={() => {
+              BackHandler.exitApp()
+            }}>
+            <ButtonText>
+              <Trans>Close</Trans>
+            </ButtonText>
+          </Button>
+        </View>
+      )}
     </Layout.Center>
   )
 }

@@ -22,7 +22,6 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import CustomTextInput from '#/components/CustomTextInput'
 import * as TextField from '#/components/forms/TextField'
-import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeft} from '#/components/icons/Arrow'
 import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/Times'
 import * as Layout from '#/components/Layout'
@@ -110,7 +109,6 @@ export default function MarketOrder({
   const {
     isLoading: isFetchingOrder,
     data: marketData,
-    refetch: refetchSingleMarket,
     isRefetching: isRefetchingOrder,
   } = useQuery({
     queryKey: [MARKETORDER, _id],
@@ -132,7 +130,12 @@ export default function MarketOrder({
         queryKey: [GET_ORDER_CALCULATED_VALUE],
       })
     },
-    onError: () => {},
+    onError: (error: any) => {
+      const errorMessage = error?.response?.data?.message
+      if (errorMessage === 'fx rate not found') {
+        navigation.goBack()
+      }
+    },
   })
 
   // ==========================CALCULATE LIMIT========================================
@@ -321,12 +324,9 @@ export default function MarketOrder({
   }
   const handleFinish = async () => {
     setCountdownId(uuid.v4())
-    await Promise.all([
-      queryClient.invalidateQueries({queryKey: [GET_ORDER_CALCULATED_VALUE]}),
-      queryClient.invalidateQueries({queryKey: [MARKETORDER]}),
-    ])
+    await queryClient.invalidateQueries({queryKey: [MARKETORDER, _id]})
+    getCalculatedAmount()
   }
-  useRefreshOnFocus(refetchSingleMarket)
 
   useFocusEffect(
     useCallback(() => {
@@ -429,26 +429,11 @@ export default function MarketOrder({
                           </Text>
                         </View>
                       </View>
-                      {/* <Button
-                      style={[{backgroundColor: t.palette.contrast_50}]}
-                      size="small"
-                      color="secondary"
-                      label={`customer care`}
-                      shape="square"
-                      onPress={() => {
-                        refetchSingleMarket()
-                      }}>
-                      <Feather
-                        name="refresh-cw"
-                        size={15}
-                        style={[t.atoms.text_contrast_high]}
-                      />
-                    </Button> */}
                     </View>
 
                     <CountDown
                       id={countdownId}
-                      until={59}
+                      until={30}
                       size={13}
                       onFinish={handleFinish}
                       digitStyle={{
@@ -735,8 +720,8 @@ export default function MarketOrder({
                 <MarketOrderPaymentInfo
                   calculatedAmountInfo={calculatedAmountInfo}
                   isLoading={isCalculatingAmount}
-                  title={_(msg`Service Charge`)}
-                  amount={calculatedAmountInfo?.customerServiceCharge}
+                  title={_(msg`Platform Fee`)}
+                  amount={calculatedAmountInfo?.platformFee}
                   currency={calculatedAmountInfo?.customerCurrency}
                 />
                 <MarketOrderPaymentInfo
@@ -750,52 +735,41 @@ export default function MarketOrder({
             </View>
           </View>
 
-          {marketData?.scheduler?.setAutomatedTrade && (
-            <View style={[a.mt_lg]}>
-              <View
+          <View style={[a.mt_lg]}>
+            <View
+              style={[
+                a.border,
+                a.rounded_xs,
+                a.px_xs,
+                a.py_md,
+                {borderColor: t.palette.contrast_25, borderWidth: 1.5},
+              ]}>
+              <Text
                 style={[
-                  a.border,
+                  a.font_bold,
+                  a.text_md,
+                  a.text_center,
                   a.rounded_xs,
-                  a.px_xs,
-                  a.py_md,
-                  {borderColor: t.palette.contrast_25, borderWidth: 1.5},
+                  {backgroundColor: t.palette.warning_200, width: 50},
                 ]}>
-                <Text
-                  style={[
-                    a.font_bold,
-                    a.text_md,
-                    a.text_center,
-                    a.rounded_xs,
-                    {backgroundColor: t.palette.warning_200, width: 50},
-                  ]}>
-                  <Trans>Note</Trans>
-                </Text>
-                <UserNote containerStyle={a.mt_xs}>
+                <Trans>Note</Trans>
+              </Text>
+              <UserNote containerStyle={a.mt_xs}>
+                <Text>
+                  <Trans>By clicking the</Trans>
+                  <Text style={[{color: t.palette.primary_500}, a.font_medium]}>
+                    {' '}
+                    <Trans>button</Trans>
+                  </Text>{' '}
                   <Text>
                     <Trans>
-                      You must have enough funds in your app wallet to complete
-                      this order.
+                      you've agreed to transfer fund from your app wallet.
                     </Trans>
                   </Text>
-                </UserNote>
-                <UserNote containerStyle={a.mt_xs}>
-                  <Text>
-                    <Trans>By clicking the</Trans>
-                    <Text
-                      style={[{color: t.palette.primary_500}, a.font_medium]}>
-                      {' '}
-                      <Trans>button</Trans>
-                    </Text>{' '}
-                    <Text>
-                      <Trans>
-                        you've agreed to transfer fund from your app wallet.
-                      </Trans>
-                    </Text>
-                  </Text>
-                </UserNote>
-              </View>
+                </Text>
+              </UserNote>
             </View>
-          )}
+          </View>
 
           <Button
             style={[{backgroundColor: t.palette.primary_600}, a.mt_5xl]}
