@@ -149,7 +149,7 @@ const CheckBox = ({
                 checkboxLabelStyle,
               styles.labelStyle,
             ]}>
-            {/* {label} */}
+            {label}
           </Text>
         )
       )}

@@ -60,6 +60,7 @@ export default function PhoneValidate({
     control,
     name: 'country',
   })
+
   const {errors} = useFormState({control})
   const [showTimerPhone, setShowTimerPhone] = useState(false)
   const [showOtpPhone, setShowOtpPhone] = useState(false)
@@ -140,7 +141,7 @@ export default function PhoneValidate({
                       paddingBottom: 7,
                     },
                   ]}
-                  dropdownIconStyle={{top: 17, right: 8}}
+                  dropdownIconStyle={{top: 10, right: 8}}
                   primaryColor={t.palette.positive_300}
                   isSearchable
                   placeholderStyle={[

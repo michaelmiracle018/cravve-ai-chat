@@ -19,7 +19,6 @@ export default function SecurityWrapper({children}: Props) {
     // Mark check as completed once we know compromised status
     setCheckCompleted(true)
 
-    // Only enforce the security policy in production builds
     if (isCompromised && !__DEV__) {
       Alert.alert(
         'Security Alert',
@@ -40,7 +39,7 @@ export default function SecurityWrapper({children}: Props) {
   }
 
   // Show jailmonkey screen if device is compromised
-  if (!isCompromised) {
+  if (isCompromised) {
     return <JailMonkeyScreen />
   }
 
