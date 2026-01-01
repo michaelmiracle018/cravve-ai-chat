@@ -99,7 +99,6 @@ export const useAuthStore = create<AuthState>(set => ({
       const data = responseInfo(response)
       set({getUserAccountType: data as any})
     } catch (error) {
-      s
     } finally {
       set({isLoadingUserAccount: false})
     }

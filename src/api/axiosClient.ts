@@ -38,6 +38,7 @@ export function createAxiosClient({
       }
 
       config.headers.deviceId = deviceId
+      config.headers['x-app-version'] = Application?.nativeApplicationVersion
 
       config.headers['idempotency-key'] = uuid.v4()
 

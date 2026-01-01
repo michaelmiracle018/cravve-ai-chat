@@ -1,14 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useMemo} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import {ScrollView, TouchableOpacity, View} from 'react-native'
 import {Image} from 'expo-image'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {useQuery} from '@tanstack/react-query'
+import {useQuery, useQueryClient} from '@tanstack/react-query'
 import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 
 import {HITSLOP_20} from '#/lib/constants'
+import {useInvisibleCountdown} from '#/lib/hooks/useInvisibleCountdown'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
@@ -51,6 +52,8 @@ export default function AccountBalanceWallet() {
     toggleBalance,
     setAccount,
   } = useWalletStore()
+  const [canPress, setCanPress] = useState(false)
+  const queryClient = useQueryClient()
 
   const t = useTheme()
   const {_} = useLingui()
@@ -159,6 +162,20 @@ export default function AccountBalanceWallet() {
     }
   }, [newAccountBalanceData])
 
+  const {restart} = useInvisibleCountdown({
+    until: 120,
+    running: true,
+    onFinish: () => setCanPress(true),
+  })
+
+  const handlePress = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: [ACCOUNT_BALANCES],
+    })
+    setCanPress(false)
+    restart(120)
+  }
+
   useRefreshOnFocus(refetch)
 
   return (
@@ -208,8 +225,9 @@ export default function AccountBalanceWallet() {
             color="secondary"
             label={`customer care`}
             shape="square"
+            disabled={!canPress}
             onPress={() => {
-              refetch()
+              handlePress()
             }}>
             <Feather
               name="refresh-cw"

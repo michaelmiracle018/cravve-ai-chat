@@ -39,7 +39,7 @@ export default function SecurityWrapper({children}: Props) {
   }
 
   // Show jailmonkey screen if device is compromised
-  if (isCompromised) {
+  if (!isCompromised) {
     return <JailMonkeyScreen />
   }
 

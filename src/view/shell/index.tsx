@@ -41,10 +41,9 @@ function ShellInner() {
         <>
           <PortalOutlet />
           <BottomSheetOutlet />
+          <PolicyUpdateOverlayPortalOutlet />
         </>
       )}
-
-      <PolicyUpdateOverlayPortalOutlet />
     </>
   )
 }

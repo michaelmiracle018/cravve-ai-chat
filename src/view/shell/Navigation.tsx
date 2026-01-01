@@ -2,6 +2,7 @@ import {useEffect} from 'react'
 import {BackHandler} from 'react-native'
 import {SafeAreaProvider} from 'react-native-safe-area-context'
 
+import {useCriticalUpdate} from '#/lib/hooks/useCriticalUpdate'
 import {isAndroid} from '#/platform/detection'
 import {useCloseAllActiveElements} from '#/state/util'
 import NoInternetWrapper from '#/components/NoInternetWrapper'
@@ -29,6 +30,9 @@ const AuthorizedNavigation = () => {
 
 export default function Navigation() {
   const closeAnyActiveElement = useCloseAllActiveElements()
+
+  // 2. Call the hook here
+  useCriticalUpdate()
 
   useEffect(() => {
     if (isAndroid) {

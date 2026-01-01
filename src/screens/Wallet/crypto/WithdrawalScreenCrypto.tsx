@@ -224,6 +224,14 @@ export default function WithdrawalScreenCrypto({
       toast.show(_(msg`Your wallet is empty`), {type: 'error'})
       return
     }
+    if (Number(validAmount) < 1) {
+      setError('amount', {
+        type: 'manual',
+        message: _(msg`Enter an amount greater than one to continue`),
+      })
+      return
+    }
+
     if (Number(validAmount) === Number(amount)) {
       const toastMsg = _(msg`Enter an amount less than`)
       toast.show(
@@ -822,7 +830,7 @@ export default function WithdrawalScreenCrypto({
                       style={[
                         a.rounded_xs,
                         a.flex_1,
-                        a.mt_4xl,
+                        a.mt_xl,
                         {
                           borderColor:
                             Number(newCalculatedCharges?.totalAmount) >

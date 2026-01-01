@@ -641,7 +641,7 @@ export default function WithdrawalScreen({
                       style={[
                         a.rounded_xs,
                         a.flex_1,
-                        a.mt_4xl,
+                        a.mt_xl,
                         {
                           borderColor:
                             Number(newCalculatedCharges?.totalAmount) >

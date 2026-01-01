@@ -694,8 +694,8 @@ export default function Trade() {
                 <MarketOrderPaymentInfo
                   calculatedAmountInfo={calculatedAmountInfo}
                   isLoading={isCalculatingAmount}
-                  title={_(msg`Service Charge`)}
-                  amount={calculatedAmountInfo?.customerServiceCharge}
+                  title={_(msg`Platform Fee`)}
+                  amount={calculatedAmountInfo?.platformFee}
                   currency={calculatedAmountInfo?.customerCurrency}
                   containerStyle={[a.mt_sm]}
                 />

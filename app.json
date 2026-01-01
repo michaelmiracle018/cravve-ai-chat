@@ -2,7 +2,7 @@
   "expo": {
     "name": "SendAfrika",
     "slug": "sendafrika",
-    "version": "1.0.17",
+    "version": "1.1.0",
     "scheme": "sendafrika",
     "orientation": "portrait",
     "icon": "./assets/sendafrika_light_logo.png",
@@ -32,7 +32,8 @@
         "NSLocationWhenInUseUsageDescription": "This app requires your location.",
         "CFBundleSpokenName": "SendAfrika",
         "CFBundleLocalizations": ["en", "fr"],
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "AppStoreID": "6740711967"
       },
       "runtimeVersion": { "policy": "appVersion" }
     },
