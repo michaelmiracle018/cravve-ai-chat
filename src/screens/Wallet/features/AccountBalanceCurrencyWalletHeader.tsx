@@ -394,7 +394,7 @@ export const ActionButton = ({
             ]}>
             {icon}
           </View>
-          <Text style={[a.font_bold, a.text_xs]}>{label}</Text>
+          <Text style={[a.font_bold, a.text_xs, a.text_center]}>{label}</Text>
         </View>
       </Button>
     </View>

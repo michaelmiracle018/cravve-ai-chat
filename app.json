@@ -2,7 +2,7 @@
   "expo": {
     "name": "SendAfrika",
     "slug": "sendafrika",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "scheme": "sendafrika",
     "orientation": "portrait",
     "icon": "./assets/sendafrika_light_logo.png",
@@ -45,6 +45,7 @@
       "barStyle": "light-content"
     },
     "android": {
+      "abiFilters": ["arm64-v8a", "x86_64"],
       "package": "com.sendafrika_mobile",
       "softwareKeyboardLayoutMode": "pan",
       "permissions": [
@@ -152,7 +153,6 @@
           "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to unlock app."
         }
       ],
-      "react-native-compressor",
       "./plugins/withGradleJVMHeapSizeIncrease.js",
       "./plugins/withAndroidManifestLargeHeapPlugin.js",
       "./plugins/withAndroidManifestIntentQueriesPlugin.js",
