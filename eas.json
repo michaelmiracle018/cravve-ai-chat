@@ -50,19 +50,19 @@
       }
     },
     "preview": {
-      "extends": "base",
-      "distribution": "internal",
-      "developmentClient": true, 
-      "channel": "preview",
-      "android": {
-        "buildType": "apk"
-      },
-      "ios": {
-        "simulator": false
-      },
+   "extends": "base",
+  "distribution": "internal",
+  "developmentClient": false,
+  "channel": "preview",
+  "android": {
+    "buildType": "apk"
+  },
+  "ios": {
+    "simulator": false
+  },
       "resourceClass": "medium",
       "env": {
-        "NODE_ENV": "preview",
+        "NODE_ENV": "production",
         "EXPO_PUBLIC_ENV": "production",
         "EXPO_PUBLIC_MERCHANT_TOKEN":"66534bf87007ae001d40b94a",
         "EXPO_PUBLIC_FLOW_ID":"66534bf87007ae001d40b949",

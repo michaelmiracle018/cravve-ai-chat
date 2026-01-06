@@ -1,213 +1,88 @@
 import React from 'react'
 import {Alert, AppState, type AppStateStatus} from 'react-native'
 import {nativeBuildVersion} from 'expo-application'
-import {
-  checkForUpdateAsync,
-  fetchUpdateAsync,
-  isEnabled,
-  reloadAsync,
-  setExtraParamAsync,
-  useUpdates,
-} from 'expo-updates'
+import * as Updates from 'expo-updates'
 
 import {isIOS} from '#/platform/detection'
-import {IS_TESTFLIGHT} from '#/env'
 
-const MINIMUM_MINIMIZE_TIME = 15 * 60e3
+// const MINIMUM_MINIMIZE_TIME = 15 * 60e3
+const MINIMUM_MINIMIZE_TIME = 20 * 1000
 
-async function setExtraParams() {
-  await setExtraParamAsync(
-    isIOS ? 'ios-build-number' : 'android-build-number',
-    // Hilariously, `buildVersion` is not actually a string on Android even though the TS type says it is.
-    // This just ensures it gets passed as a string
-    `${nativeBuildVersion}`,
-  )
-  await setExtraParamAsync(
-    'channel',
-    IS_TESTFLIGHT ? 'testflight' : 'production',
-  )
-}
-
-async function setExtraParamsPullRequest(channel: string) {
-  await setExtraParamAsync(
-    isIOS ? 'ios-build-number' : 'android-build-number',
-    // Hilariously, `buildVersion` is not actually a string on Android even though the TS type says it is.
-    // This just ensures it gets passed as a string
-    `${nativeBuildVersion}`,
-  )
-  await setExtraParamAsync('channel', channel)
-}
-
-async function updateTestflight() {
-  await setExtraParams()
-
-  const res = await checkForUpdateAsync()
-  if (res.isAvailable) {
-    await fetchUpdateAsync()
-    Alert.alert(
-      'Update Available',
-      'A new version of the app is available. Relaunch now?',
-      [
-        {
-          text: 'No',
-          style: 'cancel',
-        },
-        {
-          text: 'Relaunch',
-          style: 'default',
-          onPress: async () => {
-            await reloadAsync()
-          },
-        },
-      ],
-    )
-  }
-}
-
-export function useApplyPullRequestOTAUpdate() {
-  const {currentlyRunning} = useUpdates()
-  const [pending, setPending] = React.useState(false)
-  const currentChannel = currentlyRunning?.channel
-  const isCurrentlyRunningPullRequestDeployment =
-    currentChannel?.startsWith('pull-request')
-
-  const tryApplyUpdate = async (channel: string) => {
-    setPending(true)
-    await setExtraParamsPullRequest(channel)
-    const res = await checkForUpdateAsync()
-    if (res.isAvailable) {
-      Alert.alert(
-        'Deployment Available',
-        `A deployment of ${channel} is availalble. Applying this deployment may result in a bricked installation, in which case you will need to reinstall the app and may lose local data. Are you sure you want to proceed?`,
-        [
-          {
-            text: 'No',
-            style: 'cancel',
-          },
-          {
-            text: 'Relaunch',
-            style: 'default',
-            onPress: async () => {
-              await fetchUpdateAsync()
-              await reloadAsync()
-            },
-          },
-        ],
-      )
-    } else {
-      Alert.alert(
-        'No Deployment Available',
-        `No new deployments of ${channel} are currently available for your current native build.`,
-      )
-    }
-    setPending(false)
-  }
-
-  const revertToEmbedded = async () => {
-    try {
-      await updateTestflight()
-    } catch (e: any) {}
-  }
-
-  return {
-    tryApplyUpdate,
-    revertToEmbedded,
-    isCurrentlyRunningPullRequestDeployment,
-    currentChannel,
-    pending,
-  }
-}
+const DEV_MODE = process.env.EXPO_PUBLIC_ENV === 'development'
 
 export function useOTAUpdates() {
-  const shouldReceiveUpdates = isEnabled && !__DEV__
-
-  const appState = React.useRef<AppStateStatus>('active')
+  const {isUpdatePending} = Updates.useUpdates()
   const lastMinimize = React.useRef(0)
-  const ranInitialCheck = React.useRef(false)
-  const timeout = React.useRef<NodeJS.Timeout>(undefined)
-  const {currentlyRunning, isUpdatePending} = useUpdates()
-  const currentChannel = currentlyRunning?.channel
+  const isChecking = React.useRef(false)
 
-  const setCheckTimeout = React.useCallback(() => {
-    timeout.current = setTimeout(async () => {
-      try {
-        await setExtraParams()
+  // Combined logic for both silent and manual checks
+  const runUpdateCheck = React.useCallback(async (isManual = false) => {
+    if (isChecking.current || !Updates.isEnabled || DEV_MODE) return
 
-        const res = await checkForUpdateAsync()
-
-        if (res.isAvailable) {
-          await fetchUpdateAsync()
-        }
-      } catch (e) {
-        throw e
-      }
-    }, 10e3)
-  }, [])
-
-  const onIsTestFlight = React.useCallback(async () => {
+    isChecking.current = true
     try {
-      await updateTestflight()
-    } catch (e: any) {
-      throw e
+      await Updates.setExtraParamAsync(
+        isIOS ? 'ios-build-number' : 'android-build-number',
+        String(nativeBuildVersion),
+      )
+
+      const result = await Updates.checkForUpdateAsync()
+
+      if (result.isAvailable) {
+        await Updates.fetchUpdateAsync()
+
+        // If triggered by a button, ask user to restart immediately
+        if (isManual) {
+          Alert.alert(
+            'Update Ready',
+            'A new version is available. Restart now?',
+            [
+              {text: 'Later', style: 'cancel'},
+              {text: 'Restart', onPress: () => Updates.reloadAsync()},
+            ],
+          )
+        }
+      } else if (isManual) {
+        Alert.alert('Up to Date', 'You are already running the latest version.')
+      }
+    } catch (e) {
+      if (isManual)
+        Alert.alert('Update Error', 'Could not reach the update server.')
+      console.log('OTA Check failed:', e)
+    } finally {
+      isChecking.current = false
     }
   }, [])
 
+  // 1. Initial silent check
   React.useEffect(() => {
-    // We don't need to check anything if the current update is a PR update
-    if (currentChannel?.startsWith('pull-request')) {
-      return
-    }
+    const timer = setTimeout(() => runUpdateCheck(false), 5000)
+    return () => clearTimeout(timer)
+  }, [runUpdateCheck])
 
-    // We use this setTimeout to allow Statsig to initialize before we check for an update
-    // For Testflight users, we can prompt the user to update immediately whenever there's an available update. This
-    // is suspect however with the Apple App Store guidelines, so we don't want to prompt production users to update
-    // immediately.
-    if (IS_TESTFLIGHT) {
-      onIsTestFlight()
-      return
-    } else if (!shouldReceiveUpdates || ranInitialCheck.current) {
-      return
-    }
-
-    setCheckTimeout()
-    ranInitialCheck.current = true
-  }, [onIsTestFlight, currentChannel, setCheckTimeout, shouldReceiveUpdates])
-
-  // After the app has been minimized for 15 minutes, we want to either A. install an update if one has become available
-  // or B check for an update again.
+  // 2. Graceful background reload logic
   React.useEffect(() => {
-    // We also don't start this timeout if the user is on a pull request update
-    if (!isEnabled || currentChannel?.startsWith('pull-request')) {
-      return
-    }
-
     const subscription = AppState.addEventListener(
       'change',
-      async nextAppState => {
-        if (
-          appState.current.match(/inactive|background/) &&
-          nextAppState === 'active'
-        ) {
-          // If it's been 15 minutes since the last "minimize", we should feel comfortable updating the client since
-          // chances are that there isn't anything important going on in the current session.
-          if (lastMinimize.current <= Date.now() - MINIMUM_MINIMIZE_TIME) {
-            if (isUpdatePending) {
-              await reloadAsync()
-            } else {
-              setCheckTimeout()
-            }
+      async (nextState: AppStateStatus) => {
+        if (nextState === 'active') {
+          const timeSpentBackgrounded = Date.now() - lastMinimize.current
+          const isGracePeriodOver =
+            timeSpentBackgrounded > MINIMUM_MINIMIZE_TIME
+
+          if (isUpdatePending && isGracePeriodOver) {
+            await Updates.reloadAsync()
+          } else if (isGracePeriodOver) {
+            runUpdateCheck(false)
           }
-        } else {
+        } else if (nextState.match(/inactive|background/)) {
           lastMinimize.current = Date.now()
         }
-
-        appState.current = nextAppState
       },
     )
+    return () => subscription.remove()
+  }, [isUpdatePending, runUpdateCheck])
 
-    return () => {
-      clearTimeout(timeout.current)
-      subscription.remove()
-    }
-  }, [isUpdatePending, currentChannel, setCheckTimeout])
+  // Return the manual trigger so your button can use it
+  return {triggerManualUpdate: () => runUpdateCheck(true)}
 }

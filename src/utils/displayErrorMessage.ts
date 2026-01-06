@@ -3,8 +3,9 @@ import {useUpdateAppStore} from '#/stores/updateAppStore'
 
 export function displayErrorMessage(error: any) {
   toast.api.dismiss()
-  if (error?.response?.data?.errorType === 'app_version_outdated') {
+  if (error?.response?.data?.response?.errorType === 'app_version_outdated') {
     useUpdateAppStore.getState().setOutdated(true)
+
     toast.show(
       'App update is required, kindly update the app on app store or play store',
       {type: 'warning'},

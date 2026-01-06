@@ -250,9 +250,6 @@ export default function LoginScreen() {
                         rules={{
                           required: 'Phone number is required.',
                           validate: value => {
-                            if (value.length !== 10) {
-                              return 'Phone number must be exactly 10 digits.'
-                            }
                             if (!value.startsWith('0')) {
                               return 'Phone number must start with 0.'
                             }

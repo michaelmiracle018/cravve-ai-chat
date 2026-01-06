@@ -7,5 +7,7 @@ interface UpdateState {
 
 export const useUpdateAppStore = create<UpdateState>(set => ({
   isOutdated: false,
-  setOutdated: value => set({isOutdated: value}),
+  setOutdated: value => {
+    set({isOutdated: value})
+  },
 }))

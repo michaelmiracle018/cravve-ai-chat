@@ -8,6 +8,7 @@ import {useNavigation} from '@react-navigation/native'
 import {useAppVersion} from '#/lib/hooks/useAppVersion'
 import {useBiometrics} from '#/lib/hooks/useBiometricAuth'
 import {useCheckAvailableBiometrics} from '#/lib/hooks/useCheckAvailableBiometrics'
+import {useOTAUpdates} from '#/lib/hooks/useOTAUpdates'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, platform, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
@@ -63,6 +64,7 @@ export default function ProfileScreen() {
   const openLink = useOpenLink()
   const [link, setLink] = useState('')
   const {version} = useAppVersion()
+  const {triggerManualUpdate} = useOTAUpdates()
 
   const {autoLockTime} = useAutoLockSelector()
   const {openDetachModal, closeDetachModal} = useDetachModalControls()
@@ -336,7 +338,7 @@ export default function ProfileScreen() {
                       <ButtonIcon icon={ChevronRightIcon} size="md" />
                     }
                     label={_(msg`Check Update`)}
-                    onPress={() => {}}
+                    onPress={triggerManualUpdate}
                   />
                   <Toggle.Item
                     disabled={false}
@@ -438,7 +440,7 @@ export default function ProfileScreen() {
                 label={_(msg`Privacy & Policy`)}
                 onPress={() =>
                   openLink({
-                    url: 'https://web.sendafrika.net/terms/privacy',
+                    url: 'https://web.sendafrika.net/privacy',
                     urlType: 'in_app_browser',
                   })
                 }>
@@ -458,7 +460,7 @@ export default function ProfileScreen() {
                 label={_(msg`Terms & Conditions`)}
                 onPress={() =>
                   openLink({
-                    url: 'https://web.sendafrika.net/terms/termAndConditions',
+                    url: 'https://web.sendafrika.net/terms',
                     urlType: 'in_app_browser',
                   })
                 }>

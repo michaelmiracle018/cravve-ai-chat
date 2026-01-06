@@ -5,11 +5,12 @@ import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {useMutation, useQueryClient} from '@tanstack/react-query'
+import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 
 import {HITSLOP_10} from '#/lib/constants'
+import useWait from '#/lib/hooks/useWait'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
@@ -41,11 +42,15 @@ import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
 import {AntDesign, FontAwesome6, MaterialIcons} from '#/constants/icons'
-import {FETCH_ALL_TRANSACTION_HISTORY} from '#/query-data/querykeys'
+import {
+  FETCH_All_CURRENCIES,
+  FETCH_ALL_TRANSACTION_HISTORY,
+} from '#/query-data/querykeys'
 import {
   serviceCalculateChargesCrypto,
   serviceCryptoWithdrawal,
 } from '#/services/accounts.balance.services'
+import {serviceGetCurrencies} from '#/services/currency.services'
 import {addCommas} from '#/utils/addCommas'
 import {
   formatOriginalAmount,
@@ -86,6 +91,7 @@ export default function WithdrawalScreenCrypto({
   const targetWidth = Screen_width * 0.75
   const {showPinLock} = usePinLock()
   const [switchPage, setSwitchPage] = useState(false)
+  const waitValue = useWait(300)
 
   const cryptoCoin = [
     {
@@ -114,7 +120,6 @@ export default function WithdrawalScreenCrypto({
     handleSubmit,
     resetField,
     setValue,
-    reset,
     formState: {errors},
   } = useForm<WithdrawalInputProps>({
     defaultValues: {
@@ -139,6 +144,18 @@ export default function WithdrawalScreenCrypto({
     name: 'network',
   })
 
+  const {
+    isLoading: isFetchingCurrency,
+    data: currencyData,
+    isRefetching: isRefetchingCurrency,
+  } = useQuery({
+    queryKey: [FETCH_All_CURRENCIES],
+    queryFn: () => serviceGetCurrencies(),
+    enabled: !!waitValue,
+  })
+
+  console.log(currencyData, isFetchingCurrency, isRefetchingCurrency)
+
   const showClear = watchAmount && watchAmount.length > 0
   // * ============MUTATION FUNCTIONS=========
   // * SUBMIT FORM VALUES
@@ -148,7 +165,6 @@ export default function WithdrawalScreenCrypto({
       queryClient.invalidateQueries({
         queryKey: [FETCH_ALL_TRANSACTION_HISTORY],
       })
-      reset()
       navigation.navigate('SingleTransactionScreen', {
         id: response?._id,
         routeName: 'WithdrawalScreen',
@@ -346,7 +362,7 @@ export default function WithdrawalScreenCrypto({
                             a.gap_sm,
                           ]}>
                           <CryptoIcon
-                            symbol={currencyName.toLowerCase()}
+                            symbol={currencyName?.toLowerCase()}
                             originSize={128}
                             size={38}
                           />
@@ -781,18 +797,12 @@ export default function WithdrawalScreenCrypto({
 
                       <View style={[a.flex_row, a.align_center, a.gap_sm]}>
                         <CryptoIcon
-                          symbol={
-                            currencyName === 'USDT'
-                              ? watchNetwork?.flagImg?.toLowerCase()
-                              : 'eth'
-                          }
+                          symbol={watchNetwork?.flagImg?.toLowerCase()}
                           originSize={128}
                           size={28}
                         />
                         <Text style={[a.text_lg, a.font_medium]}>
-                          {currencyName === 'USDT'
-                            ? watchNetwork?.flagImg?.toUpperCase()
-                            : 'ETH'}
+                          {watchNetwork?.flagImg?.toUpperCase()}
                         </Text>
                       </View>
                     </View>

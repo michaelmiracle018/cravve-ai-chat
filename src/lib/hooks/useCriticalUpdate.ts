@@ -12,6 +12,7 @@ export const useCriticalUpdate = () => {
   const isOutdated = useUpdateAppStore(state => state.isOutdated)
   const appState = useRef(AppState.currentState)
   const {_} = useLingui()
+  console.log(isOutdated)
 
   const triggerUpdateUI = useCallback(async () => {
     if (__DEV__) return

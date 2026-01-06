@@ -40,8 +40,15 @@
     "build-android-prod": "NODE_ENV=production eas build -p android --profile production",
     "build-android-dev": "NODE_ENV=development eas build -p android --profile development",
     "build-android-stag": "NODE_ENV=development eas build -p android --profile staging",
-    "build-android-prev": "NODE_ENV=development eas build -p android --profile preview",
+    "build-android-prev": "NODE_ENV=production eas build -p android --profile preview",
     "build-ios-prev": "NODE_ENV=development eas build -p ios --profile preview",
+    "update-prev": "EXPO_PUBLIC_ENV=production eas update --channel preview --platform android --message",
+    "update:prev-android": "EXPO_PUBLIC_ENV=production eas update --channel preview --platform android --message",
+    "update:prev-ios": "EXPO_PUBLIC_ENV=production eas update --channel preview --platform ios --message",
+    "update:prev-all": "EXPO_PUBLIC_ENV=production eas update --channel preview --platform all --message",
+    "update:prod-android": "EXPO_PUBLIC_ENV=production eas update --channel production --platform android --message",
+    "update:prod-ios": "EXPO_PUBLIC_ENV=production eas update --channel production --platform ios --message",
+    "update:prod-all": "EXPO_PUBLIC_ENV=production eas update --channel production --platform all --message",
     "start": "APP_ENV=development expo start --dev-client ",
     "start:prod": "expo start --dev-client --no-dev --minify",
     "test": "NODE_ENV=test jest --forceExit --testTimeout=20000 --bail",
@@ -74,7 +81,9 @@
     "upload-native-sourcemaps": "npx sentry-expo-upload-sourcemaps dist",
     "make-deploy-bundle": "bash scripts/bundleUpdate.sh",
     "icons:optimize": "svgo -f ./assets/icons",
-    "format": "prettier --write \"src/**/*.{tsx,ts,js,jsx}\""
+    "format": "prettier --write \"src/**/*.{tsx,ts,js,jsx}\"",
+		"check": "node scripts/check-icons.js"
+
   },
   "dependencies": {
     "@expo/webpack-config": "^19.0.1",
