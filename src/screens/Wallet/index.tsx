@@ -1,20 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import {useCallback, useMemo} from 'react'
+import {useCallback, useEffect, useMemo} from 'react'
 import {Dimensions, View} from 'react-native'
 import {msg} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {useOTAUpdates} from '#/lib/hooks/useOTAUpdates'
 import useWait from '#/lib/hooks/useWait'
 import ScrollableList from '#/view/com/util/ScrollableList'
 import {atoms as a, useTheme} from '#/alf'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import NoItemFound from '#/components/NoItemFound'
-// import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import {Skeleton} from '#/components/Skeleton'
+import {useAnnouncement} from '#/Announcement/useAnnouncement'
 import {FETCH_ALL_TRANSACTION_HISTORY_SMALL_DATA} from '#/query-data/querykeys'
 import {getAllTransactionHistory} from '#/services/transaction.history.services'
 import {type TransactionsHistoryFlashListProps} from '#/types'
@@ -27,6 +26,7 @@ export default function Wallet() {
   const t = useTheme()
   const {_} = useLingui()
   const waitValue = useWait(200)
+  const {showAnnouncement} = useAnnouncement()
 
   const {data, isLoading, refetch} = useInfiniteQuery({
     queryKey: [FETCH_ALL_TRANSACTION_HISTORY_SMALL_DATA],
@@ -78,7 +78,10 @@ export default function Wallet() {
   }, [])
 
   useRefreshOnFocus(refetch)
-  useOTAUpdates()
+
+  useEffect(() => {
+    showAnnouncement()
+  }, [showAnnouncement])
 
   return (
     <>

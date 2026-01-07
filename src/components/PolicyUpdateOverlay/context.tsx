@@ -17,7 +17,7 @@ const Context = createContext<{
   setIsReadyToShowOverlay: () => void
 }>({
   state: {
-    completed: true,
+    completed: false,
     complete: () => {},
   },
   /**

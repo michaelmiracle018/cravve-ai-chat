@@ -6134,11 +6134,6 @@
     "@urql/core" "^5.1.2"
     wonka "^6.3.2"
 
-"@vnaidin/react-native-cryptocurrency-icons@^0.0.19":
-  version "0.0.19"
-  resolved "https://registry.yarnpkg.com/@vnaidin/react-native-cryptocurrency-icons/-/react-native-cryptocurrency-icons-0.0.19.tgz#d886b929ff730c2f6f992f19ea8bc0218427be5d"
-  integrity sha512-JTPLsNJ8Ew2bjHl61xqBX+nPNOKYfYfp1df1itFLZypENJcZDiB+i/xyb9kH3sv2VP3miwQuU/sJH65bFT4Vdg==
-
 "@vscode/sudo-prompt@^9.0.0":
   version "9.3.1"
   resolved "https://registry.yarnpkg.com/@vscode/sudo-prompt/-/sudo-prompt-9.3.1.tgz#c562334bc6647733649fd42afc96c0eea8de3b65"

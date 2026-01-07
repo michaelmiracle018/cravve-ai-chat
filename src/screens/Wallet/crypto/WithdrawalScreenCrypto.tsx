@@ -1,16 +1,14 @@
-import {useRef, useState} from 'react'
+import {useState} from 'react'
 import {Keyboard, View} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
 import {useNavigation} from '@react-navigation/native'
-import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
-import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {Controller, useForm, useWatch} from 'react-hook-form'
 
 import {HITSLOP_10} from '#/lib/constants'
-import useWait from '#/lib/hooks/useWait'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
@@ -21,9 +19,10 @@ import OrderTextInfo from '#/screens/Orders/features/OrderTextInfo'
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {CryptoIcon} from '#/components/CryptoIcons'
 import CustomTextInput from '#/components/CustomTextInput'
-import DropDownHeader from '#/components/DropDownHeader'
-import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
+// import DropDownHeader from '#/components/DropDownHeader'
+// import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
 import useCopyToClipboard from '#/components/hooks/useCopyToClipboard'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
@@ -34,23 +33,19 @@ import {Loader} from '#/components/Loader'
 import {magicModal} from '#/components/magicModal'
 import BackAddFundBankMagicModal from '#/components/magicModal/BackAddFundBankMagicModal'
 import {showQrscan} from '#/components/magicModal/qrScan/showQrscan'
-import MarketSelect from '#/components/MarketSelect/DropDownSelector/MarketSelect'
+// import MarketSelect from '#/components/MarketSelect/DropDownSelector/MarketSelect'
 import NoteWrapper from '#/components/NoteWrapper'
 import {usePinLock} from '#/components/pin/usePinLock'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
-import {AntDesign, FontAwesome6, MaterialIcons} from '#/constants/icons'
-import {
-  FETCH_All_CURRENCIES,
-  FETCH_ALL_TRANSACTION_HISTORY,
-} from '#/query-data/querykeys'
+import {AntDesign, FontAwesome6} from '#/constants/icons'
+import {FETCH_ALL_TRANSACTION_HISTORY} from '#/query-data/querykeys'
 import {
   serviceCalculateChargesCrypto,
   serviceCryptoWithdrawal,
 } from '#/services/accounts.balance.services'
-import {serviceGetCurrencies} from '#/services/currency.services'
 import {addCommas} from '#/utils/addCommas'
 import {
   formatOriginalAmount,
@@ -85,34 +80,34 @@ export default function WithdrawalScreenCrypto({
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
-  const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
+  // const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
   const queryClient = useQueryClient()
   const {copyToClipboard} = useCopyToClipboard()
   const targetWidth = Screen_width * 0.75
   const {showPinLock} = usePinLock()
   const [switchPage, setSwitchPage] = useState(false)
-  const waitValue = useWait(300)
+  // const waitValue = useWait(300)
 
-  const cryptoCoin = [
-    {
-      label: 'ERC20',
-      value: 'ERC20',
-      isFlag: true,
-      id: 'eth',
-      isCrypto: true,
-      name: 'Ethereum',
-      flagImg: 'eth',
-    },
-    {
-      label: 'TRC20',
-      value: 'TRC20',
-      isFlag: true,
-      id: 'trx',
-      isCrypto: true,
-      name: 'Tron',
-      flagImg: 'trx',
-    },
-  ]
+  // const cryptoCoin = [
+  //   {
+  //     label: 'ERC20',
+  //     value: 'ERC20',
+  //     isFlag: true,
+  //     id: 'eth',
+  //     isCrypto: true,
+  //     name: 'Ethereum',
+  //     flagImg: 'eth',
+  //   },
+  //   {
+  //     label: 'TRC20',
+  //     value: 'TRC20',
+  //     isFlag: true,
+  //     id: 'trx',
+  //     isCrypto: true,
+  //     name: 'Tron',
+  //     flagImg: 'trx',
+  //   },
+  // ]
 
   const {
     control,
@@ -143,18 +138,6 @@ export default function WithdrawalScreenCrypto({
     control,
     name: 'network',
   })
-
-  const {
-    isLoading: isFetchingCurrency,
-    data: currencyData,
-    isRefetching: isRefetchingCurrency,
-  } = useQuery({
-    queryKey: [FETCH_All_CURRENCIES],
-    queryFn: () => serviceGetCurrencies(),
-    enabled: !!waitValue,
-  })
-
-  console.log(currencyData, isFetchingCurrency, isRefetchingCurrency)
 
   const showClear = watchAmount && watchAmount.length > 0
   // * ============MUTATION FUNCTIONS=========
@@ -275,7 +258,7 @@ export default function WithdrawalScreenCrypto({
       const data = {
         amount: validAmount,
         currency: currencyName,
-        walletAddressNetwork: value?.network?.value,
+        walletAddressNetwork: 'ERC20',
       } as withdrawCharges
       mutateCalculatedCharges(data)
       return
@@ -555,7 +538,7 @@ export default function WithdrawalScreenCrypto({
                       )}
                     </View>
                   </View>
-                  {currencyName === 'USDT' && (
+                  {/* {currencyName === 'USDT' && (
                     <View style={[a.mt_4xl]}>
                       <View>
                         <Controller
@@ -681,30 +664,25 @@ export default function WithdrawalScreenCrypto({
                         )}
                       </View>
                     </View>
-                  )}
+                  )} */}
                 </View>
 
-                {currencyName === 'USDC' && (
-                  <View>
-                    <NoteWrapper
-                      textStyle={[{width: 50}]}
-                      wrapperStyle={[a.mt_2xl]}>
-                      <UserNote containerStyle={a.mt_xs}>
-                        <Text>
-                          <Trans>The network used is </Trans>
-                        </Text>
-                        <Text
-                          style={[
-                            {color: t.palette.primary_500},
-                            a.font_heavy,
-                          ]}>
-                          {' '}
-                          ETH
-                        </Text>
-                      </UserNote>
-                    </NoteWrapper>
-                  </View>
-                )}
+                <View>
+                  <NoteWrapper
+                    textStyle={[{width: 50}]}
+                    wrapperStyle={[a.mt_2xl]}>
+                    <UserNote containerStyle={a.mt_xs}>
+                      <Text>
+                        <Trans>The network used is </Trans>
+                      </Text>
+                      <Text
+                        style={[{color: t.palette.primary_500}, a.font_heavy]}>
+                        {' '}
+                        ERC20
+                      </Text>
+                    </UserNote>
+                  </NoteWrapper>
+                </View>
 
                 <View style={[a.mt_5xl]}>
                   <Button
@@ -796,13 +774,9 @@ export default function WithdrawalScreenCrypto({
                       </Text>
 
                       <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                        <CryptoIcon
-                          symbol={watchNetwork?.flagImg?.toLowerCase()}
-                          originSize={128}
-                          size={28}
-                        />
+                        <CryptoIcon symbol={'eth'} originSize={128} size={28} />
                         <Text style={[a.text_lg, a.font_medium]}>
-                          {watchNetwork?.flagImg?.toUpperCase()}
+                          {'eth'.toUpperCase()}
                         </Text>
                       </View>
                     </View>

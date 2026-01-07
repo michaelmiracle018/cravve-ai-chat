@@ -31,21 +31,25 @@ const AuthorizedNavigation = () => {
 export default function Navigation() {
   const closeAnyActiveElement = useCloseAllActiveElements()
 
-  // 2. Call the hook here
-  useCriticalUpdate()
-
   useEffect(() => {
     if (isAndroid) {
-      const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-        closeAnyActiveElement()
-        return true
-      })
-
-      return () => {
-        listener.remove()
+      const onBackPress = (): boolean => {
+        const handled = closeAnyActiveElement()
+        return Boolean(handled)
       }
+
+      const subscription = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      )
+
+      return () => subscription.remove()
     }
   }, [closeAnyActiveElement])
+
+  // Call the hook here
+  useCriticalUpdate()
+
   return (
     <>
       <SafeAreaProvider>

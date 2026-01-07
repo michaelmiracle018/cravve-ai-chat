@@ -271,8 +271,8 @@ export default function LoginScreen() {
                               newCleanValue = '0' + newCleanValue
                             }
 
-                            if (newCleanValue.length > 11) {
-                              newCleanValue = newCleanValue.substring(0, 11)
+                            if (newCleanValue.length > 12) {
+                              newCleanValue = newCleanValue.substring(0, 12)
                             }
 
                             onChange(newCleanValue)
@@ -289,7 +289,7 @@ export default function LoginScreen() {
                                 onBlur={onBlur}
                                 onChangeText={text => handleCustomChange(text)}
                                 value={displayValue}
-                                maxLength={13}
+                                maxLength={14}
                               />
                             </>
                           )

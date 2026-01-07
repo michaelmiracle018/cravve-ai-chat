@@ -63,7 +63,7 @@ const CountTimer = ({timeStamp, timerContainerStyle}: Props) => {
 
 const styles = StyleSheet.create({
   container: {
-    borderBottomLeftRadius: 12, // Tailwind rounded-bl-[12px]
+    borderBottomLeftRadius: 12,
   },
 })
 

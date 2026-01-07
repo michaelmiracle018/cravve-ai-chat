@@ -50,7 +50,7 @@ const useTimer = ({
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [targetTime]) // ✅ no more lint warning
+  }, [targetTime])
 
   const formatTime = (timeInMs: number) => {
     const hours = Math.floor(timeInMs / (1000 * 60 * 60))

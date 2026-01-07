@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {type FC, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {ScrollView, View} from 'react-native'
 import Animated, {
   LinearTransition,
@@ -35,7 +35,7 @@ const KEYPAD_ROWS = [
   ['7', '8', '9'],
 ]
 
-const PinLockModal = ({onClose, onVerified}: PinLockModalProps) => {
+const PinLockModal: FC<PinLockModalProps> = ({onClose, onVerified}) => {
   const t = useTheme()
   useLingui()
 

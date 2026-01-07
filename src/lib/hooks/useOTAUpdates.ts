@@ -48,7 +48,6 @@ export function useOTAUpdates() {
     } catch (e) {
       if (isManual)
         Alert.alert('Update Error', 'Could not reach the update server.')
-      console.log('OTA Check failed:', e)
     } finally {
       isChecking.current = false
     }

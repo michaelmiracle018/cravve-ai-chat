@@ -1,0 +1,21 @@
+[
+  {
+    "label": "USDT",
+    "value": "USDT",
+    "isFlag": true,
+    "id": "usdt",
+    "isCrypto": true,
+    "name": "Tether USD",
+    "flagImg": "usdt"
+  },
+  {
+    "label": "USDC",
+    "value": "USDC",
+    "isFlag": true,
+    "id": "usdc",
+    "isCrypto": true,
+    "name": "USD Coin",
+    "flagImg": "usdc"
+  }
+]
+

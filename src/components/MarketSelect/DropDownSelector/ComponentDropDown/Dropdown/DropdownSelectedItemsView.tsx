@@ -6,10 +6,10 @@ import {
   View,
 } from 'react-native'
 import {Image} from 'expo-image'
-import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 
 import {isIOS} from '#/platform/detection'
 import {atoms as a, useTheme} from '#/alf'
+import {CryptoIcon} from '#/components/CryptoIcons'
 import {Text} from '#/components/Typography'
 import {MaterialIcons} from '#/constants/icons'
 import {colors} from '../../styles/colors'

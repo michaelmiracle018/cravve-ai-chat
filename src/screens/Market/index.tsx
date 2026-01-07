@@ -19,7 +19,6 @@ import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import {ListItem, type ListMethods} from '#/components/ListItem'
 import NoItemFound from '#/components/NoItemFound'
-import {PolicyUpdateOverlay} from '#/components/PolicyUpdateOverlay'
 import RenderFooter from '#/components/RenderFooter'
 import {FETCHALLMARKETS} from '#/query-data/querykeys'
 import {serviceGetAllCurrencyPairMarket} from '#/services/currencyPair.services'
@@ -199,7 +198,6 @@ export default function MarketScreen() {
             />
           )}
         </View>
-        <PolicyUpdateOverlay />
       </Layout.Screen>
     </>
   )

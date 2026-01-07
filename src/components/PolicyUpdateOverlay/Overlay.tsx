@@ -47,12 +47,12 @@ export function Overlay({
         ) : (
           <LinearGradient
             colors={[
-              transparentifyColor(t.atoms.bg.backgroundColor, 0.3),
+              transparentifyColor(t.atoms.bg.backgroundColor, 0.4),
               t.atoms.bg.backgroundColor,
               t.atoms.bg.backgroundColor,
             ]}
-            start={[0.5, 0]}
-            end={[0.7, 1]}
+            start={[0.9, 0]}
+            end={[0.9, 1]}
             style={[a.absolute, a.inset_0]}
           />
         )}

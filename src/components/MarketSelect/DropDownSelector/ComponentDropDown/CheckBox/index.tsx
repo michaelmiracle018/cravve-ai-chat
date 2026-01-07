@@ -1,8 +1,8 @@
 import {Pressable, StyleSheet, View} from 'react-native'
 import {Image} from 'expo-image'
-import {CryptoIcon} from '@vnaidin/react-native-cryptocurrency-icons'
 
 import {atoms as a, useTheme} from '#/alf'
+import {CryptoIcon} from '#/components/CryptoIcons'
 import {Text} from '#/components/Typography'
 import {CHECKBOX_SIZE} from '../../constants'
 import {colors} from '../../styles/colors'

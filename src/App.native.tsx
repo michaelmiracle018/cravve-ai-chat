@@ -45,6 +45,7 @@ import {ACCOUNT_TYPE, SECRET_RESET_KEY} from './api/common/secretKeys'
 import {Provider as AuthStateProvider} from './context/AuthProvider'
 import {Provider as ModalStateProvider} from './context/BottomModal'
 import {Provider as DetachModalStateProvider} from './context/DetachModal'
+import {useOTAUpdates} from './lib/hooks/useOTAUpdates'
 import {Splash} from './Splash'
 import {createStorageWrapper, initSecureStorage} from './utils/secureStorage'
 
@@ -69,6 +70,10 @@ function InnerApp() {
 
   const theme = useColorModeTheme()
   const {_} = useLingui()
+
+  // 1. Call the hook here!
+  // This starts the AppState listeners and the 5-second initial check
+  useOTAUpdates()
 
   useEffect(() => {
     async function setup() {
