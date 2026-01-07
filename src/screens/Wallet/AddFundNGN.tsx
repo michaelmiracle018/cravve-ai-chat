@@ -306,7 +306,7 @@ export default function AddFundNGN() {
                                     paddingBottom: 7,
                                   },
                                 ]}
-                                dropdownIconStyle={{top: 15, right: 8}}
+                                dropdownIconStyle={{top: 10, right: 8}}
                                 primaryColor={t.palette.positive_300}
                                 // isSearchable
                                 placeholderStyle={[

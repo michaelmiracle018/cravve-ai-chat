@@ -1,4 +1,4 @@
-import {useRef, useState} from 'react'
+import {useState} from 'react'
 import {Dimensions, View} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {LayoutAnimationConfig} from 'react-native-reanimated'
@@ -21,8 +21,6 @@ import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {CryptoIcon} from '#/components/CryptoIcons'
 import CustomTextInput from '#/components/CustomTextInput'
-import DropDownHeader from '#/components/DropDownHeader'
-import {type DropdownSelectHandle} from '#/components/dropDownSelect/types/index.types'
 import * as TextField from '#/components/forms/TextField'
 import useCopyToClipboard from '#/components/hooks/useCopyToClipboard'
 import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icons/Times'
@@ -32,13 +30,12 @@ import Line from '#/components/Line'
 import {Loader} from '#/components/Loader'
 import {magicModal} from '#/components/magicModal'
 import BackAddFundBankMagicModal from '#/components/magicModal/BackAddFundBankMagicModal'
-import MarketSelect from '#/components/MarketSelect/DropDownSelector/MarketSelect'
 import NoteWrapper from '#/components/NoteWrapper'
 import QRCodeGenerator from '#/components/QRCodeGenerator'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import {Text} from '#/components/Typography'
 import UserNote from '#/components/UserNote'
-import {FontAwesome6, MaterialIcons} from '#/constants/icons'
+import {FontAwesome6} from '#/constants/icons'
 import {serviceCreditCryptoWallet} from '#/services/accounts.balance.services'
 import {addCommas} from '#/utils/addCommas'
 import {formatOriginalAmountBeforeSubmit} from '#/utils/decimalUtils'
@@ -58,7 +55,6 @@ export default function AddFundCrypto({
   const t = useTheme()
   const {_} = useLingui()
   const navigation = useNavigation<NavigationProp>()
-  const paymentRefModal = useRef<DropdownSelectHandle | null>(null)
   const screenWidth = Dimensions.get('window').width
   const {copyToClipboard} = useCopyToClipboard()
   const [switchPage, setSwitchPage] = useState(false)
@@ -66,26 +62,26 @@ export default function AddFundCrypto({
   // Calculate 70% of the screen width
   const targetWidth = screenWidth * 0.7
 
-  const cryptoCoin = [
-    {
-      label: 'ERC20',
-      value: 'ERC20',
-      isFlag: true,
-      id: 'eth',
-      isCrypto: true,
-      name: 'Ethereum',
-      flagImg: 'eth',
-    },
-    {
-      label: 'TRC20',
-      value: 'TRC20',
-      isFlag: true,
-      id: 'trx',
-      isCrypto: true,
-      name: 'Tron',
-      flagImg: 'trx',
-    },
-  ]
+  // const cryptoCoin = [
+  //   {
+  //     label: 'ERC20',
+  //     value: 'ERC20',
+  //     isFlag: true,
+  //     id: 'eth',
+  //     isCrypto: true,
+  //     name: 'Ethereum',
+  //     flagImg: 'eth',
+  //   },
+  //   {
+  //     label: 'TRC20',
+  //     value: 'TRC20',
+  //     isFlag: true,
+  //     id: 'trx',
+  //     isCrypto: true,
+  //     name: 'Tron',
+  //     flagImg: 'trx',
+  //   },
+  // ]
 
   const {
     control,
@@ -144,7 +140,7 @@ export default function AddFundCrypto({
       const data = {
         walletId,
         amount: validAmount,
-        walletAddressNetwork: value.network.value,
+        walletAddressNetwork: 'ERC20',
       }
       mutateCreditWalletCrypto(data)
       return
@@ -344,7 +340,7 @@ export default function AddFundCrypto({
                       )}
                     </View>
                   </View>
-                  {currencyName === 'USDT' && (
+                  {/* {currencyName === 'USDT' && (
                     <View style={[a.mt_4xl]}>
                       <View>
                         <Controller
@@ -468,7 +464,7 @@ export default function AddFundCrypto({
                         )}
                       </View>
                     </View>
-                  )}
+                  )} */}
                 </View>
                 <View style={[a.mt_5xl]}>
                   <Button
@@ -488,7 +484,17 @@ export default function AddFundCrypto({
                 <View>
                   <NoteWrapper
                     textStyle={[{width: 50}]}
-                    wrapperStyle={[a.mt_2xl]}>
+                    wrapperStyle={[a.mt_4xl]}>
+                    <UserNote containerStyle={a.mt_xs}>
+                      <Text>
+                        <Trans>The network used is </Trans>
+                      </Text>
+                      <Text
+                        style={[{color: t.palette.primary_500}, a.font_heavy]}>
+                        {' '}
+                        ERC20
+                      </Text>
+                    </UserNote>
                     <UserNote containerStyle={a.mt_xs}>
                       <Text>
                         <Trans>Minimum deposit is</Trans>
@@ -578,13 +584,9 @@ export default function AddFundCrypto({
                     </Text>
 
                     <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                      <CryptoIcon
-                        symbol={responseData?.collection?.network}
-                        originSize={128}
-                        size={28}
-                      />
+                      <CryptoIcon symbol={'eth'} originSize={128} size={28} />
                       <Text style={[a.text_xl, a.font_medium]}>
-                        {responseData?.collection?.network.toUpperCase()}
+                        {'eth'.toUpperCase()}
                       </Text>
                     </View>
                   </View>
