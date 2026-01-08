@@ -5,7 +5,7 @@ import {magicModal} from '#/components/magicModal'
 import {initSecureStorage} from '#/utils/secureStorage'
 import {AnnouncementModal} from './AnnouncementModal'
 
-const ACTIVE_ANNOUNCEMENT_ID: string | null = 'ANNOUNCEMENT_ID_jan_06_2026'
+const ACTIVE_ANNOUNCEMENT_ID: string | null = null //*  e.g., 'ANNOUNCEMENT_ID_jan_06_2026' or 'none' to completely remove the modal
 const STORAGE_KEY = 'last_seen_announcement_id'
 
 const globalSession = {

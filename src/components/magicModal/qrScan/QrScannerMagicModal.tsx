@@ -1,6 +1,11 @@
 import React from 'react'
-import {ActivityIndicator, Pressable, StyleSheet, View} from 'react-native'
-// import { useMagicModal } from 'react-native-magic-modal'
+import {
+  ActivityIndicator,
+  Linking,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native'
 import {CameraView, useCameraPermissions} from 'expo-camera'
 import {Feather, Ionicons} from '@expo/vector-icons'
 
@@ -31,16 +36,22 @@ export function QrScannerMagicModal() {
     close({data})
   }
 
-  //  Permission loading
+  // 1. Permission is still loading
   if (!permission) {
     return (
-      <View style={[a.flex_1, a.justify_center, a.align_center]}>
+      <View
+        style={[
+          a.flex_1,
+          a.justify_center,
+          a.align_center,
+          {backgroundColor: t.palette.black},
+        ]}>
         <ActivityIndicator color="white" />
       </View>
     )
   }
 
-  //  Permission denied
+  // 2. Permission denied (Logic for Settings vs. Requesting)
   if (!permission.granted) {
     return (
       <View
@@ -50,29 +61,46 @@ export function QrScannerMagicModal() {
           a.align_center,
           {backgroundColor: t.palette.black, padding: 24},
         ]}>
-        <Text style={[a.text_lg, a.text_center, {color: t.palette.white}]}>
-          Camera access is required to scan QR codes
+        <Text
+          style={[
+            a.text_lg,
+            a.text_center,
+            {color: t.palette.white, marginBottom: 20},
+          ]}>
+          {permission.canAskAgain
+            ? 'Camera access is required to scan QR codes.'
+            : 'Camera access is permanently denied. Please enable it in your system settings to scan codes.'}
         </Text>
 
-        <Button
-          label="qr_scan"
-          color="primary"
-          size="large"
-          accessibilityRole="button"
-          style={{marginTop: 20}}
-          onPress={requestPermission}>
-          <ButtonText
-            style={[a.text_md, a.font_bold, {color: t.palette.white}]}>
-            Grant Permission
-          </ButtonText>
-        </Button>
+        {permission.canAskAgain ? (
+          <Button
+            label="Grant Permission"
+            color="primary"
+            size="large"
+            onPress={requestPermission}>
+            <ButtonText
+              style={[a.text_md, a.font_bold, {color: t.palette.white}]}>
+              Grant Permission
+            </ButtonText>
+          </Button>
+        ) : (
+          <Button
+            label="Open Settings"
+            color="primary"
+            size="large"
+            onPress={() => Linking.openSettings()}>
+            <ButtonText
+              style={[a.text_md, a.font_bold, {color: t.palette.white}]}>
+              Open Settings
+            </ButtonText>
+          </Button>
+        )}
 
         <Button
-          label="qr_scan"
-          color="primary"
+          label="Cancel"
+          variant="ghost"
           size="large"
-          accessibilityRole="button"
-          style={[a.mt_2xl]}
+          style={[a.mt_xl]}
           onPress={() => close(null)}>
           <ButtonText style={[{color: t.palette.white}]}>Cancel</ButtonText>
         </Button>
@@ -80,9 +108,9 @@ export function QrScannerMagicModal() {
     )
   }
 
+  // 3. Permission granted - Show Camera
   return (
     <View style={[a.flex_1, {backgroundColor: t.palette.black}]}>
-      {/* CAMERA */}
       <CameraView
         style={StyleSheet.absoluteFill}
         enableTorch={torch}
@@ -97,7 +125,7 @@ export function QrScannerMagicModal() {
           a.flex_row,
           a.align_center,
           a.justify_between,
-          {top: 50, left: 20, right: 20},
+          {top: 50, left: 20, right: 20, zIndex: 1},
         ]}>
         <Pressable accessibilityRole="button" onPress={() => close(null)}>
           <Ionicons name="arrow-back" size={24} color="white" />
@@ -126,13 +154,25 @@ export function QrScannerMagicModal() {
           a.absolute,
           a.flex_row,
           a.justify_between,
-          {bottom: 50, left: 40, right: 40},
+          {bottom: 50, left: 60, right: 60, zIndex: 1},
         ]}>
-        <Pressable accessibilityRole="button" onPress={() => setTorch(v => !v)}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setTorch(v => !v)}
+          style={[
+            a.p_md,
+            {backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: 100},
+          ]}>
           <Feather name={torch ? 'zap-off' : 'zap'} size={26} color="white" />
         </Pressable>
 
-        <Pressable accessibilityRole="button" onPress={() => close(null)}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => close(null)}
+          style={[
+            a.p_md,
+            {backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: 100},
+          ]}>
           <Feather name="x" size={28} color="white" />
         </Pressable>
       </View>
@@ -140,14 +180,13 @@ export function QrScannerMagicModal() {
   )
 }
 
-/* ───────── Corner ───────── */
+/* ───────── Corner Component ───────── */
 function Corner({
   position,
 }: {
   position: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
 }) {
   const t = useTheme()
-
   const styleMap = {
     topLeft: styles.topLeft,
     topRight: styles.topRight,

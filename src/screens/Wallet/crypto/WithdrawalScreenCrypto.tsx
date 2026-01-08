@@ -226,7 +226,7 @@ export default function WithdrawalScreenCrypto({
     if (Number(validAmount) < 1) {
       setError('amount', {
         type: 'manual',
-        message: _(msg`Enter an amount greater than one to continue`),
+        message: _(msg`Enter an amount greater than 1 to continue`),
       })
       return
     }

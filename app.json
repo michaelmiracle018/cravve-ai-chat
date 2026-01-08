@@ -2,7 +2,7 @@
   "expo": {
     "name": "SendAfrika",
     "slug": "sendafrika",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "scheme": "sendafrika",
     "orientation": "portrait",
     "icon": "./assets/sendafrika_light_logo.png",

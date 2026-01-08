@@ -42,7 +42,10 @@ export const useCriticalUpdate = () => {
           msg`We couldn't open the store automatically. Please open the App Store or Play Store manually to update.`,
         ),
         [
-          {text: _(msg`Try Again`), onPress: () => triggerUpdateUI()},
+          {
+            text: _(msg`Try Again`),
+            onPress: () => ExpoInAppUpdates.startUpdate(),
+          },
           {
             text: _(msg`Open Store`),
             onPress: () => ExpoInAppUpdates.startUpdate(),
