@@ -6,17 +6,6 @@
     "node": "22"
   },
   "packageManager": "yarn@1.22.22",
-  "expo": {
-    "autolinking": {
-      "android": {
-        "buildFromSource": [
-          "expo-haptics",
-          "expo-media-library",
-          "expo-image-picker"
-        ]
-      }
-    }
-  },
   "scripts": {
     "prepare": "is-ci || husky install",
     "postinstall": "patch-package && yarn intl:compile-if-needed && node scripts/check-icons.js",
@@ -140,7 +129,6 @@
     "expo-haptics": "~15.0.7",
     "expo-image": "~3.0.10",
     "expo-image-crop-tool": "^0.4.0",
-    "expo-image-picker": "~17.0.8",
     "expo-in-app-updates": "^0.9.0",
     "expo-intent-launcher": "~13.0.7",
     "expo-linear-gradient": "~15.0.7",
@@ -148,7 +136,6 @@
     "expo-local-authentication": "~17.0.7",
     "expo-localization": "~17.0.7",
     "expo-location": "~19.0.7",
-    "expo-media-library": "~18.2.0",
     "expo-notifications": "~0.32.12",
     "expo-print": "~15.0.7",
     "expo-screen-orientation": "~9.0.7",
