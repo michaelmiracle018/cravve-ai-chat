@@ -5,8 +5,8 @@ import * as Updates from 'expo-updates'
 
 import {isIOS} from '#/platform/detection'
 
-// const MINIMUM_MINIMIZE_TIME = 15 * 60e3
-const MINIMUM_MINIMIZE_TIME = 20 * 1000
+const MINIMUM_MINIMIZE_TIME = 5 * 60e3
+// const MINIMUM_MINIMIZE_TIME = 20 * 1000
 
 const DEV_MODE = process.env.EXPO_PUBLIC_ENV === 'development'
 
