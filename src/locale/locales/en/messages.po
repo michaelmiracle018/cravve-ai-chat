@@ -69,11 +69,11 @@ msgstr ""
 msgid "{0}s"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:676
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:681
 msgid "{currencyName}"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:135
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:141
 msgid "{textMsg} {currencyName}"
 msgstr ""
 
@@ -208,10 +208,10 @@ msgid "Additional Charges"
 msgstr ""
 
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:729
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:476
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:498
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:499
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:738
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:469
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:491
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:492
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:731
 msgid "Address"
 msgstr ""
 
@@ -249,8 +249,8 @@ msgstr ""
 #: src/screens/Wallet/AddFundGHS.tsx:240
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:201
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:244
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:364
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:793
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:357
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:786
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:162
 #: src/screens/Wallet/MoveFunds.tsx:249
 #: src/screens/Wallet/SingleTransaction.tsx:182
@@ -303,11 +303,11 @@ msgstr ""
 msgid "Amount We'll Send"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:595
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:600
 msgid "Amount you'll pay"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:605
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:610
 msgid "Amount you'll receive"
 msgstr ""
 
@@ -430,7 +430,7 @@ msgstr ""
 
 #: src/screens/Wallet/AddFundGHS.tsx:303
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:321
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:448
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:441
 #: src/screens/Wallet/MoveFunds.tsx:309
 #: src/screens/Wallet/WithdrawalScreen.tsx:427
 msgid "Bal:"
@@ -583,7 +583,7 @@ msgid "Change Password"
 msgstr ""
 
 #: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:49
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:804
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:797
 #: src/screens/Wallet/WithdrawalScreen.tsx:631
 msgid "Charges"
 msgstr ""
@@ -625,7 +625,7 @@ msgstr ""
 #: src/screens/MarketOrder/index.tsx:542
 #: src/screens/Wallet/AddFundGHS.tsx:288
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:300
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:423
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:416
 #: src/screens/Wallet/MoveFunds.tsx:294
 #: src/screens/Wallet/WithdrawalScreen.tsx:406
 msgid "Clear search query"
@@ -707,7 +707,7 @@ msgstr ""
 msgid "code has expired, please try again."
 msgstr ""
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:715
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:708
 msgid "Coin"
 msgstr ""
 
@@ -997,7 +997,7 @@ msgstr ""
 msgid "Ensure that the names provided match the name on your ID card."
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:671
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:676
 msgid "Ensure to send only"
 msgstr ""
 
@@ -1217,7 +1217,7 @@ msgstr ""
 msgid "Exchange To"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:625
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:630
 msgid "Expires In"
 msgstr ""
 
@@ -1391,6 +1391,10 @@ msgstr ""
 
 #: src/screens/Wallet/AddFundNGN.tsx:448
 msgid "ID Type"
+msgstr ""
+
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:510
+msgid "If you deposit via another network your assets may be lost."
 msgstr ""
 
 #: src/screens/Wallet/AddFundGHSOtp.tsx:154
@@ -1573,7 +1577,7 @@ msgstr ""
 msgid "Max"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:694
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:699
 msgid "may result in the loss of your deposit."
 msgstr ""
 
@@ -1590,7 +1594,7 @@ msgstr ""
 msgid "Minimum deposit is"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:132
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:138
 msgid "Minimum deposit is 20"
 msgstr ""
 
@@ -1663,8 +1667,8 @@ msgstr ""
 msgid "National Id"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:583
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:773
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:588
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:766
 msgid "Network"
 msgstr ""
 
@@ -1820,7 +1824,7 @@ msgstr ""
 msgid "Open link"
 msgstr ""
 
-#: src/lib/hooks/useCriticalUpdate.ts:47
+#: src/lib/hooks/useCriticalUpdate.ts:50
 msgid "Open Store"
 msgstr ""
 
@@ -2021,7 +2025,7 @@ msgstr ""
 msgid "Please enter a valid number"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:127
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:133
 #: src/screens/Wallet/SimpleTrade.tsx:147
 msgid "Please enter an amount"
 msgstr ""
@@ -2303,8 +2307,8 @@ msgstr ""
 msgid "Send"
 msgstr ""
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:304
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:871
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:297
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:864
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:280
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:296
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:303
@@ -2324,7 +2328,7 @@ msgstr ""
 msgid "Sender's Name"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:685
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:690
 msgid "Sending anything other than"
 msgstr ""
 
@@ -2443,7 +2447,7 @@ msgstr ""
 #: src/screens/Wallet/AddFundNGN.tsx:943
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:556
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:478
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:696
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:689
 #: src/screens/Wallet/WithdrawalScreen.tsx:579
 msgid "Submit"
 msgstr ""
@@ -2483,7 +2487,7 @@ msgid "Text copied to clipboard"
 msgstr ""
 
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:490
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:676
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:669
 msgid "The network used is"
 msgstr ""
 
@@ -2574,18 +2578,18 @@ msgstr ""
 msgid "Toggle dropdown"
 msgstr ""
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:829
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:822
 #: src/screens/Wallet/SingleTransaction.tsx:196
 #: src/screens/Wallet/WithdrawalScreen.tsx:656
 msgid "Total Amount"
 msgstr ""
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:856
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:849
 #: src/screens/Wallet/WithdrawalScreen.tsx:683
 msgid "Total amount exceeds your wallet amount"
 msgstr ""
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:278
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:271
 #: src/screens/Wallet/WithdrawalScreen.tsx:247
 msgid "Total amount exceeds your wallet amount."
 msgstr ""
@@ -2619,7 +2623,7 @@ msgstr ""
 msgid "Transaction ID"
 msgstr ""
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:708
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:701
 #: src/screens/Wallet/WithdrawalScreen.tsx:591
 msgid "Transaction Information"
 msgstr ""
@@ -2643,7 +2647,7 @@ msgctxt "action"
 msgid "Try again"
 msgstr ""
 
-#: src/lib/hooks/useCriticalUpdate.ts:45
+#: src/lib/hooks/useCriticalUpdate.ts:46
 msgid "Try Again"
 msgstr ""
 
@@ -2744,8 +2748,8 @@ msgstr ""
 msgid "Verify your phone number"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:680
-msgid "via the deposit address you provided."
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:685
+msgid "via the deposit address provided."
 msgstr ""
 
 #: src/screens/Quotes/features/RenderQuotesList.tsx:171
@@ -2779,7 +2783,7 @@ msgstr ""
 msgid "Wallet"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:553
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:558
 msgid "Wallet Address"
 msgstr ""
 

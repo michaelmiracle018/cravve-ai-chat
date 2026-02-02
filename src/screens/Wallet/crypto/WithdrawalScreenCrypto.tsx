@@ -254,21 +254,12 @@ export default function WithdrawalScreenCrypto({
       return
     }
 
-    if (currencyName === 'USDT') {
-      const data = {
-        amount: validAmount,
-        currency: currencyName,
-        walletAddressNetwork: 'ERC20',
-      } as withdrawCharges
-      mutateCalculatedCharges(data)
-      return
-    } else {
-      const data = {
-        amount: validAmount,
-        currency: currencyName,
-      } as withdrawCharges
-      mutateCalculatedCharges(data)
-    }
+    const data = {
+      amount: validAmount,
+      currency: currencyName,
+      walletAddressNetwork: 'BEP20',
+    } as withdrawCharges
+    mutateCalculatedCharges(data)
   }
 
   // * SEND MONEY OR WITHDRAWAL
@@ -678,7 +669,7 @@ export default function WithdrawalScreenCrypto({
                       <Text
                         style={[{color: t.palette.primary_500}, a.font_heavy]}>
                         {' '}
-                        ERC20
+                        BEP20
                       </Text>
                     </UserNote>
                   </NoteWrapper>
@@ -774,9 +765,9 @@ export default function WithdrawalScreenCrypto({
                       </Text>
 
                       <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                        <CryptoIcon symbol={'eth'} originSize={128} size={28} />
+                        <CryptoIcon symbol={'bnb'} originSize={128} size={28} />
                         <Text style={[a.text_lg, a.font_medium]}>
-                          {'eth'.toUpperCase()}
+                          {'bsc'.toUpperCase()} (BEP20)
                         </Text>
                       </View>
                     </View>

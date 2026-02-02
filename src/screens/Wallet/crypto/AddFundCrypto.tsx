@@ -64,8 +64,8 @@ export default function AddFundCrypto({
 
   // const cryptoCoin = [
   //   {
-  //     label: 'ERC20',
-  //     value: 'ERC20',
+  //     label: 'TRC20',
+  //     value: 'TRC20',
   //     isFlag: true,
   //     id: 'eth',
   //     isCrypto: true,
@@ -136,21 +136,13 @@ export default function AddFundCrypto({
       })
       return
     }
-    if (currencyName === 'USDT') {
-      const data = {
-        walletId,
-        amount: validAmount,
-        walletAddressNetwork: 'ERC20',
-      }
-      mutateCreditWalletCrypto(data)
-      return
-    } else {
-      const data = {
-        walletId,
-        amount: validAmount,
-      }
-      mutateCreditWalletCrypto(data)
+
+    const data = {
+      walletId,
+      amount: validAmount,
+      walletAddressNetwork: 'BEP20',
     }
+    mutateCreditWalletCrypto(data)
   }
 
   const showBackAddFundBankMagicModal = async () => {
@@ -492,7 +484,7 @@ export default function AddFundCrypto({
                       <Text
                         style={[{color: t.palette.primary_500}, a.font_heavy]}>
                         {' '}
-                        ERC20
+                        {'BEP20'}
                       </Text>
                     </UserNote>
                     <UserNote containerStyle={a.mt_xs}>
@@ -503,6 +495,14 @@ export default function AddFundCrypto({
                         style={[{color: t.palette.primary_500}, a.font_heavy]}>
                         {' '}
                         {`20 ${currencyName}`}
+                      </Text>
+                    </UserNote>
+                    <UserNote containerStyle={a.mt_xs}>
+                      <Text>
+                        <Trans>
+                          If you deposit via another network your assets may be
+                          lost.
+                        </Trans>
                       </Text>
                     </UserNote>
                   </NoteWrapper>
@@ -584,9 +584,9 @@ export default function AddFundCrypto({
                     </Text>
 
                     <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                      <CryptoIcon symbol={'eth'} originSize={128} size={28} />
+                      <CryptoIcon symbol={'bnb'} originSize={128} size={28} />
                       <Text style={[a.text_xl, a.font_medium]}>
-                        {'eth'.toUpperCase()}
+                        {'bsc'.toUpperCase()} (BEP20)
                       </Text>
                     </View>
                   </View>
@@ -677,7 +677,7 @@ export default function AddFundCrypto({
                     </Text>
                     <Text>
                       {' '}
-                      <Trans>via the deposit address you provided.</Trans>
+                      <Trans>via the deposit address provided.</Trans>
                     </Text>
                   </UserNote>
                   <UserNote containerStyle={a.mt_xs}>
