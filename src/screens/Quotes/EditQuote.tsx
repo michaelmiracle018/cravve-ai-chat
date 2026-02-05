@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import {useEffect} from 'react'
+import {useEffect, useState} from 'react'
 import {KeyboardAvoidingView, View} from 'react-native'
 import {msg, Trans} from '@lingui/macro'
 import {useLingui} from '@lingui/react'
@@ -17,7 +17,9 @@ import {
 import {atoms as a, useTheme} from '#/alf'
 import {BackButtonHeader} from '#/components/BackButtonHeader'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Divider} from '#/components/Divider'
 import * as TextField from '#/components/forms/TextField'
+import * as Toggle from '#/components/forms/Toggle'
 import {useRefreshOnFocus} from '#/components/hooks/useRefreshOnFocus'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
@@ -48,6 +50,8 @@ export interface EditQuoteProps {
   firstAmountRange: string
   secondAmountRange: string
   amountRangeCurrency: any
+  automaticTradeConsented: boolean
+  automaticApprovalConsented: boolean
 }
 
 export default function EditQuote({
@@ -68,11 +72,15 @@ export default function EditQuote({
   const navigation = useNavigation<NavigationProp>()
   const {_} = useLingui()
   const queryClient = useQueryClient()
+  const [isCheckedAutomaticApproval, setIsCheckedAutomaticApproval] =
+    useState(false)
+  const [isCheckedAutomaticTrade, setIsCheckedAutomaticTrade] = useState(false)
 
   const {
     control,
     handleSubmit: handleSubmitAdvert,
     setError,
+    setValue,
     clearErrors,
   } = useForm<EditQuoteProps>({
     defaultValues: {
@@ -81,6 +89,8 @@ export default function EditQuote({
       firstAmountRange: min,
       secondAmountRange: max,
       amountRangeCurrency: amountRangeCurrencyName,
+      automaticTradeConsented: false,
+      automaticApprovalConsented: false,
     },
   })
   const {errors} = useFormState({control})
@@ -273,6 +283,22 @@ export default function EditQuote({
       )
       return
     }
+    if (!value.automaticTradeConsented) {
+      toast.api.dismiss()
+      const toastMsg = _(
+        msg`Kindly toggle the switch to consent to automated trading.`,
+      )
+      toast.show(`${toastMsg}`, {type: 'error'})
+      return
+    }
+    if (!value.automaticApprovalConsented) {
+      toast.api.dismiss()
+      const toastMsg = _(
+        msg`Kindly toggle the switch to consent to automatic approval.`,
+      )
+      toast.show(`${toastMsg}`, {type: 'error'})
+      return
+    }
 
     const data = {
       rate: {
@@ -287,6 +313,8 @@ export default function EditQuote({
         min: decimalStringToNumber(value.firstAmountRange),
         max: decimalStringToNumber(value.secondAmountRange),
       },
+      automaticTradeConsented: value.automaticTradeConsented,
+      automaticApprovalConsented: value.automaticApprovalConsented,
     }
 
     mutate({id, data})
@@ -673,6 +701,60 @@ export default function EditQuote({
                   {errors?.secondAmountRange?.message}
                 </Text>
               )}
+            </View>
+            <View
+              style={[
+                a.mt_3xl,
+                t.atoms.bg_contrast_25,
+                a.py_md,
+                a.px_sm,
+                a.rounded_sm,
+              ]}>
+              <View style={[a.mb_md]}>
+                <Toggle.Item
+                  style={[a.justify_between, a.align_center]}
+                  name="Automated Quote"
+                  value={isCheckedAutomaticApproval}
+                  onChange={() => {
+                    setIsCheckedAutomaticApproval(!isCheckedAutomaticApproval)
+                    setValue(
+                      'automaticApprovalConsented',
+                      !isCheckedAutomaticApproval,
+                      {
+                        shouldValidate: false,
+                      },
+                    )
+                  }}
+                  label="Click me">
+                  <Toggle.LabelText>
+                    <Trans>Consent to automatic approval?</Trans>
+                  </Toggle.LabelText>
+                  <Toggle.Platform />
+                </Toggle.Item>
+              </View>
+              <Divider />
+              <View style={[a.mt_md]}>
+                <Toggle.Item
+                  style={[a.justify_between, a.align_center]}
+                  name="Automated Quote"
+                  value={isCheckedAutomaticTrade}
+                  onChange={() => {
+                    setIsCheckedAutomaticTrade(!isCheckedAutomaticTrade)
+                    setValue(
+                      'automaticTradeConsented',
+                      !isCheckedAutomaticTrade,
+                      {
+                        shouldValidate: false,
+                      },
+                    )
+                  }}
+                  label="Click me">
+                  <Toggle.LabelText>
+                    <Trans>Consent to automatic trading?</Trans>
+                  </Toggle.LabelText>
+                  <Toggle.Platform />
+                </Toggle.Item>
+              </View>
             </View>
 
             <View style={[a.mt_5xl]}>

@@ -314,53 +314,6 @@ export default function SpecificQuote({
                     <FormattedDate createdAt={quoteData?.createdAt} />
                   </View>
 
-                  <View
-                    style={[
-                      a.flex_col,
-                      a.justify_start,
-                      a.align_start,
-                      a.mt_xl,
-                      a.gap_sm,
-                    ]}>
-                    <Text style={[a.font_normal, a.text_md]}>
-                      <Trans>Account Name</Trans>
-                    </Text>
-                    <Text style={[a.font_bold, a.text_md]}>
-                      {quoteData?.paymentDetails?.accountName}
-                    </Text>
-                  </View>
-
-                  <View
-                    style={[
-                      a.flex_col,
-                      a.justify_start,
-                      a.align_start,
-                      a.mt_xl,
-                      a.gap_sm,
-                    ]}>
-                    <Text style={[a.font_normal, a.text_md]}>
-                      <Trans>Account Number</Trans>
-                    </Text>
-                    <Text style={[a.font_bold, a.text_md]}>
-                      {quoteData?.paymentDetails?.accountNumber}
-                    </Text>
-                  </View>
-
-                  <View
-                    style={[
-                      a.flex_col,
-                      a.justify_start,
-                      a.align_start,
-                      a.mt_xl,
-                      a.gap_sm,
-                    ]}>
-                    <Text style={[a.font_normal, a.text_md]}>
-                      <Trans>Bank Name</Trans>
-                    </Text>
-                    <Text style={[a.font_bold, a.text_md]}>
-                      {quoteData?.paymentDetails?.bankName}
-                    </Text>
-                  </View>
                   <View style={[a.justify_end, a.align_end, a.mb_xl]}>
                     <Button
                       style={[

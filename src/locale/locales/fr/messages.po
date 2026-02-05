@@ -69,11 +69,11 @@ msgstr "{0}m"
 msgid "{0}s"
 msgstr "{0}s"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:681
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:676
 msgid "{currencyName}"
 msgstr ""
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:141
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:135
 msgid "{textMsg} {currencyName}"
 msgstr ""
 
@@ -140,7 +140,6 @@ msgstr "Informations sur le compte"
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:778
 #: src/screens/Orders/OfflinePayment.tsx:240
 #: src/screens/Orders/SingleOrders.tsx:639
-#: src/screens/Quotes/SpecificQuote.tsx:326
 #: src/screens/Wallet/AddFundNGNInformation.tsx:131
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:137
 #: src/screens/Wallet/SingleTransaction.tsx:231
@@ -157,7 +156,6 @@ msgstr "Le nom du compte est"
 #: src/screens/Orders/SingleOrders.tsx:648
 #: src/screens/Orders/SingleOrders.tsx:942
 #: src/screens/Orders/SingleOrders.tsx:951
-#: src/screens/Quotes/SpecificQuote.tsx:342
 #: src/screens/Wallet/AddFundNGNInformation.tsx:141
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:470
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:143
@@ -177,7 +175,7 @@ msgstr "sélection de compte"
 msgid "Accounts"
 msgstr "Comptes"
 
-#: src/screens/Quotes/SpecificQuote.tsx:377
+#: src/screens/Quotes/SpecificQuote.tsx:330
 msgid "Actions"
 msgstr "Actes"
 
@@ -195,7 +193,7 @@ msgstr "Ajouter des fonds"
 #: src/screens/Wallet/AddFundNGN.tsx:205
 #: src/screens/Wallet/AddFundNGNInformation.tsx:63
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:185
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:185
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:177
 msgid "Add Funds"
 msgstr "Ajouter des fonds"
 
@@ -208,10 +206,10 @@ msgid "Additional Charges"
 msgstr "Frais supplémentaires"
 
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:729
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:469
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:491
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:492
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:731
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:467
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:489
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:490
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:729
 msgid "Address"
 msgstr "Adresse"
 
@@ -248,9 +246,9 @@ msgstr "Limite alternative"
 #: src/screens/Wallet/AddFundBankXOF.tsx:170
 #: src/screens/Wallet/AddFundGHS.tsx:240
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:201
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:244
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:357
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:786
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:236
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:355
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:784
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:162
 #: src/screens/Wallet/MoveFunds.tsx:249
 #: src/screens/Wallet/SingleTransaction.tsx:182
@@ -259,20 +257,20 @@ msgstr "Limite alternative"
 msgid "Amount"
 msgstr "Montant"
 
-#: src/screens/Quotes/CreateQuote.tsx:625
-#: src/screens/Quotes/EditQuote.tsx:619
+#: src/screens/Quotes/CreateQuote.tsx:653
+#: src/screens/Quotes/EditQuote.tsx:647
 msgid "Amount Range End"
 msgstr "Fin de la plage de montants"
 
-#: src/screens/Quotes/CreateQuote.tsx:246
-#: src/screens/Quotes/CreateQuote.tsx:250
-#: src/screens/Quotes/EditQuote.tsx:217
-#: src/screens/Quotes/EditQuote.tsx:221
+#: src/screens/Quotes/CreateQuote.tsx:256
+#: src/screens/Quotes/CreateQuote.tsx:260
+#: src/screens/Quotes/EditQuote.tsx:227
+#: src/screens/Quotes/EditQuote.tsx:231
 msgid "Amount range end should be greater than amount range start"
 msgstr "La fin de la plage de montants doit être supérieure au début de la plage de montants"
 
-#: src/screens/Quotes/CreateQuote.tsx:559
-#: src/screens/Quotes/EditQuote.tsx:548
+#: src/screens/Quotes/CreateQuote.tsx:587
+#: src/screens/Quotes/EditQuote.tsx:576
 msgid "Amount Range Start"
 msgstr "Début de la plage de montants"
 
@@ -282,13 +280,13 @@ msgstr "Début de la plage de montants"
 msgid "Amount should be 1 and above"
 msgstr "Le montant doit être égal ou supérieur à un."
 
-#: src/screens/Quotes/CreateQuote.tsx:233
-#: src/screens/Quotes/EditQuote.tsx:204
+#: src/screens/Quotes/CreateQuote.tsx:243
+#: src/screens/Quotes/EditQuote.tsx:214
 msgid "Amount should be 10 or more (GHS)"
 msgstr "Le montant doit être de 10 ou plus (GHS)"
 
-#: src/screens/Quotes/CreateQuote.tsx:223
-#: src/screens/Quotes/EditQuote.tsx:194
+#: src/screens/Quotes/CreateQuote.tsx:233
+#: src/screens/Quotes/EditQuote.tsx:204
 msgid "Amount should be 1000 or more (NGN)"
 msgstr "Le montant doit être de 1 000 ou plus (NGN)"
 
@@ -303,11 +301,11 @@ msgstr "Montant que nous convertirons"
 msgid "Amount We'll Send"
 msgstr "Montant que nous enverrons"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:600
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:595
 msgid "Amount you'll pay"
 msgstr "Montant que vous paierez"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:610
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:605
 msgid "Amount you'll receive"
 msgstr "Montant que vous recevrez"
 
@@ -429,8 +427,8 @@ msgid "Back to Phone"
 msgstr "Retour au téléphone"
 
 #: src/screens/Wallet/AddFundGHS.tsx:303
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:321
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:441
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:313
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:439
 #: src/screens/Wallet/MoveFunds.tsx:309
 #: src/screens/Wallet/WithdrawalScreen.tsx:427
 msgid "Bal:"
@@ -448,7 +446,6 @@ msgstr "Création de compte bancaire en cours, nous vous informerons lorsque vot
 #: src/screens/Orders/OfflinePayment.tsx:258
 #: src/screens/Orders/SingleOrders.tsx:666
 #: src/screens/Orders/SingleOrders.tsx:969
-#: src/screens/Quotes/SpecificQuote.tsx:358
 #: src/screens/Wallet/AddFundNGNInformation.tsx:136
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:156
 #: src/screens/Wallet/SingleTransaction.tsx:246
@@ -509,8 +506,8 @@ msgstr "En cliquant"
 msgid "By clicking \"Continue\" you acknowledge that you understand and agree to these updates."
 msgstr "En cliquant sur « Continuer », vous reconnaissez que vous comprenez et acceptez ces mises à jour."
 
-#: src/screens/Quotes/CreateQuote.tsx:704
-#: src/screens/Quotes/EditQuote.tsx:699
+#: src/screens/Quotes/CreateQuote.tsx:788
+#: src/screens/Quotes/EditQuote.tsx:781
 msgid "By clicking submit, you agree you have provided the right information."
 msgstr "En cliquant sur Soumettre, vous acceptez d'avoir fourni les bonnes informations."
 
@@ -568,8 +565,8 @@ msgstr "ANNULÉ"
 msgid "Cannot add fund through the bank at the moment. Please select the  mobile money option."
 msgstr "Impossible d'ajouter des fonds via la banque pour le moment. Veuillez sélectionner l'option mobile money."
 
-#: src/screens/Quotes/CreateQuote.tsx:299
-#: src/screens/Quotes/EditQuote.tsx:270
+#: src/screens/Quotes/CreateQuote.tsx:309
+#: src/screens/Quotes/EditQuote.tsx:280
 msgid "Cannot use the same currency, please ensure currency selected are not the same."
 msgstr "Impossible d'utiliser la même devise, veuillez vous assurer que les devises sélectionnées ne sont pas les mêmes."
 
@@ -583,7 +580,7 @@ msgid "Change Password"
 msgstr "Changer le mot de passe"
 
 #: src/components/dialogs/AddFundXOFMobileMoneyDialog.tsx:49
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:797
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:795
 #: src/screens/Wallet/WithdrawalScreen.tsx:631
 msgid "Charges"
 msgstr "Frais"
@@ -624,8 +621,8 @@ msgstr "Vider le cache?"
 #: src/components/forms/SearchInput.tsx:70
 #: src/screens/MarketOrder/index.tsx:542
 #: src/screens/Wallet/AddFundGHS.tsx:288
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:300
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:416
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:292
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:414
 #: src/screens/Wallet/MoveFunds.tsx:294
 #: src/screens/Wallet/WithdrawalScreen.tsx:406
 msgid "Clear search query"
@@ -707,7 +704,7 @@ msgstr "le code a expiré, veuillez cliquer sur renvoyer pour en obtenir un nouv
 msgid "code has expired, please try again."
 msgstr "le code a expiré, veuillez réessayer."
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:708
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:706
 msgid "Coin"
 msgstr "Pièce de monnaie"
 
@@ -750,7 +747,14 @@ msgstr "Confirmer le mot de passe est requis"
 msgid "confirmPassword"
 msgstr "Confirmer le mot de passe est requis"
 
+#: src/screens/Quotes/CreateQuote.tsx:737
+#: src/screens/Quotes/EditQuote.tsx:730
+msgid "Consent to automatic approval?"
+msgstr "Consentement à l'approbation automatique?"
+
 #: src/screens/Quotes/AutomaticQuote.tsx:256
+#: src/screens/Quotes/CreateQuote.tsx:760
+#: src/screens/Quotes/EditQuote.tsx:753
 msgid "Consent to automatic trading?"
 msgstr "Consentement au trading automatique?"
 
@@ -829,11 +833,11 @@ msgstr "Créer un compte naira"
 msgid "Create Pin"
 msgstr "Créer une épingle"
 
-#: src/screens/Quotes/CreateQuote.tsx:359
+#: src/screens/Quotes/CreateQuote.tsx:387
 msgid "Create Quote"
 msgstr "Créer un devis"
 
-#: src/screens/Quotes/CreateQuote.tsx:442
+#: src/screens/Quotes/CreateQuote.tsx:470
 msgid "create quote tabs"
 msgstr "créer des onglets de devis"
 
@@ -954,7 +958,7 @@ msgstr "Appuyez deux fois pour fermer la boîte de dialogue"
 msgid "Drivers License"
 msgstr "Le permis de conduire"
 
-#: src/screens/Quotes/EditQuote.tsx:334
+#: src/screens/Quotes/EditQuote.tsx:362
 msgid "Edit Details"
 msgstr "Modifier les détails"
 
@@ -997,7 +1001,7 @@ msgstr "Assurez-vous que la broche ne peut pas être dans un ordre simple/invers
 msgid "Ensure that the names provided match the name on your ID card."
 msgstr "Assurez-vous que les noms fournis correspondent au nom figurant sur votre carte d’identité."
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:676
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:671
 msgid "Ensure to send only"
 msgstr "Veillez à n'envoyer que"
 
@@ -1016,22 +1020,22 @@ msgid "Enter a valid number"
 msgstr "Entrez un numéro valide"
 
 #: src/screens/MarketOrder/index.tsx:527
-#: src/screens/Quotes/CreateQuote.tsx:398
-#: src/screens/Quotes/CreateQuote.tsx:399
-#: src/screens/Quotes/CreateQuote.tsx:476
-#: src/screens/Quotes/CreateQuote.tsx:477
-#: src/screens/Quotes/CreateQuote.tsx:582
-#: src/screens/Quotes/CreateQuote.tsx:583
-#: src/screens/Quotes/CreateQuote.tsx:648
-#: src/screens/Quotes/CreateQuote.tsx:649
-#: src/screens/Quotes/EditQuote.tsx:392
-#: src/screens/Quotes/EditQuote.tsx:393
-#: src/screens/Quotes/EditQuote.tsx:465
-#: src/screens/Quotes/EditQuote.tsx:466
-#: src/screens/Quotes/EditQuote.tsx:576
-#: src/screens/Quotes/EditQuote.tsx:577
-#: src/screens/Quotes/EditQuote.tsx:642
-#: src/screens/Quotes/EditQuote.tsx:643
+#: src/screens/Quotes/CreateQuote.tsx:426
+#: src/screens/Quotes/CreateQuote.tsx:427
+#: src/screens/Quotes/CreateQuote.tsx:504
+#: src/screens/Quotes/CreateQuote.tsx:505
+#: src/screens/Quotes/CreateQuote.tsx:610
+#: src/screens/Quotes/CreateQuote.tsx:611
+#: src/screens/Quotes/CreateQuote.tsx:676
+#: src/screens/Quotes/CreateQuote.tsx:677
+#: src/screens/Quotes/EditQuote.tsx:420
+#: src/screens/Quotes/EditQuote.tsx:421
+#: src/screens/Quotes/EditQuote.tsx:493
+#: src/screens/Quotes/EditQuote.tsx:494
+#: src/screens/Quotes/EditQuote.tsx:604
+#: src/screens/Quotes/EditQuote.tsx:605
+#: src/screens/Quotes/EditQuote.tsx:670
+#: src/screens/Quotes/EditQuote.tsx:671
 #: src/screens/Wallet/AddFundBankXOF.tsx:193
 #: src/screens/Wallet/AddFundBankXOF.tsx:194
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:224
@@ -1217,7 +1221,7 @@ msgstr "Marché des changes"
 msgid "Exchange To"
 msgstr "Échanger vers"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:630
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:625
 msgid "Expires In"
 msgstr "Expire dans"
 
@@ -1232,14 +1236,14 @@ msgstr "Échoué"
 msgid "FAILED"
 msgstr "ÉCHOUÉ"
 
-#: src/screens/Quotes/CreateQuote.tsx:265
-#: src/screens/Quotes/CreateQuote.tsx:272
-#: src/screens/Quotes/CreateQuote.tsx:280
-#: src/screens/Quotes/CreateQuote.tsx:288
-#: src/screens/Quotes/EditQuote.tsx:236
-#: src/screens/Quotes/EditQuote.tsx:243
-#: src/screens/Quotes/EditQuote.tsx:251
-#: src/screens/Quotes/EditQuote.tsx:259
+#: src/screens/Quotes/CreateQuote.tsx:275
+#: src/screens/Quotes/CreateQuote.tsx:282
+#: src/screens/Quotes/CreateQuote.tsx:290
+#: src/screens/Quotes/CreateQuote.tsx:298
+#: src/screens/Quotes/EditQuote.tsx:246
+#: src/screens/Quotes/EditQuote.tsx:253
+#: src/screens/Quotes/EditQuote.tsx:261
+#: src/screens/Quotes/EditQuote.tsx:269
 msgid "Field should be a number"
 msgstr "Le champ doit être un nombre"
 
@@ -1393,7 +1397,7 @@ msgstr "Numéro d'identification"
 msgid "ID Type"
 msgstr "Type d'identification"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:510
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:502
 msgid "If you deposit via another network your assets may be lost."
 msgstr "Si vous effectuez un dépôt via un autre réseau, vos fonds risquent d'être perdus."
 
@@ -1451,6 +1455,16 @@ msgstr "Veuillez confirmer qu'un paiement de"
 #: src/screens/Security/VerifyPin.tsx:97
 msgid "Kindly login to continue"
 msgstr "Veuillez vous connecter pour continuer"
+
+#: src/screens/Quotes/CreateQuote.tsx:318
+#: src/screens/Quotes/EditQuote.tsx:289
+msgid "Kindly toggle the switch to consent to automated trading."
+msgstr "Veuillez activer l'interrupteur pour consentir au trading automatisé."
+
+#: src/screens/Quotes/CreateQuote.tsx:326
+#: src/screens/Quotes/EditQuote.tsx:297
+msgid "Kindly toggle the switch to consent to automatic approval."
+msgstr "Veuillez activer l'option pour consentir à l'approbation automatique."
 
 #: src/screens/Profile/index.tsx:254
 #: src/screens/Profile/Languagues.tsx:43
@@ -1577,7 +1591,7 @@ msgstr "ordre au marché"
 msgid "Max"
 msgstr "Max"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:699
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:694
 msgid "may result in the loss of your deposit."
 msgstr "peut entraîner la perte de votre dépôt"
 
@@ -1590,11 +1604,11 @@ msgstr "Menu"
 msgid "Merchant Account Information"
 msgstr "Informations sur le compte marchand"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:500
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:492
 msgid "Minimum deposit is"
 msgstr "Le dépôt minimum est"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:138
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:132
 msgid "Minimum deposit is 20"
 msgstr "Le dépôt minimum est de vingt"
 
@@ -1667,8 +1681,8 @@ msgstr "Compte Naira déjà créé"
 msgid "National Id"
 msgstr "carte d'identité nationale"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:588
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:766
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:583
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:764
 msgid "Network"
 msgstr "Réseau"
 
@@ -1767,8 +1781,8 @@ msgstr "Non vérifié"
 #: src/screens/Profile/UpdatePinScreen.tsx:212
 #: src/screens/QuickTrade/index.tsx:490
 #: src/screens/Quotes/AutomaticQuote.tsx:278
-#: src/screens/Quotes/CreateQuote.tsx:700
-#: src/screens/Quotes/EditQuote.tsx:695
+#: src/screens/Quotes/CreateQuote.tsx:784
+#: src/screens/Quotes/EditQuote.tsx:777
 #: src/screens/Security/SetAppPin.tsx:146
 #: src/screens/Wallet/AddFundGHS.tsx:455
 #: src/screens/Wallet/AddFundGHSOtp.tsx:137
@@ -2011,7 +2025,7 @@ msgstr "Veuillez vous assurer que les informations fournies correspondent aux in
 msgid "Please ensure you've provided the right information."
 msgstr "Veuillez vous assurer que vous avez fourni les bonnes informations."
 
-#: src/screens/Quotes/EditQuote.tsx:318
+#: src/screens/Quotes/EditQuote.tsx:346
 msgid "Please enter a number"
 msgstr "Veuillez entrer un numéro"
 
@@ -2021,11 +2035,11 @@ msgstr "Veuillez entrer un numéro"
 msgid "Please enter a valid email"
 msgstr "Veuillez entrer une adresse e-mail valide"
 
-#: src/screens/Quotes/CreateQuote.tsx:181
+#: src/screens/Quotes/CreateQuote.tsx:191
 msgid "Please enter a valid number"
 msgstr "Veuillez entrer un numéro valide"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:133
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:127
 #: src/screens/Wallet/SimpleTrade.tsx:147
 msgid "Please enter an amount"
 msgstr "Veuillez saisir un montant"
@@ -2101,13 +2115,13 @@ msgstr "Appuyez pour réessayer"
 msgid "Prev"
 msgstr "Précédent"
 
-#: src/screens/Quotes/CreateQuote.tsx:512
-#: src/screens/Quotes/EditQuote.tsx:501
+#: src/screens/Quotes/CreateQuote.tsx:540
+#: src/screens/Quotes/EditQuote.tsx:529
 msgid "Price range:"
 msgstr "Gamme de prix:"
 
-#: src/screens/Quotes/CreateQuote.tsx:211
-#: src/screens/Quotes/EditQuote.tsx:182
+#: src/screens/Quotes/CreateQuote.tsx:221
+#: src/screens/Quotes/EditQuote.tsx:192
 msgid "Price should be between"
 msgstr "Le prix devrait être compris entre"
 
@@ -2166,7 +2180,7 @@ msgstr "Déroulez vers le bas pour actualiser la page lorsque vous recevez une n
 msgid "Quote"
 msgstr "Citation"
 
-#: src/screens/Quotes/CreateQuote.tsx:71
+#: src/screens/Quotes/CreateQuote.tsx:79
 msgid "Quote created successfully"
 msgstr "Citation créée avec succès"
 
@@ -2174,7 +2188,7 @@ msgstr "Citation créée avec succès"
 msgid "Quote Details"
 msgstr "Détails du devis"
 
-#: src/screens/Quotes/EditQuote.tsx:117
+#: src/screens/Quotes/EditQuote.tsx:127
 msgid "Quote edited successfully"
 msgstr "Citation éditée avec succès"
 
@@ -2182,8 +2196,8 @@ msgstr "Citation éditée avec succès"
 msgid "quote tabs"
 msgstr "onglets de citation"
 
-#: src/screens/Quotes/CreateQuote.tsx:375
-#: src/screens/Quotes/EditQuote.tsx:364
+#: src/screens/Quotes/CreateQuote.tsx:403
+#: src/screens/Quotes/EditQuote.tsx:392
 msgid "Rate"
 msgstr "Taux"
 
@@ -2307,8 +2321,8 @@ msgstr "Sélectionne l'option {0} de {numItems}"
 msgid "Send"
 msgstr "Envoyer"
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:297
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:864
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:295
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:862
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:280
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:296
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:303
@@ -2328,7 +2342,7 @@ msgstr "Mises à jour du nom de l'expéditeur réussies"
 msgid "Sender's Name"
 msgstr "Nom de l'expéditeur"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:690
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:685
 msgid "Sending anything other than"
 msgstr "Envoyer autre chose que"
 
@@ -2441,13 +2455,13 @@ msgstr "Rue"
 #: src/screens/BeneficiaryAccount/CreatBeneficiaryAccount.tsx:917
 #: src/screens/Profile/ChangePassword.tsx:306
 #: src/screens/Quotes/AutomaticQuote.tsx:304
-#: src/screens/Quotes/CreateQuote.tsx:721
-#: src/screens/Quotes/EditQuote.tsx:716
+#: src/screens/Quotes/CreateQuote.tsx:805
+#: src/screens/Quotes/EditQuote.tsx:798
 #: src/screens/Wallet/AddFundBankXOF.tsx:240
 #: src/screens/Wallet/AddFundNGN.tsx:943
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:556
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:478
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:689
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:470
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:687
 #: src/screens/Wallet/WithdrawalScreen.tsx:579
 msgid "Submit"
 msgstr "Soumettre"
@@ -2486,8 +2500,8 @@ msgstr "Conditions générales"
 msgid "Text copied to clipboard"
 msgstr "Texte copié dans le presse-papiers"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:490
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:669
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:482
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:667
 msgid "The network used is"
 msgstr "Le réseau utilisé est"
 
@@ -2556,8 +2570,8 @@ msgid "Timely approval is required—kindly approve the order within 5 minutes i
 msgstr "Une approbation rapide est requise : veuillez approuver la commande dans les 5 minutes conformément aux conditions de l’application."
 
 #: src/screens/MarketOrder/index.tsx:793
-#: src/screens/Quotes/CreateQuote.tsx:620
-#: src/screens/Quotes/EditQuote.tsx:614
+#: src/screens/Quotes/CreateQuote.tsx:648
+#: src/screens/Quotes/EditQuote.tsx:642
 #: src/screens/Wallet/SimpleTrade.tsx:758
 msgid "to"
 msgstr "à"
@@ -2578,18 +2592,18 @@ msgstr "Pour mettre à jour le nom de l'expéditeur afin qu'il corresponde au no
 msgid "Toggle dropdown"
 msgstr "Basculer la liste déroulante"
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:822
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:820
 #: src/screens/Wallet/SingleTransaction.tsx:196
 #: src/screens/Wallet/WithdrawalScreen.tsx:656
 msgid "Total Amount"
 msgstr "Montant total"
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:849
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:847
 #: src/screens/Wallet/WithdrawalScreen.tsx:683
 msgid "Total amount exceeds your wallet amount"
 msgstr "Le montant total dépasse le montant de votre portefeuille"
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:271
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:269
 #: src/screens/Wallet/WithdrawalScreen.tsx:247
 msgid "Total amount exceeds your wallet amount."
 msgstr "Le montant total dépasse le montant de votre portefeuille."
@@ -2623,7 +2637,7 @@ msgstr "Détails de la transaction"
 msgid "Transaction ID"
 msgstr "ID de transaction"
 
-#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:701
+#: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:699
 #: src/screens/Wallet/WithdrawalScreen.tsx:591
 msgid "Transaction Information"
 msgstr "Informations sur la transaction"
@@ -2748,7 +2762,7 @@ msgstr "Vérifiez votre email"
 msgid "Verify your phone number"
 msgstr "Vérifiez votre numéro de téléphone"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:685
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:680
 msgid "via the deposit address provided."
 msgstr "par l'adresse de dépôt fournie."
 
@@ -2783,7 +2797,7 @@ msgstr "portefeuille"
 msgid "Wallet"
 msgstr "Portefeuille"
 
-#: src/screens/Wallet/crypto/AddFundCrypto.tsx:558
+#: src/screens/Wallet/crypto/AddFundCrypto.tsx:553
 msgid "Wallet Address"
 msgstr "Adresse du portefeuille"
 
