@@ -18,24 +18,24 @@ export const createNGMFormSteps = [
 
 export const paymentTypeByXOFCountries = [
   {
-    country: "Cote D'Ivoire",
+    country: 'Ivory Coast',
     countryCode: 'CI',
     paymentTypes: [
       {
         label: 'Orange Money',
-        value: 'orange-Orange Money',
+        value: 'orange',
       },
       {
         label: 'MTN',
-        value: 'mtn-MTN',
+        value: 'mtn',
       },
       {
         label: 'Moov Money',
-        value: 'moov-Moov Money',
+        value: 'moov',
       },
       {
         label: 'Wave Money',
-        value: 'wave-Wave Money',
+        value: 'wave',
       },
     ],
   },
@@ -76,12 +76,12 @@ export const paymentTypeByXOFCountries = [
     countryCode: 'TG',
     paymentTypes: [
       {
-        label: 'TMoney',
-        value: 'tmoney-TMoney',
+        label: 'Togo Com',
+        value: 'togocom',
       },
       {
         label: 'Moov Money',
-        value: 'moov-Moov Money',
+        value: 'moov',
       },
     ],
   },
@@ -121,23 +121,27 @@ export const collectionXOFMobileMoneyFormSteps = [
 
 export const countriesXOFCurrency = [
   {
-    label: "Cote D'Ivoire",
+    label: 'Ivory Coast',
     value: 'CI',
   },
-  {
-    label: 'Senegal',
-    value: 'SN',
-  },
-  {
-    label: 'Benin',
-    value: 'BJ',
-  },
+  // {
+  //   label: 'Senegal',
+  //   value: 'SN',
+  // },
+  // {
+  //   label: 'Benin',
+  //   value: 'BJ',
+  // },
+  // {
+  //   label: 'Burkina Faso',
+  //   value: 'BF',
+  // },
   {
     label: 'Togo',
     value: 'TG',
   },
-  {
-    label: 'Burkina Faso',
-    value: 'BF',
-  },
+  // {
+  //   label: 'Mali',
+  //   value: 'ML',
+  // },
 ]

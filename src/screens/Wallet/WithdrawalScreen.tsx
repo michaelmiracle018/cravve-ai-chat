@@ -37,6 +37,7 @@ import {usePinLock} from '#/components/pin/usePinLock'
 import {ScreenTransition} from '#/components/ScreenTransition'
 import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {Assets_Images} from '#/constants/images'
 import {
   FETCH_ALL_TRANSACTION_HISTORY,
   WITHDRAWAL_PAYMENT_DETAILS,
@@ -52,7 +53,10 @@ import {
   formatOriginalAmount,
   formatOriginalAmountBeforeSubmit,
 } from '#/utils/decimalUtils'
-import {handleNumberInput} from '#/utils/formatAmount'
+import {
+  handleNumberInput,
+  handleNumberInputWithNoDecimal,
+} from '#/utils/formatAmount'
 import OrderTextInfo from '../Orders/features/OrderTextInfo'
 
 interface WithdrawalProps {
@@ -188,11 +192,11 @@ export default function WithdrawalScreen({
       }
     }
     if (currencyName === 'XOF') {
-      if (Number(validAmount) < 500) {
+      if (Number(validAmount) < 2000) {
         setError('amount', {
           type: 'manual',
           message: _(
-            msg`Enter an amount greater than or equal to 500 XOF to proceed`,
+            msg`Enter an amount greater than or equal to 2000 XOF to proceed`,
           ),
         })
         return
@@ -288,6 +292,7 @@ export default function WithdrawalScreen({
   }
 
   useRefreshOnFocus(refetchPayment)
+
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <View>
@@ -332,16 +337,40 @@ export default function WithdrawalScreen({
                           a.justify_center,
                           a.gap_sm,
                         ]}>
-                        <Image
-                          accessibilityIgnoresInvertColors
-                          source={{uri: roundFlagURL}}
-                          style={[
-                            {
-                              width: 35,
-                              height: 35,
-                            },
-                          ]}
-                        />
+                        {currencyName === 'XOF' ? (
+                          <View
+                            style={[
+                              a.rounded_full,
+                              a.justify_center,
+                              a.align_center,
+                              {
+                                width: 40,
+                                height: 40,
+                                backgroundColor: t.palette.positive_700,
+                              },
+                            ]}>
+                            <Image
+                              accessibilityIgnoresInvertColors
+                              source={Assets_Images.xof_img}
+                              style={{
+                                width: 30,
+                                height: 30,
+                              }}
+                            />
+                          </View>
+                        ) : (
+                          <Image
+                            accessibilityIgnoresInvertColors
+                            source={{uri: roundFlagURL}}
+                            style={[
+                              {
+                                width: 35,
+                                height: 35,
+                              },
+                            ]}
+                          />
+                        )}
+
                         <Text style={[a.font_bold, a.text_xl, a.text_center]}>
                           {currencyName}
                         </Text>
@@ -361,9 +390,21 @@ export default function WithdrawalScreen({
                             }}
                             render={({field: {onChange, onBlur, value}}) => {
                               const handleCustomChange = (text: string) => {
-                                onChange(
-                                  handleNumberInput(String(value), text.trim()),
-                                )
+                                if (currencyName === 'XOF') {
+                                  onChange(
+                                    handleNumberInputWithNoDecimal(
+                                      String(value ?? ''),
+                                      text.trim(),
+                                    ),
+                                  )
+                                } else {
+                                  onChange(
+                                    handleNumberInput(
+                                      String(value ?? ''),
+                                      text.trim(),
+                                    ),
+                                  )
+                                }
                               }
                               return (
                                 <>
@@ -382,7 +423,11 @@ export default function WithdrawalScreen({
                                     }
                                     autoCapitalize="none"
                                     autoComplete="off"
-                                    keyboardType="decimal-pad"
+                                    keyboardType={
+                                      currencyName === 'XOF'
+                                        ? 'number-pad'
+                                        : 'decimal-pad'
+                                    }
                                     returnKeyType="default"
                                     onBlur={onBlur}
                                     onChangeText={text =>

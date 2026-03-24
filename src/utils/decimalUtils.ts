@@ -3,7 +3,7 @@ import Decimal from 'decimal.js'
 import {addCommas} from './addCommas'
 
 export function formatOriginalAmount(
-  value: number | string,
+  value: number | string | any,
   decimals = 4,
   separator?: string,
   decimalChar?: string,

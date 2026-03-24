@@ -72,17 +72,6 @@ export default function AccountBalanceCurrencyWalletHeader({
   const {showBalance, toggleBalance} = useWalletStore()
 
   // Will use this later, DON'T DELETE
-  // const {openModal} = useModalControls()
-
-  // const handleSelectXOFModal = () => {
-  //   openModal({name: "open-XOF-modal",
-  //      accountType,
-  //       currencyName:currency,
-  //       amount:currentBalance?.$numberDecimal,
-  //       walletId:_id,
-  //       paymentChannel:'BANK'
-  //   })
-  // }
   const realAmount = formatOriginalAmountWithoutComma(
     currentBalance?.$numberDecimal,
   )
@@ -197,12 +186,16 @@ export default function AccountBalanceCurrencyWalletHeader({
                           accountType === 'INDIVIDUAL'
                         if (!isCrypto) {
                           if (isBusinessOrIndividual && currency === 'XOF') {
-                            // handleSelectXOFModal()
-                            toast.show(
-                              _(
-                                msg`XOF not available at the moment, We are working hard to get this up and running.`,
-                              ),
+                            navigation.navigate(
+                              'AddFundXOFMobileMoneyPageScreen',
+                              {
+                                currencyName: currency,
+                                amount: currentBalance?.$numberDecimal,
+                                walletId: _id,
+                                paymentChannel: 'MOBILE_MONEY',
+                              },
                             )
+
                             return
                           }
 
@@ -280,14 +273,14 @@ export default function AccountBalanceCurrencyWalletHeader({
                       testID={_(msg`Send Money`)}
                       onPress={() => {
                         if (!isCrypto) {
-                          if (currency === 'XOF') {
-                            toast.show(
-                              _(
-                                msg`XOF not available at the moment, We are working hard to get this up and running.`,
-                              ),
-                            )
-                            return
-                          }
+                          // if (currency === 'XOF') {
+                          //   toast.show(
+                          //     _(
+                          //       msg`XOF not available at the moment, We are working hard to get this up and running.`,
+                          //     ),
+                          //   )
+                          //   return
+                          // }
                           navigation.navigate('WithdrawalScreen', {
                             currencyName: currency,
                             amount: realAmount,

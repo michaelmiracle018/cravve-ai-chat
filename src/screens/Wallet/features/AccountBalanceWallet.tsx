@@ -28,6 +28,7 @@ import {useWalletStore} from '#/stores/walletStore'
 import {type AccountBalanceProps, type NumberDecimal} from '#/types'
 import {formatOriginalAmount} from '#/utils/decimalUtils'
 import withdrawalCountriesJson from '../../../../assets/countries/withdrawalCountries.json'
+import AnimatedBalanceText from './AnimatedBalance'
 
 interface AccountProps {
   _id: string
@@ -412,9 +413,11 @@ export default function AccountBalanceWallet() {
                           )}
                         </View>
                         <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                          <Text style={[a.text_lg, a.font_medium]}>
-                            {showBalance ? accountBalance : '*****'}
-                          </Text>
+                          <AnimatedBalanceText
+                            balance={accountBalance}
+                            visible={showBalance}
+                            textStyle={[a.text_lg, a.font_medium]}
+                          />
                         </View>
                       </View>
                     </TouchableOpacity>
@@ -552,9 +555,11 @@ export default function AccountBalanceWallet() {
                         )}
                       </View>
                       <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                        <Text style={[a.text_lg, a.font_medium]}>
-                          {showBalance ? accountBalance : '*****'}
-                        </Text>
+                        <AnimatedBalanceText
+                          balance={accountBalance}
+                          visible={showBalance}
+                          textStyle={[a.text_lg, a.font_medium]}
+                        />
                       </View>
                     </View>
                   </TouchableOpacity>

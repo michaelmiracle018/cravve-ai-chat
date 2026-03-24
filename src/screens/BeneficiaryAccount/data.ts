@@ -81,7 +81,7 @@ export const paymentDataInfo = [
 
 export const paymentTypeByXOFCountries = [
   {
-    country: "Cote D'Ivoire",
+    country: 'Ivory Coast',
     countryCode: 'CI',
     paymentTypes: [
       {
@@ -139,8 +139,8 @@ export const paymentTypeByXOFCountries = [
     countryCode: 'TG',
     paymentTypes: [
       {
-        label: 'TMoney',
-        value: 'tmoney-TMoney',
+        label: 'Togo Com',
+        value: 'togocom-togocom',
       },
       {
         label: 'Moov Money',
@@ -166,23 +166,23 @@ export const paymentTypeByXOFCountries = [
 
 export const countriesXOFCurrency = [
   {
-    label: "Cote D'Ivoire",
+    label: 'Ivory Coast',
     value: 'CI',
   },
-  {
-    label: 'Senegal',
-    value: 'SN',
-  },
-  {
-    label: 'Benin',
-    value: 'BJ',
-  },
+  // {
+  //   label: 'Senegal',
+  //   value: 'SN',
+  // },
+  // {
+  //   label: 'Benin',
+  //   value: 'BJ',
+  // },
   {
     label: 'Togo',
     value: 'TG',
   },
-  {
-    label: 'Burkina Faso',
-    value: 'BF',
-  },
+  // {
+  //   label: 'Burkina Faso',
+  //   value: 'BF',
+  // },
 ]

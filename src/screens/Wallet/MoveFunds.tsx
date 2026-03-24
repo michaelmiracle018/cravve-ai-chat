@@ -29,7 +29,11 @@ import {Assets_Images} from '#/constants/images'
 import {ACCOUNT_BALANCES} from '#/query-data/querykeys'
 import {serviceMoveFund} from '#/services/accounts.balance.services'
 import {addCommas} from '#/utils/addCommas'
-import {formatNumberBeforeSubmit, handleNumberInput} from '#/utils/formatAmount'
+import {
+  formatNumberBeforeSubmit,
+  handleNumberInput,
+  handleNumberInputWithNoDecimal,
+} from '#/utils/formatAmount'
 
 interface FormProps {
   amount: string
@@ -275,7 +279,21 @@ export default function MoveFunds({
                             returnKeyType="default"
                             onBlur={onBlur}
                             onChangeText={text => {
-                              onChange(handleNumberInput(value, text.trim()))
+                              if (currencyName === 'XOF') {
+                                onChange(
+                                  handleNumberInputWithNoDecimal(
+                                    String(value ?? ''),
+                                    text.trim(),
+                                  ),
+                                )
+                              } else {
+                                onChange(
+                                  handleNumberInput(
+                                    String(value ?? ''),
+                                    text.trim(),
+                                  ),
+                                )
+                              }
                             }}
                             value={value}
                           />

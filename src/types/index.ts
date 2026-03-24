@@ -460,7 +460,7 @@ export interface DropdownSelectHandle {
 }
 
 export interface AddFundScreenFormSubmitValueProps {
-  amount: number
+  amount: string
   walletId: string
   paymentChannel?: string | undefined
   accountNumber?: string

@@ -10,7 +10,7 @@ export default function PinLockScreen() {
   return (
     <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
       <View>
-        <VerifyPin />
+        <VerifyPin setSwitchToPin={() => {}} />
       </View>
     </Layout.Screen>
   )

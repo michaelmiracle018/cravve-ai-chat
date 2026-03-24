@@ -26,6 +26,16 @@ export type CommonNavigatorParams = {
     walletId: string
     // paymentChannel?: string
   }
+  AddFundXOFOrangeOTP: {
+    data?: null
+    message?: string
+    otp?: boolean
+    transactionId?: string
+    amount?: number
+    bankCode?: string
+    accountNumber?: string
+    walletId?: string
+  }
   AddFundCryptoScreen: {
     currencyName: string | any
     amount: string | undefined

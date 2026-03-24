@@ -40,7 +40,7 @@ import {getAllBankData} from '#/services/payment.services'
 import {type AddFundScreenFormSubmitValueProps} from '#/types'
 import {addCommas} from '#/utils/addCommas'
 import {formatOriginalAmountBeforeSubmit} from '#/utils/decimalUtils'
-import {handleNumberInput} from '#/utils/formatAmount'
+import {handleNumberInput, normalizeToLocalNumber} from '#/utils/formatAmount'
 
 export interface AddFundGHSNewProps {
   amount: string
@@ -350,7 +350,8 @@ export default function AddFundGHS({
                             returnKeyType="default"
                             onBlur={onBlur}
                             onChangeText={text => {
-                              onChange(text.trim())
+                              const formatted = normalizeToLocalNumber(text)
+                              onChange(formatted)
                             }}
                             value={value}
                           />

@@ -34,6 +34,7 @@ import {
   getAllBankData,
   validatePaymentDetails,
 } from '#/services/payment.services'
+import {normalizeToLocalNumber} from '#/utils/formatAmount'
 import {
   countriesXOFCurrency,
   newCurrencyData,
@@ -858,7 +859,9 @@ export default function CreatBeneficiaryAccount({
                                     returnKeyType="default"
                                     onBlur={onBlur}
                                     onChangeText={text => {
-                                      onChange(text.trim())
+                                      const formatted =
+                                        normalizeToLocalNumber(text)
+                                      onChange(formatted)
                                     }}
                                     value={value}
                                   />

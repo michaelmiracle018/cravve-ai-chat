@@ -117,3 +117,53 @@ export function handleNumberInput(
 export function decimalStringToNumber(input: string): number {
   return new Decimal(input).toNumber()
 }
+
+export function handleNumberInputWithNoDecimal(
+  currentValue: string,
+  newValue: string,
+): string {
+  // Remove commas
+  let value = newValue.replace(/,/g, '')
+
+  // Allow ONLY digits
+  if (!/^\d*$/.test(value)) return currentValue
+
+  // Prevent invalid leading zeros (e.g. 00012)
+  if (value.length > 1 && value.startsWith('0')) {
+    value = value.replace(/^0+/, '')
+  }
+
+  // Add commas formatting
+  const withCommas = value.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+
+  return withCommas
+}
+
+export const normalizeToLocalNumber = (input: string): string => {
+  if (!input) return ''
+
+  // 1. Remove spaces and non-numeric except +
+  let value = input.replace(/\s+/g, '')
+
+  // 2. Remove leading +
+  value = value.replace(/^\+/, '')
+
+  const COUNTRY_CODES = ['233', '234']
+
+  for (const code of COUNTRY_CODES) {
+    if (value.startsWith(code)) {
+      value = value.slice(code.length)
+      break
+    }
+  }
+
+  // 3. Ensure number starts with 0
+  if (!value.startsWith('0')) {
+    value = '0' + value
+  }
+
+  // 4. Keep only digits
+  value = value.replace(/\D/g, '')
+
+  return value
+}
