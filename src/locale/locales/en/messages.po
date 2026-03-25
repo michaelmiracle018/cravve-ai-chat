@@ -250,7 +250,7 @@ msgstr ""
 #: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:355
 #: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:784
 #: src/screens/Wallet/features/AddFundBankXOFData.tsx:162
-#: src/screens/Wallet/MoveFunds.tsx:249
+#: src/screens/Wallet/MoveFunds.tsx:253
 #: src/screens/Wallet/SingleTransaction.tsx:182
 #: src/screens/Wallet/WithdrawalScreen.tsx:380
 #: src/screens/Wallet/WithdrawalScreen.tsx:665
@@ -275,8 +275,8 @@ msgid "Amount Range Start"
 msgstr ""
 
 #: src/screens/Wallet/AddFundGHS.tsx:165
-#: src/screens/Wallet/MoveFunds.tsx:120
-#: src/screens/Wallet/MoveFunds.tsx:122
+#: src/screens/Wallet/MoveFunds.tsx:124
+#: src/screens/Wallet/MoveFunds.tsx:126
 msgid "Amount should be 1 and above"
 msgstr ""
 
@@ -322,6 +322,7 @@ msgstr ""
 msgid "An Error occurred."
 msgstr ""
 
+#: src/Announcement/AnnouncementModal.tsx:25
 #: src/components/PolicyUpdateOverlay/Badge.tsx:32
 msgid "Announcement"
 msgstr ""
@@ -430,7 +431,7 @@ msgstr ""
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:353
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:313
 #: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:439
-#: src/screens/Wallet/MoveFunds.tsx:309
+#: src/screens/Wallet/MoveFunds.tsx:327
 #: src/screens/Wallet/WithdrawalScreen.tsx:472
 msgid "Bal:"
 msgstr ""
@@ -625,7 +626,7 @@ msgstr ""
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:328
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:292
 #: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:414
-#: src/screens/Wallet/MoveFunds.tsx:294
+#: src/screens/Wallet/MoveFunds.tsx:312
 #: src/screens/Wallet/WithdrawalScreen.tsx:451
 msgid "Clear search query"
 msgstr ""
@@ -1347,6 +1348,10 @@ msgstr ""
 msgid "Go Home"
 msgstr ""
 
+#: src/Announcement/AnnouncementModal.tsx:48
+msgid "Great news! XOF currency are now live — send money and deposit easily from Ivory Coast and Togo."
+msgstr ""
+
 #: src/components/ResendCodeTimer.tsx:78
 msgid "handle Resend"
 msgstr ""
@@ -1361,6 +1366,10 @@ msgstr ""
 
 #: src/screens/Orders/SingleOrders.tsx:581
 msgid "has been deposited into your wallet"
+msgstr ""
+
+#: src/Announcement/AnnouncementModal.tsx:34
+msgid "Hey there"
 msgstr ""
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:38
@@ -1447,7 +1456,7 @@ msgstr ""
 #: src/screens/Wallet/AddFundBankXOF.tsx:98
 #: src/screens/Wallet/AddFundGHS.tsx:158
 #: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:147
-#: src/screens/Wallet/MoveFunds.tsx:129
+#: src/screens/Wallet/MoveFunds.tsx:133
 #: src/screens/Wallet/SimpleTrade.tsx:179
 msgid "Invalid parameter"
 msgstr ""
@@ -1536,7 +1545,7 @@ msgstr ""
 #: src/screens/Profile/UpdatePinScreen.tsx:241
 #: src/screens/Security/SetAppPin.tsx:174
 #: src/screens/Security/VerifyPin.tsx:264
-#: src/screens/Wallet/MoveFunds.tsx:315
+#: src/screens/Wallet/MoveFunds.tsx:333
 msgid "Log In"
 msgstr ""
 
@@ -1549,12 +1558,12 @@ msgstr ""
 msgid "Logout"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:94
+#: src/screens/Wallet/MoveFunds.tsx:98
 msgid "main account"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:274
-#: src/screens/Wallet/MoveFunds.tsx:168
+#: src/screens/Wallet/MoveFunds.tsx:172
 msgid "Main Account"
 msgstr ""
 
@@ -1592,7 +1601,7 @@ msgstr ""
 msgid "market order"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:321
+#: src/screens/Wallet/MoveFunds.tsx:339
 msgid "Max"
 msgstr ""
 
@@ -1662,19 +1671,19 @@ msgid "Move"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalanceCurrencyWalletHeader.tsx:318
-#: src/screens/Wallet/MoveFunds.tsx:349
+#: src/screens/Wallet/MoveFunds.tsx:367
 msgid "Move Fund"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:152
+#: src/screens/Wallet/MoveFunds.tsx:156
 msgid "Move Funds"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:159
+#: src/screens/Wallet/MoveFunds.tsx:163
 msgid "Move funds to"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:95
+#: src/screens/Wallet/MoveFunds.tsx:99
 msgid "moved to"
 msgstr ""
 
@@ -2470,7 +2479,7 @@ msgstr ""
 #: src/screens/Quotes/EditQuote.tsx:798
 #: src/screens/Wallet/AddFundBankXOF.tsx:240
 #: src/screens/Wallet/AddFundNGN.tsx:943
-#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:694
+#: src/screens/Wallet/AddFundXOFMobileMoneyPage.tsx:693
 #: src/screens/Wallet/crypto/AddFundCrypto.tsx:470
 #: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:687
 #: src/screens/Wallet/WithdrawalScreen.tsx:624
@@ -2488,7 +2497,7 @@ msgstr ""
 msgid "SUCCESS"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:96
+#: src/screens/Wallet/MoveFunds.tsx:100
 msgid "successfully"
 msgstr ""
 
@@ -2627,12 +2636,12 @@ msgstr ""
 msgid "Trade fx quotes with verified merchants."
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:93
+#: src/screens/Wallet/MoveFunds.tsx:97
 msgid "trading account"
 msgstr ""
 
 #: src/screens/Wallet/features/AccountBalanceWallet.tsx:267
-#: src/screens/Wallet/MoveFunds.tsx:167
+#: src/screens/Wallet/MoveFunds.tsx:171
 msgid "Trading Account"
 msgstr ""
 
@@ -2866,6 +2875,10 @@ msgstr ""
 msgid "Wrong code. Attempts Remaining is"
 msgstr ""
 
+#: src/Announcement/AnnouncementModal.tsx:43
+msgid "XOF Currency Now Live"
+msgstr ""
+
 #: src/components/magicModal/BackAddFundBankMagicModal.tsx:41
 msgid "Yes"
 msgstr ""
@@ -2886,8 +2899,8 @@ msgstr ""
 msgid "You created this Ad"
 msgstr ""
 
-#: src/screens/Wallet/MoveFunds.tsx:137
-#: src/screens/Wallet/MoveFunds.tsx:139
+#: src/screens/Wallet/MoveFunds.tsx:141
+#: src/screens/Wallet/MoveFunds.tsx:143
 msgid "You don't have enough funds"
 msgstr ""
 
@@ -2983,8 +2996,8 @@ msgid "Your quote is now live on the market."
 msgstr ""
 
 #: src/screens/Wallet/crypto/WithdrawalScreenCrypto.tsx:223
-#: src/screens/Wallet/MoveFunds.tsx:112
-#: src/screens/Wallet/MoveFunds.tsx:114
+#: src/screens/Wallet/MoveFunds.tsx:116
+#: src/screens/Wallet/MoveFunds.tsx:118
 #: src/screens/Wallet/WithdrawalScreen.tsx:171
 msgid "Your wallet is empty"
 msgstr ""
