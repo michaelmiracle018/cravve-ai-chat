@@ -8,6 +8,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 
+import {atoms as a, useTheme} from '#/alf'
+
 type Props = {
   balance: string | number | undefined
   visible: boolean
@@ -16,6 +18,7 @@ type Props = {
 
 const AnimatedBalanceText = ({balance, visible, textStyle}: Props) => {
   const progress = useSharedValue(visible ? 1 : 0)
+  const t = useTheme()
 
   /**
    * Toggle animation
@@ -55,10 +58,26 @@ const AnimatedBalanceText = ({balance, visible, textStyle}: Props) => {
   return (
     <View style={{overflow: 'hidden'}}>
       {/* Mask */}
-      <Animated.Text style={[textStyle, maskStyle]}>*****</Animated.Text>
+      <Animated.Text
+        style={[
+          textStyle,
+          maskStyle,
+          {color: t.palette.contrast_975},
+          a.text_md,
+        ]}>
+        *****
+      </Animated.Text>
 
       {/* Balance */}
-      <Animated.Text style={[textStyle, balanceStyle]}>{balance}</Animated.Text>
+      <Animated.Text
+        style={[
+          textStyle,
+          balanceStyle,
+          {color: t.palette.contrast_975},
+          a.text_md,
+        ]}>
+        {balance}
+      </Animated.Text>
     </View>
   )
 }
