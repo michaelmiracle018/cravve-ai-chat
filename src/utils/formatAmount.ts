@@ -167,3 +167,12 @@ export const normalizeToLocalNumber = (input: string): string => {
 
   return value
 }
+
+export const normalizeToAccountNumber = (input: string): string => {
+  if (!input) return ''
+
+  // Remove everything except digits
+  const value = input.replace(/[^0-9]/g, '')
+
+  return value
+}

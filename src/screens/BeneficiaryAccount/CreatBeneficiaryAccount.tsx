@@ -34,7 +34,10 @@ import {
   getAllBankData,
   validatePaymentDetails,
 } from '#/services/payment.services'
-import {normalizeToLocalNumber} from '#/utils/formatAmount'
+import {
+  normalizeToAccountNumber,
+  normalizeToLocalNumber,
+} from '#/utils/formatAmount'
 import {
   countriesXOFCurrency,
   newCurrencyData,
@@ -300,6 +303,8 @@ export default function CreatBeneficiaryAccount({
   const onPressBack = () => {
     navigation.goBack()
   }
+  console.log(currencyInfo, paymentInfo)
+
   return (
     <>
       <Layout.Screen testID="HomeScreen" style={[t.atoms.bg]}>
@@ -859,8 +864,16 @@ export default function CreatBeneficiaryAccount({
                                     returnKeyType="default"
                                     onBlur={onBlur}
                                     onChangeText={text => {
-                                      const formatted =
-                                        normalizeToLocalNumber(text)
+                                      const isMobileMoney =
+                                        currencyInfo === 'XOF' ||
+                                        (currencyInfo === 'GHS' &&
+                                          (paymentInfo === 'MOMO' ||
+                                            paymentInfo === 'MOBILE_MONEY'))
+
+                                      const formatted = isMobileMoney
+                                        ? normalizeToLocalNumber(text)
+                                        : normalizeToAccountNumber(text)
+
                                       onChange(formatted)
                                     }}
                                     value={value}
