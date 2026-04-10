@@ -303,7 +303,6 @@ export default function CreatBeneficiaryAccount({
   const onPressBack = () => {
     navigation.goBack()
   }
-  console.log(currencyInfo, paymentInfo)
 
   return (
     <>
