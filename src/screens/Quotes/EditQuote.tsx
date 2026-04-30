@@ -41,7 +41,10 @@ import {
   serviceUpdateCurrencyPair,
 } from '#/services/currencyPair.services'
 import {addCommas} from '#/utils/addCommas'
-import {decimalStringToNumber} from '#/utils/formatAmount'
+import {
+  decimalStringToNumber,
+  handleNumberInputWithoutCommas,
+} from '#/utils/formatAmount'
 import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
 
 export interface EditQuoteProps {
@@ -425,7 +428,13 @@ export default function EditQuote({
                             returnKeyType="default"
                             onBlur={onBlur}
                             onChangeText={text => {
-                              onChange(text.trim())
+                              onChange(
+                                handleNumberInputWithoutCommas(
+                                  value ?? '',
+                                  text.trim(),
+                                  3,
+                                ),
+                              )
                             }}
                             value={value}
                           />
@@ -498,7 +507,13 @@ export default function EditQuote({
                             returnKeyType="default"
                             onBlur={onBlur}
                             onChangeText={text => {
-                              onChange(text.trim())
+                              onChange(
+                                handleNumberInputWithoutCommas(
+                                  value ?? '',
+                                  text.trim(),
+                                  3,
+                                ),
+                              )
                             }}
                             value={value}
                           />

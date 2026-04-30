@@ -176,3 +176,37 @@ export const normalizeToAccountNumber = (input: string): string => {
 
   return value
 }
+
+export function handleNumberInputWithoutCommas(
+  currentValue: string,
+  newValue: string,
+  decimalPlaces: number = 2,
+): string {
+  let value = newValue
+
+  // Allow only digits and one dot
+  if (!/^\d*\.?\d*$/.test(value)) return currentValue
+
+  const parts = value.split('.')
+  if (parts.length > 2) return currentValue
+
+  // Prevent invalid leading zeros
+  if (
+    parts[0].length > 1 &&
+    parts[0].startsWith('0') &&
+    !value.startsWith('0.')
+  ) {
+    return currentValue
+  }
+
+  // Truncate decimals
+  if (parts[1]?.length > decimalPlaces) {
+    parts[1] = parts[1].slice(0, decimalPlaces)
+    value = parts.join('.')
+  }
+
+  // Prevent starting with "."
+  if (value.startsWith('.')) value = '0' + value
+
+  return value
+}

@@ -37,7 +37,10 @@ import {
   serviceCurrencyPairRate,
 } from '#/services/currencyPair.services'
 import {addCommas} from '#/utils/addCommas'
-import {decimalStringToNumber} from '#/utils/formatAmount'
+import {
+  decimalStringToNumber,
+  handleNumberInputWithoutCommas,
+} from '#/utils/formatAmount'
 import {validateAndFixNumbers} from '#/utils/validateAndFixNumbers'
 import {useQuoteSelector} from './context/quoteTabContext'
 import QuoteTabs from './features/QuoteTabs'
@@ -431,7 +434,13 @@ export default function CreateQuote() {
                             returnKeyType="default"
                             onBlur={onBlur}
                             onChangeText={text => {
-                              onChange(text.trim())
+                              onChange(
+                                handleNumberInputWithoutCommas(
+                                  value ?? '',
+                                  text.trim(),
+                                  3,
+                                ),
+                              )
                             }}
                             value={value}
                           />
@@ -509,7 +518,13 @@ export default function CreateQuote() {
                             returnKeyType="default"
                             onBlur={onBlur}
                             onChangeText={text => {
-                              onChange(text.trim())
+                              onChange(
+                                handleNumberInputWithoutCommas(
+                                  value ?? '',
+                                  text.trim(),
+                                  3,
+                                ),
+                              )
                             }}
                             value={value}
                           />
