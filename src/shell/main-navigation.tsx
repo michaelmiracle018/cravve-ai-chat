@@ -33,14 +33,14 @@ export default function MainNavigation({ isAuthenticated, isLoading }: Navigatio
   if (isLoading) {
     return null 
   }
-console.log(isAuthenticated ? 'HomeScreen' : 'SplashScreen');
+console.log(isAuthenticated);
 
 
   return (
     <React.Fragment>
     <Stack.Navigator 
       isAuthenticated={isAuthenticated} 
-      initialRouteName={isAuthenticated ? 'HomeScreen' : 'SplashScreen'}
+      initialRouteName={isAuthenticated ? 'HomeScreen' : 'LoginScreen'}
        screenOptions={{
         headerShown: true,
           headerTitleAlign: 'center',

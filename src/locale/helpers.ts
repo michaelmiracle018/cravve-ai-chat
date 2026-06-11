@@ -1,9 +1,8 @@
-import {
-  AppLanguage,
-  type Language,
+import { AppLanguage, type Language,
   LANGUAGES_MAP_CODE2,
   LANGUAGES_MAP_CODE3,
-} from './languages'
+ } from '#/types/languages'
+
 
 export function code2ToCode3(lang: string): string {
   if (lang.length === 2) {

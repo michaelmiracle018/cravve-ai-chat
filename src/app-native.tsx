@@ -1,7 +1,8 @@
 // import '#/view/icons'
 // ❌ DO NOT IMPORT GLOBAL.CSS HERE — IT SAYS COMMENTED OUT
 
-import React, {useCallback, useEffect, useState} from 'react'
+import {useCallback, useEffect, useState} from 'react'
+// import { Text } from 'react-native'
 import {GestureHandlerRootView} from 'react-native-gesture-handler'
 import {
   KeyboardAvoidingView,
@@ -16,13 +17,14 @@ import * as ScreenOrientation from 'expo-screen-orientation'
 import * as SplashScreen from 'expo-splash-screen'
 import * as SystemUI from 'expo-system-ui'
 import {type HeroUINativeConfig, HeroUINativeProvider} from 'heroui-native'
+import type React from 'react';
 
 import I18nProvider from '#/locale/i18nProvider'
-import {StyleProvider} from '../themes/style-provider'; // 👈 1. Import your new style boundary file here
+import {StyleProvider} from '../themes/style-provider'; 
 import {AppThemeProvider} from './contexts/app-theme-context'
 import {isAndroid, isIOS} from './platform/detection'
 import { Shell } from './shell';
-import {Splash} from './Splash'
+import {Splash} from './splash'
 import {createStorageWrapper, initSecureStorage} from './utils/secure-storage'
 
 SplashScreen.preventAutoHideAsync()
@@ -76,36 +78,35 @@ function InnerApp() {
 
   return (
     <AppThemeProvider>
-      <HeroUINativeProvider config={config}>
-        <React.Fragment key={'lllll'}>
+      <HeroUINativeProvider config={config} >
           <Shell />
-        </React.Fragment>
+
       </HeroUINativeProvider>
     </AppThemeProvider>
   )
 }
 
-function App() {
-  console.log("Hello");
+export default function App() {
 
-  const [isReady, setReady] = useState(true)
+  const [isReady, setReady] = useState(false)
 
-  React.useEffect(() => {
-    setReady(true)
+  useEffect(() => {
+    // 🕐 Holds the custom screen layout open for 2000 milliseconds (2 seconds)
+    const timer = setTimeout(() => {
+      setReady(true)
+    }, 2000)
+
+    // Clear runtime timer instance if component unmounts early
+    return () => clearTimeout(timer)
   }, [])
-
-  if (!isReady) {
-    return null
-  }
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <GestureHandlerRootView style={[{flex: 1, height: '100%', backgroundColor: 'white'}]}>
+      <GestureHandlerRootView className="flex-1 ">
         <KeyboardProvider>
           <I18nProvider>
-            <Splash isReady={true}>
+            <Splash isReady={isReady}>
               <RootSiblingParent>
-                {/* 👈 2. Wrap your InnerApp tree directly inside the StyleProvider wrapper */}
                 <StyleProvider>
                   <InnerApp />
                 </StyleProvider>
@@ -117,5 +118,3 @@ function App() {
     </SafeAreaProvider>
   )
 }
-
-export default App

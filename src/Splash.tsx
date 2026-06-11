@@ -1,8 +1,9 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import {useCallback, useEffect, useState} from 'react'
-import {View} from 'react-native'
-import Animated, {FadeOut} from 'react-native-reanimated'
+ 
+import { useEffect } from 'react'
+import { Text,View } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
+import type React from 'react';
+
 SplashScreen.preventAutoHideAsync()
 
 export function Splash({
@@ -12,49 +13,28 @@ export function Splash({
   children: React.ReactNode
   isReady: boolean
 }) {
-
-
-  const [isAppReady, setAppReady] = useState(false)
-
-  const onImageLoaded = useCallback(async () => {
-    if (isReady) {
-      await SplashScreen.hideAsync()
-      setTimeout(() => {
-        setAppReady(true)
-      }, 10)
+  
+  useEffect(() => {
+    async function hideNativeSplash() {
+      if (isReady) {
+        // Hide the native iOS/Android splash screen asset immediately
+        await SplashScreen.hideAsync()
+      }
     }
+    hideNativeSplash()
   }, [isReady])
 
-  useEffect(() => {
-    onImageLoaded()
-  }, [isAppReady, isReady])
+  // If the app isn't ready yet, show the custom text loading fallback screen
+  if (!isReady) {
+    return (
+      <View className="flex-1 bg-white justify-center items-center">
+        <Text className="text-3xl text-center text-black font-bold">
+          SendAfrika
+        </Text>
+      </View>
+    )
+  }
 
-  return (
-    <View>
-      {isReady && isAppReady && children}
-      {!isReady && !isAppReady && (
-        <Animated.View
-          exiting={FadeOut.duration(800)}
-          pointerEvents="none"
-          style={[
-            {
-              flex: 1,
-              justifyContent: 'center',
-              alignItems: 'center',
-            },
-          ]}>
-          <Animated.Text
-            style={[
-              {
-                fontSize: 30,
-                textAlign: 'center',
-                color: 'black',
-              },
-            ]}>
-            SendAfrika
-          </Animated.Text>
-        </Animated.View>
-      )}
-    </View>
-  )
+  // Once ready, drop the splash entirely and just show the app tree
+  return <View className="flex-1 bg-white">{children}</View>
 }

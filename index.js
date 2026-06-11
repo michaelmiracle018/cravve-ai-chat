@@ -3,7 +3,9 @@ import 'react-native-gesture-handler' // must be first
 import {LogBox} from 'react-native'
 import {registerRootComponent} from 'expo'
 
-import App from '#/App'
+import App from '#/app-native'
+
+
 
 if (process.env.NODE_ENV === 'test') {
   LogBox.ignoreAllLogs() // suppress all logs in tests
