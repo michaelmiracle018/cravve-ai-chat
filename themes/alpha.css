@@ -1,0 +1,145 @@
+@layer theme {
+  :root {
+    @variant coral-light {
+      --font-normal: 'Inter-Regular';
+      --font-medium: 'Inter-Medium';
+      --font-semibold: 'Inter-SemiBold';
+      --font-bold: 'Inter-Bold';
+
+      --radius: 0.5rem;
+
+      /* Base Colors - Clean White & Dark Slate */
+      --background: oklch(100% 0 0);
+      --foreground: oklch(20% 0.015 34);
+
+      /* Surface: Used for non-overlay components (cards, accordions, disclosure groups) */
+      --surface: oklch(98% 0.005 34);
+      --surface-foreground: var(--foreground);
+
+      --surface-secondary: oklch(95% 0.01 34);
+      --surface-secondary-foreground: var(--foreground);
+
+      --surface-tertiary: oklch(91% 0.015 34);
+      --surface-tertiary-foreground: var(--foreground);
+
+      /* Overlay: Used for floating/overlay components (dialogs, popovers, modals, menus) */
+      --overlay: oklch(100% 0 0);
+      --overlay-foreground: var(--foreground);
+      --backdrop: oklch(0% 0 0 / 20%);
+
+      --muted: oklch(60% 0.02 34);
+
+      --default: oklch(95% 0.01 34);
+      --default-foreground: var(--foreground);
+
+      /* Brand Accents - Hyper Coral (Vibrant Electric Orange-Red) */
+      --accent: oklch(63% 0.25 34);
+      --accent-foreground: oklch(100% 0 0);
+
+      /* Form Field Defaults - Colors */
+      --field-background: var(--default);
+      --field-foreground: var(--foreground);
+      --field-placeholder: var(--muted);
+      --field-border: transparent;
+
+      /* Status Colors */
+      --success: oklch(65% 0.15 145);
+      --success-foreground: oklch(100% 0 0);
+
+      --warning: oklch(78% 0.14 75);
+      --warning-foreground: oklch(20% 0.02 35);
+
+      --danger: oklch(58% 0.18 25);
+      --danger-foreground: oklch(100% 0 0);
+
+      /* Component Colors */
+      --segment: oklch(96% 0.01 34);
+      --segment-foreground: var(--foreground);
+
+      /* Misc Colors */
+      --border: oklch(92% 0.01 34);
+      --separator: oklch(86% 0.015 34);
+      --focus: var(--accent);
+      --link: var(--foreground);
+
+      /* Shadows (Restored to exact Default template matching structure) */
+      --surface-shadow:
+        0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06),
+        0 0 1px 0 rgba(0, 0, 0, 0.06);
+      --overlay-shadow:
+        0 2px 8px 0 rgba(0, 0, 0, 0.02), 0 -6px 12px 0 rgba(0, 0, 0, 0.01),
+        0 14px 28px 0 rgba(0, 0, 0, 0.03);
+      --field-shadow:
+        0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06),
+        0 0 1px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    @variant coral-dark {
+      --font-normal: 'Inter-Regular';
+      --font-medium: 'Inter-Medium';
+      --font-semibold: 'Inter-SemiBold';
+      --font-bold: 'Inter-Bold';
+
+      --radius: 0.5rem;
+
+      /* Base Colors - Deep Dark Luxury */
+      --background: oklch(13% 0.015 34);
+      --foreground: oklch(96% 0.01 34);
+
+      /* Surface: Used for non-overlay components (cards, accordions, disclosure groups) */
+      --surface: oklch(17% 0.02 34);
+      --surface-foreground: var(--foreground);
+
+      --surface-secondary: oklch(21% 0.02 34);
+      --surface-secondary-foreground: var(--foreground);
+
+      --surface-tertiary: oklch(25% 0.02 34);
+      --surface-tertiary-foreground: var(--foreground);
+
+      /* Overlay: Used for floating/overlay components (dialogs, popovers, modals, menus) */
+      --overlay: oklch(19% 0.02 34);
+      --overlay-foreground: var(--foreground);
+      --backdrop: oklch(0% 0 0 / 20%);
+
+      --muted: oklch(55% 0.015 34);
+
+      --default: oklch(21% 0.02 34);
+      --default-foreground: var(--foreground);
+
+      /* Brand Accents - Neon Glow Coral */
+      --accent: oklch(65% 0.26 34);
+      --accent-foreground: oklch(13% 0.015 34);
+
+      /* Form Field Defaults - Colors */
+      --field-background: var(--default);
+      --field-foreground: var(--foreground);
+      --field-placeholder: var(--muted);
+      --field-border: transparent;
+
+      /* Status Colors */
+      --success: oklch(65% 0.15 145);
+      --success-foreground: oklch(100% 0 0);
+
+      --warning: oklch(78% 0.14 75);
+      --warning-foreground: oklch(13% 0.015 34);
+
+      --danger: oklch(58% 0.18 25);
+      --danger-foreground: oklch(100% 0 0);
+
+      /* Component Colors */
+      --segment: oklch(16% 0.02 34);
+      --segment-foreground: var(--foreground);
+
+      /* Misc Colors */
+      --border: oklch(21% 0.02 34);
+      --separator: oklch(25% 0.02 34);
+      --focus: var(--accent);
+      --link: var(--foreground);
+
+      /* Shadows (Restored to exact Default template matching structure) */
+      --surface-shadow: 0 0 0 0 transparent inset;
+      --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+      --field-shadow: 0 0 0 0 transparent inset;
+    }
+  }
+}
