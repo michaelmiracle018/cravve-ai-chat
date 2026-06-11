@@ -1,9 +1,41 @@
-import {createSinglePathSVG} from './TEMPLATE'
+import React from 'react';
+import Svg, { Path, Rect } from 'react-native-svg';
+import { withUniwind } from 'uniwind';
+import type { IconProps } from '../../helpers/types/icons';
 
-export const Eye_Stroke2_Corner0_Rounded = createSinglePathSVG({
-  path: 'M3.135 12C5.413 16.088 8.77 18 12 18s6.587-1.912 8.865-6C18.587 7.912 15.23 6 12 6c-3.228 0-6.587 1.912-8.865 6ZM12 4c4.24 0 8.339 2.611 10.888 7.54a1 1 0 0 1 0 .92C20.338 17.388 16.24 20 12 20c-4.24 0-8.339-2.611-10.888-7.54a1 1 0 0 1 0-.92C3.662 6.612 7.76 4 12 4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-4 2a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z',
-})
+/**
+ * Eye icon component - React Native SVG implementation
+ * Wrapped with withUniwind to enable className-based styling
+ */
+const EyeIconComponent: React.FC<IconProps> = ({ size = 20, color = 'currentColor' }) => {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 16 16">
+      <Rect width={16} height={16} fill="none" />
+      <Path
+        fill={color}
+        fillRule="evenodd"
+        d="M1.87 8.515L1.641 8l.229-.515a6.708 6.708 0 0 1 12.26 0l.228.515l-.229.515a6.708 6.708 0 0 1-12.259 0M.5 6.876l-.26.585a1.33 1.33 0 0 0 0 1.079l.26.584a8.208 8.208 0 0 0 15 0l.26-.584a1.33 1.33 0 0 0 0-1.08l-.26-.584a8.208 8.208 0 0 0-15 0M9.5 8a1.5 1.5 0 1 1-3 0a1.5 1.5 0 0 1 3 0M11 8a3 3 0 1 1-6 0a3 3 0 0 1 6 0"
+        clipRule="evenodd"
+      />
+    </Svg>
+  );
+};
 
-export const Eye_Stroke2_Corner2_Rounded = createSinglePathSVG({
-  path: 'M12 6c-3.127 0-6.367 1.79-8.638 5.606a.77.77 0 0 0 0 .788C5.633 16.209 8.873 18 12 18s6.367-1.79 8.638-5.606a.77.77 0 0 0 0-.788C18.367 7.791 15.127 6 12 6Zm0-2c3.952 0 7.79 2.272 10.357 6.583a2.77 2.77 0 0 1 0 2.834C19.79 17.727 15.952 20 12 20s-7.79-2.272-10.357-6.583a2.77 2.77 0 0 1 0-2.834C4.21 6.273 8.048 4 12 4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-4 2a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z',
-})
+/**
+ * Eye icon component wrapped with withUniwind for className-based styling
+ *
+ * Usage examples:
+ * ```tsx
+ * // Using className props:
+ * <EyeIcon colorClassName="accent-blue-500" />
+ *
+ * // Using direct props:
+ * <EyeIcon size={48} color="#3b82f6" />
+ * ```
+ */
+export const EyeIcon = withUniwind(EyeIconComponent, {
+  color: {
+    fromClassName: 'colorClassName',
+    styleProperty: 'accentColor',
+  },
+});

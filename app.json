@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "SendAfrika",
-    "slug": "sendafrika",
+    "name": "cravve",
+    "slug": "cravve",
     "version": "1.1.3",
-    "scheme": "sendafrika",
+    "scheme": "cravve",
     "orientation": "portrait",
-    "icon": "./assets/sendafrika_light_logo.png",
+    "icon": "",
     "userInterfaceStyle": "automatic",
-    "owner": "sendafrika",
+    "owner": "cravve",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/sendafrika_light_logo.png",
+      "image": "",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -19,7 +19,7 @@
 
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.miraclemichael.sendafrikamoneyappstore",
+      "bundleIdentifier": "com.placeholder.cravve",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -28,7 +28,7 @@
         "NSCameraUsageDescription": "Used for profile pictures, posts, and other kinds of content.",
         "NSMicrophoneUsageDescription": "Used for posts and other kinds of content.",
         "NSLocationWhenInUseUsageDescription": "This app requires your location.",
-        "CFBundleSpokenName": "SendAfrika",
+        "CFBundleSpokenName": "cravve",
         "CFBundleLocalizations": ["en", "fr"],
         "ITSAppUsesNonExemptEncryption": false,
         "AppStoreID": "6740711967"
@@ -44,7 +44,7 @@
     },
     "android": {
       "abiFilters": ["arm64-v8a", "x86_64"],
-      "package": "com.sendafrika_mobile",
+      "package": "com.placeholder.cravve",
       "softwareKeyboardLayoutMode": "pan",
       "permissions": [
         "android.permission.USE_BIOMETRIC",
@@ -55,9 +55,9 @@
         "android.permission.READ_MEDIA_VIDEO"
       ],
       "adaptiveIcon": {
-        "foregroundImage": "./assets/sendafrika_light_logo.png",
-        "monochromeImage": "./assets/sendafrika_light_logo.png",
-        "backgroundImage": "./assets/sendafrika_light_logo.png",
+        "foregroundImage": "",
+        "monochromeImage": "",
+        "backgroundImage": "",
         "backgroundColor": "#1185FE"
       }
     },
@@ -68,9 +68,9 @@
 
     "updates": {
       "assetPatternsToBeBundled": [
-      "assets/**/*"
+        "assets/**/*"
       ],
-      "url": "https://u.expo.dev/f26ee378-e42f-4c07-9be2-f1266e504290",
+      "url": "https://u.expo.dev/",
       "enabled": true,
       "checkAutomatically": "NEVER",
       "fallbackToCacheTimeout": 0
@@ -82,6 +82,7 @@
       "expo-video",
       "expo-localization",
       "expo-web-browser",
+      "expo-font",
       [
         "expo-build-properties",
         {
@@ -91,32 +92,14 @@
             "targetSdkVersion": 35,
             "buildToolsVersion": "35.0.0",
             "enableProguardInReleaseBuilds": true,
-                        "androidGradlePluginVersion": "8.5.1",
-                        "ndkVersion": "28.0.12433566",
-                         "packagingOptions": {
+            "androidGradlePluginVersion": "8.5.1",
+            "ndkVersion": "28.0.12433566",
+            "packagingOptions": {
               "jniLibs": {
                 "useLegacyPackaging": false
               }
             }
-
           }
-        }
-      ],
-      [
-        "expo-font",
-        {
-          "fonts": [
-            "./assets/fonts/inter/InterVariable.woff2",
-            "./assets/fonts/inter/InterVariable-Italic.woff2",
-            "./assets/fonts/inter/Inter-Regular.otf",
-            "./assets/fonts/inter/Inter-Italic.otf",
-            "./assets/fonts/inter/Inter-Medium.otf",
-            "./assets/fonts/inter/Inter-MediumItalic.otf",
-            "./assets/fonts/inter/Inter-SemiBold.otf",
-            "./assets/fonts/inter/Inter-SemiBoldItalic.otf",
-            "./assets/fonts/inter/Inter-Bold.otf",
-            "./assets/fonts/inter/Inter-BoldItalic.otf"
-          ]
         }
       ],
       [
@@ -124,21 +107,21 @@
         {
           "ios": {
             "backgroundColor": "#ffffff",
-            "image": "./assets/sendafrika_light_logo.png",
+            "image": "",
             "resizeMode": "cover",
             "dark": {
               "backgroundColor": "#001429",
-              "image": "./assets/sendAfrika_Icon.png",
+              "image": "",
               "resizeMode": "cover"
             }
           },
           "android": {
             "backgroundColor": "#ffffff",
-            "image": "./assets/sendafrika_light_logo.png",
+            "image": "",
             "imageWidth": 150,
             "dark": {
               "backgroundColor": "#0c2a49",
-              "image": "./assets/sendAfrika_Icon.png",
+              "image": "",
               "imageWidth": 150
             }
           }
@@ -146,10 +129,10 @@
       ],
       ["expo-screen-orientation", { "initialOrientation": "PORTRAIT_UP" }],
       [
-        "onesignal-expo-plugin",
+        "expo-notifications",
         {
           "mode": "development",
-          "smallIcons": ["./assets/sendafrika_light_logo.png"]
+          "smallIcons": [""]
         }
       ],
       [
@@ -157,20 +140,13 @@
         {
           "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to unlock app."
         }
-      ],
-      "./plugins/withGradleJVMHeapSizeIncrease.js",
-      "./plugins/withAndroidManifestLargeHeapPlugin.js",
-      "./plugins/withAndroidManifestIntentQueriesPlugin.js",
-      "./plugins/withAndroidStylesAccentColorPlugin.js",
-      "./plugins/withAndroidDayNightThemePlugin.js",
-      "./plugins/withAndroidNoJitpackPlugin.js"
-
+      ]
     ],
 
     "extra": {
-      "oneSignalAppId": "a2232140-b152-4d62-aeb7-109f24201537",
+      "oneSignalAppId": "",
       "eas": {
-        "projectId": "f26ee378-e42f-4c07-9be2-f1266e504290"
+        "projectId": ""
       }
     }
   }

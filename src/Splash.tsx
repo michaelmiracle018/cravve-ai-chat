@@ -3,8 +3,6 @@ import {useCallback, useEffect, useState} from 'react'
 import {View} from 'react-native'
 import Animated, {FadeOut} from 'react-native-reanimated'
 import * as SplashScreen from 'expo-splash-screen'
-
-import {atoms as a, useTheme} from '#/alf'
 SplashScreen.preventAutoHideAsync()
 
 export function Splash({
@@ -14,7 +12,7 @@ export function Splash({
   children: React.ReactNode
   isReady: boolean
 }) {
-  const t = useTheme()
+
 
   const [isAppReady, setAppReady] = useState(false)
 
@@ -32,7 +30,7 @@ export function Splash({
   }, [isAppReady, isReady])
 
   return (
-    <View style={[a.flex_1, t.atoms.bg]}>
+    <View>
       {isReady && isAppReady && children}
       {!isReady && !isAppReady && (
         <Animated.View
@@ -47,11 +45,10 @@ export function Splash({
           ]}>
           <Animated.Text
             style={[
-              a.font_bold,
               {
                 fontSize: 30,
                 textAlign: 'center',
-                color: t.palette.primary_600,
+                color: 'black',
               },
             ]}>
             SendAfrika

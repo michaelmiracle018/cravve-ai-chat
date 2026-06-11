@@ -10,10 +10,10 @@ import {useEffect} from 'react'
 import {i18n} from '@lingui/core'
 
 import {sanitizeAppLanguageSetting} from '#/locale/helpers'
-import {AppLanguage} from '#/locale/languages'
 import {messages as messagesEn} from '#/locale/locales/en/messages'
 import {messages as messagesFr} from '#/locale/locales/fr/messages'
-import {useLanguagePrefs} from '#/state/preferences'
+import { AppLanguage } from '#/types/languages'
+import {useLanguagePrefs} from './languages'
 
 /**
  * We do a dynamic import of just the catalog that we need
